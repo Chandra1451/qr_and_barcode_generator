@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Functional Studio v2 — UniversalCodeMaker design dummy</title>
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+  <!-- Static design prototype. No production generator or analytics code is loaded. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="UniversalCodeMaker prototype home">
+        <img src="../../../assets/logo-icon.png" width="32" height="32" alt="">
+        <span><strong>UniversalCodeMaker</strong><small>Precision optical tools</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="is-current" href="#studio" aria-current="page">Studio</a>
+        <a href="#scanner">Scanner</a>
+        <a href="#formats">Formats</a>
+        <a href="#guides">Guides</a>
+        <a href="#docs">Documentation</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation"><a href="#studio">Studio</a><a href="#scanner">Scanner</a><a href="#formats">Formats</a><a href="#guides">Guides</a><a href="#docs">Documentation</a></nav>
+      </details>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark appearance" aria-pressed="false"><span aria-hidden="true">◐</span><span>Theme</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="tool-intro" aria-labelledby="page-title">
+      <div>
+        <p class="kicker">Free · Private · Print-ready</p>
+        <h1 id="page-title">QR code and barcode studio</h1>
+        <p>Make accurate QR codes and barcodes that scanners read reliably. Choose a format, enter the data, verify the result and download a print-ready file.</p>
+      </div>
+      <dl class="trust-line" aria-label="Service facts">
+        <div><dt>Privacy</dt><dd>Runs in your browser</dd></div>
+        <div><dt>Output</dt><dd>SVG and 300 DPI PNG</dd></div>
+        <div><dt>Access</dt><dd>No sign-up or watermark</dd></div>
+      </dl>
+    </section>
+
+    <aside class="commercial-warning" aria-labelledby="commercial-warning-title">
+      <span class="warning-symbol" aria-hidden="true">!</span>
+      <div><strong id="commercial-warning-title">Using barcodes on products you sell?</strong><p>Retail barcode numbers must be licensed from GS1, and printed codes should be tested before a production run.</p></div>
+      <a href="#guides">Read the licensing &amp; printing guide <span aria-hidden="true">→</span></a>
+    </aside>
+
+    <section class="studio" id="studio" aria-labelledby="studio-title">
+      <header class="studio-header">
+        <div><p class="kicker">Generator / active workspace</p><h2 id="studio-title">Create a code</h2></div>
+        <p class="privacy-state"><span aria-hidden="true">●</span> Local processing — nothing uploaded</p>
+      </header>
+
+      <div class="workbench">
+        <section class="essential-panel" aria-label="Required generator settings">
+          <section class="workflow-step" aria-labelledby="step-format">
+            <div class="step-heading"><span>01</span><div><h3 id="step-format">Choose the format</h3><p>Start with the type of code your scanner or workflow requires.</p></div></div>
+            <div class="field">
+              <span class="field-label">Format category</span>
+              <div class="choice-group" role="group" aria-label="Format category">
+                <button class="is-selected" type="button" aria-pressed="true">QR code</button>
+                <button type="button" aria-pressed="false">Barcode</button>
+                <button type="button" aria-pressed="false">Labels</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="symbology">Code symbology <span>10 formats · 13 QR types</span></label>
+              <select id="symbology">
+                <option>QR Code — URL, text, Wi-Fi, vCard &amp; more</option>
+                <option>EAN-13 — retail products</option>
+                <option>UPC-A — retail products in USA and Canada</option>
+                <option>Code 128 — shipping and logistics</option>
+              </select>
+              <p class="field-help">QR Code is suited to URLs, contact details and device handoff.</p>
+            </div>
+          </section>
+
+          <section class="workflow-step" aria-labelledby="step-data">
+            <div class="step-heading"><span>02</span><div><h3 id="step-data">Enter the data</h3><p>The code updates after the value passes validation.</p></div></div>
+            <div class="field">
+              <span class="field-label">Smart payload type</span>
+              <div class="choice-group compact" role="group" aria-label="Smart payload type">
+                <button class="is-selected" type="button" aria-pressed="true">URL</button>
+                <button type="button" aria-pressed="false">Text</button>
+                <button type="button" aria-pressed="false">Wi-Fi</button>
+                <button type="button" aria-pressed="false">vCard</button>
+              </div>
+            </div>
+            <div class="field payload-field">
+              <label class="field-label" for="payload">Website address <span>Required</span></label>
+              <input id="payload" type="url" value="https://universalcodemaker.com" inputmode="url" aria-describedby="validation-message" aria-invalid="false">
+              <div class="validation-message is-valid" id="validation-message" role="status" aria-live="polite">
+                <span class="state-icon" aria-hidden="true">✓</span>
+                <span><strong>Valid URL</strong><small>The preview is ready to scan and export.</small></span>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="preview-panel" aria-labelledby="preview-title">
+          <header class="preview-header">
+            <div><p class="panel-index">03 / Verify the result</p><h3 id="preview-title">Optical preview</h3></div>
+            <p class="preview-status is-ready" data-preview-status><span aria-hidden="true">✓</span> Ready</p>
+          </header>
+          <div class="preview-stage" data-preview-state="ready">
+            <div class="scanline" aria-hidden="true"></div>
+            <div class="qr-code" role="img" aria-label="Representative generated QR code"><span class="finder finder-one"></span><span class="finder finder-two"></span><span class="finder finder-three"></span></div>
+            <div class="empty-preview"><span aria-hidden="true">＋</span><strong>Enter a value to begin</strong><small>A preview will appear after validation.</small></div>
+            <div class="error-preview"><span aria-hidden="true">!</span><strong>Preview unavailable</strong><small>Correct the highlighted field first.</small></div>
+          </div>
+          <dl class="technical-readout">
+            <div><dt>Format</dt><dd>QR Code</dd></div>
+            <div><dt>Standard</dt><dd>ISO/IEC 18004</dd></div>
+            <div><dt>Required quiet zone</dt><dd>4 modules</dd></div>
+            <div><dt>Scanability &amp; contrast</dt><dd class="verified">✓ Grade A (99% optimal)</dd></div>
+          </dl>
+          <section class="export-dock" aria-labelledby="export-title">
+            <div><p class="panel-index">04 / Export</p><h3 id="export-title">Download the code</h3></div>
+            <button class="primary-export" type="button" data-export>Download vector SVG <small>Lossless</small></button>
+            <div class="secondary-exports"><button type="button" data-export>PNG <small>2×</small></button><button type="button" data-export>Copy</button></div>
+            <button class="print-action" type="button" data-export>Print Avery PDF label sheet</button>
+            <p class="disabled-explanation" data-disabled-note hidden>Exports become available after the input is valid.</p>
+          </section>
+        </section>
+
+        <section class="advanced-panel" aria-label="Optional styling controls">
+          <details>
+            <summary><span><b>05</b><span><strong>Advanced styling &amp; geometry</strong><small>Optional — does not change the encoded data</small></span></span><span class="disclosure-action">Show controls</span></summary>
+            <div class="advanced-content">
+              <div class="control-grid">
+                <label>Foreground colour <input type="color" value="#0f1117"></label>
+                <label>Background colour <input type="color" value="#ffffff"></label>
+                <label>Quiet-zone padding <input type="range" min="0" max="40" value="10"></label>
+                <label>Error correction <select><option>Medium (M)</option><option>High (H)</option></select></label>
+              </div>
+              <label class="check"><input type="checkbox"> Transparent background</label>
+              <label class="check"><input type="checkbox"> Center branding logo</label>
+            </div>
+          </details>
+        </section>
+      </div>
+      <p class="prototype-note">Design prototype only — downloads are simulated and no production generator code is loaded.</p>
+    </section>
+  </main>
+
+  <footer><span>UniversalCodeMaker / functional studio v2</span><span id="docs">Static review environment</span></footer>
+  <script src="prototype.js"></script>
+</body>
+</html>
