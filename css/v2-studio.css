@@ -1944,58 +1944,11 @@ h1, h2, h3, h4 {
   box-shadow: 2px 2px 0 var(--scanner-laser);
 }
 
-#btn-toggle-laser.active {
+#btn-toggle-laser[aria-busy='true'] {
   border-color: var(--scanner-laser);
   box-shadow: 2px 2px 0 var(--scanner-laser);
-}
-
-#btn-toggle-laser.active svg {
-  stroke: var(--scanner-laser);
-  filter: drop-shadow(0 0 3px rgba(255, 42, 109, 0.6));
-}
-
-#btn-toggle-laser:not(.active) {
-  opacity: 0.8;
-  background: var(--surface-alt);
-  border-color: var(--border-subtle);
-  color: var(--text-secondary);
-}
-
-#btn-toggle-laser:not(.active):hover {
-  opacity: 1;
-  border-color: var(--ink-black);
-  box-shadow: 2px 2px 0 var(--ink-black);
   color: var(--text-primary);
-}
-
-/* Laser Status Pill Badge */
-.laser-status-tag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  padding: 0.12rem 0.4rem;
-  border-radius: var(--radius-tag);
-  min-width: 1.85rem;
-  text-align: center;
-  transition: all 0.18s ease;
-}
-
-.laser-status-tag.status-on {
-  background: var(--accent-fill);
-  color: #ffffff;
-  box-shadow: 0 0 6px rgba(255, 42, 109, 0.45);
-}
-
-.laser-status-tag.status-off {
-  background: var(--surface);
-  color: var(--text-muted);
-  border: 1px solid var(--border-subtle);
-  box-shadow: none;
+  opacity: 1;
 }
 
 
@@ -2617,8 +2570,7 @@ h1, h2, h3, h4 {
   pointer-events: none;
 }
 
-.laser-scan-beam.scanning,
-.laser-scan-beam.active {
+.laser-scan-beam.scanning {
   animation: laserSweep 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
 
@@ -2635,6 +2587,13 @@ h1, h2, h3, h4 {
   }
   100% {
     top: 95%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .laser-scan-beam.scanning {
+    animation: none;
     opacity: 0;
   }
 }
@@ -2736,6 +2695,471 @@ h1, h2, h3, h4 {
   border-color: var(--sensor-green) !important;
   box-shadow: 2px 2px 0 #005c3b !important;
   transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Functional home + studio refresh (2026-10)
+   Keeps production controls and content intact while making the task flow,
+   warnings, preview state and output hierarchy easier to scan.
+   ========================================================================== */
+.v2-hero {
+  padding: 1.25rem 0 0.85rem;
+}
+
+.v2-hero-content {
+  gap: 0.55rem;
+}
+
+.v2-hero-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  line-height: 1.05;
+}
+
+.v2-hero-title-row {
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.v2-hero-actions {
+  gap: 0.5rem;
+}
+
+.v2-hero-guide-btn {
+  padding: 0.55rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.v2-hero-desc {
+  max-width: 960px;
+  margin-bottom: 0.15rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.v2-spec-disclosure {
+  margin-top: 0.25rem;
+}
+
+.v2-spec-disclosure > summary {
+  display: none;
+}
+
+.v2-spec-sheet {
+  margin: 0;
+  box-shadow: none;
+}
+
+.v2-spec-cell {
+  gap: 0.2rem;
+  padding: 0.55rem 0.65rem 0.65rem;
+}
+
+.v2-spec-head {
+  margin-bottom: 0;
+}
+
+.v2-spec-head svg {
+  width: 15px;
+  height: 15px;
+}
+
+.v2-spec-title {
+  font-size: 0.8rem;
+}
+
+.v2-spec-note {
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.v2-quick-launch-bar {
+  margin-top: 0.25rem;
+  padding-top: 0.5rem;
+  gap: 0.5rem;
+}
+
+.v2-quick-launch-buttons {
+  gap: 0.35rem;
+}
+
+.v2-quick-btn {
+  padding: 0.28rem 0.55rem;
+  font-size: 0.75rem;
+}
+
+.v2-commercial-note {
+  order: 10;
+  max-width: none;
+  margin: 0.25rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-color: var(--optic-amber);
+  border-left-width: 6px;
+  border-radius: 0;
+}
+
+.v2-commercial-note p {
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.v2-workbench {
+  padding: 1rem 0 4rem;
+}
+
+.workbench-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 470px);
+  gap: 1.25rem;
+}
+
+.workflow-marker {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  margin: 0 0 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--dot-grid-color);
+}
+
+.workflow-marker-data {
+  margin-top: 1.25rem;
+}
+
+.workflow-marker > span,
+.action-dock-heading > span {
+  color: var(--laser-text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.workflow-marker strong,
+.workflow-marker small {
+  display: block;
+}
+
+.workflow-marker strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.workflow-marker small {
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.77rem;
+}
+
+.advanced-deck {
+  grid-column: 1;
+}
+
+.advanced-controls-mount {
+  padding: 1.25rem;
+}
+
+.advanced-controls-subtree .accordion-box {
+  margin-top: 0;
+}
+
+.advanced-batch-action {
+  gap: 1rem;
+}
+
+.v2-equipment-dock {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.preview-header-state {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.preview-state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 30px;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.preview-state-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.preview-state-pill[data-state='ready'] {
+  color: var(--sensor-green-text);
+  background: var(--sensor-green-tint);
+}
+
+.preview-state-pill[data-state='attention'] {
+  color: var(--optic-amber-text);
+  background: var(--optic-amber-tint);
+}
+
+.preview-state-pill[data-state='error'] {
+  color: var(--laser-text);
+  background: var(--scanner-laser-tint);
+}
+
+.preview-state-pill[data-state='working'] {
+  color: var(--text-secondary);
+  background: var(--surface-alt);
+}
+
+.validation-bar:has(.status-valid),
+.validation-bar:has(.status-invalid) {
+  min-height: 38px;
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.7rem;
+  border-left: 4px solid;
+}
+
+.validation-bar:has(.status-valid) {
+  border-color: var(--sensor-green);
+  background: var(--sensor-green-tint);
+}
+
+.validation-bar:has(.status-invalid) {
+  border-color: var(--scanner-laser);
+  background: var(--scanner-laser-tint);
+}
+
+.preview-stage {
+  height: 350px;
+}
+
+.sensor-readout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+}
+
+.sensor-readout .readout-row {
+  min-width: 0;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-right: 1px solid var(--dot-grid-color);
+  border-bottom: 1px solid var(--dot-grid-color);
+  gap: 0.5rem;
+}
+
+.sensor-readout .readout-row:nth-child(even) {
+  border-right: 0;
+}
+
+.sensor-readout .readout-row:last-child {
+  grid-column: 1 / -1;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.action-dock {
+  gap: 0.65rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.action-dock-heading {
+  display: grid;
+  grid-template-columns: 2rem auto 1fr;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--dot-grid-color);
+}
+
+.action-dock-heading strong {
+  font-family: var(--font-display);
+}
+
+.action-dock-heading small {
+  justify-self: end;
+  color: var(--text-muted);
+}
+
+.action-dock .btn {
+  min-height: 48px;
+}
+
+.action-row-vector #btn-download-eps {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--ink-black);
+  box-shadow: 2px 2px 0 var(--ink-black);
+}
+
+@media (max-width: 1080px) {
+  .workbench-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inspector-card {
+    grid-row: 2;
+  }
+
+  .advanced-deck {
+    grid-column: auto;
+    grid-row: 3;
+  }
+
+  .v2-equipment-dock {
+    grid-row: 4;
+  }
+
+  .v2-spec-disclosure > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 42px;
+    padding: 0.55rem 0.7rem;
+    border: var(--border-subtle);
+    background: var(--surface);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 800;
+    list-style: none;
+  }
+
+  .v2-spec-disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .v2-spec-disclosure > summary span:last-child {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .v2-spec-disclosure[open] > summary {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .v2-hero {
+    padding-top: 0.9rem;
+  }
+
+  .v2-hero-title {
+    font-size: clamp(1.55rem, 7.2vw, 1.9rem);
+  }
+
+  .v2-hero-desc {
+    font-size: 0.78rem;
+    line-height: 1.32;
+  }
+
+  .v2-hero-actions {
+    width: 100%;
+  }
+
+  .v2-hero-guide-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  .v2-commercial-note {
+    gap: 0.55rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .v2-commercial-note p {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .v2-quick-launch-bar {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .v2-quick-launch-buttons {
+    min-width: 0;
+    padding-bottom: 0.25rem;
+  }
+
+  .v2-workbench {
+    padding-top: 0.75rem;
+  }
+
+  .workbench-grid {
+    gap: 0.85rem;
+  }
+
+  .tactile-body,
+  .advanced-controls-mount {
+    padding: 1rem;
+  }
+
+  .tactile-header {
+    padding: 0.8rem 1rem;
+  }
+
+  .preview-header-state .mono-eyebrow {
+    display: none;
+  }
+
+  .preview-stage {
+    height: 300px;
+    padding: 1rem;
+  }
+
+  #preview-canvas,
+  #qr-styled-container canvas,
+  #qr-styled-container svg {
+    max-height: 250px !important;
+  }
+
+  .sensor-readout {
+    grid-template-columns: 1fr;
+  }
+
+  .sensor-readout .readout-row,
+  .sensor-readout .readout-row:nth-child(even),
+  .sensor-readout .readout-row:last-child {
+    grid-column: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--dot-grid-color);
+  }
+
+  .sensor-readout .readout-row:last-child {
+    border-bottom: 0;
+  }
+
+  .action-dock-heading {
+    grid-template-columns: 2rem auto;
+  }
+
+  .action-dock-heading small {
+    display: none;
+  }
+
+  .advanced-batch-action {
+    align-items: stretch !important;
+    flex-direction: column;
+  }
+
+  .advanced-batch-action .btn {
+    width: 100%;
+  }
 }
 
 

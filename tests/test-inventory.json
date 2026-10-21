@@ -580,7 +580,7 @@
    "07-buttons.spec.mjs › BTN · recent history › BTN-52 typing does not flood history with every keystroke",
    "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-40 \"Toggle BG\" switches the checkerboard on and off",
    "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-41 turning transparent background OFF also removes the checkerboard it added",
-   "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-42 \"Laser FX\" toggles state, label and aria-pressed, and persists",
+     "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-42 \"Preview sweep\" runs once on demand without changing the code",
    "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-43 styling accordion opens and closes",
    "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-44 barcode palette chips set both colours and mark themselves active",
    "07-buttons.spec.mjs › BTN-80 footer links on the studio all point to pages that exist",
@@ -1069,6 +1069,7 @@
    "17-layout.spec.mjs › LAYOUT-FIT-01 privacy-policy.html: pinned boxes fit the screen on short laptops",
    "17-layout.spec.mjs › LAYOUT-FIT-01 symbology-docs.html: pinned boxes fit the screen on short laptops",
    "17-layout.spec.mjs › LAYOUT-FIT-01 terms.html: pinned boxes fit the screen on short laptops",
+   "17-layout.spec.mjs › LAYOUT-FLOW-01 homepage keeps input, preview and advanced controls in task order",
    "17-layout.spec.mjs › LAYOUT-STICKY-01 / LAYOUT-ANCHOR-01 404.html: sticky boxes and link targets stay below the top bar",
    "17-layout.spec.mjs › LAYOUT-STICKY-01 / LAYOUT-ANCHOR-01 about.html: sticky boxes and link targets stay below the top bar",
    "17-layout.spec.mjs › LAYOUT-STICKY-01 / LAYOUT-ANCHOR-01 barcode-scanner.html: sticky boxes and link targets stay below the top bar",
@@ -1693,5 +1694,5 @@
   ]
  },
  "_about": "Test inventory for test-integrity.mjs (kit core 05, D2). Every change to this file is shown to the owner: removed tests, new skips and allowed hits need a reason.",
- "updated": "2026-10-19"
+ "updated": "2026-10-21"
 }

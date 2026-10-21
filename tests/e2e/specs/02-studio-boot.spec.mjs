@@ -101,7 +101,6 @@ test.describe('BOOT · reloads, cache and navigation', () => {
     await context.addInitScript(() => {
       localStorage.setItem('ucm_theme', 'dark');
       localStorage.setItem('ucm_accent', 'emerald');
-      localStorage.setItem('ucm_laser_fx', 'false');
       localStorage.setItem('ucm_recent_history', JSON.stringify([
         { generatorId: 'ean-13', name: 'EAN-13', payload: '590123412345', timestamp: 1 },
         { generatorId: 'qr-code', name: 'QR Code', payload: 'https://example.com', timestamp: 2 },

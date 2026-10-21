@@ -53,7 +53,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.4">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.11">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.12">
 </head>
 <body>
 
@@ -126,6 +126,11 @@
           </p>
         </aside>
 
+        <details class="v2-spec-disclosure" open>
+          <summary>
+            <span>What you get</span>
+            <span>6 service facts</span>
+          </summary>
         <ul class="v2-spec-sheet" aria-label="What you get">
           <li class="v2-spec-cell">
             <span class="v2-spec-head"><span class="v2-spec-idx">01</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
@@ -158,6 +163,7 @@
             <span class="v2-spec-note">No sign-up or watermark. UniversalCodeMaker does not control a redirect or expiry; destinations can change.</span>
           </li>
         </ul>
+        </details>
 
         <!-- Popular Quick-Launch Shortcuts -->
         <div class="v2-quick-launch-bar" aria-label="Popular Barcode and QR Formats">
@@ -227,6 +233,10 @@
           </div>
 
           <div class="tactile-body">
+            <div class="workflow-marker" aria-hidden="true">
+              <span>01</span>
+              <div><strong>Choose the format</strong><small>Select the code type your scanner or workflow requires.</small></div>
+            </div>
             <!-- Category Filter Pills -->
             <div class="category-pills" id="category-pills"></div>
 
@@ -250,6 +260,11 @@
               <button type="button" class="btn-clear-history" id="btn-clear-history" title="Clear History" aria-label="Clear History">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
+            </div>
+
+            <div class="workflow-marker workflow-marker-data" aria-hidden="true">
+              <span>02</span>
+              <div><strong>Enter the data</strong><small>The preview updates after the value passes format checks.</small></div>
             </div>
 
             <!-- Smart QR Wizard Section -->
@@ -289,6 +304,7 @@
               <div class="dynamic-controls-grid" id="dynamic-controls-grid"></div>
             </div>
 
+            <div class="advanced-controls-subtree" id="advanced-controls-subtree">
             <!-- Customization Accordion (QR & Barcode Styling) -->
             <div class="accordion-box open" id="styling-accordion">
               <button type="button" class="accordion-toggle">
@@ -565,7 +581,7 @@
             </div>
 
             <!-- Batch Actions Trigger -->
-            <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1.5px dashed var(--dot-grid-color); display: flex; justify-content: space-between; align-items: center;">
+            <div class="advanced-batch-action" style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1.5px dashed var(--dot-grid-color); display: flex; justify-content: space-between; align-items: center;">
               <div>
                 <strong style="font-size: 0.92rem; display: block;">High-Volume CSV Generation</strong>
                 <span style="font-size: 0.8rem; color: var(--text-muted);">Process hundreds of serial numbers into a single ZIP archive.</span>
@@ -574,6 +590,7 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
                 Batch Mode
               </button>
+            </div>
             </div>
 
           </div>
@@ -589,19 +606,23 @@
               </svg>
               Optical Preview &amp; Vector Dock
             </span>
-            <span class="mono-eyebrow" style="color: var(--laser-text);">Live Stage</span>
+            <div class="preview-header-state">
+              <span class="mono-eyebrow" style="color: var(--laser-text);">03 · Live Stage</span>
+              <span class="preview-state-pill" id="preview-visible-status" data-state="working" aria-hidden="true">
+                <span class="preview-state-dot"></span><span id="preview-visible-status-text">Preparing</span>
+              </span>
+            </div>
           </div>
 
           <!-- Stage Toolbar -->
           <div class="stage-toolbar">
             <span>High-DPI 300+ PPI Vector Precision</span>
             <div style="display: flex; gap: 0.4rem;">
-              <button type="button" class="stage-tool-btn active" id="btn-toggle-laser" title="Toggle Optical Laser Scan Sweep FX (Currently ON)" aria-pressed="true">
+              <button type="button" class="stage-tool-btn" id="btn-toggle-laser" title="Run one visual sweep across the preview">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                 </svg>
-                <span>Laser FX</span>
-                <span class="laser-status-tag status-on" id="laser-status-text">ON</span>
+                <span>Preview sweep</span>
               </button>
               <button type="button" class="stage-tool-btn" id="btn-toggle-bg" title="Toggle Transparent Checkerboard Background">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -655,6 +676,7 @@
 
           <!-- Action Dock -->
           <div class="action-dock">
+            <div class="action-dock-heading" aria-hidden="true"><span>04</span><strong>Export</strong><small>Download or print the current code</small></div>
             <div class="action-row-vector">
               <button type="button" class="btn btn-laser" id="btn-download-svg">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -711,6 +733,14 @@
               Physical Label Maker<span class="btn-label-extra">(Thermal &amp; Roll)</span>
             </button>
           </div>
+        </section>
+
+        <section class="tactile-card advanced-deck" id="advanced-deck" aria-labelledby="advanced-deck-title">
+          <div class="tactile-header">
+            <span class="tactile-title" id="advanced-deck-title">Advanced styling &amp; batch tools</span>
+            <span class="mono-eyebrow">05 · Optional</span>
+          </div>
+          <div class="advanced-controls-mount" id="advanced-controls-mount"></div>
         </section>
 
         <!-- Privacy & Equipment Recommendation Bar -->
@@ -1368,7 +1398,7 @@
 
   <!-- Application Module Entrypoint -->
   <script src="js/core/header-offset.js?v=1.0"></script>
-  <script type="module" src="js/v2-studio.js?v=3.26"></script>
+  <script type="module" src="js/v2-studio.js?v=3.27"></script>
   <!-- Google AdSense (also delivers Google's consent message) -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3988564922048072" crossorigin="anonymous"></script>
 </body>

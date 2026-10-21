@@ -4,6 +4,7 @@ import { test, expect } from '../support/fixtures.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { GENERATORS, WIZARDS, gs1CheckDigit, getGeneratorMeta, SITE_ROOT } from '../support/catalog.mjs';
+import { sameImage } from '../support/studio.mjs';
 
 /** Returns labels of visible buttons that have no click/key handler on themselves or a close ancestor. */
 async function deadButtons(page) {
@@ -240,15 +241,38 @@ test.describe('BTN · stage toolbar and panels', () => {
     await expect(page.locator('#preview-stage')).not.toHaveClass(/checkerboard-active/);
   });
 
-  test('BTN-42 "Laser FX" toggles state, label and aria-pressed, and persists', async ({ studio, page }) => {
-    await studio.open();
+  test('BTN-42 "Preview sweep" runs once on demand without changing the code', async ({ studio, page }) => {
+    await studio.open('?symbology=code-128');
     const btn = page.locator('#btn-toggle-laser');
-    const on = (await btn.getAttribute('aria-pressed')) === 'true';
+    const beam = page.locator('#laser-scan-beam');
+
+    await page.evaluate(() => {
+      window.__laserSweepStarts = 0;
+      document.querySelector('#laser-scan-beam')?.addEventListener('animationstart', (event) => {
+        if (event.animationName === 'laserSweep') window.__laserSweepStarts += 1;
+      });
+    });
+
+    await studio.setPayload('https://example.com/preview-sweep-check');
+    await studio.waitForStableRender();
+    await page.waitForTimeout(1_100);
+    expect(await page.evaluate(() => window.__laserSweepStarts)).toBe(0);
+
+    const before = await studio.fingerprint();
     await btn.click();
-    await expect(btn).toHaveAttribute('aria-pressed', String(!on));
-    await expect(page.locator('#laser-status-text')).toHaveText(on ? 'OFF' : 'ON');
-    await page.reload();
-    await expect(page.locator('#btn-toggle-laser')).toHaveAttribute('aria-pressed', String(!on));
+    await expect.poll(() => page.evaluate(() => window.__laserSweepStarts)).toBe(1);
+    await btn.evaluate((button) => button.click());
+    await page.waitForTimeout(100);
+    expect(await page.evaluate(() => window.__laserSweepStarts)).toBe(1);
+    await expect(beam).not.toHaveClass(/scanning|active/, { timeout: 1_500 });
+    expect(sameImage(await studio.fingerprint(), before)).toBe(true);
+    await expect(btn).not.toHaveAttribute('aria-pressed', /.+/);
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await btn.click();
+    await page.waitForTimeout(100);
+    expect(await page.evaluate(() => window.__laserSweepStarts)).toBe(1);
+    await expect(beam).not.toHaveClass(/scanning|active/);
   });
 
   test('BTN-43 styling accordion opens and closes', async ({ studio, page }) => {

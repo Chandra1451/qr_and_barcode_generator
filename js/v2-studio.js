@@ -4,20 +4,20 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.26';
-import { prefetchEngines } from './core/dynamic-loader.js?v=3.26';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.27';
+import { prefetchEngines } from './core/dynamic-loader.js?v=3.27';
 import {
   getAllGenerators,
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.26';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.26';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.26';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.26';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.26';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.26';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.26';
+} from './generators/registry.js?v=3.27';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.27';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.27';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.27';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.27';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.27';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.27';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -26,7 +26,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.26';
+} from './export/label-maker.js?v=3.27';
 
 class V2StudioApp {
   constructor() {
@@ -69,9 +69,9 @@ class V2StudioApp {
       transparentBg: false
     };
 
-    // Laser Scan Beam FX State
-    const savedLaser = localStorage.getItem('ucm_laser_fx');
-    this.laserFxEnabled = savedLaser !== null ? savedLaser === 'true' : true;
+    // Preview sweep is a momentary, visual-only action.
+    this.laserSweepRunning = false;
+    this.laserSweepTimer = null;
 
     // Tactical Accent State
     this.activeAccent = 'crimson';
@@ -93,6 +93,7 @@ class V2StudioApp {
   }
 
   async init() {
+    this.prepareStudioLayout();
     this.cacheDom();
     this.initTheme();
     this.initAccentSystem();
@@ -189,6 +190,25 @@ class V2StudioApp {
     }
   }
 
+  prepareStudioLayout() {
+    const advancedControls = document.getElementById('advanced-controls-subtree');
+    const advancedMount = document.getElementById('advanced-controls-mount');
+    if (advancedControls && advancedMount) advancedMount.appendChild(advancedControls);
+
+    const narrowLayout = window.matchMedia('(max-width: 1080px)');
+    const serviceFacts = document.querySelector('.v2-spec-disclosure');
+    const stylingAccordion = document.getElementById('styling-accordion');
+    const stylingToggle = stylingAccordion?.querySelector('.accordion-toggle');
+    const syncDisclosures = () => {
+      const expanded = !narrowLayout.matches;
+      if (serviceFacts) serviceFacts.open = expanded;
+      stylingAccordion?.classList.toggle('open', expanded);
+      stylingToggle?.setAttribute('aria-expanded', String(expanded));
+    };
+    syncDisclosures();
+    narrowLayout.addEventListener?.('change', syncDisclosures);
+  }
+
   cacheDom() {
     this.dom = {
       themeToggleBtn: document.getElementById('theme-toggle-btn'),
@@ -255,6 +275,8 @@ class V2StudioApp {
       previewErrorBox: document.getElementById('preview-error-box'),
       previewErrorText: document.getElementById('preview-error-text'),
       previewStatus: document.getElementById('preview-status'),
+      previewVisibleStatus: document.getElementById('preview-visible-status'),
+      previewVisibleStatusText: document.getElementById('preview-visible-status-text'),
 
       // Readout & Meta
       specFormat: document.getElementById('spec-format'),
@@ -356,7 +378,7 @@ class V2StudioApp {
       valCornerRadius: document.getElementById('val-cornerRadius'),
       cornerPresetRow: document.getElementById('corner-preset-row'),
 
-      // Laser FX & Scanability Specs
+      // Preview sweep & scanability specs
       btnToggleLaser: document.getElementById('btn-toggle-laser'),
       laserScanBeam: document.getElementById('laser-scan-beam'),
       specScanability: document.getElementById('spec-scanability'),
@@ -1080,6 +1102,7 @@ class V2StudioApp {
     if (!this.currentGenerator) return;
 
     this.hideError();
+    this.updateVisiblePreviewStatus('working', 'Updating');
 
     let payload = '';
     const isQR = this.currentGenerator.id === 'qr-code';
@@ -1125,9 +1148,7 @@ class V2StudioApp {
 
       await engine.render(this.currentGenerator, payload, options, targets);
       this.applyControlHints(payload, options);
-
-      // Trigger Laser Sweep Animation
-      this.triggerLaserSweep();
+      this.updateVisiblePreviewStatus(validation.valid ? 'ready' : 'attention', validation.valid ? 'Ready' : 'Check input');
 
       // Update Scanability Grade
       this.updateScanabilityMeter(isQR);
@@ -1151,6 +1172,12 @@ class V2StudioApp {
 
   // Screen readers hear changes of state only (new format, a new problem, recovery), not every
   // redraw while typing: repeats are dropped and the message waits until input settles.
+  updateVisiblePreviewStatus(state, label) {
+    if (!this.dom.previewVisibleStatus || !this.dom.previewVisibleStatusText) return;
+    this.dom.previewVisibleStatus.dataset.state = state;
+    this.dom.previewVisibleStatusText.textContent = label;
+  }
+
   announce(message) {
     if (!this.dom.previewStatus || message === this.lastAnnouncement) return;
     this.lastAnnouncement = message;
@@ -1163,6 +1190,7 @@ class V2StudioApp {
   showError(msg) {
     this.dom.previewErrorText.textContent = msg;
     this.dom.previewErrorBox.style.display = 'block';
+    this.updateVisiblePreviewStatus('error', 'Unavailable');
     // The last good code is still drawn; mark it stale so it never looks like the current input.
     this.dom.previewStage?.classList.add('preview-stale');
   }
@@ -1290,55 +1318,34 @@ class V2StudioApp {
 
   /* --- Laser Scan Beam Animation --- */
   bindLaserFxEvents() {
-    this.updateLaserButtonState();
-
     this.dom.btnToggleLaser?.addEventListener('click', () => {
-      this.laserFxEnabled = !this.laserFxEnabled;
-      try {
-        localStorage.setItem('ucm_laser_fx', this.laserFxEnabled ? 'true' : 'false');
-      } catch (e) {}
-
-      this.updateLaserButtonState();
-
-      if (this.laserFxEnabled) {
-        this.triggerLaserSweep();
-        this.showToast('Laser FX enabled [ON] ⚡');
-      } else {
-        if (this.dom.laserScanBeam) {
-          this.dom.laserScanBeam.classList.remove('active', 'scanning');
-        }
-        this.showToast('Laser FX disabled [OFF]');
-      }
+      this.triggerLaserSweep();
+    });
+    this.dom.laserScanBeam?.addEventListener('animationend', (event) => {
+      if (event.animationName === 'laserSweep') this.finishLaserSweep();
     });
   }
 
-  updateLaserButtonState() {
-    if (!this.dom.btnToggleLaser) return;
-    this.dom.btnToggleLaser.classList.toggle('active', this.laserFxEnabled);
-    this.dom.btnToggleLaser.setAttribute('aria-pressed', this.laserFxEnabled ? 'true' : 'false');
-    this.dom.btnToggleLaser.title = this.laserFxEnabled 
-      ? 'Toggle Optical Laser Scan Sweep FX (Currently ON)' 
-      : 'Toggle Optical Laser Scan Sweep FX (Currently OFF)';
+  triggerLaserSweep() {
+    if (!this.dom.laserScanBeam || this.laserSweepRunning) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
-    const statusTag = this.dom.btnToggleLaser.querySelector('#laser-status-text') || this.dom.btnToggleLaser.querySelector('.laser-status-tag');
-    if (statusTag) {
-      statusTag.textContent = this.laserFxEnabled ? 'ON' : 'OFF';
-      statusTag.classList.toggle('status-on', this.laserFxEnabled);
-      statusTag.classList.toggle('status-off', !this.laserFxEnabled);
-    }
+    this.laserSweepRunning = true;
+    this.dom.btnToggleLaser?.setAttribute('aria-busy', 'true');
+    if (this.dom.btnToggleLaser) this.dom.btnToggleLaser.disabled = true;
+    this.dom.laserScanBeam.classList.add('scanning');
+    this.laserSweepTimer = window.setTimeout(() => this.finishLaserSweep(), 1100);
   }
 
-  triggerLaserSweep() {
-    if (!this.laserFxEnabled || !this.dom.laserScanBeam) return;
-    this.dom.laserScanBeam.classList.remove('active', 'scanning');
-    // Force reflow to retrigger animation
-    void this.dom.laserScanBeam.offsetWidth;
-    this.dom.laserScanBeam.classList.add('active', 'scanning');
-    setTimeout(() => {
-      if (this.dom.laserScanBeam) {
-        this.dom.laserScanBeam.classList.remove('active', 'scanning');
-      }
-    }, 1100);
+  finishLaserSweep() {
+    if (this.laserSweepTimer !== null) {
+      window.clearTimeout(this.laserSweepTimer);
+      this.laserSweepTimer = null;
+    }
+    this.dom.laserScanBeam?.classList.remove('scanning');
+    this.laserSweepRunning = false;
+    this.dom.btnToggleLaser?.removeAttribute('aria-busy');
+    if (this.dom.btnToggleLaser) this.dom.btnToggleLaser.disabled = false;
   }
 
   /* --- ISO/IEC 15416 / 15415 Optical Scanability Meter --- */
@@ -2268,6 +2275,7 @@ class V2StudioApp {
     const accHeader = this.dom.stylingAccordion?.querySelector('.accordion-toggle');
     accHeader?.addEventListener('click', () => {
       this.dom.stylingAccordion.classList.toggle('open');
+      accHeader.setAttribute('aria-expanded', String(this.dom.stylingAccordion.classList.contains('open')));
     });
 
     // Checkerboard Background Toggle

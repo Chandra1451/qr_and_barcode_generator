@@ -69,6 +69,48 @@ for (const p of ALL_PAGES) {
   });
 }
 
+test('LAYOUT-FLOW-01 homepage keeps input, preview and advanced controls in task order', async ({ page }) => {
+  for (const width of [320, 375, 390, 412]) {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto('/index.html');
+    await expect(page.locator('#preview-visible-status')).toHaveAttribute('data-state', 'ready');
+
+    const layout = await page.evaluate(() => {
+      const top = (selector) => Math.round(document.querySelector(selector).getBoundingClientRect().top + scrollY);
+      const facts = document.querySelector('.v2-spec-disclosure');
+      const styling = document.querySelector('#styling-accordion');
+      return {
+        input: top('.control-deck'),
+        preview: top('.inspector-card'),
+        advanced: top('.advanced-deck'),
+        studio: top('#studio'),
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        factsOpen: facts.open,
+        factCount: facts.querySelectorAll('.v2-spec-cell').length,
+        stylingOpen: styling.classList.contains('open'),
+        stylingExpanded: styling.querySelector('.accordion-toggle').getAttribute('aria-expanded'),
+        advancedParent: document.querySelector('#advanced-controls-subtree').parentElement.id,
+      };
+    });
+
+    expect(layout.input, `${width}px: required inputs should come first`).toBeLessThan(layout.preview);
+    expect(layout.preview, `${width}px: preview should come before advanced controls`).toBeLessThan(layout.advanced);
+    expect(layout.studio, `${width}px: studio starts too far below the task introduction`).toBeLessThanOrEqual(700);
+    expect(layout.overflow, `${width}px: page has horizontal overflow`).toBeLessThanOrEqual(1);
+    expect(layout.factsOpen).toBe(false);
+    expect(layout.factCount).toBe(6);
+    expect(layout.stylingOpen).toBe(false);
+    expect(layout.stylingExpanded).toBe('false');
+    expect(layout.advancedParent).toBe('advanced-controls-mount');
+  }
+
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('/index.html');
+  await expect(page.locator('.v2-spec-disclosure')).toHaveAttribute('open', '');
+  await expect(page.locator('#styling-accordion')).toHaveClass(/open/);
+  await expect(page.locator('#styling-accordion .accordion-toggle')).toHaveAttribute('aria-expanded', 'true');
+});
+
 for (const p of ALL_PAGES) {
   test(`LAYOUT-STICKY-01 / LAYOUT-ANCHOR-01 ${p}: sticky boxes and link targets stay below the top bar`, async ({ page }) => {
     await page.goto(`/${p}`);
