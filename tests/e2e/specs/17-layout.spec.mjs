@@ -111,6 +111,43 @@ test('LAYOUT-FLOW-01 homepage keeps input, preview and advanced controls in task
   await expect(page.locator('#styling-accordion .accordion-toggle')).toHaveAttribute('aria-expanded', 'true');
 });
 
+test('LAYOUT-CONTROLS-01 homepage studio uses square task controls but keeps circular indicators', async ({ page }) => {
+  await page.goto('/index.html');
+
+  const geometry = await page.evaluate(() => {
+    const controls = [...document.querySelectorAll([
+      '.v2-hero .btn',
+      '.v2-hero .v2-quick-btn',
+      '.v2-workbench button',
+      '.v2-workbench select',
+      '.v2-workbench textarea',
+      '.v2-workbench input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])',
+      '.v2-workbench .color-input-box',
+    ].join(','))]
+      .filter((el) => getComputedStyle(el).display !== 'none')
+      .map((el) => ({ selector: `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`, radius: getComputedStyle(el).borderTopLeftRadius }));
+
+    return {
+      controls,
+      accentRadius: getComputedStyle(document.querySelector('.accent-dot')).borderTopLeftRadius,
+      toggleRadius: getComputedStyle(document.querySelector('.tactile-toggle-slider')).borderTopLeftRadius,
+    };
+  });
+
+  expect(geometry.controls.length).toBeGreaterThan(10);
+  for (const control of geometry.controls) expect(control.radius, `${control.selector} should be square`).toBe('0px');
+  expect(geometry.accentRadius).not.toBe('0px');
+  expect(geometry.toggleRadius).not.toBe('0px');
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.reload();
+  const phoneRadii = await page.locator('.v2-hero .btn, .v2-hero .v2-quick-btn, .v2-workbench button, .v2-workbench select, .v2-workbench textarea, .v2-workbench input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]), .v2-workbench .color-input-box')
+    .evaluateAll((elements) => elements
+      .filter((el) => getComputedStyle(el).display !== 'none')
+      .map((el) => getComputedStyle(el).borderTopLeftRadius));
+  for (const radius of phoneRadii) expect(radius, 'phone task controls should be square').toBe('0px');
+});
+
 for (const p of ALL_PAGES) {
   test(`LAYOUT-STICKY-01 / LAYOUT-ANCHOR-01 ${p}: sticky boxes and link targets stay below the top bar`, async ({ page }) => {
     await page.goto(`/${p}`);

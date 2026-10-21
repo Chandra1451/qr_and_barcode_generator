@@ -3162,5 +3162,16 @@ h1, h2, h3, h4 {
   }
 }
 
+/* Approved V2 control geometry: square task controls, rounded only where shape conveys meaning. */
+.page-home .v2-hero .btn,
+.page-home .v2-hero .v2-quick-btn,
+.page-home .v2-workbench button,
+.page-home .v2-workbench select,
+.page-home .v2-workbench textarea,
+.page-home .v2-workbench input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+.page-home .v2-workbench .color-input-box {
+  border-radius: 0;
+}
+
 
 
