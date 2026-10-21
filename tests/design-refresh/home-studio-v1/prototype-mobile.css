@@ -1,0 +1,31 @@
+/* Phone-only companion for the specification disclosure. */
+@media (max-width: 540px) {
+  .spec-disclosure {
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .spec-disclosure summary {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font: 700 13px var(--heading);
+  }
+
+  .spec-disclosure summary small {
+    color: var(--muted);
+    font: 500 10px var(--mono);
+    text-transform: uppercase;
+  }
+
+  .spec-disclosure .spec-ledger {
+    grid-template-columns: 1fr;
+    margin: 0;
+    border-top: 0;
+  }
+
+  .spec-disclosure .spec-ledger div { padding: 13px; }
+}

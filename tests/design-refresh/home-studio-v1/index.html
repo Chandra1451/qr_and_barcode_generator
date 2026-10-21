@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Home + Studio v1 — UniversalCodeMaker design dummy</title>
+  <link rel="stylesheet" href="prototype.css">
+  <link rel="stylesheet" href="prototype-mobile.css">
+</head>
+<body>
+  <!-- Isolated presentation prototype. It intentionally does not load production scripts. -->
+  <header class="prototype-header">
+    <a class="brand" href="#top" aria-label="UniversalCodeMaker prototype home">
+      <img src="../../../assets/logo-icon.png" width="34" height="34" alt="">
+      <span class="brand-copy"><strong>UniversalCodeMaker</strong><small>Precision Optical Barcode &amp; Custom QR Suite</small></span>
+      <span class="free-tag">Free</span>
+    </a>
+    <nav class="header-nav" aria-label="Prototype navigation">
+      <a href="#studio">Studio</a><a href="#formats">Symbologies</a><a href="#about">About</a><a href="#docs">Docs</a>
+    </nav>
+    <button class="appearance-button" type="button" data-theme-toggle aria-label="Switch to dark appearance" aria-pressed="false"><span aria-hidden="true">◐</span><span class="appearance-label">Appearance</span></button>
+  </header>
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow">Accurate · Private · Print-ready</p>
+        <h1 id="page-title">Free QR Code &amp;<br>Barcode Generator</h1>
+        <p class="lede">Make accurate QR codes and barcodes that scanners read reliably: EAN-13, UPC-A, Code 128, Wi-Fi, vCard and more: 10 barcode formats and 13 QR code types. Check digits are worked out for you, and the built-in scanner lets you test a code before you print.</p>
+      </div>
+      <div class="intro-actions">
+        <a class="button button-primary" href="#studio">Open the studio <span aria-hidden="true">↓</span></a>
+        <a class="button button-secondary" href="#formats">Which barcode do I need?</a>
+        <a class="text-action" href="#scanner">Scan a code <span aria-hidden="true">↗</span></a>
+      </div>
+      <aside class="commercial-note" aria-label="Commercial use"><span class="note-mark" aria-hidden="true">!</span><p><strong>Using barcodes on products you sell?</strong> Retail barcode numbers must be licensed from GS1, and printed codes should be tested before a production run. <a href="#docs">Read the licensing &amp; printing guide</a> before using codes at commercial scale.</p></aside>
+      <details class="spec-disclosure" id="formats">
+        <summary><span>What you get</span><small>6 production details</small></summary>
+        <dl class="spec-ledger">
+        <div><dt>01 / Private by design</dt><dd>Codes are made in your browser. Nothing is uploaded or stored.</dd></div>
+        <div><dt>02 / Check digits done for you</dt><dd>EAN, UPC, ISBN and ITF check digits are calculated and verified.</dd></div>
+        <div><dt>03 / Standards-aware controls</dt><dd>Check digits, bar ratios and quiet-zone settings for supported formats. Test every final print.</dd></div>
+        <div><dt>04 / Vector SVG &amp; 300 DPI PNG</dt><dd>Sharp at any size, from shelf labels to packaging and CAD.</dd></div>
+        <div><dt>05 / Avery label sheets</dt><dd>Print-ready PDF sheets, including Avery 5160 and FBA labels.</dd></div>
+        <div><dt>06 / Free static output</dt><dd>No sign-up or watermark. UniversalCodeMaker does not control a redirect or expiry; destinations can change.</dd></div>
+        </dl>
+      </details>
+    </section>
+    <section class="studio" id="studio" aria-labelledby="studio-title">
+      <div class="studio-heading"><p class="eyebrow">Generator / Deck 01</p><h2 id="studio-title">Build the code. Inspect it before it goes to print.</h2><p>Choose a format, add the payload, then export a dependable static file.</p></div>
+      <div class="workbench">
+        <section class="configuration" aria-label="Format and configuration">
+          <div class="section-label"><span>01</span><h3>Format &amp; configuration</h3></div>
+          <div class="field"><span class="field-label">Format category</span><div class="segmented" role="group" aria-label="Format category"><button type="button" class="is-selected" data-category="QR code" aria-pressed="true">QR code</button><button type="button" data-category="Barcode" aria-pressed="false">Barcode</button><button type="button" data-category="Labels" aria-pressed="false">Labels</button></div></div>
+          <div class="field"><label class="field-label" for="symbology">Select code symbology <span>10 formats · 13 QR types</span></label><select id="symbology"><option>QR Code — URL, text, Wi-Fi, vCard &amp; more</option><option>EAN-13 — retail products</option><option>Code 128 — shipping and logistics</option></select><p class="field-help">A square matrix barcode that works well for URLs, contact details and device handoff.</p></div>
+          <div class="field"><span class="field-label">Smart payload type</span><div class="payload-types" role="group" aria-label="Smart payload type"><button type="button" class="is-selected" aria-pressed="true">URL</button><button type="button" aria-pressed="false">Text</button><button type="button" aria-pressed="false">Wi-Fi</button><button type="button" aria-pressed="false">vCard</button></div></div>
+          <div class="field primary-field"><label class="field-label" for="payload">Website address</label><input id="payload" type="url" value="https://universalcodemaker.com" inputmode="url" aria-describedby="payload-status"><p class="input-status valid" id="payload-status"><span aria-hidden="true">✓</span> Valid URL — ready to encode</p></div>
+          <div class="quick-strip" aria-label="Popular formats"><span>Popular</span><button type="button">EAN-13 retail</button><button type="button">UPC-A</button><button type="button">Code 128</button></div>
+        </section>
+        <section class="preview-panel" aria-label="Optical preview and downloads">
+          <div class="section-label"><span>02</span><h3>Optical preview</h3><span class="live-tag">Live</span></div>
+          <div class="preview-stage" data-preview-state="valid"><div class="scanline" aria-hidden="true"></div><div class="qr-code" role="img" aria-label="Example generated QR code"><span class="finder finder-one"></span><span class="finder finder-two"></span><span class="finder finder-three"></span></div><p class="stage-state" data-stage-message>Ready for export</p></div>
+          <dl class="readout"><div><dt>Format</dt><dd>QR Code</dd></div><div><dt>Standard</dt><dd>ISO/IEC 18004</dd></div><div><dt>Quiet zone</dt><dd>4 modules</dd></div><div><dt>Scanability</dt><dd class="verified">✓ Grade A (99% optimal)</dd></div></dl>
+          <div class="export-actions"><button type="button" class="button button-primary" data-loading-action>Download Vector SVG <small>Lossless</small></button><div><button type="button" class="button button-secondary">PNG</button><button type="button" class="button button-secondary">Copy</button></div><button type="button" class="button button-quiet">Print Avery PDF label sheet</button></div>
+        </section>
+        <section class="advanced" aria-label="Advanced styling controls"><details><summary><span><b>03</b> Advanced styling &amp; geometry</span><small>Optional controls</small></summary><div class="advanced-content"><p>Fine-tune appearance only after the payload and scanability are correct.</p><div class="control-grid"><label>Foreground colour <input type="color" value="#0f1117"></label><label>Background colour <input type="color" value="#ffffff"></label><label>Quiet-zone padding <input type="range" min="0" max="40" value="10"></label><label>Error correction <select><option>Medium (M)</option><option>High (H)</option></select></label></div><label class="check"><input type="checkbox"> Transparent background</label><label class="check"><input type="checkbox"> Center branding logo</label><div class="advanced-actions"><button type="button" data-error-action>Preview validation error</button><button type="button" data-reset-action>Restore valid preview</button></div></div></details></section>
+      </div>
+      <p class="prototype-note">Prototype only — this static review page does not generate or download files.</p>
+    </section>
+  </main>
+  <footer id="about"><span>UniversalCodeMaker / home + studio design dummy</span><span id="docs">No production functionality is loaded.</span></footer>
+  <script src="prototype.js"></script>
+</body>
+</html>
