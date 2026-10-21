@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Homepage V3 — UniversalCodeMaker design dummy</title>
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+  <!-- Isolated static dummy: no production generator, analytics, consent, or deployment code. -->
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="UniversalCodeMaker design dummy home">
+        <img src="../../../assets/logo-icon.png" width="32" height="32" alt="">
+        <span><strong>UniversalCodeMaker</strong><small>Free barcode tools</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="current" href="#studio" aria-current="page">Studio</a>
+        <a href="#scanner">Scanner</a><a href="#formats">Formats</a><a href="#guides">Guides</a><a href="#footer">About</a>
+      </nav>
+      <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="#studio">Studio</a><a href="#scanner">Scanner</a><a href="#formats">Formats</a><a href="#guides">Guides</a><a href="#footer">About</a></nav></details>
+      <button class="theme-button" type="button" data-theme-toggle aria-label="Switch to dark appearance" aria-pressed="false"><span aria-hidden="true">◐</span><span>Theme</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro shell" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Accurate · Private · Print-ready</p>
+        <h1 id="page-title">Free QR Code &amp; Barcode Generator</h1>
+        <p class="lead">Make accurate QR codes and barcodes that scanners read reliably: EAN-13, UPC-A, Code 128, Wi-Fi, vCard and more. Check digits are worked out for you, and the built-in scanner lets you test a code before you print.</p>
+      </div>
+      <nav class="intro-actions" aria-label="Useful links"><a href="#guides">Which barcode do I need? <span aria-hidden="true">→</span></a><a href="#scanner">Scan a code <span aria-hidden="true">→</span></a></nav>
+    </section>
+
+    <aside class="commercial-warning shell" aria-labelledby="commercial-title">
+      <span class="warning-mark" aria-hidden="true">!</span>
+      <div><strong id="commercial-title">Using barcodes on products you sell?</strong><p>Retail barcode numbers must be licensed from GS1, and printed codes should be tested before a production run.</p></div>
+      <a href="#guides">Read the licensing &amp; printing guide <span aria-hidden="true">→</span></a>
+    </aside>
+
+    <section class="capabilities shell" aria-labelledby="capabilities-title">
+      <details open class="capabilities-disclosure">
+        <summary><span id="capabilities-title">What this tool handles</span><span>6 capabilities</span></summary>
+        <div class="capability-ledger">
+          <div class="ledger-group" aria-label="Generation and verification">
+            <article class="capability-row"><span class="row-mark success" aria-hidden="true">✓</span><div><h2>Private by design</h2><p>Codes are made in your browser. Nothing is uploaded or stored.</p></div></article>
+            <article class="capability-row"><span class="row-mark success" aria-hidden="true">✓</span><div><h2>Check digits done for you</h2><p>EAN, UPC, ISBN and ITF check digits are calculated and verified.</p></div></article>
+            <article class="capability-row caution"><span class="row-mark" aria-hidden="true">!</span><div><h2>Standards-aware controls</h2><p>Check digits, bar ratios and quiet-zone settings for supported formats. Test every final print.</p></div></article>
+          </div>
+          <div class="ledger-group" aria-label="Output and labels">
+            <article class="capability-row"><span class="row-mark" aria-hidden="true">↗</span><div><h2>Vector SVG &amp; 300 DPI PNG</h2><p>Sharp at any size, from shelf labels to packaging and CAD.</p></div></article>
+            <article class="capability-row"><span class="row-mark" aria-hidden="true">□</span><div><h2>Avery label sheets</h2><p>Print-ready PDF sheets, including Avery 5160 and FBA labels.</p></div></article>
+            <article class="capability-row"><span class="row-mark" aria-hidden="true">∞</span><div><h2>Free static output</h2><p>No sign-up or watermark. UniversalCodeMaker does not control a redirect or expiry; destinations can change.</p></div></article>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <nav class="format-routes shell" aria-label="Popular formats"><span>Popular formats</span><a href="#studio">EAN-13 retail</a><a href="#studio">UPC-A</a><a href="#studio">Code 128</a><a href="#studio">Wi-Fi QR</a><a href="#studio">vCard QR</a></nav>
+
+    <section class="studio-shell" id="studio" aria-labelledby="studio-title">
+      <div class="shell">
+        <header class="studio-intro"><div><p class="eyebrow">Generator / active workspace</p><h2 id="studio-title">Create a code</h2></div><p><span class="online-dot" aria-hidden="true"></span>Generated locally in your browser</p></header>
+        <div class="studio-grid">
+          <section class="input-panel" aria-label="Required code settings">
+            <section class="input-step" aria-labelledby="format-title">
+              <header><span>01</span><div><h3 id="format-title">Choose the format</h3><p>Start with the type of code your scanner or workflow requires.</p></div></header>
+              <label>Format category</label><div class="choice-group" role="group" aria-label="Format category"><button class="selected" type="button" aria-pressed="true">QR code</button><button type="button" aria-pressed="false">Barcode</button><button type="button" aria-pressed="false">Labels</button></div>
+              <label for="symbology">Code symbology <small>10 formats · 13 QR types</small></label>
+              <select id="symbology"><option>QR Code — URL, text, Wi-Fi, vCard &amp; more</option><option>EAN-13 — retail products</option><option>UPC-A — retail products in USA and Canada</option><option>Code 128 — shipping and logistics</option></select>
+            </section>
+            <section class="input-step" aria-labelledby="data-title">
+              <header><span>02</span><div><h3 id="data-title">Enter the data</h3><p>The code updates after the value passes validation.</p></div></header>
+              <label>Smart payload type</label><div class="choice-group payload-types" role="group" aria-label="Payload type"><button class="selected" type="button" aria-pressed="true">URL</button><button type="button" aria-pressed="false">Text</button><button type="button" aria-pressed="false">Wi-Fi</button><button type="button" aria-pressed="false">vCard</button></div>
+              <label for="payload">Website address <small>Required</small></label><input id="payload" type="url" value="https://universalcodemaker.com" inputmode="url" aria-describedby="input-status">
+              <p class="input-status ready" id="input-status" role="status"><span aria-hidden="true">✓</span><strong>Valid URL</strong><em>The preview is ready to scan and export.</em></p>
+            </section>
+          </section>
+
+          <section class="preview-panel" aria-labelledby="preview-title">
+            <header class="preview-heading"><div><p class="eyebrow">03 / Verify the result</p><h3 id="preview-title">Code preview</h3></div><p class="state ready" data-preview-state><span aria-hidden="true">✓</span> Ready</p></header>
+            <div class="preview-stage" data-stage="ready"><div class="mock-code" role="img" aria-label="Representative QR code"><i></i><i></i><i></i></div><div class="stage-message empty"><strong>Enter a value to begin</strong><small>A preview will appear after validation.</small></div><div class="stage-message invalid"><strong>Preview unavailable</strong><small>Correct the highlighted field first.</small></div></div>
+            <dl class="readout"><div><dt>Format</dt><dd>QR Code</dd></div><div><dt>Standard</dt><dd>ISO/IEC 18004</dd></div><div><dt>Required quiet zone</dt><dd>4 modules</dd></div><div><dt>Output</dt><dd>Vector ready</dd></div></dl>
+            <section class="export-panel" aria-labelledby="export-title"><div><p class="eyebrow">04 / Export</p><h3 id="export-title">Download the code</h3></div><button class="primary-action" type="button" data-export>Download vector SVG <small>Lossless</small></button><div class="secondary-actions"><button type="button" data-export>PNG <small>300 DPI</small></button><button type="button" data-export>Copy</button></div><button class="print-action" type="button" data-export>Print Avery PDF label sheet</button><p class="export-note" hidden>Exports become available after the input is valid.</p></section>
+          </section>
+
+          <section class="advanced-panel" aria-label="Optional styling controls"><details><summary><span><b>05</b><span><strong>Advanced styling &amp; batch tools</strong><small>Optional controls follow the preview</small></span></span><em>Show controls</em></summary><div class="advanced-content"><label>Foreground colour <input type="color" value="#111319"></label><label>Background colour <input type="color" value="#ffffff"></label><label>Quiet-zone padding <input type="range" min="0" max="40" value="10"></label><label>Error correction <select><option>Medium (M)</option><option>High (H)</option></select></label></div></details></section>
+        </div>
+        <aside class="privacy-hardware" aria-label="Privacy and recommended hardware"><div><strong>Free &amp; client-side generation</strong><p>Code payloads are generated in your browser. See the Privacy Policy for site measurement and advertising details.</p></div><nav aria-label="Recommended hardware"><span>Recommended hardware</span><a href="#hardware">Thermal label printers</a><a href="#hardware">Avery 5160 paper</a><a href="#hardware">2D Bluetooth scanners</a></nav></aside>
+      </div>
+    </section>
+
+    <section class="directory shell" id="formats" aria-labelledby="formats-title"><header><div><p class="eyebrow">Format directory</p><h2 id="formats-title">Supported symbologies &amp; standards</h2></div><a href="#guides">Full technical documentation →</a></header><div class="directory-table"><a href="#studio"><b>QR Code</b><span>URLs, Wi-Fi and contacts</span></a><a href="#studio"><b>EAN-13</b><span>Retail products worldwide</span></a><a href="#studio"><b>UPC-A</b><span>US and Canadian retail</span></a><a href="#studio"><b>Code 128</b><span>Shipping and logistics</span></a><a href="#studio"><b>Data Matrix</b><span>Small parts and devices</span></a><a href="#studio"><b>PDF417</b><span>Tickets and passes</span></a></div></section>
+
+    <section class="guides" id="guides"><div class="shell guide-grid">
+      <section aria-labelledby="how-title"><p class="eyebrow">How it works</p><h2 id="how-title">Make a QR code or barcode in three steps</h2><ol><li><b>01</b><span><strong>Pick a format</strong>QR code for links, Wi-Fi and contacts; EAN-13 or UPC-A for products; Code 128 or ITF-14 for shipping.</span></li><li><b>02</b><span><strong>Enter your data</strong>Type a link, product number or text. Check digits are calculated for you and mistakes are flagged as you type.</span></li><li><b>03</b><span><strong>Test and download</strong>Scan the preview with your phone or our barcode scanner, then download SVG, PNG or Avery label sheets.</span></li></ol>
+      </section>
+      <section aria-labelledby="need-title"><p class="eyebrow">Decision guide</p><h2 id="need-title">Which barcode do I need?</h2><dl><div><dt>Products sold in shops worldwide</dt><dd>EAN-13</dd></div><div><dt>Products sold in the US &amp; Canada</dt><dd>UPC-A</dd></div><div><dt>Amazon FBA inventory labels</dt><dd>FNSKU (Code 128)</dd></div><div><dt>Shipping cartons &amp; cases</dt><dd>ITF-14</dd></div><div><dt>Warehouse bins and assets</dt><dd>Code 128 or Code 39</dd></div></dl><a class="guide-link" href="#formats">Open the barcode finder →</a>
+      </section>
+      <section class="faq" aria-labelledby="faq-title"><p class="eyebrow">Common questions</p><h2 id="faq-title">Before you print</h2><details><summary>Is it really free?</summary><p>Yes. Every format, download size and label sheet is free, with no sign-up and no watermark.</p></details><details><summary>Do the QR codes expire?</summary><p>No. They are static codes. To change what a code says, make a new one.</p></details><details><summary>Is my data uploaded anywhere?</summary><p>No. Codes are made in your browser, so payload data does not leave your device.</p></details></section>
+    </div></section>
+  </main>
+
+  <footer id="footer"><div class="shell footer-grid"><div><a class="brand" href="#top"><img src="../../../assets/logo-icon.png" width="28" height="28" alt=""><span><strong>UniversalCodeMaker</strong><small>Precision optical tools</small></span></a><p>Free tools for generating and testing static QR codes and barcodes.</p></div><nav aria-label="Tool links"><strong>Tools</strong><a href="#studio">Generator</a><a href="#scanner">Scanner</a><a href="#formats">Formats</a></nav><nav aria-label="Information links"><strong>Information</strong><a href="#guides">Guides</a><a href="#guides">Documentation</a><a href="#guides">Privacy</a></nav></div><p class="shell prototype-note">Design prototype only — all actions are simulated and no production generator code is loaded.</p></footer>
+  <script src="boot.js"></script>
+</body>
+</html>
