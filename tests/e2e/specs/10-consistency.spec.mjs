@@ -104,10 +104,18 @@ test.describe('CONS · theme and accent behave the same everywhere', () => {
       const html = page.locator('html');
       await expect(html).toHaveAttribute('data-accent', 'cobalt');
       const before = await html.getAttribute('data-theme');
-      await page.locator('#theme-toggle-btn').click();
+      // On phones the theme control is in the menu (UCM-IMP-02); elsewhere it is the header button.
+      const toggle = async () => {
+        if (await page.locator('#theme-toggle-btn').isVisible()) return page.locator('#theme-toggle-btn').click();
+        await page.locator('#site-nav-btn').click();
+        const now = await html.getAttribute('data-theme');
+        await page.locator(`#site-nav [data-site-theme="${now === 'dark' ? 'light' : 'dark'}"]`).click();
+        await page.keyboard.press('Escape');
+      };
+      await toggle();
       await expect(html).not.toHaveAttribute('data-theme', before);
       const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-      await page.locator('#theme-toggle-btn').click();
+      await toggle();
       const bgBack = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
       expect(bg, 'theme toggle did not change the page background').not.toBe(bgBack);
     });
@@ -182,15 +190,21 @@ test.describe('CONS · responsive layout', () => {
     });
   }
 
-  test('CONS-07 header controls stay reachable (theme button inside the viewport) on every page', async ({ page }) => {
+  // Since UCM-IMP-02 (2026-11-29) the theme control on phones is in the menu, not the header.
+  test('CONS-07 header controls stay reachable on phones (Menu in view, theme control in the menu) on every page', async ({ page }) => {
+    test.setTimeout(Math.max(90_000, ALL_PAGES.length * 4_000));
     await page.setViewportSize({ width: 360, height: 800 });
-    const clipped = [];
+    const problems = [];
     for (const p of ALL_PAGES) {
       await page.goto(`/${p}`);
-      const box = await page.locator('#theme-toggle-btn').boundingBox();
-      if (!box || box.x < 0 || box.x + box.width > 360) clipped.push(`${p}: ${JSON.stringify(box)}`);
+      const menu = await page.locator('#site-nav-btn').boundingBox();
+      if (!menu || menu.x < 0 || menu.x + menu.width > 360) { problems.push(`${p}: Menu ${JSON.stringify(menu)}`); continue; }
+      await page.locator('#site-nav-btn').click();
+      const dark = await page.locator('#site-nav [data-site-theme="dark"]').boundingBox();
+      if (!dark || dark.x < 0 || dark.x + dark.width > 360) problems.push(`${p}: theme control ${JSON.stringify(dark)}`);
+      await page.keyboard.press('Escape');
     }
-    expect(clipped).toEqual([]);
+    expect(problems).toEqual([]);
   });
 });
 

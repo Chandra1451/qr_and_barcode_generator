@@ -1,7 +1,7 @@
 // Site menu (UCM-NAV-01): the one list of links for the header menu and the footer Guides column.
 // Paths are relative to the site root; `prefix` is '' for root pages and '../' for pages/*.html.
 
-export const SITE_NAV_VERSION = '1.1';
+export const SITE_NAV_VERSION = '1.2';
 
 export const START_LINKS = [
   { href: 'index.html', label: 'Studio (every code type)' },
@@ -93,6 +93,22 @@ export function siteNavDialogHtml(prefix, current) {
         </button>
       </div>
       <nav aria-label="All tools and guides">
+        <div class="site-nav-phone">
+          <a class="site-nav-studio" href="${prefix}index.html#studio">Open the studio</a>
+          <p class="site-nav-label" id="site-nav-display">Display</p>
+          <div class="site-nav-display" role="group" aria-labelledby="site-nav-display">
+            <div class="site-nav-theme" role="group" aria-label="Theme">
+              <button type="button" class="site-nav-choice" data-site-theme="light" aria-pressed="false">Light</button>
+              <button type="button" class="site-nav-choice" data-site-theme="dark" aria-pressed="false">Dark</button>
+            </div>
+            <div class="site-nav-accents" role="group" aria-label="Accent colour">
+              <button type="button" class="site-nav-accent" data-site-accent="crimson" aria-pressed="false" aria-label="Red accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="cobalt" aria-pressed="false" aria-label="Blue accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="amber" aria-pressed="false" aria-label="Amber accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="emerald" aria-pressed="false" aria-label="Green accent"><span></span></button>
+            </div>
+          </div>
+        </div>
         <p class="site-nav-label">Start here</p>
         <ul class="site-nav-start">${START_LINKS.map(li).join('')}</ul>${groups}
       </nav>

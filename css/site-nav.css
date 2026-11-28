@@ -76,6 +76,40 @@ html:has(.site-nav[open]) { overflow: hidden; }
   .site-nav { width: 100vw; border-left: 0; box-shadow: none; }
   .site-nav-btn { padding: .45rem .6rem; }
 }
+
+/* Phones (UCM-IMP-02): one header row (logo and Menu). Theme, accent and the studio link move into the menu. */
+.site-nav-phone { display: none; }
+@media (max-width: 640px) {
+  .v2-header-container > .v2-nav-links { display: none; }
+  .v2-header-container { flex-wrap: nowrap; }
+  .site-nav-btn { min-height: 44px; min-width: 44px; justify-content: center; }
+  .site-nav-phone { display: block; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1.5px dashed var(--border); }
+}
+.site-nav-studio {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; margin-bottom: 1rem;
+  background: var(--scanner-laser); color: #fff; border: var(--border-ink); border-radius: var(--radius-sm);
+  font: 700 1rem var(--font-display); text-decoration: none;
+}
+.site-nav-studio:focus-visible, .site-nav-choice:focus-visible, .site-nav-accent:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+.site-nav-display { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.site-nav-theme { display: inline-flex; border: 1.5px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.site-nav-choice {
+  min-width: 72px; min-height: 44px; padding: 0 1rem; border: 0; background: var(--surface); color: var(--text-primary);
+  font: 700 .95rem var(--font-display); cursor: pointer;
+}
+.site-nav-choice + .site-nav-choice { border-left: 1.5px solid var(--border); }
+.site-nav-choice[aria-pressed="true"] { background: var(--ink-black); color: var(--surface); }
+.site-nav-accents { display: inline-flex; gap: .4rem; }
+.site-nav-accent {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer;
+}
+.site-nav-accent span { width: 22px; height: 22px; border-radius: 4px; }
+.site-nav-accent[data-site-accent="crimson"] span { background: #ff2a4b; }
+.site-nav-accent[data-site-accent="cobalt"] span { background: #0066f5; }
+.site-nav-accent[data-site-accent="amber"] span { background: #e67e00; }
+.site-nav-accent[data-site-accent="emerald"] span { background: #00a86b; }
+.site-nav-accent[aria-pressed="true"] { border: 2.5px solid var(--ink-black); }
 /* Very narrow screens: icon only, so the button fits beside the logo; "Menu" stays for screen readers. */
 @media (max-width: 380px) {
   .site-nav-btn { padding: .45rem; }

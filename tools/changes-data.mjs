@@ -9,6 +9,7 @@ export const CHANGES = [
     'Plainer names across the site: Dark and Light theme buttons, Red, Blue, Amber and Green accents, Scan line, Label maker.',
     'A calmer look: code-style lettering only for values you type and numbers, lighter shadows, and corner marks around the code preview.',
     'Popular presets: clearer names, an icon for each kind and a marked selection. "Bulk Excel" now opens the bulk tool and "Avery 5160 sheet" opens the label-sheet maker.',
+    'On phones the header is one row; the Light/Dark switch, accent colours and "Open the studio" are in the menu, with larger buttons.',
   ] },
   { date: '2026-11-28', items: [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> now explains fixed sizes; the <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> lists EPS downloads.',

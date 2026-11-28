@@ -48,8 +48,8 @@
   }
   </script>
 <!-- site-nav:head -->
-  <link rel="stylesheet" href="css/site-nav.css?v=1.1">
-  <script type="module" src="js/core/site-nav.js?v=1.1"></script>
+  <link rel="stylesheet" href="css/site-nav.css?v=1.2">
+  <script type="module" src="js/core/site-nav.js?v=1.2"></script>
   <!-- /site-nav:head --></head>
 <body>
 
@@ -104,6 +104,22 @@
         </button>
       </div>
       <nav aria-label="All tools and guides">
+        <div class="site-nav-phone">
+          <a class="site-nav-studio" href="index.html#studio">Open the studio</a>
+          <p class="site-nav-label" id="site-nav-display">Display</p>
+          <div class="site-nav-display" role="group" aria-labelledby="site-nav-display">
+            <div class="site-nav-theme" role="group" aria-label="Theme">
+              <button type="button" class="site-nav-choice" data-site-theme="light" aria-pressed="false">Light</button>
+              <button type="button" class="site-nav-choice" data-site-theme="dark" aria-pressed="false">Dark</button>
+            </div>
+            <div class="site-nav-accents" role="group" aria-label="Accent colour">
+              <button type="button" class="site-nav-accent" data-site-accent="crimson" aria-pressed="false" aria-label="Red accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="cobalt" aria-pressed="false" aria-label="Blue accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="amber" aria-pressed="false" aria-label="Amber accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="emerald" aria-pressed="false" aria-label="Green accent"><span></span></button>
+            </div>
+          </div>
+        </div>
         <p class="site-nav-label">Start here</p>
         <ul class="site-nav-start"><li><a href="index.html">Studio (every code type)</a></li><li><a href="barcode-scanner.html">Barcode and QR scanner</a></li><li><a href="pages/check-digit-calculator.html">Check digit calculator</a></li></ul>
       <details class="site-nav-group">
@@ -139,10 +155,6 @@
 
     <!-- Hero -->
     <div class="doc-hero">
-      <div class="doc-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
-        Legal Terms &amp; Conditions
-      </div>
       <h1 class="doc-title">Terms of Service</h1>
       <p class="doc-subtitle">
         Last Updated: October 19, 2026. Please read these terms carefully before using UniversalCodeMaker.com.

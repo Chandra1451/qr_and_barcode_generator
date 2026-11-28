@@ -50,8 +50,8 @@
       document.documentElement.setAttribute('data-accent', savedAccent);
     })();
   </script>
-  <link rel="stylesheet" href="../css/site-nav.css?v=1.1">
-  <script type="module" src="../js/core/site-nav.js?v=1.1"></script>
+  <link rel="stylesheet" href="../css/site-nav.css?v=1.2">
+  <script type="module" src="../js/core/site-nav.js?v=1.2"></script>
 
   <style>
     .seo-page-container {
@@ -481,6 +481,22 @@
         </button>
       </div>
       <nav aria-label="All tools and guides">
+        <div class="site-nav-phone">
+          <a class="site-nav-studio" href="../index.html#studio">Open the studio</a>
+          <p class="site-nav-label" id="site-nav-display">Display</p>
+          <div class="site-nav-display" role="group" aria-labelledby="site-nav-display">
+            <div class="site-nav-theme" role="group" aria-label="Theme">
+              <button type="button" class="site-nav-choice" data-site-theme="light" aria-pressed="false">Light</button>
+              <button type="button" class="site-nav-choice" data-site-theme="dark" aria-pressed="false">Dark</button>
+            </div>
+            <div class="site-nav-accents" role="group" aria-label="Accent colour">
+              <button type="button" class="site-nav-accent" data-site-accent="crimson" aria-pressed="false" aria-label="Red accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="cobalt" aria-pressed="false" aria-label="Blue accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="amber" aria-pressed="false" aria-label="Amber accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="emerald" aria-pressed="false" aria-label="Green accent"><span></span></button>
+            </div>
+          </div>
+        </div>
         <p class="site-nav-label">Start here</p>
         <ul class="site-nav-start"><li><a href="../index.html">Studio (every code type)</a></li><li><a href="../barcode-scanner.html">Barcode and QR scanner</a></li><li><a href="../pages/check-digit-calculator.html">Check digit calculator</a></li></ul>
       <details class="site-nav-group">

@@ -97,3 +97,65 @@ test('NAV-07 studio: opening and closing the menu leaves the studio working', as
   await studio.expectNoRenderError();
   expect(await studio.decodePreview()).toBe('4006381333931');
 });
+
+// UCM-IMP-02 (2026-11-29): on phones the header is one row; theme, accent and the studio link live in the menu.
+const PHONE = { width: 390, height: 800 };
+
+for (const url of ['/index.html', '/pages/ean-13-barcode-generator.html', '/contact.html']) {
+  test(`NAV-08 ${url}: on a phone the header is one row with a 44 px Menu button`, async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    await page.goto(url);
+    const header = await page.locator('header.v2-header').boundingBox();
+    expect(header.height, 'phone header height (two rows were 107-114 px)').toBeLessThanOrEqual(76);
+    const menu = await btn(page).boundingBox();
+    expect(menu.height).toBeGreaterThanOrEqual(44);
+    expect(menu.width).toBeGreaterThanOrEqual(44);
+    await expect(page.locator('#theme-toggle-btn')).toBeHidden();
+  });
+}
+
+test('NAV-09 phone menu: Dark and an accent apply at once, show as chosen, and are remembered after reload', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/pages/upi-qr-code-generator.html');
+  await btn(page).click();
+  for (const sel of ['[data-site-theme="light"]', '[data-site-theme="dark"]', '[data-site-accent="cobalt"]']) {
+    const box = await panel(page).locator(sel).boundingBox();
+    expect(box.width, sel).toBeGreaterThanOrEqual(44);
+    expect(box.height, sel).toBeGreaterThanOrEqual(44);
+  }
+  await panel(page).locator('[data-site-theme="dark"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(panel(page).locator('[data-site-theme="dark"]')).toHaveAttribute('aria-pressed', 'true');
+  await panel(page).locator('[data-site-accent="cobalt"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-accent', 'cobalt');
+  await expect(panel(page).locator('[data-site-accent="cobalt"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('html')).toHaveAttribute('data-accent', 'cobalt');
+  await btn(page).click();
+  await expect(panel(page).locator('[data-site-theme="dark"]')).toHaveAttribute('aria-pressed', 'true');
+  await panel(page).locator('[data-site-theme="light"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('NAV-10 phone menu: "Open the studio" goes to the studio from a tool page, and stays on the studio page', async ({ page }) => {
+  await page.setViewportSize(PHONE);
+  await page.goto('/pages/ean-13-barcode-generator.html');
+  await btn(page).click();
+  await panel(page).locator('.site-nav-studio').click();
+  await page.waitForURL(/index\.html#studio$/);
+  await page.goto('/index.html');
+  await btn(page).click();
+  await panel(page).locator('.site-nav-studio').click();
+  expect(await isOpen(page)).toBe(false);
+  await expect(page.locator('#studio')).toBeInViewport({ ratio: 0.1 });
+});
+
+test('NAV-11 desktop: header controls unchanged; the phone-only menu section is hidden', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/about.html');
+  await expect(page.locator('#theme-toggle-btn')).toBeVisible();
+  await expect(page.locator('.v2-header .accent-dot').first()).toBeVisible();
+  await btn(page).click();
+  await expect(panel(page).locator('.site-nav-phone')).toBeHidden();
+});
