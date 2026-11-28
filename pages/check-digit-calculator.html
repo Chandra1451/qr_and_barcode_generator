@@ -39,8 +39,8 @@
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../css/v2-theme.css?v=3.4">
-  <link rel="stylesheet" href="../css/v2-pages.css?v=3.4">
+  <link rel="stylesheet" href="../css/v2-theme.css?v=3.5">
+  <link rel="stylesheet" href="../css/v2-pages.css?v=3.5">
 
   <script>
     (function () {
@@ -50,8 +50,8 @@
       document.documentElement.setAttribute('data-accent', savedAccent);
     })();
   </script>
-  <link rel="stylesheet" href="../css/site-nav.css?v=1.0">
-  <script type="module" src="../js/core/site-nav.js?v=1.0"></script>
+  <link rel="stylesheet" href="../css/site-nav.css?v=1.1">
+  <script type="module" src="../js/core/site-nav.js?v=1.1"></script>
 
   <style>
     .seo-page-container {
@@ -67,22 +67,21 @@
       margin-bottom: 2rem;
       box-shadow: var(--shadow-ink);
     }
+    @media (max-width: 640px) {
+      .seo-page-container { padding: 0 1rem; }
+      .hero-banner { background: none; border: 0; box-shadow: none; padding: 0.25rem 0 0.5rem; }
+    }
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.35rem 0.75rem;
-      background: var(--optic-blue-tint);
-      border: 1.5px solid var(--optic-blue);
-      border-radius: var(--radius-full);
-      color: var(--accent-text); /* text-safe on the tint in both themes */
-      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
       font-weight: 700;
-      font-family: var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-family: var(--font-body);
       margin-bottom: 1rem;
     }
+    .hero-badge svg { display: none; }
     .hero-title {
       font-family: var(--font-display);
       font-size: 2.2rem;
@@ -581,7 +580,7 @@
         </details>
         <p id="cd-startup">This calculator needs JavaScript. If it does not start, enable JavaScript and reload.</p>
       </section>
-      <script type="module" src="../js/check-digit-onpage.js?v=1.2"></script>
+      <script type="module" src="../js/check-digit-onpage.js?v=1.3"></script>
 
     <div class="article-layout">
       <nav class="article-toc" aria-label="On this page">

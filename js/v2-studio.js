@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.32';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.32';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.33';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.33';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,13 +23,13 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.32';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.32';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.32';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.32';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.32';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.32';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.32';
+} from './generators/registry.js?v=3.33';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.33';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.33';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.33';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.33';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.33';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.33';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -38,7 +38,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.32';
+} from './export/label-maker.js?v=3.33';
 
 class V2StudioApp {
   constructor() {
@@ -449,7 +449,7 @@ class V2StudioApp {
       },
       { 
         id: '2d', 
-        label: 'Smart 2D & QR',
+        label: '2D and QR',
         iconSvg: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="6" height="6" x="3" y="3" rx="1"/><rect width="6" height="6" x="15" y="3" rx="1"/><rect width="6" height="6" x="3" y="15" rx="1"/><path d="M21 16v3a2 2 0 0 1-2 2h-3M15 11h.01M18 11h.01M15 15h.01M11 15h.01M11 18h.01M11 21h.01"/></svg>`
       },
       { 
@@ -497,7 +497,7 @@ class V2StudioApp {
       const groupLogistics = getGeneratorsByCategory('logistics');
 
       this.dom.symbologySelect.innerHTML = `
-        <optgroup label="Smart 2D & Matrix Symbologies">
+        <optgroup label="2D codes">
           ${group2D.map(g => `<option value="${g.id}">${g.name}</option>`).join('')}
         </optgroup>
         <optgroup label="Retail & Point of Sale (GS1)">
@@ -2187,11 +2187,25 @@ class V2StudioApp {
           }
         }
 
-        // 4. Update visual active state
-        quickButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
+        // 4. Presets that promise a tool open it (owner 2026-11-29)
+        const action = btn.dataset.action;
+        if (action === 'bulk') {
+          this.dom.btnOpenBatchModal?.click();
+        } else if (action === 'avery-5160' && this.dom.pdfModal) {
+          if (this.dom.pdfTemplateSelect?.querySelector('option[value="avery-5160"]')) {
+            this.dom.pdfTemplateSelect.value = 'avery-5160';
+            this.dom.pdfTemplateSelect.dispatchEvent(new Event('change'));
+          }
+          this.dom.pdfModal.classList.add('open');
+        }
 
-        // 5. Smooth scroll down to workbench studio
+        // 5. Selected state, for eyes and screen readers
+        quickButtons.forEach((b) => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-current', 'true');
+        if (action) return; // a dialog opened; no scroll
+
+        // 6. Smooth scroll down to workbench studio
         const studioEl = document.getElementById('studio');
         if (studioEl) {
           const navOffset = 70;

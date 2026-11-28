@@ -6,7 +6,7 @@
  * compliant with ISO 2108, Amazon KDP, and IngramSpark publishing specifications.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.32';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.33';
 
 export default {
   id: "isbn",

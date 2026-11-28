@@ -7,6 +7,8 @@ export const CHANGES = [
     'Format descriptions now say what each format holds, without claims we could not check.',
     'The contrast readout shows the colour-contrast ratio (high, medium or low) instead of a "Grade", which looked like a print-quality test.',
     'Plainer names across the site: Dark and Light theme buttons, Red, Blue, Amber and Green accents, Scan line, Label maker.',
+    'A calmer look: code-style lettering only for values you type and numbers, lighter shadows, and corner marks around the code preview.',
+    'Popular presets: clearer names, an icon for each kind and a marked selection. "Bulk Excel" now opens the bulk tool and "Avery 5160 sheet" opens the label-sheet maker.',
   ] },
   { date: '2026-11-28', items: [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> now explains fixed sizes; the <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> lists EPS downloads.',

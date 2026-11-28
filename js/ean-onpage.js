@@ -1,7 +1,7 @@
 // EAN landing tool: reuse the shared plugin, validation, renderer and exporters.
-import generator from './generators/retail/ean-13.js?v=3.32';
-import { engine } from './core/engine.js?v=3.32';
-import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.32';
+import generator from './generators/retail/ean-13.js?v=3.33';
+import { engine } from './core/engine.js?v=3.33';
+import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.33';
 
 const form = document.querySelector('#ean-form');
 const input = document.querySelector('#ean-number');

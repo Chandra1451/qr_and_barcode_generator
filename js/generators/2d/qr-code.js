@@ -7,7 +7,7 @@
 
 export default {
   id: "qr-code",
-  name: "QR Code (Stylized & Standard)",
+  name: "QR Code",
   category: "2d",
   specStandards: "ISO/IEC 18004",
   quietZone: "4 modules on every side",

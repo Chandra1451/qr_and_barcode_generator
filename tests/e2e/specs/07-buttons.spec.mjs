@@ -147,11 +147,15 @@ test.describe('BTN · format selection', () => {
 
   test('BTN-22 quick-launch buttons open the promised format / wizard', async ({ studio, page }) => {
     await studio.open();
-    const buttons = await page.locator('.v2-quick-btn').evaluateAll((els) => els.map((e, i) => ({ i, symbology: e.dataset.symbology, wizard: e.dataset.wizard, fnsku: e.dataset.fnsku, preset: e.dataset.preset, text: e.textContent.trim() })));
+    const buttons = await page.locator('.v2-quick-btn').evaluateAll((els) => els.map((e, i) => ({ i, symbology: e.dataset.symbology, wizard: e.dataset.wizard, fnsku: e.dataset.fnsku, preset: e.dataset.preset, action: e.dataset.action, text: e.textContent.trim() })));
     expect(buttons.length).toBeGreaterThan(0);
     for (const b of buttons) {
       await page.locator('.v2-quick-btn').nth(b.i).click();
       await expect(page.locator('.v2-quick-btn').nth(b.i)).toHaveClass(/active/);
+      await expect(page.locator('.v2-quick-btn').nth(b.i)).toHaveAttribute('aria-current', 'true');
+      // Presets that open a tool (BTN-24) are closed again so the next preset can be clicked.
+      if (b.action === 'bulk') { await page.locator('#btn-close-batch-modal').click(); continue; }
+      if (b.action === 'avery-5160') { await page.locator('#btn-close-pdf-modal').click(); continue; }
       const state = await studio.appState();
       expect(state.generatorId, `quick button "${b.text}"`).toBe(b.symbology);
       if (b.wizard) expect(state.wizardId, `quick button "${b.text}"`).toBe(b.wizard);
@@ -164,6 +168,28 @@ test.describe('BTN · format selection', () => {
       await studio.expectNoRenderError();
       await expect(page.locator('#studio')).toBeInViewport({ ratio: 0.2 });
     }
+  });
+
+  test('BTN-24 "Bulk Excel" opens the bulk tool and "Avery 5160 sheet" opens the label sheet maker on Avery 5160; one preset is marked at a time', async ({ studio, page }) => {
+    await studio.open();
+    const bulk = page.locator('.v2-quick-btn[data-action="bulk"]');
+    const avery = page.locator('.v2-quick-btn[data-action="avery-5160"]');
+    await expect(bulk).toHaveText('Bulk Excel');
+    await expect(avery).toHaveText('Avery 5160 sheet');
+
+    await bulk.click();
+    await expect(page.locator('#batch-modal')).toHaveClass(/open/);
+    expect((await studio.appState()).generatorId).toBe('code-128');
+    await page.locator('#btn-close-batch-modal').click();
+
+    await avery.click();
+    await expect(page.locator('#pdf-modal')).toHaveClass(/open/);
+    await expect(page.locator('#pdf-template-select')).toHaveValue('avery-5160');
+    await expect(page.locator('.v2-quick-btn[aria-current="true"]')).toHaveCount(1);
+    await expect(avery).toHaveAttribute('aria-current', 'true');
+    await expect(bulk).not.toHaveAttribute('aria-current', /.*/);
+    // A new-tab click still goes to the guide page (the link is kept).
+    await expect(avery).toHaveAttribute('href', 'pages/avery-5160-barcode-generator.html');
   });
 
   test('BTN-23 "Load in Studio" cards load their format and scroll to the studio', async ({ studio, page }) => {

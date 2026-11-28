@@ -27,7 +27,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_URL = 'https://universalcodemaker.com';
 // Cache-busting version for shared CSS (served with a 1-year immutable cache).
 // Keep in sync with the ?v= used on the root pages; bump whenever the CSS changes.
-const ASSET_VERSION = '3.4';
+const ASSET_VERSION = '3.5';
 const PAGES_DIR = path.join(__dirname, '..', 'pages');
 
 if (!fs.existsSync(PAGES_DIR)) {
@@ -4158,22 +4158,21 @@ const PAGE_STYLES = `  <style>
       margin-bottom: 2rem;
       box-shadow: var(--shadow-ink);
     }
+    @media (max-width: 640px) {
+      .seo-page-container { padding: 0 1rem; }
+      .hero-banner { background: none; border: 0; box-shadow: none; padding: 0.25rem 0 0.5rem; }
+    }
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.35rem 0.75rem;
-      background: var(--optic-blue-tint);
-      border: 1.5px solid var(--optic-blue);
-      border-radius: var(--radius-full);
-      color: var(--accent-text); /* text-safe on the tint in both themes */
-      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
       font-weight: 700;
-      font-family: var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-family: var(--font-body);
       margin-bottom: 1rem;
     }
+    .hero-badge svg { display: none; }
     .hero-title {
       font-family: var(--font-display);
       font-size: 2.2rem;

@@ -195,7 +195,7 @@ body {
   border-radius: var(--radius-sm);
   box-shadow: 2px 2px 0 var(--ink-black);
   padding: 0.45rem 0.75rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -321,23 +321,15 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  background: var(--surface-alt);
-  border: var(--border-ink);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  box-shadow: 2px 2px 0 var(--ink-black);
-  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
 }
 
-[data-theme="dark"] .hero-badge,
-[data-theme="dark"] .doc-badge {
-  box-shadow: 2px 2px 0 #2e3547;
-}
+.hero-badge svg, .doc-badge svg { display: none; }
+
 
 /* Hero Banners */
 .hero-banner, .doc-hero {

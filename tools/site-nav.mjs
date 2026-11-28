@@ -1,7 +1,7 @@
 // Site menu (UCM-NAV-01): the one list of links for the header menu and the footer Guides column.
 // Paths are relative to the site root; `prefix` is '' for root pages and '../' for pages/*.html.
 
-export const SITE_NAV_VERSION = '1.0';
+export const SITE_NAV_VERSION = '1.1';
 
 export const START_LINKS = [
   { href: 'index.html', label: 'Studio (every code type)' },
