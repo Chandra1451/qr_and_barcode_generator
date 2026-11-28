@@ -240,7 +240,7 @@ test.describe('BTN · stage toolbar and panels', () => {
     await expect(page.locator('#preview-stage')).not.toHaveClass(/checkerboard-active/);
   });
 
-  test('BTN-42 "Laser FX" toggles state, label and aria-pressed, and persists', async ({ studio, page }) => {
+  test('BTN-42 "Scan line" toggles state, label and aria-pressed, and persists', async ({ studio, page }) => {
     await studio.open();
     const btn = page.locator('#btn-toggle-laser');
     const on = (await btn.getAttribute('aria-pressed')) === 'true';

@@ -5,16 +5,17 @@
  * Powered by bwip-js (bcid: upca). Standard retail barcode in North America (USA & Canada).
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.31';
-import { computeUpcA } from '../../core/checksums.js?v=3.31';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.32';
+import { computeUpcA } from '../../core/checksums.js?v=3.32';
 
 export default {
   id: "upc-a",
   name: "UPC-A (North American Retail)",
   category: "retail",
+  specStandards: "GS1 General Specifications",
   quietZone: "9x left, 9x right",
   moduleMm: 0.33, // GS1 recommended X-dimension (100% size) (js/core/print-size.js)
-  description: "Universal Product Code standard 12-digit barcode used at retail POS checkouts across the United States and Canada.",
+  description: "12-digit retail barcode used mainly in the United States and Canada.",
 
   schema: {
     inputType: "text",

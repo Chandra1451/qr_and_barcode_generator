@@ -5,13 +5,14 @@
  * Powered by bwip-js (bcid: ean13). Standard global retail product barcode.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.31';
-import { computeEan13 } from '../../core/checksums.js?v=3.31';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.32';
+import { computeEan13 } from '../../core/checksums.js?v=3.32';
 
 export default {
   id: "ean-13",
   name: "EAN-13 (International Retail)",
   category: "retail",
+  specStandards: "GS1 General Specifications",
   quietZone: "11x left, 7x right",
   moduleMm: 0.33, // GS1 recommended X-dimension (100% size) (js/core/print-size.js)
   description: "Thirteen-digit retail GTIN format with a GS1 prefix, company and item references, and a Mod-10 check digit. The prefix does not identify a product's country of origin.",

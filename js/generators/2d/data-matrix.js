@@ -9,8 +9,9 @@ export default {
   id: "data-matrix",
   name: "Data Matrix (ECC 200)",
   category: "2d",
+  specStandards: "ISO/IEC 16022",
   quietZone: "1 module on every side",
-  description: "High-density 2D matrix barcode capable of encoding large datasets in minuscule footprints. Standard in pharmaceutical tracking, surgical equipment, and aerospace parts.",
+  description: "Square 2D code that fits a lot of data into a small area. Used for marking small parts and products.",
 
   schema: {
     inputType: "textarea",

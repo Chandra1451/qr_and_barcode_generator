@@ -55,6 +55,32 @@ test('TRACE-01 every feature has draft acceptance checks that point to existing 
   expect(missingTestIds, 'acceptance checks point to missing test IDs').toEqual([]);
 });
 
+// UCM-IMP-01 (2026-11-29): each format names its own standard (sources:
+// projects/universalcodemaker/80_growth/sources/format-standards.md); no "GS1" label on non-GS1 formats.
+test.describe('STATIC-FACTS · formats and site metadata state checked facts', () => {
+  const STANDARDS = {
+    'qr-code': 'ISO/IEC 18004', 'data-matrix': 'ISO/IEC 16022', aztec: 'ISO/IEC 24778', pdf417: 'ISO/IEC 15438',
+    'code-128': 'ISO/IEC 15417', 'code-39': 'ISO/IEC 16388', 'itf-14': 'GS1 General Specifications (ITF: ISO/IEC 16390)',
+    'ean-13': 'GS1 General Specifications', 'upc-a': 'GS1 General Specifications', isbn: 'ISBN: ISO 2108; drawn as EAN-13 (GS1)',
+  };
+  test('STATIC-FACTS-01 every format names its own checked standard', () => {
+    expect(Object.fromEntries(GENERATORS.map((g) => [g.id, g.specStandards]))).toEqual(STANDARDS);
+  });
+
+  test('STATIC-FACTS-02 no unchecked format claims, grades or banned counts in site copy', () => {
+    const banned = [/GS1 Standard</, /Grade [ABD]\b/, /50\+/, /world standard/i, /military logistics/i, /car registration/i, /Precision Optical/, /Obsidian Laser/];
+    // Generator files live in js/generators/<category>/<id>.js.
+    const files = ['index.html', 'site.webmanifest', 'llms.txt', 'llms-full.txt', 'js/v2-studio.js',
+      ...GENERATORS.map((g) => `js/generators/${g.category}/${g.id}.js`)];
+    const hits = [];
+    for (const f of files) {
+      const text = readSiteFile(f);
+      for (const re of banned) if (re.test(text)) hits.push(`${f}: ${re}`);
+    }
+    expect(hits).toEqual([]);
+  });
+});
+
 test.describe('STATIC-REG · generator registry schema', () => {
   test('STATIC-REG-01 generator ids are unique and categories are known', () => {
     const ids = GENERATORS.map((g) => g.id);

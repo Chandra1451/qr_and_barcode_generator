@@ -144,7 +144,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.4">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.14">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.15">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.0">
   <script type="module" src="js/core/site-nav.js?v=1.0"></script>
@@ -157,14 +157,13 @@
       <div class="v2-header-container">
         <a href="index.html" class="v2-brand">
           <div class="v2-brand-badge" style="background: var(--surface);">
-            <img src="assets/logo-icon.png" alt="UniversalCodeMaker Logo" width="34" height="34" style="display: block; object-fit: contain;">
+            <img src="assets/logo-icon.png" alt="" width="34" height="34" style="display: block; object-fit: contain;">
           </div>
           <div>
             <div class="v2-brand-title">
               UniversalCodeMaker
-              <span class="v2-version-tag">FREE</span>
             </div>
-            <span class="v2-brand-tagline">Precision Optical Barcode &amp; Custom QR Suite</span>
+            <span class="v2-brand-tagline">QR codes and barcodes, made in your browser</span>
           </div>
         </a>
 
@@ -174,15 +173,15 @@
           <a href="about.html" class="v2-nav-link">About</a>
           <a href="symbology-docs.html" class="v2-nav-link">Docs</a>
           <a href="barcode-scanner.html" class="v2-nav-link">Scanner</a>
-          <div class="v2-accent-picker" title="Tactical Optics Accent Palette" aria-label="Tactical Optics Accent Palette">
-            <button type="button" class="accent-dot active" data-accent="crimson" title="Laser Crimson"></button>
-            <button type="button" class="accent-dot" data-accent="cobalt" title="Signal Cobalt"></button>
-            <button type="button" class="accent-dot" data-accent="amber" title="Cyber Amber"></button>
-            <button type="button" class="accent-dot" data-accent="emerald" title="Matrix Emerald"></button>
+          <div class="v2-accent-picker" title="Accent colour" aria-label="Accent colour">
+            <button type="button" class="accent-dot active" data-accent="crimson" title="Red" aria-label="Red accent"></button>
+            <button type="button" class="accent-dot" data-accent="cobalt" title="Blue" aria-label="Blue accent"></button>
+            <button type="button" class="accent-dot" data-accent="amber" title="Amber" aria-label="Amber accent"></button>
+            <button type="button" class="accent-dot" data-accent="emerald" title="Green" aria-label="Green accent"></button>
           </div>
-          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle Optical Theme">
+          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch to dark theme">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <span>Obsidian Laser</span>
+            <span>Dark</span>
           </button>
         </div><!-- site-nav:button -->
         <a href="#site-directory" class="site-nav-btn" id="site-nav-btn" aria-haspopup="dialog" aria-controls="site-nav" aria-expanded="false">
@@ -235,7 +234,6 @@
   <section class="v2-hero grid-texture">
     <div class="wrap">
       <div class="v2-hero-content">
-        <span class="mono-eyebrow">Accurate · Private · Print-ready</span>
         <div class="v2-hero-title-row">
           <h1 class="v2-hero-title">Free QR Code &amp; Barcode Generator</h1>
           <div class="v2-hero-actions">
@@ -273,32 +271,26 @@
 
         <ul class="v2-spec-sheet" aria-label="What you get">
           <li class="v2-spec-cell">
-            <span class="v2-spec-head"><span class="v2-spec-idx">01</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
             <strong class="v2-spec-title">Private by design</strong>
             <span class="v2-spec-note">Codes are made in your browser; the generator doesn't upload what you type.</span>
           </li>
           <li class="v2-spec-cell">
-            <span class="v2-spec-head"><span class="v2-spec-idx">02</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><polyline points="14 17 16 19 21 14"/></svg></span>
             <strong class="v2-spec-title">Check digits done for you</strong>
             <span class="v2-spec-note">EAN, UPC, ISBN and ITF check digits are calculated and verified.</span>
           </li>
           <li class="v2-spec-cell">
-            <span class="v2-spec-head"><span class="v2-spec-idx">03</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v14M7 5v14M11 5v14M13 5v14M17 5v14M20 5v14"/></svg></span>
             <strong class="v2-spec-title">Standards-aware controls</strong>
             <span class="v2-spec-note">Check digits, bar ratios and quiet-zone settings for supported formats. Test every final print.</span>
           </li>
           <li class="v2-spec-cell">
-            <span class="v2-spec-head"><span class="v2-spec-idx">04</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
             <strong class="v2-spec-title">Vector SVG &amp; high-res PNG</strong>
             <span class="v2-spec-note">Sharp at any size, from shelf labels to packaging and CAD.</span>
           </li>
           <li class="v2-spec-cell">
-            <span class="v2-spec-head"><span class="v2-spec-idx">05</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16M4 15h16M12 3v18"/></svg></span>
             <strong class="v2-spec-title">Avery label sheets</strong>
             <span class="v2-spec-note">Print-ready PDF sheets, including Avery 5160 and FBA labels.</span>
           </li>
           <li class="v2-spec-cell">
-            <span class="v2-spec-head"><span class="v2-spec-idx">06</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
             <strong class="v2-spec-title">Free static output</strong>
             <span class="v2-spec-note">No sign-up or watermark. UniversalCodeMaker does not control a redirect or expiry; destinations can change.</span>
           </li>
@@ -312,47 +304,36 @@
           </span>
           <nav class="v2-quick-launch-buttons" aria-label="Quick launch popular formats">
             <a href="pages/ean-13-barcode-generator.html" class="v2-quick-btn" data-symbology="ean-13" title="Generate EAN-13 Retail Barcode">
-              <span class="v2-quick-btn-badge">GS1</span>
               <span>EAN-13 Retail</span>
             </a>
             <a href="pages/upc-a-barcode-generator.html" class="v2-quick-btn" data-symbology="upc-a" title="Generate UPC-A Barcode for USA &amp; Canada">
-              <span class="v2-quick-btn-badge">USA</span>
               <span>UPC-A</span>
             </a>
             <a href="pages/code-128-barcode-generator.html" class="v2-quick-btn" data-symbology="code-128" title="Generate Code 128 Shipping &amp; Logistics Barcode">
-              <span class="v2-quick-btn-badge">LOGISTICS</span>
               <span>Code 128</span>
             </a>
             <a href="pages/amazon-fba-fnsku-barcode-generator.html" class="v2-quick-btn" data-symbology="code-128" data-preset="amazon-fnsku-5160" data-fnsku="true" title="Generate Amazon FBA FNSKU Product Label">
-              <span class="v2-quick-btn-badge v2-badge-fba">FBA</span>
               <span>Amazon FNSKU</span>
             </a>
             <a href="pages/bulk-barcode-generator-excel.html" class="v2-quick-btn" data-symbology="code-128" title="Generate Bulk Barcodes from Excel or CSV">
-              <span class="v2-quick-btn-badge">BULK</span>
               <span>Bulk Excel</span>
             </a>
             <a href="pages/avery-5160-barcode-generator.html" class="v2-quick-btn" data-symbology="code-128" title="Print Barcodes on 30-Up Avery 5160 Sheets">
-              <span class="v2-quick-btn-badge">SHEETS</span>
               <span>Avery 5160</span>
             </a>
             <a href="pages/plain-text-qr-code-generator.html" class="v2-quick-btn" data-symbology="qr-code" data-wizard="url" title="Generate Custom Styled QR Code with Logo &amp; Colors">
-              <span class="v2-quick-btn-badge">STYLE</span>
               <span>Styled QR</span>
             </a>
             <a href="pages/wifi-qr-code-generator.html" class="v2-quick-btn" data-symbology="qr-code" data-wizard="wifi" title="Generate Wi-Fi Password Connect QR Code">
-              <span class="v2-quick-btn-badge">WIFI</span>
               <span>Wi-Fi Connect</span>
             </a>
             <a href="pages/google-reviews-qr-code-generator.html" class="v2-quick-btn" data-symbology="qr-code" data-wizard="google_review" title="Make a Google Review QR code">
-              <span class="v2-quick-btn-badge">GROWTH</span>
               <span>Google Review</span>
             </a>
             <a href="pages/whatsapp-qr-code-generator.html" class="v2-quick-btn" data-symbology="qr-code" data-wizard="whatsapp" title="Generate WhatsApp Direct Chat QR Code">
-              <span class="v2-quick-btn-badge">CHAT</span>
               <span>WhatsApp</span>
             </a>
             <a href="pages/upi-qr-code-generator.html" class="v2-quick-btn" data-symbology="qr-code" data-wizard="upi" title="Generate UPI Instant Payment QR Code">
-              <span class="v2-quick-btn-badge">PAY</span>
               <span>UPI Pay</span>
             </a>
           </nav>
@@ -376,7 +357,6 @@
               </svg>
               Format &amp; Configuration
             </span>
-            <span class="mono-eyebrow">Deck 01</span>
           </div>
 
           <div class="tactile-body">
@@ -387,7 +367,7 @@
             <div class="form-group">
               <label class="form-label" for="symbology-select">
                 <span>Select Code Symbology</span>
-                <span class="mono-eyebrow" style="font-size: 0.72rem;">10 formats · 13 QR types</span>
+                <span class="mono-eyebrow" style="font-size: 0.72rem;">10 formats, 13 QR types</span>
               </label>
               <select class="symbology-select-box" id="symbology-select"></select>
               <p class="symbology-meta-desc" id="symbology-desc"></p>
@@ -443,7 +423,6 @@
             <div id="dynamic-controls-deck" style="margin-top: 1.25rem; display: none;">
               <div class="form-label" style="margin-bottom: 0.75rem;">
                 <span>Symbology Parameters</span>
-                <span class="mono-eyebrow" style="font-size: 0.72rem;">Live Tuning</span>
               </div>
               <div class="dynamic-controls-grid" id="dynamic-controls-grid"></div>
             </div>
@@ -453,7 +432,7 @@
               <button type="button" class="accordion-toggle">
                 <span style="display: flex; align-items: center; gap: 0.5rem;">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-                  <span id="styling-accordion-title">QR Styling, Geometry &amp; Center Branding</span>
+                  <span id="styling-accordion-title">QR styling, colours and logo</span>
                 </span>
                 <svg class="caret" width="12" height="12" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
@@ -598,7 +577,7 @@
                 <div style="margin-top: 1rem; border-top: 1.5px dashed var(--dot-grid-color); padding-top: 1rem;">
                   <div class="control-label-row">
                     <label class="form-label" style="font-size: 0.85rem; margin-bottom: 0;">Center Logo &amp; Brand Icon</label>
-                    <span class="mono-eyebrow" style="font-size: 0.7rem; color: var(--sensor-green-text);">Auto-locks ECC to 30%</span>
+                    <span class="mono-eyebrow" style="font-size: 0.7rem; color: var(--sensor-green-text);">Auto-locks error correction to 30%</span>
                   </div>
 
                   <!-- Tactile Logo Dropzone -->
@@ -746,20 +725,19 @@
                 <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
                 <circle cx="12" cy="12" r="3"/>
               </svg>
-              Optical Preview &amp; Vector Dock
+              Preview and download
             </span>
-            <span class="mono-eyebrow" style="color: var(--laser-text);">Live Stage</span>
           </div>
 
           <!-- Stage Toolbar -->
           <div class="stage-toolbar">
-            <span>High-DPI 300+ PPI Vector Precision</span>
+            <span>SVG and PNG downloads</span>
             <div style="display: flex; gap: 0.4rem;">
-              <button type="button" class="stage-tool-btn active" id="btn-toggle-laser" title="Toggle Optical Laser Scan Sweep FX (Currently ON)" aria-pressed="true">
+              <button type="button" class="stage-tool-btn active" id="btn-toggle-laser" title="Scan line animation: on" aria-pressed="true">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                 </svg>
-                <span>Laser FX</span>
+                <span>Scan line</span>
                 <span class="laser-status-tag status-on" id="laser-status-text">ON</span>
               </button>
               <button type="button" class="stage-tool-btn" id="btn-toggle-bg" title="Toggle Transparent Checkerboard Background">
@@ -807,15 +785,15 @@
             </div>
             <div class="readout-row">
               <span class="readout-label">Checksum Validation:</span>
-              <span class="readout-val verified" id="spec-checksum">✓ Mod-10 Verified</span>
+              <span class="readout-val verified" id="spec-checksum">✓ Verified</span>
             </div>
             <div class="readout-row">
               <span class="readout-label">Required Quiet Zone:</span>
               <span class="readout-val" id="spec-quiet-zone">4 modules</span>
             </div>
             <div class="readout-row">
-              <span class="readout-label">Scanability &amp; Contrast:</span>
-              <span class="scanability-badge grade-a" id="spec-scanability">✓ Grade A (99% Optimal)</span>
+              <span class="readout-label">Colour contrast:</span>
+              <span class="scanability-badge grade-a" id="spec-scanability">18.9:1 (high)</span>
             </div>
           </div>
 
@@ -828,7 +806,7 @@
                   <polyline points="7 10 12 15 17 10"/>
                   <line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
-                Download Vector SVG (Lossless)
+                Download SVG
               </button>
               <button type="button" class="btn btn-laser" id="btn-download-eps" title="EPS vector file for print shops and older design software" aria-label="Download vector EPS" hidden>
                 EPS
@@ -874,7 +852,7 @@
                 <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/>
                 <path d="M7 7h.01"/>
               </svg>
-              Physical Label Maker<span class="btn-label-extra">(Thermal &amp; Roll)</span>
+              Label maker<span class="btn-label-extra">(thermal and roll)</span>
             </button>
           </div>
         </section>
@@ -926,7 +904,6 @@
     <div class="wrap">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
         <div>
-          <span class="mono-eyebrow">GS1 &amp; ISO Matrix Directory</span>
           <h2>Supported Symbologies &amp; Standards</h2>
           <p style="color: var(--text-secondary); max-width: 680px; font-weight: 600;">
             Click any format below to immediately load it into the Studio with sensible default settings.
@@ -1246,7 +1223,7 @@
         <div style="display: flex; align-items: center; gap: 0.65rem;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--optic-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
           <div>
-            <h3 class="tactile-title" style="margin-bottom: 0.1rem;">Physical Label Maker Studio</h3>
+            <h3 class="tactile-title" style="margin-bottom: 0.1rem;">Label maker</h3>
             <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;">Direct Thermal Rolls &amp; Avery Sheet System</span>
           </div>
         </div>
@@ -1363,7 +1340,7 @@
           <div class="label-preview-col">
             <div class="label-stage-header">
               <span class="label-dimension-badge" id="label-dimension-badge">2.25" × 1.25" • 57mm × 32mm (Thermal Roll)</span>
-              <span class="label-dpi-badge">300 DPI High-Precision</span>
+              <span class="label-dpi-badge">300 DPI</span>
             </div>
 
             <div class="label-sticker-stage">
@@ -1416,10 +1393,10 @@
         <div class="footer-brand">
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
             <div class="v2-brand-badge" style="width: 38px; height: 38px; background: var(--surface);">
-              <img src="assets/logo-icon.png" alt="UniversalCodeMaker Logo" width="30" height="30" style="display: block; object-fit: contain;">
+              <img src="assets/logo-icon.png" alt="" width="30" height="30" style="display: block; object-fit: contain;">
             </div>
             <div class="v2-brand-title">
-              UniversalCodeMaker <span class="v2-version-tag">V2</span>
+              UniversalCodeMaker
             </div>
           </div>
           <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
@@ -1431,7 +1408,7 @@
           <div class="footer-links-col">
             <h4>Quick Links</h4>
             <ul>
-              <li><a href="#studio">Optical Studio</a></li>
+              <li><a href="#studio">Studio</a></li>
               <li><a href="#symbologies">Symbologies Directory</a></li>
               <li><a href="barcode-scanner.html">Barcode &amp; QR Scanner</a></li>
             </ul>
@@ -1561,6 +1538,6 @@
 
   <!-- Application Module Entrypoint -->
   <script src="js/core/header-offset.js?v=1.0"></script>
-  <script type="module" src="js/v2-studio.js?v=3.31"></script>
+  <script type="module" src="js/v2-studio.js?v=3.32"></script>
 </body>
 </html>

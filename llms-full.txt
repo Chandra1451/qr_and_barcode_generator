@@ -59,6 +59,16 @@ Sum of (start character value + Σ(character value × character position 1..N)) 
 - Digits: Exactly 14 numeric digits (0-9)
 - Enclosure: Thick horizontal bearer bars (4.8mm nominal) on top and bottom
 
+### Code 39
+- Standard: ISO/IEC 16388
+- Character Set: digits 0-9, uppercase A-Z, and the symbols - . $ / + % and space
+- Check character: optional Mod-43 (a studio setting)
+
+### ISBN-13
+- Number: ISO 2108 (International Standard Book Number); 13 digits starting 978 or 979, hyphens optional
+- Symbol: drawn as an EAN-13 barcode (ISO/IEC 15420), with the GS1 Mod-10 check digit
+- Optional price add-on: a 5-digit EAN-5 symbol beside the main barcode
+
 ## 3. Smart QR Payload Syntax
 
 ### Wi-Fi Network Auto-Connect

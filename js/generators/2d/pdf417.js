@@ -9,6 +9,7 @@ export default {
   id: "pdf417",
   name: "PDF417 (Stacked 2D)",
   category: "2d",
+  specStandards: "ISO/IEC 15438",
   quietZone: "2 modules on every side",
   description: "Stacked linear 2D barcode format for multi-line text and structured records. This tool encodes the text you provide; it does not create application-specific data formats.",
 

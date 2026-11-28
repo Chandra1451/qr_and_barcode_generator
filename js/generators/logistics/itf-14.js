@@ -5,16 +5,17 @@
  * Powered by bwip-js (bcid: itf14). Heavy-duty packaging code with bearer bars.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.31';
-import { computeItf14 } from '../../core/checksums.js?v=3.31';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.32';
+import { computeItf14 } from '../../core/checksums.js?v=3.32';
 
 export default {
   id: "itf-14",
   name: "ITF-14 (Shipping Outer Case)",
   category: "logistics",
+  specStandards: "GS1 General Specifications (ITF: ISO/IEC 16390)",
   quietZone: "10x narrow bar, inside the bearer bars",
   moduleMm: 0.495, // GS1 minimum and recommended X-dimension for ITF-14 (js/core/print-size.js)
-  description: "Interleaved 2 of 5 standard 14-digit code enclosed in thick bearer bars. Designed to print reliably on corrugated cardboard cartons and master shipping cases.",
+  description: "14-digit barcode (GTIN-14) with a frame of bearer bars, for outer cartons and cases.",
 
   schema: {
     inputType: "text",

@@ -59,7 +59,7 @@ h1, h2, h3, h4 {
 }
 
 .mono-eyebrow::before {
-  content: '//';
+  content: none;
   color: var(--laser-text);
   font-weight: 700;
 }
@@ -377,47 +377,21 @@ h1, h2, h3, h4 {
 
 /* --- Hero spec sheet: the promises, laid out like a product datasheet ---
    One ruled panel; the grid gaps let the border colour through as cell rules. */
+/* What you get: a plain list (no numbers, icons or boxes; UCM-IMP-01). */
 .v2-spec-sheet {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1.5px;
-  background: var(--border); /* shows through the gaps as cell rules; muted in dark theme */
-  border: var(--border-ink);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  box-shadow: var(--shadow-ink);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem 2rem;
+  max-width: 64rem;
 }
 
 .v2-spec-cell {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  padding: 0.85rem 1rem 0.95rem;
-  background: var(--surface);
-}
-
-.v2-spec-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.2rem;
-}
-
-.v2-spec-idx {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--laser-text);
-}
-
-.v2-spec-head svg {
-  color: var(--text-secondary);
-  flex-shrink: 0;
+  gap: 0.2rem;
 }
 
 .v2-spec-title {
@@ -434,14 +408,13 @@ h1, h2, h3, h4 {
   color: var(--text-muted);
 }
 
-@media (max-width: 1080px) {
-  .v2-spec-sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .v2-spec-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1.25rem; }
+  .v2-spec-title { font-size: 0.9rem; }
 }
 
-@media (max-width: 560px) {
-  .v2-spec-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .v2-spec-cell { padding: 0.75rem 0.8rem 0.85rem; }
-  .v2-spec-title { font-size: 0.88rem; }
+@media (max-width: 400px) {
+  .v2-spec-sheet { grid-template-columns: 1fr; }
 }
 
 /* --- Quick Launch Popular Formats Bar --- */
@@ -1521,10 +1494,12 @@ h1, h2, h3, h4 {
   border-color: var(--optic-blue);
 }
 
+/* Title, then its standard on its own line (standards such as ITF-14's are long; UCM-IMP-01). */
 .matrix-card-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
   margin-bottom: 0.5rem;
 }
 

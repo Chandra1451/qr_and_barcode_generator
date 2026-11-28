@@ -1,11 +1,10 @@
 /**
- * UniversalCodeMaker V2 — Optical Studio Orchestrator
- * Design System: Neubrutalist Precision Optical Workbench
+ * UniversalCodeMaker studio: format picker, controls, preview and downloads.
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.31';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.31';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.32';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.32';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -24,13 +23,13 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.31';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.31';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.31';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.31';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.31';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.31';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.31';
+} from './generators/registry.js?v=3.32';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.32';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.32';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.32';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.32';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.32';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.32';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -39,7 +38,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.31';
+} from './export/label-maker.js?v=3.32';
 
 class V2StudioApp {
   constructor() {
@@ -408,12 +407,13 @@ class V2StudioApp {
 
   updateThemeButton(theme) {
     if (!this.dom.themeToggleBtn) return;
+    this.dom.themeToggleBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     this.dom.themeToggleBtn.innerHTML = theme === 'dark' 
-      ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> <span>Light Studio</span>` 
-      : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> <span>Obsidian Laser</span>`;
+      ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> <span>Light</span>` 
+      : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> <span>Dark</span>`;
   }
 
-  /* --- Tactical Accent System --- */
+  /* --- Accent colour --- */
   initAccentSystem() {
     const saved = localStorage.getItem('ucm_accent') || 'crimson';
     this.setAccent(saved);
@@ -562,7 +562,7 @@ class V2StudioApp {
       this.dom.barcodeStylingPanel.style.display = isQR ? 'none' : 'block';
     }
     if (this.dom.stylingAccordionTitle) {
-      this.dom.stylingAccordionTitle.textContent = isQR ? 'OPTICAL STYLING & BRANDING' : 'BARCODE STYLING & PALETTE';
+      this.dom.stylingAccordionTitle.textContent = isQR ? 'QR styling, colours and logo' : 'Barcode styling and colours';
     }
 
     // Checksum helper visibility (EAN-13, UPC-A, ITF-14)
@@ -571,7 +571,8 @@ class V2StudioApp {
 
     // Update Dossier Readouts
     this.dom.specFormat.textContent = gen.name;
-    this.dom.specIso.textContent = gen.specStandards || (isQR ? 'ISO/IEC 18004' : (gen.category === 'retail' ? 'GS1 General Specifications' : 'ISO/IEC 15417'));
+    // Each generator names its own standard (sources: projects/universalcodemaker/80_growth/sources/format-standards.md).
+    this.dom.specIso.textContent = gen.specStandards || '';
     // Each generator states its own minimum quiet zone (sources: projects/.../20_features/print-size.md).
     this.dom.specQuietZone.textContent = gen.quietZone || '';
 
@@ -1485,12 +1486,12 @@ class V2StudioApp {
 
       if (this.laserFxEnabled) {
         this.triggerLaserSweep();
-        this.showToast('Laser FX enabled [ON] ⚡');
+        this.showToast('Scan line on.');
       } else {
         if (this.dom.laserScanBeam) {
           this.dom.laserScanBeam.classList.remove('active', 'scanning');
         }
-        this.showToast('Laser FX disabled [OFF]');
+        this.showToast('Scan line off.');
       }
     });
   }
@@ -1500,8 +1501,8 @@ class V2StudioApp {
     this.dom.btnToggleLaser.classList.toggle('active', this.laserFxEnabled);
     this.dom.btnToggleLaser.setAttribute('aria-pressed', this.laserFxEnabled ? 'true' : 'false');
     this.dom.btnToggleLaser.title = this.laserFxEnabled 
-      ? 'Toggle Optical Laser Scan Sweep FX (Currently ON)' 
-      : 'Toggle Optical Laser Scan Sweep FX (Currently OFF)';
+      ? 'Scan line animation: on' 
+      : 'Scan line animation: off';
 
     const statusTag = this.dom.btnToggleLaser.querySelector('#laser-status-text') || this.dom.btnToggleLaser.querySelector('.laser-status-tag');
     if (statusTag) {
@@ -1524,7 +1525,7 @@ class V2StudioApp {
     }, 1100);
   }
 
-  /* --- ISO/IEC 15416 / 15415 Optical Scanability Meter --- */
+  /* --- Colour contrast readout --- */
   updateScanabilityMeter(isQR) {
     if (!this.dom.specScanability) return;
 
@@ -1556,21 +1557,22 @@ class V2StudioApp {
     const dark = Math.min(l1, l2);
     const ratio = (bright + 0.05) / (dark + 0.05);
 
+    // Colour contrast between bars and background (not a print-quality grade, which needs a verifier).
     let badgeClass = 'grade-a';
-    let gradeLabel = 'Grade A (Optimal)';
+    let gradeLabel;
     if (ratio >= 7.0) {
       badgeClass = 'grade-a';
-      gradeLabel = `Grade A (${ratio.toFixed(1)}:1)`;
+      gradeLabel = `${ratio.toFixed(1)}:1 (high)`;
     } else if (ratio >= 4.5) {
       badgeClass = 'grade-b';
-      gradeLabel = `Grade B (${ratio.toFixed(1)}:1)`;
+      gradeLabel = `${ratio.toFixed(1)}:1 (medium)`;
     } else {
       badgeClass = 'grade-d';
-      gradeLabel = `Grade D (${ratio.toFixed(1)}:1 Warning)`;
+      gradeLabel = `${ratio.toFixed(1)}:1 (low, may not scan)`;
     }
 
     // Light bars on a dark background (inverted) fail on many scanners, and PDF417 in
-    // particular, even at high contrast. Warn instead of implying "Grade A".
+    // particular, even at high contrast. Warn instead of implying high contrast is enough.
     const inverted = l1 > l2;
     this.dom.specScanability.innerHTML = `<span class="scanability-badge ${inverted ? 'grade-d' : badgeClass}">${gradeLabel}</span>` +
       (inverted ? `<span class="scanability-badge grade-d scanability-inverted" style="margin-left:0.4rem;">⚠ Inverted colours: many scanners can't read light bars on a dark background</span>` : '');
@@ -2382,7 +2384,7 @@ class V2StudioApp {
       <div class="matrix-card">
         <div class="matrix-card-header">
           <span class="matrix-card-title">${gen.name}</span>
-          <span class="matrix-card-iso">${gen.specStandards || (gen.category === '2d' ? 'ISO 2D' : 'GS1 Standard')}</span>
+          <span class="matrix-card-iso">${gen.specStandards || ''}</span>
         </div>
         <p class="matrix-card-desc">${gen.description}</p>
         <button type="button" class="btn btn-ink btn-sm matrix-load-btn" data-id="${gen.id}">

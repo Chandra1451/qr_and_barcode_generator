@@ -262,7 +262,7 @@ test.describe('DEC-QRS · styled QR codes stay scannable', () => {
     await expect(studio.control('errorCorrectionLevel')).toBeEnabled();
   });
 
-  test('DEC-QRS-03 scanability grade matches the real WCAG contrast of the chosen colours', async ({ studio, page }) => {
+  test('DEC-QRS-03 colour contrast readout matches the real WCAG contrast of the chosen colours', async ({ studio, page }) => {
     const lum = (hex) => {
       const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
       return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
@@ -274,7 +274,7 @@ test.describe('DEC-QRS · styled QR codes stay scannable', () => {
       await studio.setControl('backgroundColor', bg);
       await page.waitForTimeout(400);
       const r = ratio(fg, bg);
-      const grade = r >= 7 ? 'Grade A' : r >= 4.5 ? 'Grade B' : 'Grade D';
+      const grade = r >= 7 ? '(high)' : r >= 4.5 ? '(medium)' : '(low, may not scan)';
       await expect(page.locator('#spec-scanability')).toContainText(grade);
       await expect(page.locator('#spec-scanability')).toContainText(`${r.toFixed(1)}:1`);
     }

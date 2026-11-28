@@ -10,8 +10,9 @@ export default {
   id: "code-39",
   name: "Code 39 (Asset & Inventory)",
   category: "logistics",
+  specStandards: "ISO/IEC 16388",
   quietZone: "10x narrow bar, each side",
-  description: "Standard industrial alphanumeric barcode supporting uppercase letters, numbers, and key symbols. Widely used for IT asset tags, healthcare specimen tracking, and military logistics.",
+  description: "Linear barcode for uppercase letters, digits and a few symbols (- . $ / + % and space). Common on asset tags and older inventory systems.",
 
   schema: {
     inputType: "text",

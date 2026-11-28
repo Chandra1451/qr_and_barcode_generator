@@ -40,6 +40,7 @@ export const GENERATORS = registry.getAllGenerators().map((g) => ({
   name: g.name,
   category: g.category,
   description: g.description,
+  specStandards: g.specStandards ?? null,
   defaultPayload: g.schema?.defaultPayload ?? '',
   inputType: g.schema?.inputType ?? 'text',
   regex: g.schema?.regex ?? null,

@@ -9,8 +9,9 @@ export default {
   id: "qr-code",
   name: "QR Code (Stylized & Standard)",
   category: "2d",
+  specStandards: "ISO/IEC 18004",
   quietZone: "4 modules on every side",
-  description: "Standard 2D Quick Response matrix code. Supports high-density URLs, text, Wi-Fi configurations, vCards, and custom styling geometries.",
+  description: "2D code for links, text, Wi-Fi details and contact cards, with optional colours, shapes and a logo.",
 
   schema: {
     inputType: "textarea",

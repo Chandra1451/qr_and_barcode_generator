@@ -6,15 +6,16 @@
  * compliant with ISO 2108, Amazon KDP, and IngramSpark publishing specifications.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.31';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.32';
 
 export default {
   id: "isbn",
   name: "ISBN-13 (Book Publishing)",
   category: "retail",
+  specStandards: "ISBN: ISO 2108; drawn as EAN-13 (GS1)",
   quietZone: "11x left, 7x right",
   moduleMm: 0.33, // GS1 recommended X-dimension (100% size; ISBN is an EAN-13) (js/core/print-size.js)
-  description: "International Standard Book Number (Bookland EAN-13) for paperback, hardcover, and self-published books. Supports official 978/979 prefixes and optional 5-digit price extensions (EAN-5).",
+  description: "Book number (978 or 979) drawn as an EAN-13 barcode, with an optional 5-digit price add-on.",
 
   schema: {
     inputType: "text",

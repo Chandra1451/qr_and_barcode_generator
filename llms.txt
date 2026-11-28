@@ -1,6 +1,6 @@
 # Free QR Code & Barcode Generator - UniversalCodeMaker.com
 
-> A free, privacy-first web app that generates static QR codes and barcodes in the browser: 10 barcode formats and 13 QR code types. No sign-up or watermark; UniversalCodeMaker does not control a redirect or expiry for the generated static codes.
+> A free web app that makes static QR codes and barcodes in your browser: 10 barcode formats and 13 QR code types. No sign-up or watermark; UniversalCodeMaker does not control a redirect or expiry for the generated static codes.
 
 ## Core Capabilities
 - **QR Codes**: Standard QR Code with custom dot and corner styles, colours, gradients and a centred logo.
@@ -8,31 +8,47 @@
 - **Retail Barcodes**: EAN-13, UPC-A, ISBN-13 (books), with check digits calculated and verified.
 - **Logistics & Industrial**: Code 128, Code 39, ITF-14.
 - **2D Codes**: Data Matrix (ECC 200), Aztec Code, PDF417.
-- **Barcode & QR Scanner**: Reads QR, Data Matrix, Aztec, PDF417, EAN/UPC, Code 128, Code 39 and more from an uploaded image or the device camera, decoded locally in the browser (nothing uploaded).
+- **Barcode & QR Scanner**: Reads QR, Data Matrix, Aztec, PDF417, EAN/UPC, Code 128, Code 39 and more from an uploaded image or the device camera, decoded in the browser (the image is not uploaded).
+- **Check Digit Calculator**: Calculates or checks the last digit of EAN-13, UPC-A, GTIN-14 and ISBN-13 numbers, one at a time or a list.
 - **Export Formats**: Vector SVG, vector EPS for barcodes (print shops, older design software), PNG at 1x, 2x or 4x (2x and 4x are 300+ DPI); barcode PNG, SVG and EPS files open at real print size (EAN-13, UPC-A and ISBN at GS1's recommended 0.33 mm bar width, ITF-14 at 0.495 mm), PDF label sheets (Avery 5160, 5163, L7160 and Amazon FBA/FNSKU labels), batch ZIP download, and Avery PDF sheets with a different code on each label (up to 200 values).
 
 ## How It Works & Privacy
 - Barcode and QR encoding and rendering run in the user's browser via JavaScript (`bwip-js` and `qr-code-styling`).
-- No user inputs, URLs, passwords, generated images, or scanned images/camera frames are ever transmitted to or stored on our servers.
-- Codes are true static symbols with direct data encoding and no proprietary redirect servers.
+- What you type is made into a code in your browser and not uploaded. Recent codes are kept in your own browser's storage so you can find them again. The site uses measurement and advertising services, explained in the Privacy Policy.
+- Codes are static: the data is encoded directly, with no redirect service in between.
 
 ## Key Tool URLs
 - [Free QR Code & Barcode Generator](https://universalcodemaker.com/)
 - [Online Barcode & QR Code Scanner](https://universalcodemaker.com/barcode-scanner.html)
-- [EAN-13 Retail Barcode Generator](https://universalcodemaker.com/pages/ean-13-barcode-generator.html)
-- [UPC-A Product Barcode Generator](https://universalcodemaker.com/pages/upc-a-barcode-generator.html)
-- [Code 128 Shipping Barcode Generator](https://universalcodemaker.com/pages/code-128-barcode-generator.html)
-- [Wi-Fi Network QR Code Generator](https://universalcodemaker.com/pages/wifi-qr-code-generator.html)
-- [vCard Digital Business Card QR Generator](https://universalcodemaker.com/pages/vcard-qr-code-generator.html)
-- [ITF-14 Shipping Carton Barcode Generator](https://universalcodemaker.com/pages/itf-14-barcode-generator.html)
-- [Data Matrix Healthcare & Industrial Barcode Generator](https://universalcodemaker.com/pages/data-matrix-generator.html)
-- [Aztec Code Ticketing Barcode Generator](https://universalcodemaker.com/pages/aztec-code-generator.html)
-- [PDF417 Stacked Barcode Generator](https://universalcodemaker.com/pages/pdf417-barcode-generator.html)
+- [Check Digit Calculator (EAN-13, UPC-A, GTIN-14, ISBN-13)](https://universalcodemaker.com/pages/check-digit-calculator.html)
+- [EAN-13 Barcode Generator](https://universalcodemaker.com/pages/ean-13-barcode-generator.html)
+- [UPC-A Barcode Generator](https://universalcodemaker.com/pages/upc-a-barcode-generator.html)
+- [ISBN Book Barcode Generator](https://universalcodemaker.com/pages/isbn-book-barcode-generator.html)
+- [Code 128 Barcode Generator](https://universalcodemaker.com/pages/code-128-barcode-generator.html)
+- [Code 39 Barcode Generator](https://universalcodemaker.com/pages/code-39-barcode-generator.html)
+- [ITF-14 Carton Barcode Generator](https://universalcodemaker.com/pages/itf-14-barcode-generator.html)
+- [Data Matrix Generator](https://universalcodemaker.com/pages/data-matrix-generator.html)
+- [Aztec Code Generator](https://universalcodemaker.com/pages/aztec-code-generator.html)
+- [PDF417 Barcode Generator](https://universalcodemaker.com/pages/pdf417-barcode-generator.html)
+- [Wi-Fi QR Code Generator](https://universalcodemaker.com/pages/wifi-qr-code-generator.html)
+- [vCard QR Code Generator](https://universalcodemaker.com/pages/vcard-qr-code-generator.html)
+- [UPI QR Code Generator for shops in India](https://universalcodemaker.com/pages/upi-qr-code-generator.html)
+- [Google Review QR Code Generator](https://universalcodemaker.com/pages/google-reviews-qr-code-generator.html)
+- [Amazon FBA FNSKU Barcode Generator](https://universalcodemaker.com/pages/amazon-fba-fnsku-barcode-generator.html)
+- [Avery 5160 Barcode Label Generator](https://universalcodemaker.com/pages/avery-5160-barcode-generator.html)
+- [Bulk Barcode Generator (Excel, CSV, sequences)](https://universalcodemaker.com/pages/bulk-barcode-generator-excel.html)
+- [Shopify Barcode Generator](https://universalcodemaker.com/pages/shopify-barcode-generator.html)
 
 ## Guides
-- [How to Get a Barcode for Your Product (EAN-13, UPC-A & GTIN explained)](https://universalcodemaker.com/pages/how-to-get-a-barcode-for-your-product.html): where product numbers come from (GS1), EAN-13 vs UPC-A vs GTIN, the check digit, print sizes and testing.
-- [Do I Need a Barcode to Sell on Amazon? (US and India, 2026)](https://universalcodemaker.com/pages/do-i-need-a-barcode-to-sell-on-amazon.html): the two barcodes Amazon uses (a product number to list, an FNSKU label for FBA), the GTIN exemption, the 2026 FBA label changes, fulfilment options and GS1 US/India costs, checked against Amazon and GS1 on 2026-10-12.
-- [UPC vs EAN-13: Which Barcode Do You Need?](https://universalcodemaker.com/pages/upc-vs-ean-13-barcode.html): UPC-A (12 digits) vs EAN-13 (13 digits), why both scan worldwide since 2005, converting with a leading zero, sizes and quiet zones, which one to get; from GS1 US, GS1 Greece and the GS1 General Specifications, checked 2026-10-14.
+Each guide lists its sources and shows when its facts were last checked.
+- [How to Get a Barcode for Your Product (GTIN Guide)](https://universalcodemaker.com/pages/how-to-get-a-barcode-for-your-product.html): getting product barcodes, GS1 pricing, EAN-13 vs UPC-A, check digits and making the barcode; facts last checked 2026-11-23.
+- [Amazon Barcode Requirements: UPC, GTIN & FNSKU Guide](https://universalcodemaker.com/pages/do-i-need-a-barcode-to-sell-on-amazon.html): when you need a GS1 GTIN to list and when you need FNSKU labels for FBA, label sizes, exemptions and costs; facts last checked 2026-11-23.
+- [UPC vs EAN-13: Which Barcode Do You Need?](https://universalcodemaker.com/pages/upc-vs-ean-13-barcode.html): 12 vs 13 digits, quiet zones, GS1 pricing and how to convert between them; facts last checked 2026-11-23.
+- [How to Get a Barcode for Products in India](https://universalcodemaker.com/pages/barcode-for-products-in-india.html): GS1 India documents and fees, the MSME refund for micro-manufacturers, Amazon.in rules and making the barcode; facts last checked 2026-11-23.
+
+## About the site
+- [About: who runs it and how we check things](https://universalcodemaker.com/about.html)
+- [What changed: dated list of new tools, updates and corrections](https://universalcodemaker.com/changes.html)
 
 ## Full Documentation for AI Agents
 For complete technical specifications, character set limits, and checksum formulas for all barcode types, refer to [llms-full.txt](https://universalcodemaker.com/llms-full.txt).

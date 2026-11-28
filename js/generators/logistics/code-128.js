@@ -9,8 +9,9 @@ export default {
   id: "code-128",
   name: "Code 128 (Logistics & Inventory)",
   category: "logistics",
+  specStandards: "ISO/IEC 15417",
   quietZone: "10x narrow bar, each side",
-  description: "High-density universal linear barcode capable of encoding all 128 ASCII characters. The world standard for inventory management, shipping labels, and enterprise asset tracking.",
+  description: "Linear barcode for letters, digits and symbols (all 128 ASCII characters). Common on shipping and inventory labels.",
 
   schema: {
     inputType: "text",

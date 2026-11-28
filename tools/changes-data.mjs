@@ -2,6 +2,12 @@
 // Add an entry at each release that visitors would notice, and list corrections too. Source: 70_delivery/releases.md.
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
+  { date: '2026-11-29', items: [
+    'Corrections: the studio now names the right standard for each format (Code 39, ITF-14, Data Matrix, Aztec and PDF417 showed Code 128\'s), and format cards no longer label Code 39 and Code 128 as GS1 formats.',
+    'Format descriptions now say what each format holds, without claims we could not check.',
+    'The contrast readout shows the colour-contrast ratio (high, medium or low) instead of a "Grade", which looked like a print-quality test.',
+    'Plainer names across the site: Dark and Light theme buttons, Red, Blue, Amber and Green accents, Scan line, Label maker.',
+  ] },
   { date: '2026-11-28', items: [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> now explains fixed sizes; the <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> lists EPS downloads.',
     'The About page now explains how we check things and what we won\'t do. This page started.',
