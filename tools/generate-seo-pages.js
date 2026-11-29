@@ -18,6 +18,7 @@ import { barcodeOnpageHtml, barcodeOnpageCssLink, BARCODE_ONPAGE } from './barco
 import { qrOnpageHtml, qrOnpageCssLink, QR_ONPAGE } from './qr-onpage-template.mjs';
 import { upiOnpageHtml } from './upi-onpage-template.mjs';
 import { checkDigitOnpageHtml } from './check-digit-onpage-template.mjs';
+import { upcEanConverterHtml, upcEanConverterCssLink } from './upc-ean-converter-template.mjs';
 import checkDigitArticle from './articles/check-digit-calculator.mjs';
 import { siteNavHeadHtml, siteNavButtonHtml, siteNavDialogHtml, footerGuidesColumnHtml } from './site-nav.mjs';
 import { syncRootPagesSiteNav } from './sync-site-nav.mjs';
@@ -3741,6 +3742,7 @@ const ARTICLES = [
       {
         id: 'converting',
         h2: 'Converting between UPC-A and EAN-13',
+        tool: 'upc-ean', // converter box after this section's text (UCM-UPCEAN-01)
         html: `
         <p>Because point-of-sale systems operate internationally, modern retail databases store product identifiers in standardized 13-digit (GTIN-13) or 14-digit (GTIN-14) data fields. Here is how numbers convert mathematically:</p>
 
@@ -3987,7 +3989,7 @@ function generateArticleHtml(article) {
   const sectionsHtml = allSections.map(s => `
     <section class="article-section" id="${s.id}" aria-labelledby="${s.id}-title">
       <h2 id="${s.id}-title">${s.h2}</h2>
-      ${s.html.trim()}
+      ${s.html.trim()}${s.tool === 'upc-ean' ? upcEanConverterHtml() : ''}
     </section>`).join('\n');
 
   const faqItemsHtml = article.faqs.map((f, i) => `
@@ -4003,7 +4005,7 @@ function generateArticleHtml(article) {
   `).join('');
 
   return `${headTopHtml(article, pageUrl)}
-${PAGE_STYLES}${factsChecked ? FACTS_CHECKED_STYLES : ''}${article.onpageTool === 'check-digit' ? '\n  <link rel="stylesheet" href="../css/check-digit-onpage.css?v=1.0">' : ''}
+${PAGE_STYLES}${factsChecked ? FACTS_CHECKED_STYLES : ''}${article.onpageTool === 'check-digit' ? '\n  <link rel="stylesheet" href="../css/check-digit-onpage.css?v=1.0">' : ''}${article.sections.some((s) => s.tool === 'upc-ean') ? upcEanConverterCssLink() : ''}
 
   <!-- Structured Data JSON-LD Schemas -->
   <script type="application/ld+json">

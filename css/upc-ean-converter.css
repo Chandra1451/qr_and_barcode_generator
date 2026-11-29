@@ -1,0 +1,23 @@
+/* UPC-A ↔ EAN-13 converter (UCM-UPCEAN-01) in the UPC vs EAN-13 guide. Scoped; matches the on-page tools. */
+.uec { margin:1.25rem 0; padding:1rem 1.25rem; border:2px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); }
+.uec h3 { margin:0 0 .5rem; font:700 1.15rem var(--font-display); }
+.uec label { display:block; font-weight:800; }
+.uec p { margin:.5rem 0; font-size:.95rem; color:var(--text-secondary); }
+.uec-row { display:flex; gap:.6rem; flex-wrap:wrap; }
+.uec input { flex:1 1 220px; box-sizing:border-box; min-width:0; min-height:48px; padding:.75rem; border:2px solid var(--border); border-radius:4px; background:var(--surface); color:var(--text-primary); font:600 1.1rem var(--font-mono); }
+.uec input::placeholder { font:400 .9rem var(--font-body); color:var(--text-secondary); opacity:1; }
+.uec input[aria-invalid="true"] { border-color:var(--laser-text); }
+.uec button { min-height:44px; padding:.6rem 1rem; border:2px solid var(--border); border-radius:4px; background:var(--surface); color:var(--text-primary); font:700 .95rem var(--font-body); cursor:pointer; }
+.uec #uec-convert { background:var(--accent); color:var(--on-accent); }
+.uec button:disabled { opacity:.5; cursor:default; }
+.uec :is(input,button,a):focus-visible { outline:3px solid var(--accent-text); outline-offset:3px; }
+.uec .uec-status { color:var(--text-primary); font-weight:700; min-height:1.6em; overflow-wrap:anywhere; }
+.uec-result { margin:.5rem 0; display:grid; gap:.4rem; }
+.uec-result[hidden], .uec [hidden] { display:none; }
+.uec-result div { display:grid; grid-template-columns:4rem minmax(0,1fr); align-items:center; gap:.5rem; }
+.uec-result dt { font-weight:800; }
+.uec-result dd { margin:0; display:flex; align-items:center; gap:.5rem; flex-wrap:nowrap; min-width:0; }
+/* Plain numbers (the guide's inline-code style is rounded; no pill shapes). */
+.uec-result code { font:600 1rem var(--font-mono); background:none; border:0; border-radius:0; padding:0; white-space:nowrap; }
+.uec-result button { min-height:44px; padding:.4rem .9rem; }
+.uec a { color:var(--accent-text); }

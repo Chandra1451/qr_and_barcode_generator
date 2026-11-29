@@ -1273,7 +1273,13 @@
    "26-text-barcode-onpage.spec.mjs › TXT-03 data-matrix: the example is marked as a demonstration",
    "26-text-barcode-onpage.spec.mjs › TXT-03 pdf417: the example is marked as a demonstration",
    "26-text-barcode-onpage.spec.mjs › TXT-04 data-matrix: readable at 360 px, no sideways scroll, no serious accessibility problems",
-   "26-text-barcode-onpage.spec.mjs › TXT-04 pdf417: readable at 360 px, no sideways scroll, no serious accessibility problems"
+   "26-text-barcode-onpage.spec.mjs › TXT-04 pdf417: readable at 360 px, no sideways scroll, no serious accessibility problems",
+   "27-upc-ean-converter.spec.mjs › UEC-01 12-digit UPC-A becomes the EAN-13 with a leading 0; same check digit",
+   "27-upc-ean-converter.spec.mjs › UEC-02 11 digits: the UPC-A check digit is calculated first",
+   "27-upc-ean-converter.spec.mjs › UEC-03 EAN-13 starting with 0 becomes the UPC-A; other EAN-13s have no UPC-A form",
+   "27-upc-ean-converter.spec.mjs › UEC-04 wrong check digits and wrong lengths are refused with a plain message",
+   "27-upc-ean-converter.spec.mjs › UEC-05 Copy puts the number on the clipboard; nothing typed is sent or saved",
+   "27-upc-ean-converter.spec.mjs › UEC-06 readable at 360 px, no sideways scroll, no serious accessibility problems"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1635,7 +1641,13 @@
    "26-text-barcode-onpage.spec.mjs › TXT-03 data-matrix: the example is marked as a demonstration",
    "26-text-barcode-onpage.spec.mjs › TXT-03 pdf417: the example is marked as a demonstration",
    "26-text-barcode-onpage.spec.mjs › TXT-04 data-matrix: readable at 360 px, no sideways scroll, no serious accessibility problems",
-   "26-text-barcode-onpage.spec.mjs › TXT-04 pdf417: readable at 360 px, no sideways scroll, no serious accessibility problems"
+   "26-text-barcode-onpage.spec.mjs › TXT-04 pdf417: readable at 360 px, no sideways scroll, no serious accessibility problems",
+   "27-upc-ean-converter.spec.mjs › UEC-01 12-digit UPC-A becomes the EAN-13 with a leading 0; same check digit",
+   "27-upc-ean-converter.spec.mjs › UEC-02 11 digits: the UPC-A check digit is calculated first",
+   "27-upc-ean-converter.spec.mjs › UEC-03 EAN-13 starting with 0 becomes the UPC-A; other EAN-13s have no UPC-A form",
+   "27-upc-ean-converter.spec.mjs › UEC-04 wrong check digits and wrong lengths are refused with a plain message",
+   "27-upc-ean-converter.spec.mjs › UEC-05 Copy puts the number on the clipboard; nothing typed is sent or saved",
+   "27-upc-ean-converter.spec.mjs › UEC-06 readable at 360 px, no sideways scroll, no serious accessibility problems"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1885,7 +1897,8 @@
   "e2e/specs/23-studio-loading.spec.mjs": 44,
   "e2e/specs/24-barcode-onpage.spec.mjs": 21,
   "e2e/specs/25-qr-onpage.spec.mjs": 18,
-  "e2e/specs/26-text-barcode-onpage.spec.mjs": 17
+  "e2e/specs/26-text-barcode-onpage.spec.mjs": 17,
+  "e2e/specs/27-upc-ean-converter.spec.mjs": 19
  },
  "allowedSkips": [
   {
