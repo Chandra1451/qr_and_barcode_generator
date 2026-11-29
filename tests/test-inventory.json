@@ -216,6 +216,7 @@
    "00-static.spec.mjs › STATIC-REG · generator registry schema › STATIC-REG-03 qr-code: every control is well-formed",
    "00-static.spec.mjs › STATIC-REG · generator registry schema › STATIC-REG-03 upc-a: every control is well-formed",
    "00-static.spec.mjs › STATIC-ROOT-01 root pages list is complete",
+   "00-static.spec.mjs › STATIC-THEME-01 every page applies the saved theme and accent before its first stylesheet (no flash, UCM-DARK-02)",
    "00-static.spec.mjs › STATIC-UNIT-01 barcode quiet-zone padding is labelled in modules (x), QR in preview pixels",
    "00-static.spec.mjs › STATIC-WIZ · QR wizards › STATIC-WIZ-01 every wizard tab has a vector icon in the studio",
    "00-static.spec.mjs › STATIC-WIZ · QR wizards › STATIC-WIZ-02 crypto: default values compile to a non-empty payload",
@@ -1880,7 +1881,7 @@
   ]
  },
  "assertions": {
-  "e2e/specs/00-static.spec.mjs": 99,
+  "e2e/specs/00-static.spec.mjs": 103,
   "e2e/specs/01-smoke.spec.mjs": 13,
   "e2e/specs/02-studio-boot.spec.mjs": 5,
   "e2e/specs/03-controls.spec.mjs": 41,

@@ -4092,7 +4092,7 @@ ${SITE_FOOTER_HTML}
 function headTopHtml(meta, pageUrl) {
   const page = meta;
   return `<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <!-- Google Analytics: loads only after consent (js/core/consent-analytics.js) -->
   <script src="/js/core/consent-analytics.js?v=1.1" defer></script>
@@ -4101,6 +4101,7 @@ function headTopHtml(meta, pageUrl) {
 
 
   <meta charset="UTF-8">
+  <script>/* Saved theme before the page is drawn: no light or dark flash (UCM-DARK-02). Same defaults as js/v2-nav.js. */try{var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('ucm_theme')||'light');d.setAttribute('data-accent',localStorage.getItem('ucm_accent')||'crimson')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${page.metaTitle}</title>
   <meta name="description" content="${page.metaDescription}">

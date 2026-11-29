@@ -684,3 +684,15 @@ test('STATIC-UNIT-01 barcode quiet-zone padding is labelled in modules (x), QR i
     expect(pad.unit, `${g.id} padding unit`).toBe(g.id === 'qr-code' ? 'px' : 'x');
   }
 });
+
+test('STATIC-THEME-01 every page applies the saved theme and accent before its first stylesheet (no flash, UCM-DARK-02)', () => {
+  for (const p of ALL_PAGES) {
+    const html = readSiteFile(p);
+    const script = html.indexOf("d.setAttribute('data-theme',localStorage.getItem('ucm_theme')||'light')");
+    const css = html.indexOf('rel="stylesheet"');
+    expect(script, `${p}: early theme script`).toBeGreaterThan(-1);
+    expect(html.indexOf("d.setAttribute('data-accent',localStorage.getItem('ucm_accent')||'crimson')"), `${p}: early accent`).toBeGreaterThan(-1);
+    expect(css === -1 || script < css, `${p}: script before the first stylesheet`).toBe(true);
+    expect(html, `${p}: light default without JavaScript`).toContain('<html lang="en" data-theme="light">');
+  }
+});
