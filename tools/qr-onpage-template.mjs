@@ -1,7 +1,7 @@
 // Shared on-page QR tool (UCM-ONPAGE-02 group 2): markup for the Maps, Wi-Fi and WhatsApp QR pages.
 // Fields mirror the QR types in js/wizards/qr-wizards.js (same ids); labels here are the plain on-page wording.
 // The script (js/qr-onpage.js) turns the fields into the code's text with the studio's own compile().
-export const QR_ONPAGE_VERSION = '1.1';
+export const QR_ONPAGE_VERSION = '1.2';
 
 export const QR_ONPAGE = {
   'google-maps-location-qr-code-generator': {

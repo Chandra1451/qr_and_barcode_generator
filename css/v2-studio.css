@@ -1032,6 +1032,14 @@ h1, h2, h3, h4 {
   }
 }
 
+/* One column: the preview sits between "Format and settings" and "Options" (UCM-IMP-03), so it must not pin;
+   pinned, it covered the Options card while scrolling (caught by HOME-05 and LOADST-08 on 2026-11-29). */
+@media (max-width: 1080px) {
+  .inspector-card {
+    position: static;
+  }
+}
+
 .preview-stage {
   background: #ffffff;
   padding: 2rem;
@@ -1234,25 +1242,28 @@ h1, h2, h3, h4 {
   gap: 0.75rem;
 }
 
-/* SVG download with an EPS button beside it (EPS is hidden for QR codes).
-   When the row is too narrow, EPS wraps onto its own full-width row instead of
-   squeezing the SVG label (buttons don't wrap their text). */
-.action-row-vector {
-  display: flex;
-  flex-wrap: wrap;
+/* Main downloads (UCM-IMP-04): PNG and SVG as two equal buttons; below them the PNG size,
+   EPS (barcodes only) and Copy. */
+.action-row-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
 }
 
-.action-row-vector #btn-download-svg {
-  flex: 100 1 auto;
+.action-row-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
 }
 
-.action-row-vector #btn-download-eps {
-  flex: 1 0 auto;
-}
+.action-row-extra .png-size-label { font-weight: 700; font-size: 0.9rem; }
+.action-row-extra #scale-factor-select { width: auto; min-height: 44px; padding: 0.45rem 0.6rem; font-size: 0.9rem; }
+.action-row-extra #btn-copy-clipboard { margin-left: auto; }
+.action-row-extra #btn-download-eps[hidden] { display: none; }
 
-.action-row-vector #btn-download-eps[hidden] {
-  display: none;
+@media (max-width: 380px) {
+  .action-row-main { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 420px) {

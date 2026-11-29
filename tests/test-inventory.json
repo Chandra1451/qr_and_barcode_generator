@@ -1283,7 +1283,10 @@
    "28-homepage-order.spec.mjs › HOME-01 desktop 1366×768: the studio starts within the first screen",
    "28-homepage-order.spec.mjs › HOME-02 one column (phone): what you type, then the preview, then the options; preview within about 2 screens",
    "28-homepage-order.spec.mjs › HOME-03 desktop: the preview stays beside both cards (two columns)",
-   "28-homepage-order.spec.mjs › HOME-04 nothing was lost: the GS1 line keeps both links; the GS1 box, India box and statements are below the studio"
+   "28-homepage-order.spec.mjs › HOME-04 nothing was lost: the GS1 line keeps both links; the GS1 box, India box and statements are below the studio",
+   "28-homepage-order.spec.mjs › HOME-05 styling options: folded on one column and opened with one tap; open on desktop",
+   "28-homepage-order.spec.mjs › HOME-06 1366px: Download PNG and Download SVG are equal, side by side, PNG first",
+   "28-homepage-order.spec.mjs › HOME-06 412px: Download PNG and Download SVG are equal, side by side, PNG first"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1655,7 +1658,10 @@
    "28-homepage-order.spec.mjs › HOME-01 desktop 1366×768: the studio starts within the first screen",
    "28-homepage-order.spec.mjs › HOME-02 one column (phone): what you type, then the preview, then the options; preview within about 2 screens",
    "28-homepage-order.spec.mjs › HOME-03 desktop: the preview stays beside both cards (two columns)",
-   "28-homepage-order.spec.mjs › HOME-04 nothing was lost: the GS1 line keeps both links; the GS1 box, India box and statements are below the studio"
+   "28-homepage-order.spec.mjs › HOME-04 nothing was lost: the GS1 line keeps both links; the GS1 box, India box and statements are below the studio",
+   "28-homepage-order.spec.mjs › HOME-05 styling options: folded on one column and opened with one tap; open on desktop",
+   "28-homepage-order.spec.mjs › HOME-06 1366px: Download PNG and Download SVG are equal, side by side, PNG first",
+   "28-homepage-order.spec.mjs › HOME-06 412px: Download PNG and Download SVG are equal, side by side, PNG first"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1907,7 +1913,7 @@
   "e2e/specs/25-qr-onpage.spec.mjs": 18,
   "e2e/specs/26-text-barcode-onpage.spec.mjs": 17,
   "e2e/specs/27-upc-ean-converter.spec.mjs": 19,
-  "e2e/specs/28-homepage-order.spec.mjs": 14
+  "e2e/specs/28-homepage-order.spec.mjs": 28
  },
  "allowedSkips": [
   {

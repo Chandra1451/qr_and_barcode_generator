@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.33';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.33';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.34';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.34';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,13 +23,13 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.33';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.33';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.33';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.33';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.33';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.33';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.33';
+} from './generators/registry.js?v=3.34';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.34';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.34';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.34';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.34';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.34';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.34';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -38,7 +38,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.33';
+} from './export/label-maker.js?v=3.34';
 
 class V2StudioApp {
   constructor() {
@@ -2467,8 +2467,14 @@ class V2StudioApp {
 
     // Accordion Toggle
     const accHeader = this.dom.stylingAccordion?.querySelector('.accordion-toggle');
+    // One column (1080 px and narrower): styling starts folded so the page stays short; desktop keeps it open (UCM-IMP-04).
+    if (this.dom.stylingAccordion && window.matchMedia('(max-width: 1080px)').matches) {
+      this.dom.stylingAccordion.classList.remove('open');
+    }
+    accHeader?.setAttribute('aria-expanded', String(Boolean(this.dom.stylingAccordion?.classList.contains('open'))));
     accHeader?.addEventListener('click', () => {
-      this.dom.stylingAccordion.classList.toggle('open');
+      const open = this.dom.stylingAccordion.classList.toggle('open');
+      accHeader.setAttribute('aria-expanded', String(open));
     });
 
     // Checkerboard Background Toggle
