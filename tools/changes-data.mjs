@@ -14,6 +14,7 @@ export const CHANGES = [
     'The <a href="pages/google-maps-location-qr-code-generator.html">Google Maps</a>, <a href="pages/wifi-qr-code-generator.html">Wi-Fi</a> and <a href="pages/whatsapp-qr-code-generator.html">WhatsApp</a> QR pages now make the code on the page and show exactly what is inside it.',
     'The <a href="pages/pdf417-barcode-generator.html">PDF417</a> and <a href="pages/data-matrix-generator.html">Data Matrix</a> pages now make the code on the page from your text, with SVG and PNG downloads.',
     'The <a href="pages/upc-vs-ean-13-barcode.html">UPC vs EAN-13 guide</a> has a converter: enter a UPC-A or EAN-13 and see both forms.',
+    'The studio now starts near the top of the homepage. On phones the code preview comes right after what you type, before the styling options.',
   ] },
   { date: '2026-11-28', items: [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> now explains fixed sizes; the <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> lists EPS downloads.',

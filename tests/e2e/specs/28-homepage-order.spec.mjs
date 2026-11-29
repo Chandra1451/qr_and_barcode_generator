@@ -1,0 +1,49 @@
+// Homepage order and the phone preview (UCM-IMP-03, 2026-11-29).
+// Before: desktop studio at 873 px; phone studio at 1,387 px and code preview at 4,264 px (about 5 screens).
+import { test, expect } from '../support/fixtures.mjs';
+
+const top = (page, sel) => page.locator(sel).first().evaluate((e) => Math.round(e.getBoundingClientRect().top + scrollY));
+
+test('HOME-01 desktop 1366×768: the studio starts within the first screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto('/index.html');
+  expect(await top(page, '#studio')).toBeLessThan(768);
+});
+
+test('HOME-02 one column (phone): what you type, then the preview, then the options; preview within about 2 screens', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await page.goto('/index.html');
+  const data = await top(page, '.control-deck');
+  const preview = await top(page, '.inspector-card');
+  const options = await top(page, '.options-deck');
+  expect(data).toBeLessThan(preview);
+  expect(preview).toBeLessThan(options);
+  expect(await top(page, '#studio'), 'studio start').toBeLessThan(915 * 1.25);
+  expect(preview, 'preview start').toBeLessThan(915 * 2.2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('HOME-03 desktop: the preview stays beside both cards (two columns)', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('/index.html');
+  const box = async (sel) => page.locator(sel).boundingBox();
+  const data = await box('.control-deck');
+  const options = await box('.options-deck');
+  const preview = await box('.inspector-card');
+  expect(preview.x).toBeGreaterThan(data.x + data.width - 1);
+  expect(options.x).toBeCloseTo(data.x, 0);
+  expect(options.y).toBeGreaterThan(data.y + data.height - 1);
+});
+
+test('HOME-04 nothing was lost: the GS1 line keeps both links; the GS1 box, India box and statements are below the studio', async ({ page }) => {
+  await page.goto('/index.html');
+  const line = page.locator('.v2-gs1-line');
+  await expect(line.locator('a[href="pages/how-to-get-a-barcode-for-your-product.html"]')).toHaveCount(1);
+  await expect(line.locator('a[href="symbology-docs.html#gs1-licensing"]')).toHaveCount(1);
+  const studio = await top(page, '#studio');
+  for (const sel of ['.v2-commercial-note', '.v2-india-note', '.v2-spec-sheet']) {
+    await expect(page.locator(sel), sel).toHaveCount(1);
+    expect(await top(page, sel), `${sel} below the studio`).toBeGreaterThan(studio);
+  }
+  await expect(page.locator('.v2-spec-sheet li')).toHaveCount(6);
+});

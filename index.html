@@ -144,7 +144,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.5">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.16">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.17">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.2">
   <script type="module" src="js/core/site-nav.js?v=1.2"></script>
@@ -267,50 +267,7 @@
           Make accurate QR codes and barcodes that scanners read reliably: EAN-13, UPC-A, Code 128, Wi-Fi, vCard and more: 10 barcode formats and 13 QR code types. Check digits are worked out for you, and the built-in scanner lets you test a code before you print.
         </p>
 
-        <aside class="v2-commercial-note" aria-label="Commercial use">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><line x1="12" y1="10" x2="12" y2="14"/><line x1="12" y1="17.5" x2="12.01" y2="17.5"/></svg>
-          <p>
-            <strong>Using barcodes on products you sell?</strong>
-            Retail barcode numbers must be licensed from GS1, and printed codes should be tested before a production run.
-            Read our step-by-step guide on <a href="pages/how-to-get-a-barcode-for-your-product.html">how to get a barcode for your product</a> or explore the <a href="symbology-docs.html#gs1-licensing">GS1 licensing &amp; printing guide</a>.
-          </p>
-        </aside>
-
-        <aside class="v2-india-note" aria-labelledby="india-note-title">
-          <p>
-            <strong id="india-note-title">Shop in India?</strong>
-            Make your UPI payment QR and a printable counter poster in 1 minute.
-            <span class="v2-india-note-hi" lang="hi">दुकान के लिए UPI QR कोड बनाएं</span>
-          </p>
-          <a href="pages/upi-qr-code-generator.html#upi-onpage" class="btn btn-ink v2-india-note-btn">Make my UPI QR</a>
-        </aside>
-
-        <ul class="v2-spec-sheet" aria-label="What you get">
-          <li class="v2-spec-cell">
-            <strong class="v2-spec-title">Private by design</strong>
-            <span class="v2-spec-note">Codes are made in your browser; the generator doesn't upload what you type.</span>
-          </li>
-          <li class="v2-spec-cell">
-            <strong class="v2-spec-title">Check digits done for you</strong>
-            <span class="v2-spec-note">EAN, UPC, ISBN and ITF check digits are calculated and verified.</span>
-          </li>
-          <li class="v2-spec-cell">
-            <strong class="v2-spec-title">Standards-aware controls</strong>
-            <span class="v2-spec-note">Check digits, bar ratios and quiet-zone settings for supported formats. Test every final print.</span>
-          </li>
-          <li class="v2-spec-cell">
-            <strong class="v2-spec-title">Vector SVG &amp; high-res PNG</strong>
-            <span class="v2-spec-note">Sharp at any size, from shelf labels to packaging and CAD.</span>
-          </li>
-          <li class="v2-spec-cell">
-            <strong class="v2-spec-title">Avery label sheets</strong>
-            <span class="v2-spec-note">Print-ready PDF sheets, including Avery 5160 and FBA labels.</span>
-          </li>
-          <li class="v2-spec-cell">
-            <strong class="v2-spec-title">Free static output</strong>
-            <span class="v2-spec-note">No sign-up or watermark. UniversalCodeMaker does not control a redirect or expiry; destinations can change.</span>
-          </li>
-        </ul>
+        <p class="v2-gs1-line">Selling products? Retail barcode numbers come from GS1: <a href="pages/how-to-get-a-barcode-for-your-product.html">how to get a barcode for your product</a> and <a href="symbology-docs.html#gs1-licensing">GS1 licensing</a>.</p>
 
         <!-- Popular Quick-Launch Shortcuts -->
         <div class="v2-quick-launch-bar">
@@ -432,6 +389,16 @@
               </div>
             </div>
 
+          </div>
+        </section>
+
+        <!-- DECK 1b: Options (on one column the preview sits between the two cards; UCM-IMP-03) -->
+        <section class="tactile-card options-deck" aria-labelledby="options-deck-title">
+          <div class="tactile-header">
+            <span class="tactile-title" id="options-deck-title">Options</span>
+          </div>
+
+          <div class="tactile-body">
             <!-- Dynamic Controls Deck (Height, Text, Error Correction) -->
             <div id="dynamic-controls-deck" style="margin-top: 1.25rem; display: none;">
               <div class="form-label" style="margin-bottom: 0.75rem;">
@@ -911,6 +878,56 @@
       </div>
     </div>
   </main>
+
+  <!-- Moved below the studio (UCM-IMP-03): GS1 note, India shops, what you get -->
+  <section class="v2-after-studio" aria-label="More about this generator">
+    <div class="wrap">
+          <aside class="v2-commercial-note" aria-label="Commercial use">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><line x1="12" y1="10" x2="12" y2="14"/><line x1="12" y1="17.5" x2="12.01" y2="17.5"/></svg>
+            <p>
+              <strong>Using barcodes on products you sell?</strong>
+              Retail barcode numbers must be licensed from GS1, and printed codes should be tested before a production run.
+              Read our step-by-step guide on <a href="pages/how-to-get-a-barcode-for-your-product.html">how to get a barcode for your product</a> or explore the <a href="symbology-docs.html#gs1-licensing">GS1 licensing &amp; printing guide</a>.
+            </p>
+          </aside>
+
+          <aside class="v2-india-note" aria-labelledby="india-note-title">
+            <p>
+              <strong id="india-note-title">Shop in India?</strong>
+              Make your UPI payment QR and a printable counter poster in 1 minute.
+              <span class="v2-india-note-hi" lang="hi">दुकान के लिए UPI QR कोड बनाएं</span>
+            </p>
+            <a href="pages/upi-qr-code-generator.html#upi-onpage" class="btn btn-ink v2-india-note-btn">Make my UPI QR</a>
+          </aside>
+
+          <ul class="v2-spec-sheet" aria-label="What you get">
+            <li class="v2-spec-cell">
+              <strong class="v2-spec-title">Private by design</strong>
+              <span class="v2-spec-note">Codes are made in your browser; the generator doesn't upload what you type.</span>
+            </li>
+            <li class="v2-spec-cell">
+              <strong class="v2-spec-title">Check digits done for you</strong>
+              <span class="v2-spec-note">EAN, UPC, ISBN and ITF check digits are calculated and verified.</span>
+            </li>
+            <li class="v2-spec-cell">
+              <strong class="v2-spec-title">Standards-aware controls</strong>
+              <span class="v2-spec-note">Check digits, bar ratios and quiet-zone settings for supported formats. Test every final print.</span>
+            </li>
+            <li class="v2-spec-cell">
+              <strong class="v2-spec-title">Vector SVG &amp; high-res PNG</strong>
+              <span class="v2-spec-note">Sharp at any size, from shelf labels to packaging and CAD.</span>
+            </li>
+            <li class="v2-spec-cell">
+              <strong class="v2-spec-title">Avery label sheets</strong>
+              <span class="v2-spec-note">Print-ready PDF sheets, including Avery 5160 and FBA labels.</span>
+            </li>
+            <li class="v2-spec-cell">
+              <strong class="v2-spec-title">Free static output</strong>
+              <span class="v2-spec-note">No sign-up or watermark. UniversalCodeMaker does not control a redirect or expiry; destinations can change.</span>
+            </li>
+          </ul>
+    </div>
+  </section>
 
   <!-- Symbology Directory Section -->
   <section class="symbology-matrix-section" id="symbologies">

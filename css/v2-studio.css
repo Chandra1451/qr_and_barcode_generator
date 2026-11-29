@@ -553,18 +553,32 @@ h1, h2, h3, h4 {
   padding: 2rem 0 4rem;
 }
 
+/* Two columns: what you type and the options on the left, the preview on the right (pinned within its area).
+   One column (1080 px and narrower): what you type, then the preview, then the options (UCM-IMP-03). */
 .workbench-grid {
   display: grid;
   grid-template-columns: 1fr 480px;
+  grid-template-areas: "data preview" "options preview" "dock preview";
   gap: 2rem;
   align-items: start;
 }
+.workbench-grid > .control-deck { grid-area: data; }
+.workbench-grid > .options-deck { grid-area: options; }
+.workbench-grid > .inspector-card { grid-area: preview; }
+.workbench-grid > .v2-equipment-dock { grid-area: dock; margin-top: 0; }
 
 @media (max-width: 1080px) {
   .workbench-grid {
     grid-template-columns: 1fr;
+    grid-template-areas: "data" "preview" "options" "dock";
   }
 }
+
+/* One-line GS1 note under the intro; the full note is below the studio. */
+.v2-gs1-line { margin: 0.5rem 0 0; font-size: 0.95rem; color: var(--text-secondary); max-width: 860px; }
+.v2-gs1-line a { color: var(--accent-text); font-weight: 700; }
+.v2-after-studio { padding: 2.5rem 0 0.5rem; }
+.v2-after-studio .wrap > * + * { margin-top: 1rem; }
 
 /* --- Tactile Card Base --- */
 .tactile-card {
