@@ -11,6 +11,7 @@ export const CHANGES = [
     'Popular presets: clearer names, an icon for each kind and a marked selection. "Bulk Excel" now opens the bulk tool and "Avery 5160 sheet" opens the label-sheet maker.',
     'On phones the header is one row; the Light/Dark switch, accent colours and "Open the studio" are in the menu, with larger buttons.',
     'The <a href="pages/upc-a-barcode-generator.html">UPC-A</a> and <a href="pages/isbn-book-barcode-generator.html">ISBN</a> pages now make the barcode right on the page, with SVG and PNG downloads, like the EAN-13 page.',
+    'The <a href="pages/google-maps-location-qr-code-generator.html">Google Maps</a>, <a href="pages/wifi-qr-code-generator.html">Wi-Fi</a> and <a href="pages/whatsapp-qr-code-generator.html">WhatsApp</a> QR pages now make the code on the page and show exactly what is inside it.',
   ] },
   { date: '2026-11-28', items: [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> now explains fixed sizes; the <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> lists EPS downloads.',

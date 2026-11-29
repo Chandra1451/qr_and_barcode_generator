@@ -1,0 +1,90 @@
+// Shared on-page QR tool (UCM-ONPAGE-02 group 2): markup for the Maps, Wi-Fi and WhatsApp QR pages.
+// Fields mirror the QR types in js/wizards/qr-wizards.js (same ids); labels here are the plain on-page wording.
+// The script (js/qr-onpage.js) turns the fields into the code's text with the studio's own compile().
+export const QR_ONPAGE_VERSION = '1.0';
+
+export const QR_ONPAGE = {
+  'google-maps-location-qr-code-generator': {
+    wizard: 'location', prefix: 'maps', name: 'Google Maps',
+    title: 'Make your Google Maps QR code',
+    help: 'Enter a place or address, or both coordinates. Coordinates are used when both are filled in.',
+    fields: [
+      { id: 'query', label: 'Place name or address', type: 'text', placeholder: 'e.g. Eiffel Tower, Paris' },
+      { id: 'latitude', label: 'Latitude (optional)', type: 'text', placeholder: 'e.g. 48.858370', inputmode: 'decimal' },
+      { id: 'longitude', label: 'Longitude (optional)', type: 'text', placeholder: 'e.g. 2.294481', inputmode: 'decimal' },
+    ],
+    note: 'The code opens the place in Google Maps.',
+  },
+  'wifi-qr-code-generator': {
+    wizard: 'wifi', prefix: 'wifi', name: 'Wi-Fi',
+    title: 'Make your Wi-Fi QR code',
+    help: 'Enter the network name and password exactly as they are set on your router.',
+    fields: [
+      { id: 'ssid', label: 'Network name (SSID)', type: 'text', placeholder: 'e.g. Shop_Guest' },
+      { id: 'password', label: 'Password', type: 'text', placeholder: 'Network password' },
+      { id: 'encryption', label: 'Security', type: 'select', options: [
+        { label: 'WPA / WPA2 / WPA3', value: 'WPA' }, { label: 'WEP (older routers)', value: 'WEP' }, { label: 'None (open network)', value: 'nopass' },
+      ] },
+      { id: 'hidden', label: 'Hidden network', type: 'checkbox' },
+    ],
+    note: 'The password is put into the code, so anyone who scans it can read it. It stays in this browser; nothing is uploaded.',
+  },
+  'whatsapp-qr-code-generator': {
+    wizard: 'whatsapp', prefix: 'wa', name: 'WhatsApp',
+    title: 'Make your WhatsApp QR code',
+    help: 'Use digits only, with the country code first (for example 919876543210 for a number in India).',
+    fields: [
+      { id: 'phone', label: 'Phone number with country code', type: 'text', placeholder: 'e.g. 919876543210', inputmode: 'tel' },
+      { id: 'message', label: 'Message (optional)', type: 'textarea', placeholder: 'e.g. Hello, I would like to order…' },
+    ],
+    note: 'The code opens a WhatsApp chat with this number; the message is filled in, not sent.',
+  },
+};
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function fieldHtml(p, f) {
+  const id = `${p}-${f.id}`;
+  if (f.type === 'checkbox') {
+    return `<label class="qrp-check" for="${id}"><input id="${id}" type="checkbox" data-field="${f.id}"> ${esc(f.label)}</label>`;
+  }
+  if (f.type === 'select') {
+    return `<label for="${id}">${esc(f.label)}</label>
+            <select id="${id}" data-field="${f.id}">${f.options.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('')}</select>`;
+  }
+  const common = `id="${id}" data-field="${f.id}" autocomplete="off" spellcheck="false" placeholder="${esc(f.placeholder || '')}"`;
+  return f.type === 'textarea'
+    ? `<label for="${id}">${esc(f.label)}</label>
+            <textarea ${common} rows="3"></textarea>`
+    : `<label for="${id}">${esc(f.label)}</label>
+            <input ${common} type="text"${f.inputmode ? ` inputmode="${f.inputmode}"` : ''}>`;
+}
+
+export function qrOnpageHtml(slug) {
+  const c = QR_ONPAGE[slug];
+  if (!c) return '';
+  const p = c.prefix;
+  return `<section id="${p}-onpage" class="qrp-onpage" data-qr-onpage data-wizard="${c.wizard}" data-prefix="${p}" data-name="${esc(c.name)}" aria-labelledby="${p}-tool-title">
+        <div class="qrp-heading"><h2 id="${p}-tool-title">${esc(c.title)}</h2><span>PNG &amp; SVG downloads</span></div>
+        <div class="qrp-grid">
+          <form id="${p}-form" novalidate>
+            <p id="${p}-help">${esc(c.help)}</p>
+            ${c.fields.map((f) => fieldHtml(p, f)).join('\n            ')}
+            <div class="qrp-actions"><button id="${p}-generate" class="qrp-generate" type="submit" disabled>Make QR code</button><button id="${p}-example" type="button" disabled>Try an example</button></div>
+          </form>
+          <div class="qrp-result">
+            <div id="${p}-preview" class="qrp-preview" aria-label="QR code preview"><p>Your QR code will appear here.</p></div>
+            <p id="${p}-status" class="qrp-status" role="status" aria-live="polite" aria-atomic="true">Fill in the form to begin.</p>
+            <details class="qrp-inside" id="${p}-inside-box" hidden><summary>What's inside this code</summary><code id="${p}-inside"></code></details>
+            <div class="qrp-downloads" aria-label="QR code downloads"><button type="button" data-qr-export="png2" disabled>Download PNG</button><button type="button" data-qr-export="png4" disabled>PNG 4×</button><button type="button" data-qr-export="svg" disabled>SVG</button></div>
+            <p class="qrp-note">${esc(c.note)} Scan it with your phone before printing.</p>
+          </div>
+        </div>
+        <p id="${p}-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=qr-code&amp;wizard=${c.wizard}">open the full studio</a>.</p>
+      </section>
+      <script type="module" src="../js/qr-onpage.js?v=${QR_ONPAGE_VERSION}"></script>`;
+}
+
+export function qrOnpageCssLink(slug) {
+  return QR_ONPAGE[slug] ? `\n  <link rel="stylesheet" href="../css/qr-onpage.css?v=${QR_ONPAGE_VERSION}">` : '';
+}

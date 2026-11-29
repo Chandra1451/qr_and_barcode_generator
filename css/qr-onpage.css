@@ -1,0 +1,39 @@
+/* Shared on-page QR tool (UCM-ONPAGE-02 group 2). Same look as the barcode tool (css/barcode-onpage.css). Scoped. */
+.seo-page-container .hero-banner:has([data-qr-onpage]) { padding:1.5rem; }
+.qrp-onpage { text-align:left; margin:1.75rem 0 1rem; border:2px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); color:var(--text-primary); overflow:hidden; }
+.qrp-heading { padding:1rem 1.25rem; border-bottom:2px solid var(--border); display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.5rem; background:var(--surface-alt); }
+.qrp-heading h2 { margin:0; font:700 clamp(1.15rem,3vw,1.4rem) var(--font-display); }
+.qrp-heading span { font-size:.85rem; color:var(--text-secondary); }
+.qrp-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.qrp-onpage form,.qrp-result { padding:1.25rem; min-width:0; }
+.qrp-onpage form { border-right:2px solid var(--border); }
+.qrp-onpage label { display:block; font-weight:800; font-size:1rem; margin:.9rem 0 .35rem; }
+.qrp-onpage label.qrp-check { display:flex; align-items:center; gap:.6rem; min-height:44px; font-weight:700; }
+.qrp-onpage label.qrp-check input { width:22px; height:22px; min-height:0; margin:0; }
+.qrp-onpage p { font-size:.92rem; line-height:1.6; margin:.65rem 0; color:var(--text-secondary); }
+.qrp-onpage :is(input[type="text"],select,textarea) { box-sizing:border-box; width:100%; min-width:0; min-height:48px; padding:.75rem; border:2px solid var(--border); border-radius:4px; color:var(--text-primary); background:var(--surface); font:600 1rem var(--font-body); }
+.qrp-onpage textarea { resize:vertical; }
+.qrp-onpage :is(input,textarea)::placeholder { font-weight:400; color:var(--text-secondary); opacity:1; }
+.qrp-onpage [aria-invalid="true"] { border-color:var(--laser-text); }
+.qrp-onpage a { color:var(--accent-text); text-decoration:underline; }
+.qrp-actions,.qrp-downloads { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1rem; }
+.qrp-onpage button { min-height:44px; padding:.65rem .85rem; border:2px solid var(--border); border-radius:4px; background:var(--surface); color:var(--text-primary); font:700 .9rem var(--font-body); cursor:pointer; }
+.qrp-onpage .qrp-generate { background:var(--accent); color:var(--on-accent); }
+.qrp-onpage button:disabled { opacity:.5; cursor:default; }
+.qrp-onpage :is(input,select,textarea,button,a,summary):focus-visible { outline:3px solid var(--accent-text); outline-offset:3px; }
+.qrp-preview { min-height:220px; display:flex; align-items:center; justify-content:center; background:#fff; color:#17212b; border:1px solid #b1b5bf; padding:1rem; box-sizing:border-box; }
+.qrp-preview p { color:#465061; text-align:center; }
+.qrp-preview img { display:block; width:min(100%, 260px); height:auto; image-rendering:pixelated; }
+.qrp-onpage .qrp-status { min-height:2.4em; color:var(--text-primary); font-weight:700; overflow-wrap:anywhere; }
+.qrp-inside { margin:.25rem 0 .5rem; }
+.qrp-inside summary { cursor:pointer; font-weight:700; min-height:32px; display:flex; align-items:center; }
+.qrp-inside code { display:block; margin-top:.4rem; padding:.6rem .7rem; background:var(--surface-alt); border:1px solid var(--border); border-radius:4px; font:500 .85rem var(--font-mono); overflow-wrap:anywhere; white-space:pre-wrap; }
+.qrp-onpage .qrp-note { font-size:.83rem; }
+@media(max-width:700px) {
+  .seo-page-container .hero-banner:has([data-qr-onpage]) { padding:1rem; }
+  .qrp-grid { grid-template-columns:minmax(0,1fr); }
+  .qrp-onpage form { border-right:0; border-bottom:2px solid var(--border); }
+  .qrp-onpage form,.qrp-result,.qrp-heading { padding:1rem; }
+  .qrp-actions button { flex:1 1 120px; }
+  .qrp-downloads button { flex:1 1 auto; }
+}

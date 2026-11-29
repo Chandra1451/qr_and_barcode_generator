@@ -805,8 +805,10 @@
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=itf14 (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=pdf417 (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&wizard=google_review (from pages/google-reviews-qr-code-generator.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&wizard=location (from pages/google-maps-location-qr-code-generator.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&wizard=upi (from pages/upi-qr-code-generator.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&wizard=whatsapp (from pages/whatsapp-qr-code-generator.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&wizard=wifi (from pages/wifi-qr-code-generator.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qrcode (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=upc-a (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=upc-a&preset=retail-225-125 (from pages/shopify-barcode-generator.html)",
@@ -1249,7 +1251,21 @@
    "24-barcode-onpage.spec.mjs › ONPAGE-04 upc-a: readable at 360 px with no sideways scroll and no serious accessibility problems",
    "24-barcode-onpage.spec.mjs › ONPAGE-05 upc-a: 11 digits get the check digit calculated",
    "24-barcode-onpage.spec.mjs › ONPAGE-06 isbn: a 5-digit price add-on after a space is accepted and drawn",
-   "24-barcode-onpage.spec.mjs › ONPAGE-07 every page with the tool loads the shared script once; the old EAN-only files are gone"
+   "24-barcode-onpage.spec.mjs › ONPAGE-07 every page with the tool loads the shared script once; the old EAN-only files are gone",
+   "25-qr-onpage.spec.mjs › QRP-01 location: the code holds exactly the shown text; PNG and SVG downloads read back the same",
+   "25-qr-onpage.spec.mjs › QRP-01 whatsapp: the code holds exactly the shown text; PNG and SVG downloads read back the same",
+   "25-qr-onpage.spec.mjs › QRP-01 wifi: the code holds exactly the shown text; PNG and SVG downloads read back the same",
+   "25-qr-onpage.spec.mjs › QRP-02 location: missing or wrong input gives a plain message and no code or download",
+   "25-qr-onpage.spec.mjs › QRP-02 whatsapp: missing or wrong input gives a plain message and no code or download",
+   "25-qr-onpage.spec.mjs › QRP-02 wifi: missing or wrong input gives a plain message and no code or download",
+   "25-qr-onpage.spec.mjs › QRP-03 location: the example is marked as a demonstration and editing removes the mark",
+   "25-qr-onpage.spec.mjs › QRP-03 whatsapp: the example is marked as a demonstration and editing removes the mark",
+   "25-qr-onpage.spec.mjs › QRP-03 wifi: the example is marked as a demonstration and editing removes the mark",
+   "25-qr-onpage.spec.mjs › QRP-04 location: readable at 360 px, no sideways scroll, no serious accessibility problems",
+   "25-qr-onpage.spec.mjs › QRP-04 whatsapp: readable at 360 px, no sideways scroll, no serious accessibility problems",
+   "25-qr-onpage.spec.mjs › QRP-04 wifi: readable at 360 px, no sideways scroll, no serious accessibility problems",
+   "25-qr-onpage.spec.mjs › QRP-05 wifi: an open network needs no password; a hidden network is marked in the code",
+   "25-qr-onpage.spec.mjs › QRP-06 location: coordinates are used when both are filled in"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1589,7 +1605,21 @@
    "24-barcode-onpage.spec.mjs › ONPAGE-04 upc-a: readable at 360 px with no sideways scroll and no serious accessibility problems",
    "24-barcode-onpage.spec.mjs › ONPAGE-05 upc-a: 11 digits get the check digit calculated",
    "24-barcode-onpage.spec.mjs › ONPAGE-06 isbn: a 5-digit price add-on after a space is accepted and drawn",
-   "24-barcode-onpage.spec.mjs › ONPAGE-07 every page with the tool loads the shared script once; the old EAN-only files are gone"
+   "24-barcode-onpage.spec.mjs › ONPAGE-07 every page with the tool loads the shared script once; the old EAN-only files are gone",
+   "25-qr-onpage.spec.mjs › QRP-01 location: the code holds exactly the shown text; PNG and SVG downloads read back the same",
+   "25-qr-onpage.spec.mjs › QRP-01 whatsapp: the code holds exactly the shown text; PNG and SVG downloads read back the same",
+   "25-qr-onpage.spec.mjs › QRP-01 wifi: the code holds exactly the shown text; PNG and SVG downloads read back the same",
+   "25-qr-onpage.spec.mjs › QRP-02 location: missing or wrong input gives a plain message and no code or download",
+   "25-qr-onpage.spec.mjs › QRP-02 whatsapp: missing or wrong input gives a plain message and no code or download",
+   "25-qr-onpage.spec.mjs › QRP-02 wifi: missing or wrong input gives a plain message and no code or download",
+   "25-qr-onpage.spec.mjs › QRP-03 location: the example is marked as a demonstration and editing removes the mark",
+   "25-qr-onpage.spec.mjs › QRP-03 whatsapp: the example is marked as a demonstration and editing removes the mark",
+   "25-qr-onpage.spec.mjs › QRP-03 wifi: the example is marked as a demonstration and editing removes the mark",
+   "25-qr-onpage.spec.mjs › QRP-04 location: readable at 360 px, no sideways scroll, no serious accessibility problems",
+   "25-qr-onpage.spec.mjs › QRP-04 whatsapp: readable at 360 px, no sideways scroll, no serious accessibility problems",
+   "25-qr-onpage.spec.mjs › QRP-04 wifi: readable at 360 px, no sideways scroll, no serious accessibility problems",
+   "25-qr-onpage.spec.mjs › QRP-05 wifi: an open network needs no password; a hidden network is marked in the code",
+   "25-qr-onpage.spec.mjs › QRP-06 location: coordinates are used when both are filled in"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1837,7 +1867,8 @@
   "e2e/specs/21-site-nav.spec.mjs": 41,
   "e2e/specs/22-not-found.spec.mjs": 5,
   "e2e/specs/23-studio-loading.spec.mjs": 44,
-  "e2e/specs/24-barcode-onpage.spec.mjs": 21
+  "e2e/specs/24-barcode-onpage.spec.mjs": 21,
+  "e2e/specs/25-qr-onpage.spec.mjs": 18
  },
  "allowedSkips": [
   {
