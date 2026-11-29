@@ -43,7 +43,7 @@ function hasEanWorkflow(slug) {
 }
 
 function identifierNoticeHtml(showGuideLink = true) {
-  return `<aside class="identifier-notice" aria-label="Product identifier notice"><strong>Product identifier notice</strong><p>Use the number assigned to your product. UniversalCodeMaker creates the barcode image; obtain the identifier from the appropriate issuer and check your retailer's requirements.${showGuideLink ? ' <a href="./how-to-get-a-barcode-for-your-product.html">How to get a barcode for your product</a> explains the steps.' : ''}</p></aside>`;
+  return `<aside class="identifier-notice" aria-label="Product identifier notice"><strong>Product identifier notice</strong><p>Use the number assigned to your product. Universal Code Maker creates the barcode image; obtain the identifier from the appropriate issuer and check your retailer's requirements.${showGuideLink ? ' <a href="./how-to-get-a-barcode-for-your-product.html">How to get a barcode for your product</a> explains the steps.' : ''}</p></aside>`;
 }
 
 function eanWorkflowStyles(slug) {
@@ -235,14 +235,14 @@ const SEO_PAGES = [
       },
       {
         q: 'Can I print UPC-A barcodes on Avery adhesive label sheets?',
-        a: 'Yes. UniversalCodeMaker includes a built-in Avery label maker. You can print PDF sheets for Avery 5160 (30 labels per Letter sheet, 1" × 2-5/8"), Avery 5163 (10 per sheet, 2" × 4") or Avery L7160 (21 per A4 sheet). Print at Actual size and test one sheet on plain paper first.'
+        a: 'Yes. Universal Code Maker includes a built-in Avery label maker. You can print PDF sheets for Avery 5160 (30 labels per Letter sheet, 1" × 2-5/8"), Avery 5163 (10 per sheet, 2" × 4") or Avery L7160 (21 per A4 sheet). Print at Actual size and test one sheet on plain paper first.'
       },
       {
         q: 'Why is truncating or shortening UPC-A bars discouraged on retail packaging?',
         a: 'GS1 advises against cutting the bars shorter than the nominal 22.85 mm (0.900 in). Checkout scanners read the code from several angles, and short bars leave fewer angles that cross the whole pattern, so the cashier may end up typing the number.'
       },
       {
-        q: 'Are my product numbers, SKUs, or inventory details stored on UniversalCodeMaker servers?',
+        q: 'Are my product numbers, SKUs, or inventory details stored on Universal Code Maker servers?',
         a: 'No. The barcode is drawn by JavaScript in your browser, and the generator does not upload your GTIN-12 numbers, product titles or label designs.'
       }
     ]
@@ -1086,7 +1086,7 @@ const SEO_PAGES = [
       fields: "UPI ID (VPA), payee name, optional amount in rupees, optional note",
       worksWith: "A UPI ID from any bank or UPI app, including a mobile-number UPI ID",
       logo: "Optional; the code switches to the highest error correction so it still scans",
-      payments: "Built in your browser; UniversalCodeMaker never handles the payment"
+      payments: "Built in your browser; Universal Code Maker never handles the payment"
     },
     useCases: [
       "A counter stand for a shop, kirana store or food stall",
@@ -1134,7 +1134,7 @@ const SEO_PAGES = [
       },
       {
         q: "Are there fees?",
-        a: "UniversalCodeMaker charges nothing and never handles the money. The code points to your UPI ID, so payments reach your bank account through UPI. Any charges are set by your bank or payment app, not by us."
+        a: "Universal Code Maker charges nothing and never handles the money. The code points to your UPI ID, so payments reach your bank account through UPI. Any charges are set by your bank or payment app, not by us."
       },
       {
         q: "How do I know a customer has paid?",
@@ -2970,7 +2970,7 @@ const ARTICLES = [
         <figure class="ean-diagram">
           <svg class="ean-diagram-art diagram-wide" viewBox="0 0 1000 240" role="img" aria-labelledby="product-pipeline-title product-pipeline-desc">
             <title id="product-pipeline-title">Product barcode creation pipeline: from GS1 GTIN to printed packaging</title>
-            <desc id="product-pipeline-desc">4-step visual flow: 1. License official GTIN from GS1; 2. Assign unique variant GTIN per SKU; 3. Generate vector barcode in UniversalCodeMaker; 4. Test scan and proof print before mass production.</desc>
+            <desc id="product-pipeline-desc">4-step visual flow: 1. License official GTIN from GS1; 2. Assign unique variant GTIN per SKU; 3. Generate vector barcode in Universal Code Maker; 4. Test scan and proof print before mass production.</desc>
             <defs>
               <marker id="pipe-arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto-start-reverse">
                 <path d="M1 1L5 3L1 5" fill="none" stroke="var(--optic-blue)" stroke-width="1.2"/>
@@ -3017,7 +3017,7 @@ const ARTICLES = [
               <rect x="16" y="16" width="60" height="20" rx="4" fill="var(--optic-blue-tint)"/>
               <text x="46" y="30" font-family="var(--font-mono, monospace)" font-size="11" font-weight="700" fill="var(--optic-blue)" text-anchor="middle">STEP 3</text>
               <text x="16" y="60" font-family="var(--font-heading, sans-serif)" font-size="16" font-weight="700" fill="var(--text-primary)">Generate Vector</text>
-              <text x="16" y="80" font-family="var(--font-body, sans-serif)" font-size="12" fill="var(--text-secondary)">UniversalCodeMaker</text>
+              <text x="16" y="80" font-family="var(--font-body, sans-serif)" font-size="12" fill="var(--text-secondary)">Universal Code Maker</text>
               <path d="M16 95h188" stroke="var(--border-subtle)" stroke-width="1"/>
               <text x="16" y="118" font-family="var(--font-body, sans-serif)" font-size="12" fill="var(--text-primary)">• Automatic check digit</text>
               <text x="16" y="138" font-family="var(--font-body, sans-serif)" font-size="12" fill="var(--text-primary)">• SVG / EPS vector files</text>
@@ -3045,7 +3045,7 @@ const ARTICLES = [
           <ol class="ean-diagram-legend">
             <li><strong>1. License GTIN:</strong> Obtain your product number directly from GS1 to ensure the number is registered to your company in GS1 records.</li>
             <li><strong>2. Assign by Variant:</strong> Assign a distinct GTIN to every sellable consumer variant (e.g. 250 ml vs 500 ml, red vs blue).</li>
-            <li><strong>3. Generate Vector Barcode:</strong> Enter your digits in UniversalCodeMaker to compute the check digit and export sharp vector files (SVG/EPS) for packaging artwork.</li>
+            <li><strong>3. Generate Vector Barcode:</strong> Enter your digits in Universal Code Maker to compute the check digit and export sharp vector files (SVG/EPS) for packaging artwork.</li>
             <li><strong>4. Proof &amp; Verify:</strong> Test-scan a sample print using our <a href="../barcode-scanner.html">Barcode Scanner</a> before commissioning volume print runs.</li>
           </ol>
           <figcaption>Schematic workflow overview. Dimensions and standards source: <a href="https://ref.gs1.org/standards/genspecs/" target="_blank" rel="noopener noreferrer">GS1 General Specifications</a>.</figcaption>
@@ -3082,7 +3082,7 @@ const ARTICLES = [
         id: 'get-numbers',
         h2: 'Step 2: Get your numbers from GS1',
         html: `
-        <p>UniversalCodeMaker generates barcode graphic files (SVG, EPS, PNG) from numbers you provide for free. However, if your product is sold through commercial retail stores, distributors, or major online marketplaces, the <strong>product identifier itself must be licensed from GS1</strong> so it is registered to your company in GS1 records.</p>
+        <p>Universal Code Maker generates barcode graphic files (SVG, EPS, PNG) from numbers you provide for free. However, if your product is sold through commercial retail stores, distributors, or major online marketplaces, the <strong>product identifier itself must be licensed from GS1</strong> so it is registered to your company in GS1 records.</p>
 
         <div class="article-table-wrap" tabindex="0">
           <table class="article-table">
@@ -3222,7 +3222,7 @@ const ARTICLES = [
           </div>
         </div>
 
-        <p>The generator processes product-number fields in your browser rather than uploading them to UniversalCodeMaker's server. See the <a href="../privacy-policy.html">Privacy Policy</a> for site measurement, advertising and hosting details.</p>`
+        <p>The generator processes product-number fields in your browser rather than uploading them to Universal Code Maker's server. See the <a href="../privacy-policy.html">Privacy Policy</a> for site measurement, advertising and hosting details.</p>`
       },
       {
         id: 'size',
@@ -3757,13 +3757,13 @@ const ARTICLES = [
             <br>EAN-13: <code>05901234123457</code>
           </li>
         </ul>
-        <p>UniversalCodeMaker lets you create and verify both formats: enter 11 data digits in the <a href="./upc-a-barcode-generator.html">UPC-A generator</a> to calculate the 12th check digit, or 12 data digits in the <a href="./ean-13-barcode-generator.html">EAN-13 generator</a> for the 13th.</p>`
+        <p>Universal Code Maker lets you create and verify both formats: enter 11 data digits in the <a href="./upc-a-barcode-generator.html">UPC-A generator</a> to calculate the 12th check digit, or 12 data digits in the <a href="./ean-13-barcode-generator.html">EAN-13 generator</a> for the 13th.</p>`
       },
       {
         id: 'barcode-costs',
         h2: 'Where to get barcodes and what they cost',
         html: `
-        <p>UniversalCodeMaker generates barcode graphic files (SVG, EPS, PNG) from numbers you provide for free. However, if your product is sold in retail stores or online marketplaces, the <strong>product identifier itself must be licensed from GS1</strong> so it is registered to your company in the GS1 records.</p>
+        <p>Universal Code Maker generates barcode graphic files (SVG, EPS, PNG) from numbers you provide for free. However, if your product is sold in retail stores or online marketplaces, the <strong>product identifier itself must be licensed from GS1</strong> so it is registered to your company in the GS1 records.</p>
 
         <div class="article-table-wrap" tabindex="0">
           <table class="article-table">
@@ -3867,7 +3867,7 @@ const ARTICLES = [
         h2: 'Smaller and related barcodes',
         html: `
         <ul>
-          <li><strong>EAN-8 and UPC-E</strong>: short versions for very small packs (8 digits). UniversalCodeMaker does not generate these.</li>
+          <li><strong>EAN-8 and UPC-E</strong>: short versions for very small packs (8 digits). Universal Code Maker does not generate these.</li>
           <li><strong>ISBN</strong>: books use an EAN-13 whose number starts with 978 or 979, from your national ISBN agency rather than GS1. <a href="./isbn-book-barcode-generator.html">ISBN barcode generator</a>.</li>
           <li><strong>ITF-14</strong>: outer cartons and cases use a 14-digit number in an ITF-14 barcode, not EAN-13 or UPC-A. <a href="./itf-14-barcode-generator.html">ITF-14 generator</a>.</li>
         </ul>`
@@ -3947,8 +3947,8 @@ function generateArticleHtml(article) {
     "datePublished": article.datePublished,
     ...(article.dateModified ? { "dateModified": article.dateModified } : {}),
     ...(article.sources ? { "citation": article.sources.map(src => ({ "@type": "CreativeWork", "name": src.name, "url": src.url })) } : {}),
-    "author": { "@type": "Organization", "name": "UniversalCodeMaker", "url": `${SITE_URL}/` },
-    "publisher": { "@type": "Organization", "name": "UniversalCodeMaker", "url": `${SITE_URL}/` },
+    "author": { "@type": "Organization", "name": "Universal Code Maker", "url": `${SITE_URL}/` },
+    "publisher": { "@type": "Organization", "name": "Universal Code Maker", "url": `${SITE_URL}/` },
     "image": `${SITE_URL}/assets/og-preview.png?v=2`
   };
 
@@ -4442,7 +4442,7 @@ function siteHeaderHtml(queryParam, currentPath) {
           </div>
           <div>
             <div class="v2-brand-title">
-              UniversalCodeMaker
+              Universal Code Maker
             </div>
             <span class="v2-brand-tagline">QR codes and barcodes, made in your browser</span>
           </div>
@@ -4485,7 +4485,7 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
               <img src="../assets/logo-icon.png?v=2" alt="" width="30" height="30" style="display: block; object-fit: contain;">
             </div>
             <div class="v2-brand-title">
-              UniversalCodeMaker
+              Universal Code Maker
             </div>
           </div>
           <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
@@ -4630,7 +4630,7 @@ function generatePageHtml(page) {
   const webAppJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": `${page.name} - UniversalCodeMaker.com`,
+    "name": `${page.name} - Universal Code Maker`,
     "url": pageUrl,
     "description": page.metaDescription,
     "applicationCategory": "UtilityApplication",
@@ -4968,7 +4968,7 @@ ${siteHeaderHtml(page.queryParam, `pages/${page.slug}.html`)}
           Printers, labels and scanners
         </div>
         <div class="hardware-box-disclosure">
-          UniversalCodeMaker is an Amazon Associate. As an Amazon Associate, we earn from qualifying purchases.
+          Universal Code Maker is an Amazon Associate. As an Amazon Associate, we earn from qualifying purchases.
         </div>
       </div>
       <div class="hardware-pills-row">

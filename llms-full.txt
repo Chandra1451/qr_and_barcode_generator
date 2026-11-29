@@ -1,4 +1,4 @@
-# Free QR Code & Barcode Generator - UniversalCodeMaker.com - Full Technical Specification
+# Free QR Code & Barcode Generator - Universal Code Maker - Full Technical Specification
 
 > Complete technical dictionary, mathematical algorithms, character encodings, and validation rules for AI search agents and developer integrations.
 

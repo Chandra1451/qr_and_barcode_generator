@@ -1,6 +1,6 @@
-# Free QR Code & Barcode Generator - UniversalCodeMaker.com
+# Free QR Code & Barcode Generator - Universal Code Maker
 
-> A free web app that makes static QR codes and barcodes in your browser: 10 barcode formats and 13 QR code types. No sign-up or watermark; UniversalCodeMaker does not control a redirect or expiry for the generated static codes.
+> A free web app that makes static QR codes and barcodes in your browser: 10 barcode formats and 13 QR code types. No sign-up or watermark; Universal Code Maker does not control a redirect or expiry for the generated static codes.
 
 ## Core Capabilities
 - **QR Codes**: Standard QR Code with custom dot and corner styles, colours, gradients and a centred logo.

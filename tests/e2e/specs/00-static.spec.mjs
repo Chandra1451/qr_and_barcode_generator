@@ -696,3 +696,21 @@ test('STATIC-THEME-01 every page applies the saved theme and accent before its f
     expect(html, `${p}: light default without JavaScript`).toContain('<html lang="en" data-theme="light">');
   }
 });
+
+test('STATIC-NAME-01 the site is named "Universal Code Maker"; the joined form is only the alternate name (UCM-NAME-01)', () => {
+  for (const p of ALL_PAGES) {
+    const html = readSiteFile(p);
+    const joined = (html.match(/UniversalCodeMaker(?!\.com)/g) || []).length;
+    const alternate = (html.match(/"alternateName": "UniversalCodeMaker"/g) || []).length;
+    expect(joined, `${p}: joined name outside alternateName`).toBe(alternate);
+    for (const tag of [/<title>([^<]*)</, /property="og:title" content="([^"]*)"/, /property="og:site_name" content="([^"]*)"/]) {
+      const m = html.match(tag);
+      if (m) expect(m[1], `${p}: ${tag.source.slice(0, 20)}`).not.toContain('UniversalCodeMaker');
+    }
+  }
+  const home = readSiteFile('index.html');
+  expect(home).toContain('"@type": "WebSite"');
+  expect(home).toMatch(/"@type": "WebSite",[\s\S]{0,200}"name": "Universal Code Maker",\s*"alternateName": "UniversalCodeMaker"/);
+  const manifest = JSON.parse(readSiteFile('site.webmanifest'));
+  expect(manifest.short_name).toBe('Universal Code Maker');
+});

@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.34';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.34';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.35';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.35';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,13 +23,13 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.34';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.34';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.34';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.34';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.34';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.34';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.34';
+} from './generators/registry.js?v=3.35';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.35';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.35';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.35';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.35';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.35';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.35';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -38,7 +38,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.34';
+} from './export/label-maker.js?v=3.35';
 
 class V2StudioApp {
   constructor() {
@@ -1849,7 +1849,7 @@ class V2StudioApp {
     try {
       const templateId = this.dom.pdfTemplateSelect.value || 'avery-5160';
       const quantity = parseInt(this.dom.pdfQuantityInput.value, 10) || 30;
-      const title = this.dom.pdfSheetTitle.value || 'UniversalCodeMaker Label Sheet';
+      const title = this.dom.pdfSheetTitle.value || 'Universal Code Maker Label Sheet';
       const isQR = this.currentGenerator.id === 'qr-code';
       const payload = isQR ? this.getWizardPayload() : (this.dom.payloadInput.value || 'SAMPLE');
       const showCaption = Boolean(this.dom.pdfShowCaption?.checked);
@@ -1863,7 +1863,7 @@ class V2StudioApp {
         quantity,
         sheetTitle: title,
         showCaption,
-        caption: isQR ? 'UniversalCodeMaker' : payload
+        caption: isQR ? 'Universal Code Maker' : payload
       });
 
       this.dom.pdfModal.classList.remove('open');

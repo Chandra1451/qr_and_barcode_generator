@@ -1,6 +1,6 @@
 {
-  "name": "UniversalCodeMaker: QR Code & Barcode Generator",
-  "short_name": "UniversalCodeMaker",
+  "name": "Universal Code Maker: QR Code & Barcode Generator",
+  "short_name": "Universal Code Maker",
   "description": "Make QR codes and barcodes in your browser: 10 barcode formats and 13 QR code types, with SVG, PNG and Avery label sheets.",
   "start_url": "/index.html",
   "display": "standalone",

@@ -73,6 +73,7 @@
    "00-static.spec.mjs › STATIC-LINK · links, deep links, sitemap › STATIC-LINK-05 sitemap lists exactly the indexable pages, and every URL exists",
    "00-static.spec.mjs › STATIC-LINK · links, deep links, sitemap › STATIC-LINK-06 external links that open a new tab use rel=\"noopener\"",
    "00-static.spec.mjs › STATIC-LINK · links, deep links, sitemap › STATIC-LINK-07 no placeholder links (href=\"#\" or empty)",
+   "00-static.spec.mjs › STATIC-NAME-01 the site is named \"Universal Code Maker\"; the joined form is only the alternate name (UCM-NAME-01)",
    "00-static.spec.mjs › STATIC-NAV-01 every page has one identical site menu, its assets and the footer fallback",
    "00-static.spec.mjs › STATIC-PAGE · page structure › STATIC-PAGE-01 404.html: one <h1>, a <title>, meta description, lang",
    "00-static.spec.mjs › STATIC-PAGE · page structure › STATIC-PAGE-01 about.html: one <h1>, a <title>, meta description, lang",
@@ -1881,7 +1882,7 @@
   ]
  },
  "assertions": {
-  "e2e/specs/00-static.spec.mjs": 103,
+  "e2e/specs/00-static.spec.mjs": 108,
   "e2e/specs/01-smoke.spec.mjs": 13,
   "e2e/specs/02-studio-boot.spec.mjs": 5,
   "e2e/specs/03-controls.spec.mjs": 41,

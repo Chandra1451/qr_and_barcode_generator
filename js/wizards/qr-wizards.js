@@ -419,7 +419,7 @@ export const QR_WIZARDS = {
         label: 'Payment Note / Reference',
         type: 'text',
         placeholder: 'e.g. Table 4 Order',
-        default: 'UniversalCodeMaker Payment'
+        default: 'Universal Code Maker Payment'
       }
     ],
     compile(data) {

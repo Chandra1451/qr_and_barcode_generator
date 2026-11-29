@@ -20,6 +20,7 @@ export const CHANGES = [
     'On iPhones and iPads, tapping a button no longer highlights its text, and the header has the same blurred background as on other browsers.',
     'Dark theme: the area around the code preview and the scrollbars are now dark, so only the code itself is bright. The code keeps the colours you chose.',
     'Pages open straight in your chosen theme, without a brief white or dark flash while loading.',
+    'The name is now written Universal Code Maker. The address stays universalcodemaker.com.',
   ] },
   { date: '2026-11-28', items: [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> now explains fixed sizes; the <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> lists EPS downloads.',

@@ -1,9 +1,9 @@
 // UPI landing tool (easy mode for shopkeepers, UCM-IN-03): reuse the studio's UPI link builder,
 // QR renderer and download helper. Text from the form is only ever written with textContent.
-import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.34';
-import { engine } from './core/engine.js?v=3.34';
-import { downloadBlob } from './export/image-exporter.js?v=3.34';
-import { loadJsPdf } from './core/dynamic-loader.js?v=3.34';
+import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.35';
+import { engine } from './core/engine.js?v=3.35';
+import { downloadBlob } from './export/image-exporter.js?v=3.35';
+import { loadJsPdf } from './core/dynamic-loader.js?v=3.35';
 
 const $ = (id) => document.getElementById(id);
 const vpaInput = $('upi-vpa');
