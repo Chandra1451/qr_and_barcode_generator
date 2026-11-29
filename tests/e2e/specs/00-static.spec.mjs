@@ -569,7 +569,8 @@ test.describe('STATIC-CACHE · returning visitors get matching code', () => {
     // Version not in any commit yet = it was bumped in the working tree alongside the JS change.
     test.skip(!commits.length, `v=${m[1]} is a new, uncommitted bump — commit it together with the JS changes`);
     const bump = commits[commits.length - 1];
-    const changedSince = gitCmd(['diff', '--name-only', bump, '--', 'js'])
+    // Deleted files are left out (--diff-filter=d): a file that no longer exists cannot be served stale.
+    const changedSince = gitCmd(['diff', '--name-only', '--diff-filter=d', bump, '--', 'js'])
       .split('\n').filter((f) => f && !f.startsWith('js/vendor/') && !ownVersioned[f]);
     expect(changedSince, `JS changed after v2-studio.js?v=${m[1]} was introduced (${bump.slice(0, 7)}) but the version was not bumped (run: node tools/bump-js-version.mjs)`).toEqual([]);
   });

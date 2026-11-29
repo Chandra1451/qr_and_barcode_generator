@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { eanOnpageHtml } from './ean-onpage-template.mjs';
+import { barcodeOnpageHtml, barcodeOnpageCssLink, BARCODE_ONPAGE } from './barcode-onpage-template.mjs';
 import { upiOnpageHtml } from './upi-onpage-template.mjs';
 import { checkDigitOnpageHtml } from './check-digit-onpage-template.mjs';
 import checkDigitArticle from './articles/check-digit-calculator.mjs';
@@ -4130,7 +4130,7 @@ function headTopHtml(meta, pageUrl) {
   <link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="../css/v2-theme.css?v=${ASSET_VERSION}">
-  <link rel="stylesheet" href="../css/v2-pages.css?v=${ASSET_VERSION}">${page.slug === 'ean-13-barcode-generator' ? '\n  <link rel="stylesheet" href="../css/ean-onpage.css?v=1.0">' : ''}${page.slug === 'upi-qr-code-generator' ? '\n  <link rel="stylesheet" href="../css/upi-onpage.css?v=1.0">' : ''}${eanWorkflowStyles(page.slug)}
+  <link rel="stylesheet" href="../css/v2-pages.css?v=${ASSET_VERSION}">${barcodeOnpageCssLink(page.slug)}${page.slug === 'upi-qr-code-generator' ? '\n  <link rel="stylesheet" href="../css/upi-onpage.css?v=1.0">' : ''}${eanWorkflowStyles(page.slug)}
 
   <script>
     (function () {
@@ -4897,9 +4897,9 @@ ${siteHeaderHtml(page.queryParam, `pages/${page.slug}.html`)}
         ${page.category}
       </div>
       <h1 class="hero-title">${page.h1}</h1>
-      <p class="hero-lead">${page.lead}</p>${page.slug === 'ean-13-barcode-generator' ? '\n      ' + eanOnpageHtml() : ''}${page.slug === 'upi-qr-code-generator' ? '\n      ' + upiOnpageHtml() : ''}
+      <p class="hero-lead">${page.lead}</p>${BARCODE_ONPAGE[page.slug] ? '\n      ' + barcodeOnpageHtml(page.slug) : ''}${page.slug === 'upi-qr-code-generator' ? '\n      ' + upiOnpageHtml() : ''}
       
-      <a href="../index.html?${page.queryParam}" class="${page.slug === 'ean-13-barcode-generator' ? 'ean-full-studio' : 'cta-launch-btn'}">
+      <a href="../index.html?${page.queryParam}" class="${BARCODE_ONPAGE[page.slug] ? 'bc-full-studio' : 'cta-launch-btn'}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="5 3 19 12 5 21 5 3"></polygon>
         </svg>

@@ -1,0 +1,127 @@
+// Shared on-page barcode tool (UCM-ONPAGE-02). Each <section data-bc-onpage data-generator="…"> on a page becomes
+// a small generator that reuses the studio's format rules, check digits, renderer and exporters.
+// Markup: tools/barcode-onpage-template.mjs. Behaviour matches the original EAN-13 tool (spec 18).
+import { getGenerator } from './generators/registry.js?v=3.33';
+import { engine } from './core/engine.js?v=3.33';
+import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.33';
+
+const options = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: '#000000', backgroundcolor: '#ffffff' });
+
+function setup(section) {
+  const generator = getGenerator(section.dataset.generator);
+  if (!generator) return;
+  const p = section.dataset.prefix;
+  const name = section.dataset.name;
+  const fullLength = Number(section.dataset.fullLength);
+  const startHint = section.dataset.startHint;
+  const el = (id) => section.querySelector(`#${p}-${id}`);
+  const form = el('form');
+  const input = el('number');
+  const status = el('status');
+  const preview = el('preview');
+  const generateButton = el('generate');
+  const exampleButton = el('example');
+  const downloads = [...section.querySelectorAll('[data-bc-export]')];
+  let revision = 0;
+  let readyPayload = '';
+  let isExample = false;
+
+  const disableDownloads = () => { downloads.forEach((button) => { button.disabled = true; }); };
+  const clearPreview = (message = 'Your barcode will appear here.') => {
+    const hint = document.createElement('p');
+    hint.textContent = message;
+    preview.replaceChildren(hint);
+  };
+  // The number as it will be printed: with the calculated last digit when one was left off.
+  const fullNumber = (payload) => {
+    const digits = payload.replace(/\s+/g, '');
+    return generator.schema.computeChecksum && /^\d+$/.test(digits) && digits.length === fullLength - 1
+      ? generator.schema.computeChecksum(digits)
+      : payload;
+  };
+
+  function changed() {
+    revision++;
+    readyPayload = '';
+    isExample = false;
+    input.removeAttribute('aria-invalid');
+    disableDownloads();
+    clearPreview();
+    status.textContent = input.value ? 'Number changed. Generate to check it and update the preview.' : startHint;
+    generateButton.disabled = false;
+    preview.removeAttribute('aria-busy');
+  }
+
+  async function generate() {
+    const current = ++revision;
+    const payload = input.value.trim();
+    readyPayload = '';
+    disableDownloads();
+    clearPreview();
+    const validation = engine.validate(generator, payload);
+    if (!validation.valid) {
+      input.setAttribute('aria-invalid', 'true');
+      status.textContent = validation.error;
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    generateButton.disabled = true;
+    preview.setAttribute('aria-busy', 'true');
+    status.textContent = 'Generating your barcode…';
+    try {
+      // Detached canvas prevents a late render from displaying a superseded number.
+      const canvas = document.createElement('canvas');
+      await engine.render(generator, payload, options, { canvas });
+      if (current !== revision) return;
+      const printed = fullNumber(payload);
+      const calculated = printed !== payload;
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', `${name} barcode: ${printed}`);
+      preview.replaceChildren(canvas);
+      readyPayload = payload;
+      status.textContent = `${isExample ? 'Demonstration only. ' : ''}${printed} — ${calculated ? 'last digit calculated' : 'check digit valid'}. Ready to download.`;
+      downloads.forEach((button) => { button.disabled = false; });
+    } catch {
+      if (current !== revision) return;
+      clearPreview('Preview unavailable.');
+      status.textContent = 'Could not generate the barcode. Check your connection and try Generate barcode again, or use the full studio below.';
+    } finally {
+      if (current === revision) {
+        generateButton.disabled = false;
+        preview.removeAttribute('aria-busy');
+      }
+    }
+  }
+
+  input.addEventListener('input', changed);
+  form.addEventListener('submit', (event) => { event.preventDefault(); void generate(); });
+  exampleButton.addEventListener('click', () => {
+    input.value = generator.schema.defaultPayload;
+    changed();
+    isExample = true;
+    void generate();
+  });
+  downloads.forEach((button) => button.addEventListener('click', async () => {
+    if (!readyPayload) return;
+    const payload = readyPayload;
+    const previousMessage = status.textContent;
+    disableDownloads();
+    input.disabled = generateButton.disabled = exampleButton.disabled = true;
+    status.textContent = 'Preparing your download…';
+    try {
+      if (button.dataset.bcExport === 'svg') await exportVectorSvg({ generator, payload, options });
+      else await exportHighResPng({ generator, payload, options, scaleFactor: button.dataset.bcExport === 'png4' ? 4 : 2 });
+      status.textContent = previousMessage;
+    } catch {
+      status.textContent = 'Could not prepare the download. Try the download again or open the full studio below.';
+    } finally {
+      input.disabled = generateButton.disabled = exampleButton.disabled = false;
+      downloads.forEach((item) => { item.disabled = false; });
+    }
+  }));
+  generateButton.disabled = exampleButton.disabled = false;
+  el('startup').hidden = true;
+}
+
+document.querySelectorAll('[data-bc-onpage]').forEach(setup);

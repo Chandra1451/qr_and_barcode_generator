@@ -41,6 +41,7 @@
 
   <link rel="stylesheet" href="../css/v2-theme.css?v=3.5">
   <link rel="stylesheet" href="../css/v2-pages.css?v=3.5">
+  <link rel="stylesheet" href="../css/barcode-onpage.css?v=1.0">
 
   <script>
     (function () {
@@ -513,8 +514,28 @@
       </div>
       <h1 class="hero-title">Free ISBN-13 Bookland Barcode Generator</h1>
       <p class="hero-lead">Make the barcode for the back cover of a book from your 13-digit ISBN, with an optional 5-digit price add-on. The ISBN itself comes from your national ISBN agency; this tool draws the barcode.</p>
+      <section id="isbn-onpage" class="bc-onpage" data-bc-onpage data-generator="isbn" data-prefix="isbn" data-name="ISBN" data-full-length="13" data-start-hint="Enter an ISBN to begin." aria-labelledby="isbn-tool-title">
+        <div class="bc-onpage-heading"><h2 id="isbn-tool-title">Make your ISBN barcode</h2><span>SVG &amp; PNG downloads</span></div>
+        <div class="bc-onpage-grid">
+          <form id="isbn-form" novalidate>
+            <label for="isbn-number">ISBN</label>
+            <p id="isbn-help">Enter a 13-digit ISBN starting with 978 or 979. Hyphens are fine. To add a 5-digit price add-on, type it after a space.</p>
+            <input id="isbn-number" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="isbn-help isbn-format-help isbn-status" placeholder="e.g. 978-0-306-40615-7">
+            <p id="isbn-format-help">Publishers get ISBNs from the national ISBN agency of their country.</p>
+            <div class="bc-actions"><button id="isbn-generate" class="bc-generate" type="submit" disabled>Generate barcode</button><button id="isbn-example" type="button" disabled>Try an example</button></div>
+          </form>
+          <div class="bc-result">
+            <div id="isbn-preview" class="bc-preview" aria-label="Barcode preview"><p>Your barcode will appear here.</p></div>
+            <p id="isbn-status" class="bc-status" role="status" aria-live="polite" aria-atomic="true">Enter an ISBN to begin.</p>
+            <div class="bc-downloads" aria-label="Barcode downloads"><button type="button" data-bc-export="svg" disabled>Download SVG</button><button type="button" data-bc-export="png2" disabled>PNG 2×</button><button type="button" data-bc-export="png4" disabled>PNG 4×</button></div>
+            <p class="bc-print-help">Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run.</p>
+          </div>
+        </div>
+        <p id="isbn-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=isbn">open the full studio</a>. The printing guide is below.</p>
+      </section>
+      <script type="module" src="../js/barcode-onpage.js?v=1.0"></script>
       
-      <a href="../index.html?symbology=isbn" class="cta-launch-btn">
+      <a href="../index.html?symbology=isbn" class="bc-full-studio">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="5 3 19 12 5 21 5 3"></polygon>
         </svg>

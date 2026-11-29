@@ -1238,7 +1238,18 @@
    "23-studio-loading.spec.mjs › LOADST · studio shows what is loading › LOADST-05 every source fails: plain message, Try again works once the network is back",
    "23-studio-loading.spec.mjs › LOADST · studio shows what is loading › LOADST-06 offline: says so, and Try again works when back online",
    "23-studio-loading.spec.mjs › LOADST · studio shows what is loading › LOADST-09 reduced motion: the bar does not move",
-   "23-studio-loading.spec.mjs › LOADST · studio shows what is loading › LOADST-10 screen readers hear the loading and the failure"
+   "23-studio-loading.spec.mjs › LOADST · studio shows what is loading › LOADST-10 screen readers hear the loading and the failure",
+   "24-barcode-onpage.spec.mjs › ONPAGE-01 isbn: a valid number is drawn, reads back the same, and downloads as SVG and PNG",
+   "24-barcode-onpage.spec.mjs › ONPAGE-01 upc-a: a valid number is drawn, reads back the same, and downloads as SVG and PNG",
+   "24-barcode-onpage.spec.mjs › ONPAGE-02 isbn: a wrong number gives a plain error and no download; editing clears the old barcode",
+   "24-barcode-onpage.spec.mjs › ONPAGE-02 upc-a: a wrong number gives a plain error and no download; editing clears the old barcode",
+   "24-barcode-onpage.spec.mjs › ONPAGE-03 isbn: the example is marked as a demonstration",
+   "24-barcode-onpage.spec.mjs › ONPAGE-03 upc-a: the example is marked as a demonstration",
+   "24-barcode-onpage.spec.mjs › ONPAGE-04 isbn: readable at 360 px with no sideways scroll and no serious accessibility problems",
+   "24-barcode-onpage.spec.mjs › ONPAGE-04 upc-a: readable at 360 px with no sideways scroll and no serious accessibility problems",
+   "24-barcode-onpage.spec.mjs › ONPAGE-05 upc-a: 11 digits get the check digit calculated",
+   "24-barcode-onpage.spec.mjs › ONPAGE-06 isbn: a 5-digit price add-on after a space is accepted and drawn",
+   "24-barcode-onpage.spec.mjs › ONPAGE-07 every page with the tool loads the shared script once; the old EAN-only files are gone"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1567,7 +1578,18 @@
    "23-studio-loading.spec.mjs › LOADST · studio shows what is loading › LOADST-05 every source fails: plain message, Try again works once the network is back",
    "23-studio-loading.spec.mjs › LOADST · studio shows what is loading › LOADST-06 offline: says so, and Try again works when back online",
    "23-studio-loading.spec.mjs › LOADST · studio shows what is loading › LOADST-09 reduced motion: the bar does not move",
-   "23-studio-loading.spec.mjs › LOADST · studio shows what is loading › LOADST-10 screen readers hear the loading and the failure"
+   "23-studio-loading.spec.mjs › LOADST · studio shows what is loading › LOADST-10 screen readers hear the loading and the failure",
+   "24-barcode-onpage.spec.mjs › ONPAGE-01 isbn: a valid number is drawn, reads back the same, and downloads as SVG and PNG",
+   "24-barcode-onpage.spec.mjs › ONPAGE-01 upc-a: a valid number is drawn, reads back the same, and downloads as SVG and PNG",
+   "24-barcode-onpage.spec.mjs › ONPAGE-02 isbn: a wrong number gives a plain error and no download; editing clears the old barcode",
+   "24-barcode-onpage.spec.mjs › ONPAGE-02 upc-a: a wrong number gives a plain error and no download; editing clears the old barcode",
+   "24-barcode-onpage.spec.mjs › ONPAGE-03 isbn: the example is marked as a demonstration",
+   "24-barcode-onpage.spec.mjs › ONPAGE-03 upc-a: the example is marked as a demonstration",
+   "24-barcode-onpage.spec.mjs › ONPAGE-04 isbn: readable at 360 px with no sideways scroll and no serious accessibility problems",
+   "24-barcode-onpage.spec.mjs › ONPAGE-04 upc-a: readable at 360 px with no sideways scroll and no serious accessibility problems",
+   "24-barcode-onpage.spec.mjs › ONPAGE-05 upc-a: 11 digits get the check digit calculated",
+   "24-barcode-onpage.spec.mjs › ONPAGE-06 isbn: a 5-digit price add-on after a space is accepted and drawn",
+   "24-barcode-onpage.spec.mjs › ONPAGE-07 every page with the tool loads the shared script once; the old EAN-only files are gone"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1814,7 +1836,8 @@
   "e2e/specs/20-check-digit.spec.mjs": 32,
   "e2e/specs/21-site-nav.spec.mjs": 41,
   "e2e/specs/22-not-found.spec.mjs": 5,
-  "e2e/specs/23-studio-loading.spec.mjs": 44
+  "e2e/specs/23-studio-loading.spec.mjs": 44,
+  "e2e/specs/24-barcode-onpage.spec.mjs": 21
  },
  "allowedSkips": [
   {
@@ -1920,5 +1943,5 @@
   ]
  },
  "_about": "Test inventory for test-integrity.mjs (kit core 05, D2). Every change to this file is shown to the owner: removed tests, new skips and allowed hits need a reason.",
- "updated": "2026-11-28"
+ "updated": "2026-11-29"
 }
