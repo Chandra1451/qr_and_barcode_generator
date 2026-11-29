@@ -1,7 +1,7 @@
 // Shared on-page QR tool (UCM-ONPAGE-02 group 2). Each <section data-qr-onpage data-wizard="…"> becomes a small
 // QR maker that turns its fields into the code's text with the studio's own compile() (js/wizards/qr-wizards.js),
 // so the page and the studio always make the same code. Markup: tools/qr-onpage-template.mjs.
-// Nothing typed here is uploaded or saved: the code is made in this browser.
+// What is typed here stays in this browser: the code is made here and the fields are not saved (spec 25 checks both).
 import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.33';
 import { engine } from './core/engine.js?v=3.33';
 import { downloadBlob } from './export/image-exporter.js?v=3.33';

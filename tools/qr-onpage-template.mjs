@@ -27,7 +27,7 @@ export const QR_ONPAGE = {
       ] },
       { id: 'hidden', label: 'Hidden network', type: 'checkbox' },
     ],
-    note: 'The password is put into the code, so anyone who scans it can read it. It stays in this browser; nothing is uploaded.',
+    note: 'The password is put into the code, so anyone who scans it can read it. What you type stays in your browser.',
   },
   'whatsapp-qr-code-generator': {
     wizard: 'whatsapp', prefix: 'wa', name: 'WhatsApp',
