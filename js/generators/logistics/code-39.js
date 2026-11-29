@@ -3,7 +3,7 @@
  * Universal QR, Barcode & Code Generator Suite
  * 
  * Powered by bwip-js (bcid: code39). Standard 1D symbology for IT asset tracking,
- * inventory management, and government/defense MIL-STD-129 compliance.
+ * and inventory management.
  */
 
 export default {

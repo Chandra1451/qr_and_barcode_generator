@@ -67,7 +67,7 @@ export const QR_WIZARDS = {
         label: 'Website URL',
         type: 'url',
         placeholder: 'https://example.com',
-        default: 'https://github.com',
+        default: 'https://universalcodemaker.com',
         required: true
       }
     ],

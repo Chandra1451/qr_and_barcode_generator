@@ -272,7 +272,7 @@ test.describe('BTN · stage toolbar and panels', () => {
     const on = (await btn.getAttribute('aria-pressed')) === 'true';
     await btn.click();
     await expect(btn).toHaveAttribute('aria-pressed', String(!on));
-    await expect(page.locator('#laser-status-text')).toHaveText(on ? 'OFF' : 'ON');
+    await expect(page.locator('#laser-status-text')).toHaveText(on ? 'off' : 'on');
     await page.reload();
     await expect(page.locator('#btn-toggle-laser')).toHaveAttribute('aria-pressed', String(!on));
   });

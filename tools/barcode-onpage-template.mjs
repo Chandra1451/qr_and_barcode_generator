@@ -1,7 +1,7 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02): one markup builder and one script for every tool page that has it.
 // Each entry is keyed by the page slug. `prefix` keeps element ids unique and stable (EAN-13 keeps its "ean-" ids).
 // Wording sources: the generators' own input rules; ISBN agency sentence: projects/universalcodemaker/80_growth/sources/isbn-onpage.md.
-export const BARCODE_ONPAGE_VERSION = '1.3';
+export const BARCODE_ONPAGE_VERSION = '1.4';
 
 // Print note for the number formats (group 1). Text formats (group 3) give their own `printNote`.
 const NUMBER_PRINT_NOTE = 'Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run.';

@@ -232,7 +232,7 @@ test.describe('QRC · logo studio', () => {
     await expect(page.locator('#logo-preview-box')).toBeVisible();
     await expect(studio.control('errorCorrectionLevel')).toHaveValue('H');
     await expect(studio.control('errorCorrectionLevel')).toBeDisabled();
-    expect(await studio.decodePreview()).toBe('https://github.com');
+    expect(await studio.decodePreview()).toBe('https://universalcodemaker.com');
   });
 
   test('QRC-10 removing the logo restores the plain code and unlocks ECC', async ({ studio, page }) => {
@@ -278,6 +278,6 @@ test.describe('QRC · logo studio', () => {
       return Array.from(c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data.slice(0, 3));
     });
     expect(centre, 'logo missing after switching back').toEqual([220, 38, 38]);
-    expect(await studio.decodePreview()).toBe('https://github.com');
+    expect(await studio.decodePreview()).toBe('https://universalcodemaker.com');
   });
 });

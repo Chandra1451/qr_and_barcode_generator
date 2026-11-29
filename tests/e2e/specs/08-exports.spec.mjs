@@ -49,7 +49,7 @@ async function padOnWhite(page, pngBuf) {
 }
 
 const expectedFor = (g) => normaliseScan(g.id, expectedScanText(g.id, g.defaultPayload ?? ''));
-const QR_DEFAULT = 'https://github.com';
+const QR_DEFAULT = 'https://universalcodemaker.com';
 
 test.describe('EXP-PNG · PNG downloads', () => {
   for (const g of GENERATORS) {

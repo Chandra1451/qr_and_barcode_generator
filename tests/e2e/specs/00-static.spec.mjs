@@ -68,7 +68,7 @@ test.describe('STATIC-FACTS · formats and site metadata state checked facts', (
   });
 
   test('STATIC-FACTS-02 no unchecked format claims, grades or banned counts in site copy', () => {
-    const banned = [/GS1 Standard</, /Grade [ABD]\b/, /50\+/, /world standard/i, /military logistics/i, /car registration/i, /Precision Optical/, /Obsidian Laser/];
+    const banned = [/GS1 Standard</, /Grade [ABD]\b/, /50\+/, /world standard/i, /military logistics/i, /car registration/i, /Precision Optical/, /Obsidian Laser/, /ubiquitous/i, /high velocity/i, /Comprehensive technical documentation/i, /MIL-STD-129/];
     // Generator files live in js/generators/<category>/<id>.js.
     const files = ['index.html', 'site.webmanifest', 'llms.txt', 'llms-full.txt', 'js/v2-studio.js',
       ...GENERATORS.map((g) => `js/generators/${g.category}/${g.id}.js`)];

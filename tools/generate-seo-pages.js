@@ -2470,11 +2470,6 @@ const ENRICHMENTS = {
         "name": "AIM, the barcode industry association",
         "desc": "The industry body behind the original Code 39 specification (ANSI/AIM BC1).",
         "url": "https://www.aimglobal.org/"
-      },
-      {
-        "name": "US DoD MIL-STD-129 Marking for Shipment",
-        "desc": "Military standard for shipment and packaging asset identification.",
-        "url": "https://quicksearch.dla.mil/"
       }
     ]
   },

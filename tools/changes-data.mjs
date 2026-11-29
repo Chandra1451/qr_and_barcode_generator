@@ -21,6 +21,7 @@ export const CHANGES = [
     'Dark theme: the area around the code preview and the scrollbars are now dark, so only the code itself is bright. The code keeps the colours you chose.',
     'Pages open straight in your chosen theme, without a brief white or dark flash while loading.',
     'The name is now written Universal Code Maker. The address stays universalcodemaker.com.',
+    'Small fixes: the Recents list keeps its clear button on the same line; the first sample code points to this site with black corner eyes; the Scan line button is quieter; the formats page starts in plain words.',
   ] },
   { date: '2026-11-28', items: [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> now explains fixed sizes; the <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> lists EPS downloads.',

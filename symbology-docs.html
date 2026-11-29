@@ -11,7 +11,7 @@
   <script>/* Saved theme before the page is drawn: no light or dark flash (UCM-DARK-02). Same defaults as js/v2-nav.js. */try{var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('ucm_theme')||'light');d.setAttribute('data-accent',localStorage.getItem('ucm_accent')||'crimson')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Barcode &amp; QR Code Symbology Guide | Universal Code Maker</title>
-  <meta name="description" content="Complete symbology guide: QR Code, Code 128, EAN-13, UPC-A, Data Matrix, Aztec, PDF417, ITF-14, Code 39, ISBN. Character sets, check digits, and quiet zones.">
+  <meta name="description" content="Barcode format reference: QR Code, Code 128, EAN-13, UPC-A, Data Matrix, Aztec, PDF417, ITF-14, Code 39, ISBN. Character sets, check digits and quiet zones.">
   <link rel="canonical" href="https://universalcodemaker.com/symbology-docs.html">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
@@ -19,7 +19,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Universal Code Maker">
   <meta property="og:title" content="Barcode &amp; QR Symbology Documentation | Universal Code Maker">
-  <meta property="og:description" content="Comprehensive technical documentation and developer reference for the 10 barcode symbologies Universal Code Maker generates: QR Code, Code 128, EAN-13, UPC-A, Data Matrix, Aztec, PDF417, ITF-14, ISBN-13, and Code 39. Specifications, checksum math, and quiet zones.">
+  <meta property="og:description" content="Reference for the 10 barcode and QR code formats Universal Code Maker makes: QR Code, Code 128, EAN-13, UPC-A, Data Matrix, Aztec, PDF417, ITF-14, ISBN-13 and Code 39. Character sets, check digits and quiet zones.">
   <meta property="og:url" content="https://universalcodemaker.com/symbology-docs.html">
   <meta property="og:image" content="https://universalcodemaker.com/assets/og-preview.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +31,7 @@
       {
         "@type": "TechArticle",
         "headline": "Barcode & QR Symbology Documentation",
-        "description": "Comprehensive technical documentation and developer reference for the 10 barcode symbologies Universal Code Maker generates: QR Code, Code 128, EAN-13, UPC-A, Data Matrix, Aztec, PDF417, ITF-14, ISBN-13, and Code 39. Specifications, checksum math, and quiet zones.",
+        "description": "Reference for the 10 barcode and QR code formats Universal Code Maker makes: QR Code, Code 128, EAN-13, UPC-A, Data Matrix, Aztec, PDF417, ITF-14, ISBN-13 and Code 39. Character sets, check digits and quiet zones.",
         "url": "https://universalcodemaker.com/symbology-docs.html",
         "image": "https://universalcodemaker.com/assets/og-preview.png?v=2",
         "inLanguage": "en",
@@ -758,13 +758,9 @@
 
     <!-- Hero Header -->
     <div class="docs-hero">
-      <div class="docs-badge">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        Technical Specifications &amp; Symbology Reference
-      </div>
       <h1 class="docs-title">Barcode &amp; QR Symbology Documentation</h1>
       <p class="docs-subtitle">
-        In-depth technical reference for the 10 supported symbologies: 1D linear barcodes and 2D matrix codes. Includes character encoding limits, checksum validation math, quiet zone rules, and direct deep-linking instructions.
+        What each of the 10 formats on this site holds, how its check digit works, how much quiet zone it needs, and where it is used. Each section links to the studio with that format selected.
       </p>
 
       <div class="docs-filter-bar">
@@ -846,7 +842,7 @@
           </div>
 
           <p class="docs-text">
-            Originally created in 1994 by Denso Wave, QR Code is the world's most ubiquitous 2D matrix barcode. It utilizes three distinctive square finder patterns positioned in three corners, enabling omnidirectional 360-degree scanning at high velocity.
+            QR Code was created in 1994 by Denso Wave. The three large squares in its corners let a scanner find the code and read it whichever way up it is.
           </p>
 
           <div class="specs-grid">

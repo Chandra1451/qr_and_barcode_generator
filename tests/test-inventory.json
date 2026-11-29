@@ -1289,7 +1289,9 @@
    "28-homepage-order.spec.mjs › HOME-05 styling options: folded on one column and opened with one tap; open on desktop",
    "28-homepage-order.spec.mjs › HOME-06 1366px: Download PNG and Download SVG are equal, side by side, PNG first",
    "28-homepage-order.spec.mjs › HOME-06 412px: Download PNG and Download SVG are equal, side by side, PNG first",
-   "28-homepage-order.spec.mjs › HOME-07 dark theme: dark preview stage and scrollbars; light theme keeps the white stage"
+   "28-homepage-order.spec.mjs › HOME-07 dark theme: dark preview stage and scrollbars; light theme keeps the white stage",
+   "28-homepage-order.spec.mjs › HOME-08 1366px: the Recents clear button sits on the same row as the recent codes",
+   "28-homepage-order.spec.mjs › HOME-08 412px: the Recents clear button sits on the same row as the recent codes"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1665,7 +1667,9 @@
    "28-homepage-order.spec.mjs › HOME-05 styling options: folded on one column and opened with one tap; open on desktop",
    "28-homepage-order.spec.mjs › HOME-06 1366px: Download PNG and Download SVG are equal, side by side, PNG first",
    "28-homepage-order.spec.mjs › HOME-06 412px: Download PNG and Download SVG are equal, side by side, PNG first",
-   "28-homepage-order.spec.mjs › HOME-07 dark theme: dark preview stage and scrollbars; light theme keeps the white stage"
+   "28-homepage-order.spec.mjs › HOME-07 dark theme: dark preview stage and scrollbars; light theme keeps the white stage",
+   "28-homepage-order.spec.mjs › HOME-08 1366px: the Recents clear button sits on the same row as the recent codes",
+   "28-homepage-order.spec.mjs › HOME-08 412px: the Recents clear button sits on the same row as the recent codes"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1917,7 +1921,7 @@
   "e2e/specs/25-qr-onpage.spec.mjs": 18,
   "e2e/specs/26-text-barcode-onpage.spec.mjs": 17,
   "e2e/specs/27-upc-ean-converter.spec.mjs": 19,
-  "e2e/specs/28-homepage-order.spec.mjs": 31
+  "e2e/specs/28-homepage-order.spec.mjs": 33
  },
  "allowedSkips": [
   {

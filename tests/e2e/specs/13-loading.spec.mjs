@@ -69,7 +69,7 @@ test.describe('LOAD · lazy engine loading', () => {
   test('LOAD-02 studio still renders when the idle-time prefetch never runs', async ({ page, studio }) => {
     await page.addInitScript(() => { window.requestIdleCallback = () => 0; });
     await studio.open();
-    expect(await studio.decodePreview()).toBe('https://github.com');
+    expect(await studio.decodePreview()).toBe('https://universalcodemaker.com');
   });
 
   test('LOAD-03 picking a barcode the instant the page appears works (bwip-js not loaded yet)', async ({ page, studio }) => {

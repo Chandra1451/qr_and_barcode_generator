@@ -1991,14 +1991,10 @@ h1, h2, h3, h4 {
   box-shadow: 2px 2px 0 var(--scanner-laser);
 }
 
+/* Scan line: same look as the neighbouring button; on/off is plain text (UCM-REVIEW-03). */
 #btn-toggle-laser.active {
-  border-color: var(--scanner-laser);
-  box-shadow: 2px 2px 0 var(--scanner-laser);
-}
-
-#btn-toggle-laser.active svg {
-  stroke: var(--scanner-laser);
-  filter: drop-shadow(0 0 3px rgba(255, 42, 109, 0.6));
+  border-color: var(--border);
+  box-shadow: none;
 }
 
 #btn-toggle-laser:not(.active) {
@@ -2033,15 +2029,15 @@ h1, h2, h3, h4 {
 }
 
 .laser-status-tag.status-on {
-  background: var(--accent-fill);
-  color: #ffffff;
-  box-shadow: 0 0 6px rgba(255, 42, 109, 0.45);
+  background: none;
+  color: var(--text-secondary);
+  box-shadow: none;
 }
 
 .laser-status-tag.status-off {
-  background: var(--surface);
+  background: none;
   color: var(--text-muted);
-  border: 1px solid var(--border-subtle);
+  border: none;
   box-shadow: none;
 }
 
@@ -2851,4 +2847,19 @@ h1, h2, h3, h4 {
 .v2-india-note-btn {
   min-height: 44px;
   white-space: nowrap;
+}
+
+/* Privacy note and printing supplies as plain text, no card (UCM-REVIEW-03). */
+.v2-equipment-dock {
+  display: block;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-top: 1.25rem;
+}
+.v2-equipment-dock p {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
 }

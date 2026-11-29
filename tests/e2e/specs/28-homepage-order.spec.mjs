@@ -96,3 +96,17 @@ test('HOME-07 dark theme: dark preview stage and scrollbars; light theme keeps t
   expect(await stage()).toBe('rgb(26, 30, 41)');
   expect(await page.locator('.inspector-card').evaluate((e) => getComputedStyle(e).scrollbarColor)).toBe('rgb(58, 66, 86) rgb(18, 21, 29)');
 });
+
+// UCM-REVIEW-03 (2026-11-29): the script showed Recents with display:block, so the clear button wrapped onto its own line.
+for (const width of [412, 1366]) {
+  test(`HOME-08 ${width}px: the Recents clear button sits on the same row as the recent codes`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/index.html');
+    await expect(page.locator('#recent-history-container')).toBeVisible();
+    const [chip, clear] = await page.evaluate(() => ['#recent-chips-list > *', '#btn-clear-history'].map((s) => {
+      const r = document.querySelector(s).getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom };
+    }));
+    expect(clear.top).toBeLessThan(chip.bottom);
+  });
+}

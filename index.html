@@ -154,7 +154,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.8">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.21">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.22">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.2">
   <script type="module" src="js/core/site-nav.js?v=1.2"></script>
@@ -556,7 +556,7 @@
                         <option value="square">Square Dot</option>
                       </select>
                       <div class="color-picker-row" style="margin-top: 0.4rem;">
-                        <input type="color" class="color-input-box" id="ctrl-cornerDotColor" aria-label="Eye pupil colour" value="#06b6d4" style="width: 32px; height: 30px;">
+                        <input type="color" class="color-input-box" id="ctrl-cornerDotColor" aria-label="Eye pupil colour" value="#0f1117" style="width: 32px; height: 30px;">
                         <span class="mono-eyebrow" style="font-size: 0.7rem;">Pupil Color</span>
                       </div>
                     </div>
@@ -728,7 +728,7 @@
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                 </svg>
                 <span>Scan line</span>
-                <span class="laser-status-tag status-on" id="laser-status-text">ON</span>
+                <span class="laser-status-tag status-on" id="laser-status-text">on</span>
               </button>
               <button type="button" class="stage-tool-btn" id="btn-toggle-bg" title="Toggle Transparent Checkerboard Background">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -846,42 +846,10 @@
           </div>
         </section>
 
-        <!-- Privacy & Equipment Recommendation Bar -->
-        <div class="v2-equipment-dock" aria-label="Privacy &amp; Recommended Hardware">
-          <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--sensor-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
-            <div>
-              <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Free &amp; Client-Side Generation</div>
-              <div style="font-size: 0.8rem; color: var(--text-secondary);">Code payloads are generated in your browser. See the Privacy Policy for site measurement and advertising details.</div>
-            </div>
-          </div>
-          <div class="v2-hardware-pills">
-            <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;">Recommended Hardware:</span>
-            <a href="https://www.amazon.com/s?k=thermal+barcode+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 6 2 18 2 18 9"/>
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-                <rect width="12" height="8" x="6" y="14"/>
-              </svg>
-              <span>Thermal Label Printers</span>
-            </a>
-            <a href="https://www.amazon.com/s?k=avery+5160+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
-                <path d="M6 8h12M6 12h12M6 16h8"/>
-              </svg>
-              <span>Avery 5160 Paper</span>
-            </a>
-            <a href="https://www.amazon.com/s?k=2D+bluetooth+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m7 7 10 10-5 5V2l5 5L7 17"/>
-              </svg>
-              <span>2D Bluetooth Scanners</span>
-            </a>
-          </div>
+        <!-- Privacy note and printing supplies: plain lines instead of a shield card and chips (UCM-REVIEW-03) -->
+        <div class="v2-equipment-dock">
+          <p>Codes are made in your browser. The <a href="privacy-policy.html">Privacy Policy</a> explains site measurement and ads.</p>
+          <p>Printing labels? Amazon search links for <a href="https://www.amazon.com/s?k=thermal+barcode+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">thermal label printers</a>, <a href="https://www.amazon.com/s?k=avery+5160+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Avery 5160 sheets</a> and <a href="https://www.amazon.com/s?k=2D+bluetooth+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">2D barcode scanners</a> (affiliate links).</p>
         </div>
 
       </div>
@@ -1576,6 +1544,6 @@
 
   <!-- Application Module Entrypoint -->
   <script src="js/core/header-offset.js?v=1.0"></script>
-  <script type="module" src="js/v2-studio.js?v=3.35"></script>
+  <script type="module" src="js/v2-studio.js?v=3.36"></script>
 </body>
 </html>

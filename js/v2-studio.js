@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.35';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.35';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.36';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.36';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,13 +23,13 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.35';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.35';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.35';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.35';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.35';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.35';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.35';
+} from './generators/registry.js?v=3.36';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.36';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.36';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.36';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.36';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.36';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.36';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -38,7 +38,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.35';
+} from './export/label-maker.js?v=3.36';
 
 class V2StudioApp {
   constructor() {
@@ -75,7 +75,7 @@ class V2StudioApp {
       cornerType: 'extra-rounded',
       cornerColor: '#0f1117',
       cornerDotType: 'dot',
-      cornerDotColor: '#06b6d4'
+      cornerDotColor: '#0f1117'
     };
 
     // Barcode 1D/2D Styling State
@@ -1506,7 +1506,7 @@ class V2StudioApp {
 
     const statusTag = this.dom.btnToggleLaser.querySelector('#laser-status-text') || this.dom.btnToggleLaser.querySelector('.laser-status-tag');
     if (statusTag) {
-      statusTag.textContent = this.laserFxEnabled ? 'ON' : 'OFF';
+      statusTag.textContent = this.laserFxEnabled ? 'on' : 'off';
       statusTag.classList.toggle('status-on', this.laserFxEnabled);
       statusTag.classList.toggle('status-off', !this.laserFxEnabled);
     }
@@ -1647,7 +1647,7 @@ class V2StudioApp {
         btn.addEventListener('click', () => this.loadHistoryItem(gen.id, item.payload));
         this.dom.recentChipsList.appendChild(btn);
       });
-      this.dom.recentHistoryContainer.style.display = this.dom.recentChipsList.children.length ? 'block' : 'none';
+      this.dom.recentHistoryContainer.style.display = this.dom.recentChipsList.children.length ? 'flex' : 'none'; // flex: the clear button stays on the same row
 
       if (this.dom.btnClearHistory && !this.dom.btnClearHistory.dataset.bound) {
         this.dom.btnClearHistory.dataset.bound = 'true';

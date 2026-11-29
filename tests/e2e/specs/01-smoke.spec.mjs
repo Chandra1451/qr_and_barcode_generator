@@ -30,7 +30,7 @@ test('SMOKE-02 studio shows a rendered QR code on first load @smoke', async ({ s
   expect(fp.kind).toBe('qr');
   expect(fp.inkRatio, 'preview is blank').toBeGreaterThan(0.05);
   await studio.expectNoRenderError();
-  expect(await studio.decodePreview()).toBe('https://github.com');
+  expect(await studio.decodePreview()).toBe('https://universalcodemaker.com');
 });
 
 test('SMOKE-03 vendor engines load from the site itself, never from a public CDN @smoke', async ({ studio, netLog }) => {
