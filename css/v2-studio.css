@@ -1067,7 +1067,7 @@ h1, h2, h3, h4 {
 .preview-grid-texture {
   position: absolute;
   inset: 0;
-  /* Scanner-viewfinder corners (the stage is white in both themes). */
+  /* Scanner-viewfinder corners (dark marks on the white stage; inverted in the dark theme). */
   background-image:
     linear-gradient(#0f1117, #0f1117), linear-gradient(#0f1117, #0f1117),
     linear-gradient(#0f1117, #0f1117), linear-gradient(#0f1117, #0f1117),
@@ -1103,16 +1103,26 @@ h1, h2, h3, h4 {
   transform: translateY(-1px);
 }
 
+/* Dark theme: the stage is dark so only the code itself is bright (UCM-DARK-01, 2026-11-29).
+   The code keeps its own colours: that is what downloads and what a scanner reads. */
+[data-theme="dark"] .preview-stage {
+  background: var(--surface-alt);
+}
+
+[data-theme="dark"] .preview-grid-texture {
+  filter: invert(1); /* light corner marks on the dark stage */
+}
+
 [data-theme="dark"] #preview-canvas,
 [data-theme="dark"] #qr-styled-container canvas,
 [data-theme="dark"] #qr-styled-container svg {
-  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.08); /* the stage is white in both themes */
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(240, 243, 250, 0.16); /* a faint light edge reads on the dark stage */
 }
 
 [data-theme="dark"] #preview-canvas:hover,
 [data-theme="dark"] #qr-styled-container canvas:hover,
 [data-theme="dark"] #qr-styled-container svg:hover {
-  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(240, 243, 250, 0.22);
   transform: translateY(-1px);
 }
 

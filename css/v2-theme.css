@@ -129,6 +129,7 @@
 
 /* --- Dark Theme: "Obsidian Laser" --- */
 [data-theme="dark"] {
+  scrollbar-color: #3a4256 #12151d; /* dark scrollbars (UCM-DARK-01) */
   --canvas-base: #0a0c10;
   --surface: #12151d;
   --surface-alt: #1a1e29;

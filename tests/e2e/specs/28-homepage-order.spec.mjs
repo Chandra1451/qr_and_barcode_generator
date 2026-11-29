@@ -86,3 +86,13 @@ for (const width of [412, 1366]) {
     expect(png.height).toBeGreaterThanOrEqual(44);
   });
 }
+
+// UCM-DARK-01 (2026-11-29): in the dark theme only the code is bright; the stage and scrollbars are dark.
+test('HOME-07 dark theme: dark preview stage and scrollbars; light theme keeps the white stage', async ({ page }) => {
+  await page.goto('/index.html');
+  const stage = () => page.locator('#preview-stage').evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(await stage()).toBe('rgb(255, 255, 255)');
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+  expect(await stage()).toBe('rgb(26, 30, 41)');
+  expect(await page.locator('.inspector-card').evaluate((e) => getComputedStyle(e).scrollbarColor)).toBe('rgb(58, 66, 86) rgb(18, 21, 29)');
+});
