@@ -217,7 +217,7 @@ test.describe('BTN · format selection', () => {
     for (const id of tabs) {
       await studio.selectWizard(id);
       await expect(page.locator('.wiz-tab-btn.active')).toHaveCount(1);
-      await expect(page.locator(`.wiz-tab-btn[data-wizard="${id}"] svg`), `wizard tab "${id}" has no vector icon`).toHaveCount(1);
+      await expect(page.locator(`.wiz-tab-btn[data-wizard="${id}"] svg`), `wizard tab "${id}" is text only (UCM-REVIEW-03 batch B)`).toHaveCount(0);
     }
   });
 });

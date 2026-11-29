@@ -185,14 +185,12 @@ test.describe('STATIC-CONS · controls are consistent across generators', () => 
 });
 
 test.describe('STATIC-WIZ · QR wizards', () => {
-  test('STATIC-WIZ-01 every wizard tab has a vector icon in the studio', () => {
-    // v2-studio.js keeps a wizardSvgMap; a missing key silently falls back to an emoji.
-    const src = readSiteFile('js/v2-studio.js');
-    const block = src.match(/const wizardSvgMap = \{([\s\S]*?)\n\s*\};/);
-    expect(block, 'wizardSvgMap not found in js/v2-studio.js').toBeTruthy();
-    const keys = [...block[1].matchAll(/^\s*([a-z_]+):\s*`/gm)].map((m) => m[1]);
-    const missing = WIZARDS.map((w) => w.id).filter((id) => !keys.includes(id));
-    expect(missing, `wizards without an SVG icon (keys present: ${keys.join(', ')})`).toEqual([]);
+  test('STATIC-WIZ-01 wizard tabs are text only: no icon map and no emoji fallback (UCM-REVIEW-03 batch B)', () => {
+    // Owner approved text-only QR type tabs on 2026-11-30 (earlier rule: a vector icon per tab).
+    const src = readSiteFile('js/v2-studio.js').replace(/\r\n/g, '\n');
+    expect(src, 'wizardSvgMap is gone').not.toMatch(/const wizardSvgMap = \{/);
+    expect(src, 'the tab renders only the wizard name').toContain('data-wizard="${wiz.id}">\n        <span>${wiz.name}</span>');
+    expect(src, 'no emoji fallback in the tab').not.toMatch(/<span>\$\{wiz\.icon\}<\/span>/);
   });
 
   for (const w of WIZARDS) {
@@ -713,4 +711,19 @@ test('STATIC-NAME-01 the site is named "Universal Code Maker"; the joined form i
   expect(home).toMatch(/"@type": "WebSite",[\s\S]{0,200}"name": "Universal Code Maker",\s*"alternateName": "UniversalCodeMaker"/);
   const manifest = JSON.parse(readSiteFile('site.webmanifest'));
   expect(manifest.short_name).toBe('Universal Code Maker');
+});
+
+test('STATIC-REV3B-01 calmer studio and prose pages: flat sections, no heading icons, plain preset names, ink-to-navy gradient (UCM-REVIEW-03 batch B)', () => {
+  const pagesCss = readSiteFile('css/v2-pages.css').replace(/\r\n/g, '\n');
+  const section = pagesCss.match(/\n\.doc-section \{([^}]*)\}/);
+  expect(section, '.doc-section rule').toBeTruthy();
+  expect(section[1]).toContain('box-shadow: none;');
+  expect(section[1]).toContain('background: none;');
+  const home = readSiteFile('index.html');
+  expect(home, 'panel headings without icons').not.toMatch(/class="tactile-title"[^>]*>\s*<svg/);
+  const presets = [...home.matchAll(/class="barcode-preset-chip"[\s\S]*?<span>([^<]+)<\/span>/g)].map((m) => m[1]);
+  expect(presets).toEqual(['Black', 'Navy', 'Dark green', 'Dark red', 'White on black']);
+  const studio = readSiteFile('js/v2-studio.js');
+  expect(studio).toContain("gradientColor1: '#0f1117'");
+  expect(studio).toContain("gradientColor2: '#1e3a8a'");
 });

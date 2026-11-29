@@ -666,13 +666,15 @@ body {
 }
 
 /* Documentation & Prose Sections */
+/* Prose sections: no card box or hard shadow; spacing and one thin rule (UCM-REVIEW-03 batch B). */
 .doc-section {
-  background: var(--surface);
-  border: var(--border-ink);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-ink);
-  padding: 2.25rem;
-  margin-bottom: 2rem;
+  background: none;
+  border: none;
+  border-top: var(--border-subtle);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2rem 0 0.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .doc-section h2 {
@@ -681,8 +683,8 @@ body {
   font-weight: 700;
   margin-bottom: 1rem;
   color: var(--text-primary);
-  border-bottom: 1.5px dashed var(--dot-grid-color);
-  padding-bottom: 0.75rem;
+  border-bottom: none; /* the section's top rule is the only line (UCM-REVIEW-03 batch B) */
+  padding-bottom: 0;
 }
 
 .doc-section h3 {
