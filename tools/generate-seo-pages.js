@@ -29,7 +29,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_URL = 'https://universalcodemaker.com';
 // Cache-busting version for shared CSS (served with a 1-year immutable cache).
 // Keep in sync with the ?v= used on the root pages; bump whenever the CSS changes.
-const ASSET_VERSION = '3.5';
+const ASSET_VERSION = '3.6';
 const PAGES_DIR = path.join(__dirname, '..', 'pages');
 
 if (!fs.existsSync(PAGES_DIR)) {
@@ -3949,7 +3949,7 @@ function generateArticleHtml(article) {
     ...(article.sources ? { "citation": article.sources.map(src => ({ "@type": "CreativeWork", "name": src.name, "url": src.url })) } : {}),
     "author": { "@type": "Organization", "name": "UniversalCodeMaker", "url": `${SITE_URL}/` },
     "publisher": { "@type": "Organization", "name": "UniversalCodeMaker", "url": `${SITE_URL}/` },
-    "image": `${SITE_URL}/assets/og-preview.png`
+    "image": `${SITE_URL}/assets/og-preview.png?v=2`
   };
 
   const faqJsonLd = {
@@ -4110,11 +4110,11 @@ function headTopHtml(meta, pageUrl) {
   <meta name="theme-color" content="#ff2a4b">
 
   <!-- Favicons & App Icons (Google Search & Multi-Platform Compliant) -->
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
-  <link rel="alternate icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
-  <link rel="shortcut icon" href="../favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png?v=2">
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png?v=2">
+  <link rel="shortcut icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=2">
   <link rel="manifest" href="../site.webmanifest">
 
   <!-- Open Graph & Social -->
@@ -4122,11 +4122,11 @@ function headTopHtml(meta, pageUrl) {
   <meta property="og:description" content="${page.metaDescription}">
   <meta property="og:url" content="${pageUrl}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="${SITE_URL}/assets/og-preview.png">
+  <meta property="og:image" content="${SITE_URL}/assets/og-preview.png?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${page.metaTitle}">
   <meta name="twitter:description" content="${page.metaDescription}">
-  <meta name="twitter:image" content="${SITE_URL}/assets/og-preview.png">
+  <meta name="twitter:image" content="${SITE_URL}/assets/og-preview.png?v=2">
 
   <!-- Self-hosted fonts (declared in ../css/v2-theme.css); preload visible above the fold -->
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -4437,7 +4437,7 @@ function siteHeaderHtml(queryParam, currentPath) {
       <div class="v2-header-container">
         <a href="../index.html" class="v2-brand">
           <div class="v2-brand-badge" style="background: var(--surface);">
-            <img src="../assets/logo-icon.png" alt="" width="34" height="34" style="display: block; object-fit: contain;">
+            <img src="../assets/logo-icon.png?v=2" alt="" width="34" height="34" style="display: block; object-fit: contain;">
           </div>
           <div>
             <div class="v2-brand-title">
@@ -4481,7 +4481,7 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
         <div class="footer-brand">
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
             <div class="v2-brand-badge" style="width: 38px; height: 38px; background: var(--surface);">
-              <img src="../assets/logo-icon.png" alt="" width="30" height="30" style="display: block; object-fit: contain;">
+              <img src="../assets/logo-icon.png?v=2" alt="" width="30" height="30" style="display: block; object-fit: contain;">
             </div>
             <div class="v2-brand-title">
               UniversalCodeMaker
