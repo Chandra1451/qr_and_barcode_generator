@@ -14,6 +14,10 @@ function setup(section) {
   const name = section.dataset.name;
   const fullLength = Number(section.dataset.fullLength);
   const startHint = section.dataset.startHint;
+  // Text formats (PDF417, Data Matrix): several lines, no check digit, "What's inside this code" shown.
+  const isText = section.dataset.kind === 'text';
+  const insideBox = section.querySelector(`#${p}-inside-box`);
+  const inside = section.querySelector(`#${p}-inside`);
   const el = (id) => section.querySelector(`#${p}-${id}`);
   const form = el('form');
   const input = el('number');
@@ -47,7 +51,8 @@ function setup(section) {
     input.removeAttribute('aria-invalid');
     disableDownloads();
     clearPreview();
-    status.textContent = input.value ? 'Number changed. Generate to check it and update the preview.' : startHint;
+    if (insideBox) insideBox.hidden = true;
+    status.textContent = input.value ? `${isText ? 'Text' : 'Number'} changed. Generate to check it and update the preview.` : startHint;
     generateButton.disabled = false;
     preview.removeAttribute('aria-busy');
   }
@@ -58,10 +63,11 @@ function setup(section) {
     readyPayload = '';
     disableDownloads();
     clearPreview();
+    if (insideBox) insideBox.hidden = true;
     const validation = engine.validate(generator, payload);
     if (!validation.valid) {
       input.setAttribute('aria-invalid', 'true');
-      status.textContent = validation.error;
+      status.textContent = isText ? 'Enter the text to encode.' : validation.error;
       input.focus();
       return;
     }
@@ -74,18 +80,30 @@ function setup(section) {
       const canvas = document.createElement('canvas');
       await engine.render(generator, payload, options, { canvas });
       if (current !== revision) return;
-      const printed = fullNumber(payload);
-      const calculated = printed !== payload;
       canvas.setAttribute('role', 'img');
-      canvas.setAttribute('aria-label', `${name} barcode: ${printed}`);
       preview.replaceChildren(canvas);
       readyPayload = payload;
-      status.textContent = `${isExample ? 'Demonstration only. ' : ''}${printed} — ${calculated ? 'last digit calculated' : 'check digit valid'}. Ready to download.`;
+      if (isText) {
+        canvas.setAttribute('aria-label', `${name} code`);
+        inside.textContent = payload;
+        insideBox.hidden = false;
+        status.textContent = `${isExample ? 'Demonstration only. ' : ''}Ready to download.`;
+      } else {
+        const printed = fullNumber(payload);
+        const calculated = printed !== payload;
+        canvas.setAttribute('aria-label', `${name} barcode: ${printed}`);
+        status.textContent = `${isExample ? 'Demonstration only. ' : ''}${printed} — ${calculated ? 'last digit calculated' : 'check digit valid'}. Ready to download.`;
+      }
       downloads.forEach((button) => { button.disabled = false; });
-    } catch {
+    } catch (err) {
       if (current !== revision) return;
       clearPreview('Preview unavailable.');
-      status.textContent = 'Could not generate the barcode. Check your connection and try Generate barcode again, or use the full studio below.';
+      // bwip-js reports text that does not fit as NoValidSymbol or a maximum-length error.
+      const tooMuch = /NoValidSymbol|Maximum length|Too much data|too long/i.test(String(err?.message || err));
+      if (tooMuch) input.setAttribute('aria-invalid', 'true');
+      status.textContent = tooMuch
+        ? 'That is too much text for one code. Shorten it, or split it into several codes.'
+        : 'Could not generate the barcode. Check your connection and try Generate barcode again, or use the full studio below.';
     } finally {
       if (current === revision) {
         generateButton.disabled = false;

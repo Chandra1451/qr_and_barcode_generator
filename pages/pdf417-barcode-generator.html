@@ -41,6 +41,7 @@
 
   <link rel="stylesheet" href="../css/v2-theme.css?v=3.5">
   <link rel="stylesheet" href="../css/v2-pages.css?v=3.5">
+  <link rel="stylesheet" href="../css/barcode-onpage.css?v=1.1">
 
   <script>
     (function () {
@@ -513,8 +514,30 @@
       </div>
       <h1 class="hero-title">Free PDF417 Stacked 2D Barcode Generator</h1>
       <p class="hero-lead">Make a PDF417 barcode, the stacked 2D barcode used on shipping papers, labels and documents. It encodes exactly the text you enter, and you can set how many data columns it uses to make it wider or taller.</p>
+      <section id="pdf417-onpage" class="bc-onpage" data-bc-onpage data-generator="pdf417" data-prefix="pdf417" data-name="PDF417" data-kind="text" data-full-length="0" data-start-hint="Enter some text to begin." aria-labelledby="pdf417-tool-title">
+        <div class="bc-onpage-heading"><h2 id="pdf417-tool-title">Make your PDF417 barcode</h2><span>SVG &amp; PNG downloads</span></div>
+        <div class="bc-onpage-grid">
+          <form id="pdf417-form" novalidate>
+            <label for="pdf417-number">Text to encode</label>
+            <p id="pdf417-help">Type or paste text; several lines are fine.</p>
+            <textarea id="pdf417-number" rows="4" autocomplete="off" spellcheck="false" aria-describedby="pdf417-help pdf417-status" placeholder="e.g. ORDER:10482
+BATCH:2026-10
+ZONE:A3"></textarea>
+            <div class="bc-actions"><button id="pdf417-generate" class="bc-generate" type="submit" disabled>Generate barcode</button><button id="pdf417-example" type="button" disabled>Try an example</button></div>
+          </form>
+          <div class="bc-result">
+            <div id="pdf417-preview" class="bc-preview" aria-label="Barcode preview"><p>Your barcode will appear here.</p></div>
+            <p id="pdf417-status" class="bc-status" role="status" aria-live="polite" aria-atomic="true">Enter some text to begin.</p>
+            <details class="bc-inside" id="pdf417-inside-box" hidden><summary>What's inside this code</summary><code id="pdf417-inside"></code></details>
+            <div class="bc-downloads" aria-label="Barcode downloads"><button type="button" data-bc-export="svg" disabled>Download SVG</button><button type="button" data-bc-export="png2" disabled>PNG 2×</button><button type="button" data-bc-export="png4" disabled>PNG 4×</button></div>
+            <p class="bc-print-help">Black on white. SVG keeps physical dimensions. Leave a blank margin of at least 2 modules on every side. Scan a printed sample before a production run.</p>
+          </div>
+        </div>
+        <p id="pdf417-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=pdf417">open the full studio</a>. The printing guide is below.</p>
+      </section>
+      <script type="module" src="../js/barcode-onpage.js?v=1.1"></script>
       
-      <a href="../index.html?symbology=pdf417" class="cta-launch-btn">
+      <a href="../index.html?symbology=pdf417" class="bc-full-studio">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="5 3 19 12 5 21 5 3"></polygon>
         </svg>

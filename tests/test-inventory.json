@@ -1265,7 +1265,15 @@
    "25-qr-onpage.spec.mjs › QRP-04 whatsapp: readable at 360 px, no sideways scroll, no serious accessibility problems",
    "25-qr-onpage.spec.mjs › QRP-04 wifi: readable at 360 px, no sideways scroll, no serious accessibility problems",
    "25-qr-onpage.spec.mjs › QRP-05 wifi: an open network needs no password; a hidden network is marked in the code",
-   "25-qr-onpage.spec.mjs › QRP-06 location: coordinates are used when both are filled in"
+   "25-qr-onpage.spec.mjs › QRP-06 location: coordinates are used when both are filled in",
+   "26-text-barcode-onpage.spec.mjs › TXT-01 data-matrix: the code holds exactly the typed text; PNG and SVG downloads read back the same",
+   "26-text-barcode-onpage.spec.mjs › TXT-01 pdf417: the code holds exactly the typed text; PNG and SVG downloads read back the same",
+   "26-text-barcode-onpage.spec.mjs › TXT-02 data-matrix: blank text and too much text give plain messages and no download",
+   "26-text-barcode-onpage.spec.mjs › TXT-02 pdf417: blank text and too much text give plain messages and no download",
+   "26-text-barcode-onpage.spec.mjs › TXT-03 data-matrix: the example is marked as a demonstration",
+   "26-text-barcode-onpage.spec.mjs › TXT-03 pdf417: the example is marked as a demonstration",
+   "26-text-barcode-onpage.spec.mjs › TXT-04 data-matrix: readable at 360 px, no sideways scroll, no serious accessibility problems",
+   "26-text-barcode-onpage.spec.mjs › TXT-04 pdf417: readable at 360 px, no sideways scroll, no serious accessibility problems"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1619,7 +1627,15 @@
    "25-qr-onpage.spec.mjs › QRP-04 whatsapp: readable at 360 px, no sideways scroll, no serious accessibility problems",
    "25-qr-onpage.spec.mjs › QRP-04 wifi: readable at 360 px, no sideways scroll, no serious accessibility problems",
    "25-qr-onpage.spec.mjs › QRP-05 wifi: an open network needs no password; a hidden network is marked in the code",
-   "25-qr-onpage.spec.mjs › QRP-06 location: coordinates are used when both are filled in"
+   "25-qr-onpage.spec.mjs › QRP-06 location: coordinates are used when both are filled in",
+   "26-text-barcode-onpage.spec.mjs › TXT-01 data-matrix: the code holds exactly the typed text; PNG and SVG downloads read back the same",
+   "26-text-barcode-onpage.spec.mjs › TXT-01 pdf417: the code holds exactly the typed text; PNG and SVG downloads read back the same",
+   "26-text-barcode-onpage.spec.mjs › TXT-02 data-matrix: blank text and too much text give plain messages and no download",
+   "26-text-barcode-onpage.spec.mjs › TXT-02 pdf417: blank text and too much text give plain messages and no download",
+   "26-text-barcode-onpage.spec.mjs › TXT-03 data-matrix: the example is marked as a demonstration",
+   "26-text-barcode-onpage.spec.mjs › TXT-03 pdf417: the example is marked as a demonstration",
+   "26-text-barcode-onpage.spec.mjs › TXT-04 data-matrix: readable at 360 px, no sideways scroll, no serious accessibility problems",
+   "26-text-barcode-onpage.spec.mjs › TXT-04 pdf417: readable at 360 px, no sideways scroll, no serious accessibility problems"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1868,7 +1884,8 @@
   "e2e/specs/22-not-found.spec.mjs": 5,
   "e2e/specs/23-studio-loading.spec.mjs": 44,
   "e2e/specs/24-barcode-onpage.spec.mjs": 21,
-  "e2e/specs/25-qr-onpage.spec.mjs": 18
+  "e2e/specs/25-qr-onpage.spec.mjs": 18,
+  "e2e/specs/26-text-barcode-onpage.spec.mjs": 17
  },
  "allowedSkips": [
   {
