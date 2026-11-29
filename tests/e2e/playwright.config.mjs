@@ -33,7 +33,7 @@ export default defineConfig({
   snapshotPathTemplate: '{testDir}/../baselines/{testFileName}/{arg}-{projectName}{ext}',
 
   timeout: 90_000,
-  globalTimeout: process.env.CI ? 30 * 60_000 : undefined,
+  globalTimeout: process.env.CI ? 45 * 60_000 : undefined, // 30 min was hit on 2026-11-29 (suite about 30 min on CI)
   expect: {
     timeout: 10_000,
     toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled', caret: 'hide' },
