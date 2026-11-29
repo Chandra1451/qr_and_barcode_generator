@@ -71,8 +71,12 @@ for (const width of [412, 1366]) {
   test(`HOME-06 ${width}px: Download PNG and Download SVG are equal, side by side, PNG first`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/index.html');
-    const png = await page.locator('#btn-download-png').boundingBox();
-    const svg = await page.locator('#btn-download-svg').boundingBox();
+    // Both boxes in one frame: on the live site the page shifts about 8 px while it loads, and
+    // two separate boundingBox() calls caught the buttons on either side of that shift (2026-11-29).
+    const [png, svg] = await page.evaluate(() => ['#btn-download-png', '#btn-download-svg'].map((s) => {
+      const r = document.querySelector(s).getBoundingClientRect();
+      return { x: r.x, y: r.y, width: r.width, height: r.height };
+    }));
     await expect(page.locator('#btn-download-png')).toContainText('Download PNG');
     await expect(page.locator('#btn-download-svg')).toContainText('Download SVG');
     expect(Math.abs(png.width - svg.width)).toBeLessThan(2);
