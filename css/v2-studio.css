@@ -136,6 +136,7 @@ h1, h2, h3, h4 {
   z-index: 100;
   background: var(--surface);
   border-bottom: var(--border-ink);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
@@ -464,6 +465,7 @@ h1, h2, h3, h4 {
   text-decoration: none;
   transition: var(--transition-tactile), border-color 0.14s ease;
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -541,7 +543,6 @@ h1, h2, h3, h4 {
     overflow-x: auto;
     flex-wrap: nowrap;
     padding-bottom: 0.5rem;
-    -webkit-overflow-scrolling: touch;
   }
   .v2-quick-btn {
     flex-shrink: 0;
@@ -790,6 +791,7 @@ h1, h2, h3, h4 {
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
   margin-top: 0.25rem;
 }
@@ -1284,6 +1286,7 @@ h1, h2, h3, h4 {
   position: fixed;
   inset: 0;
   background: rgba(15, 17, 23, 0.65);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   z-index: 1000;
   align-items: center;
@@ -1957,6 +1960,7 @@ h1, h2, h3, h4 {
   color: var(--text-primary);
   cursor: pointer;
   transition: var(--transition-tactile);
+  -webkit-user-select: none;
   user-select: none;
   white-space: nowrap;
 }
@@ -2338,6 +2342,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
 }
 

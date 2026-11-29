@@ -61,6 +61,7 @@ body {
   z-index: 100;
   background: var(--surface);
   border-bottom: var(--border-ink);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
@@ -230,6 +231,7 @@ body {
   cursor: pointer;
   text-decoration: none;
   transition: var(--transition-tactile);
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -490,6 +492,7 @@ body {
   justify-content: space-between;
   align-items: center;
   color: var(--text-primary);
+  -webkit-user-select: none;
   user-select: none;
   list-style: none;
 }

@@ -17,6 +17,7 @@ export const CHANGES = [
     'The studio now starts near the top of the homepage. On phones the code preview comes right after what you type, before the styling options.',
     'Download PNG and Download SVG are now two equal buttons. On phones and tablets the styling options start folded; one tap opens them.',
     'Updated the site mark, browser favicons, app icons and link-preview card across all pages.',
+    'On iPhones and iPads, tapping a button no longer highlights its text, and the header has the same blurred background as on other browsers.',
   ] },
   { date: '2026-11-28', items: [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> now explains fixed sizes; the <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> lists EPS downloads.',
