@@ -224,7 +224,7 @@ test.describe('DEC-QR · every QR wizard encodes the right payload', () => {
 // ---------------------------------------------------------------------------
 
 test.describe('DEC-QRS · styled QR codes stay scannable', () => {
-  const payload = 'https://github.com';
+  const payload = 'https://universalcodemaker.com'; // the studio's default sample (UCM-REVIEW-03)
   const STYLES = [
     ...['rounded', 'dots', 'classy', 'classy-rounded', 'square', 'extra-rounded'].map((v) => ({ name: `dots=${v}`, controls: { dotsType: v } })),
     ...['L', 'M', 'Q', 'H'].map((v) => ({ name: `ecc=${v}`, controls: { errorCorrectionLevel: v } })),
