@@ -372,6 +372,22 @@
         "@type": "Answer",
         "text": "They are bearer bars. They spread printing pressure on corrugated board and help stop a scanner reading only part of the code."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What bar width should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Between 0.495 mm and 1.016 mm. Below 0.635 mm only on labels or high-quality print; for direct print on corrugated board use 0.635 mm or more. This tool starts at 0.495 mm, so enlarge the SVG or EPS for corrugated board."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How thick should the bearer bars be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GS1 UK asks for at least 1 mm; GS1 Sweden asks for 4.8 mm. The tool draws about 2 mm at its default size, and enlarging the barcode makes them thicker. If your customer has labelling rules, follow them."
+      }
     }
   ]
 }
@@ -588,6 +604,41 @@
       </div>
     </section>
 
+    <!-- Practical guide: how to make it, print it, and what to avoid -->
+    <section class="guide-card" aria-labelledby="guide-title">
+      <h2 id="guide-title" class="guide-title">How to make, print and test an ITF-14 carton barcode</h2>
+      <div class="guide-grid">
+        <div class="guide-block guide-steps">
+          <h3>Step by step</h3>
+          <ol>
+            <li>Use the GTIN-14 assigned to this carton from your GS1 company prefix (see the questions below).</li>
+            <li>Open the full studio from this page and type 13 digits to have the 14th calculated, or all 14 to have it checked.</li>
+            <li>Download <strong>SVG</strong> or <strong>EPS</strong> for carton artwork (bar widths stay exact), <strong>PNG</strong> for documents, or print <strong>label sheets</strong> from the studio.</li>
+            <li>Print a proof on the real board or label and scan it before the production run.</li>
+          </ol>
+          <a href="../index.html?symbology=itf-14" class="guide-cta">Open the ITF-14 generator &rarr;</a>
+        </div>
+        <div class="guide-block">
+          <h3>Printing &amp; size</h3>
+          <ul>
+            <li><strong>Bar width:</strong> the tool uses 0.495 mm, the smallest GS1 allows, which suits labels and high-quality print. For printing directly on corrugated board, enlarge the barcode so the narrowest bar is at least 0.635 mm (about 128%); GS1's range goes up to 1.016 mm. Larger barcodes have more tolerance.</li>
+            <li><strong>Height:</strong> the bars should be 31.75 mm tall, not counting the bearer bars; the tool starts at 40 mm.</li>
+            <li><strong>Bearer bars:</strong> the tool draws a full frame about 2 mm thick at its default size. GS1 UK asks for at least 1 mm, and with on-demand printers top and bottom bars are enough; GS1 Sweden asks for 4.8 mm. Follow your customer's labelling rules.</li>
+            <li><strong>Quiet zone:</strong> the tool keeps 10 narrow-bar widths of space inside the frame on both sides; do not let artwork cut into it.</li>
+            <li><strong>Scaling:</strong> enlarge the SVG or EPS with width and height locked together.</li>
+          </ul>
+        </div>
+        <div class="guide-block guide-mistakes">
+          <h3>Common mistakes</h3>
+          <ul>
+            <li><strong>Using ITF-14 on a product sold at a checkout.</strong> ITF-14 is for cartons that do not pass a checkout; the items inside need EAN-13 or UPC-A.</li>
+            <li><strong>Printing the 0.495 mm size straight onto corrugated board.</strong> Enlarge it to at least 0.635 mm bars.</li>
+            <li><strong>Shortening the bars</strong> to fit a panel, or cropping the bearer frame.</li>
+            <li><strong>Making up a 14-digit number.</strong> It must come from your GS1 company prefix.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
     
     <!-- Is this the right format? (batch 5: the page's own questions only, plain section) -->
     
@@ -615,6 +666,8 @@
           <li><a href="https://en.wikipedia.org/wiki/ITF-14" target="_blank" rel="noopener noreferrer">Wikipedia: ITF-14 Barcode</a>: Overview of Interleaved 2 of 5 shipping carton symbology and bearer bar rules.</li>
           <li><a href="https://www.gs1.org/standards/barcodes/itf-14" target="_blank" rel="noopener noreferrer">GS1 Official ITF-14 Standard</a>: GS1 general specifications for outer carton trade item identification.</li>
           <li><a href="https://www.iso.org/standard/43898.html" target="_blank" rel="noopener noreferrer">ISO/IEC 16390 Standard</a>: International standard for Interleaved 2 of 5 barcode specifications.</li>
+          <li><a href="https://gs1uk.org/knowledge-hub/barcodes/how-big-should-an-itf-14-barcode-be" target="_blank" rel="noopener noreferrer">GS1 UK: How big should an ITF-14 barcode be?</a>: Bar widths from 0.495 mm to 1.016 mm, the 31.75 mm bar height and bearer bars (reviewed November 2024).</li>
+          <li><a href="https://gs1.se/en/standards-and-services/use-itf-14/" target="_blank" rel="noopener noreferrer">GS1 Sweden: Use ITF-14</a>: Bearer bars, quiet zones and printing ITF-14 on corrugated boxes.</li>
       </ul>
       <p class="page-supplies">Printing supplies on Amazon: <a href="https://www.amazon.com/s?k=thermal+barcode+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Thermal Label Printers</a>, <a href="https://www.amazon.com/s?k=avery+5160+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Avery 5160 Labels (30-Up)</a>, <a href="https://www.amazon.com/s?k=2D+bluetooth+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">2D Bluetooth Scanners</a> and <a href="https://www.amazon.com/s?k=direct+thermal+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Thermal Shipping Rolls</a> (affiliate links; Universal Code Maker is an Amazon Associate and earns from qualifying purchases).</p>
     </section>
@@ -655,6 +708,26 @@
       </summary>
       <div class="faq-answer">
         <p>They are bearer bars. They spread printing pressure on corrugated board and help stop a scanner reading only part of the code.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>What bar width should I use?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Between 0.495 mm and 1.016 mm. Below 0.635 mm only on labels or high-quality print; for direct print on corrugated board use 0.635 mm or more. This tool starts at 0.495 mm, so enlarge the SVG or EPS for corrugated board.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>How thick should the bearer bars be?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>GS1 UK asks for at least 1 mm; GS1 Sweden asks for 4.8 mm. The tool draws about 2 mm at its default size, and enlarging the barcode makes them thicker. If your customer has labelling rules, follow them.</p>
       </div>
     </details>
   

@@ -793,3 +793,12 @@ test('STATIC-C128-01 the Code 128 page has its guide, six FAQs in page and struc
   expect(html).toContain('https://www.precisionid.com/code-128-faq/');
   expect(html).toContain('tec-it.com/en/support/faq/barcode/printing-decoding');
 });
+
+test('STATIC-ITF14-01 the ITF-14 page has its guide, five FAQs in page and structured data, and the two GS1 sources (UCM-IMP-05 phase 2, page 5)', () => {
+  const html = readSiteFile('pages/itf-14-barcode-generator.html');
+  expect(html).toContain('class="guide-card"');
+  expect((html.match(/class="faq-item"/g) || []).length).toBe(5);
+  expect((html.match(/"@type": "Question"/g) || []).length).toBe(5);
+  expect(html).toContain('gs1uk.org/knowledge-hub/barcodes/how-big-should-an-itf-14-barcode-be');
+  expect(html).toContain('gs1.se/en/standards-and-services/use-itf-14/');
+});

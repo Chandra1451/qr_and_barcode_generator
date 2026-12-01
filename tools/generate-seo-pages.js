@@ -1609,6 +1609,16 @@ const ENRICHMENTS = {
         "name": "ISO/IEC 16390 Standard",
         "desc": "International standard for Interleaved 2 of 5 barcode specifications.",
         "url": "https://www.iso.org/standard/43898.html"
+      },
+      {
+        "name": "GS1 UK: How big should an ITF-14 barcode be?",
+        "desc": "Bar widths from 0.495 mm to 1.016 mm, the 31.75 mm bar height and bearer bars (reviewed November 2024).",
+        "url": "https://gs1uk.org/knowledge-hub/barcodes/how-big-should-an-itf-14-barcode-be"
+      },
+      {
+        "name": "GS1 Sweden: Use ITF-14",
+        "desc": "Bearer bars, quiet zones and printing ITF-14 on corrugated boxes.",
+        "url": "https://gs1.se/en/standards-and-services/use-itf-14/"
       }
     ]
   },
@@ -2601,6 +2611,39 @@ const ENRICHMENTS = {
  * HTML is allowed in the strings (links, <strong>); keep claims true to what the studio does.
  */
 const GUIDES = {
+  // UCM-IMP-05 phase 2, page 5 (owner "yes" 2026-12-01). Facts and sources: projects/universalcodemaker/80_growth/sources/itf-14-guide.md
+  "itf-14-barcode-generator": {
+    "title": "How to make, print and test an ITF-14 carton barcode",
+    "howTo": [
+      "Use the GTIN-14 assigned to this carton from your GS1 company prefix (see the questions below).",
+      "Open the full studio from this page and type 13 digits to have the 14th calculated, or all 14 to have it checked.",
+      "Download <strong>SVG</strong> or <strong>EPS</strong> for carton artwork (bar widths stay exact), <strong>PNG</strong> for documents, or print <strong>label sheets</strong> from the studio.",
+      "Print a proof on the real board or label and scan it before the production run."
+    ],
+    "print": [
+      "<strong>Bar width:</strong> the tool uses 0.495 mm, the smallest GS1 allows, which suits labels and high-quality print. For printing directly on corrugated board, enlarge the barcode so the narrowest bar is at least 0.635 mm (about 128%); GS1's range goes up to 1.016 mm. Larger barcodes have more tolerance.",
+      "<strong>Height:</strong> the bars should be 31.75 mm tall, not counting the bearer bars; the tool starts at 40 mm.",
+      "<strong>Bearer bars:</strong> the tool draws a full frame about 2 mm thick at its default size. GS1 UK asks for at least 1 mm, and with on-demand printers top and bottom bars are enough; GS1 Sweden asks for 4.8 mm. Follow your customer's labelling rules.",
+      "<strong>Quiet zone:</strong> the tool keeps 10 narrow-bar widths of space inside the frame on both sides; do not let artwork cut into it.",
+      "<strong>Scaling:</strong> enlarge the SVG or EPS with width and height locked together."
+    ],
+    "mistakes": [
+      "<strong>Using ITF-14 on a product sold at a checkout.</strong> ITF-14 is for cartons that do not pass a checkout; the items inside need EAN-13 or UPC-A.",
+      "<strong>Printing the 0.495 mm size straight onto corrugated board.</strong> Enlarge it to at least 0.635 mm bars.",
+      "<strong>Shortening the bars</strong> to fit a panel, or cropping the bearer frame.",
+      "<strong>Making up a 14-digit number.</strong> It must come from your GS1 company prefix."
+    ],
+    "moreFaqs": [
+      {
+        "q": "What bar width should I use?",
+        "a": "Between 0.495 mm and 1.016 mm. Below 0.635 mm only on labels or high-quality print; for direct print on corrugated board use 0.635 mm or more. This tool starts at 0.495 mm, so enlarge the SVG or EPS for corrugated board."
+      },
+      {
+        "q": "How thick should the bearer bars be?",
+        "a": "GS1 UK asks for at least 1 mm; GS1 Sweden asks for 4.8 mm. The tool draws about 2 mm at its default size, and enlarging the barcode makes them thicker. If your customer has labelling rules, follow them."
+      }
+    ]
+  },
   // UCM-IMP-05 phase 2, page 4 (owner "yes" 2026-12-01). Facts and sources: projects/universalcodemaker/80_growth/sources/code-128-guide.md
   "code-128-barcode-generator": {
     "title": "How to make, print and test a Code 128 label",
