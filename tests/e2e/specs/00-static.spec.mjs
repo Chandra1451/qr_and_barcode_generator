@@ -727,3 +727,17 @@ test('STATIC-REV3B-01 calmer studio and prose pages: flat sections, no heading i
   expect(studio).toContain("gradientColor1: '#0f1117'");
   expect(studio).toContain("gradientColor2: '#1e3a8a'");
 });
+
+test('STATIC-OG-01 every page links the current link-preview card, which is 1200x630 and built from tools/og-card.html (UCM-NAME-01)', () => {
+  for (const p of ALL_PAGES) {
+    const html = readSiteFile(p);
+    if (!html.includes('og:image')) continue; // the 404 page has no link preview
+    expect(html, `${p}: og:image`).toContain('og-preview.png?v=3');
+    expect(html, `${p}: no older card version`).not.toMatch(/og-preview\.png\?v=[12]\b/);
+  }
+  const png = fs.readFileSync(path.join(SITE_ROOT, 'assets/og-preview.png'));
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  const card = readSiteFile('tools/og-card.html');
+  expect(card).toContain('Universal Code Maker');
+  expect(card, 'no interpunct lists on the card').not.toContain('·');
+});

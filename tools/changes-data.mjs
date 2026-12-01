@@ -23,6 +23,7 @@ export const CHANGES = [
     'The name is now written Universal Code Maker. The address stays universalcodemaker.com.',
     'Small fixes: the Recents list keeps its clear button on the same line; the first sample code points to this site with black corner eyes; the Scan line button is quieter; the formats page starts in plain words.',
     'Calmer pages: text pages no longer sit in heavy boxes, the studio has fewer decorative icons, colour presets have plain names (Black, Navy, Dark green, Dark red, White on black), and a new gradient starts from black to navy.',
+    'A new link-preview image (the picture shown when someone shares a link to this site) with the name Universal Code Maker.',
   ] },
   { date: '2026-11-28', items: [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> now explains fixed sizes; the <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> lists EPS downloads.',

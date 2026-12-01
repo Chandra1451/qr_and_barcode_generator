@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- Source of assets/og-preview.png (the link-preview card, 1200x630). Render: node tools/render-og-card.mjs
+     Wording follows projects/universalcodemaker/30_design/messaging.md; plan: 30_design/og-card-plan-2026-12-01.md. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face { font-family: 'Space Grotesk'; font-weight: 300 700; src: url(../assets/fonts/space-grotesk-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'Nunito'; font-weight: 200 1000; src: url(../assets/fonts/nunito-latin.woff2) format('woff2'); }
+  :root { --ink: #0f1117; --red: #ff2a4b; --muted: #4a5163; --paper: #f4f5f8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body { background: var(--paper); font-family: 'Nunito', sans-serif; color: var(--ink); display: flex; align-items: center; justify-content: center; }
+  .card { width: 1112px; height: 542px; display: grid; grid-template-columns: 1fr 400px; background: #fff; border: 4px solid var(--ink); border-radius: 4px; box-shadow: 10px 10px 0 var(--ink); overflow: hidden; background-clip: padding-box; }
+  .text { padding: 52px 56px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand svg { width: 52px; height: 52px; flex: none; }
+  .name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; }
+  .addr { font-size: 19px; color: var(--muted); margin-top: 3px; }
+  h1 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 58px; line-height: 1.06; white-space: nowrap; letter-spacing: -0.5px; margin-top: auto; }
+  p { font-size: 25px; line-height: 1.4; color: var(--muted); font-weight: 600; margin-top: 22px; max-width: 560px; }
+  .panel { background: var(--ink); display: flex; align-items: center; justify-content: center; }
+  .tile { width: 290px; height: 290px; background: #fff; border-radius: 18px; box-shadow: 10px 10px 0 var(--red); display: flex; align-items: center; justify-content: center; }
+  .tile svg { width: 230px; height: 230px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="text">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0f1117"/>
+          <path fill-rule="evenodd" fill="#fff" d="M10 10h34l10 10v34H10ZM16 16v16h16V16Zm5 5h6v6h-6Zm17-3v30h4V18Zm7.5 5v25H49V23ZM16 38v10h5.5V38Zm9.5 0v10H33V38Z"/>
+          <rect x="21" y="21" width="6" height="6" fill="#ff3b5c"/>
+        </svg>
+        <div>
+          <div class="name">Universal Code Maker</div>
+          <div class="addr">universalcodemaker.com</div>
+        </div>
+      </div>
+      <h1>Free QR Code &amp;<br>Barcode Generator</h1>
+      <p>10 barcode formats and 13 QR code types.<br>SVG, PNG, EPS and Avery label sheets.<br>Made in your browser.</p>
+    </div>
+    <div class="panel">
+      <div class="tile">
+        <!-- The mark: the favicon's shape in ink on white (same path, same red square). -->
+        <svg viewBox="8 8 48 48" aria-hidden="true">
+          <path fill-rule="evenodd" fill="#0f1117" d="M10 10h34l10 10v34H10ZM16 16v16h16V16Zm5 5h6v6h-6Zm17-3v30h4V18Zm7.5 5v25H49V23ZM16 38v10h5.5V38Zm9.5 0v10H33V38Z"/>
+          <rect x="21" y="21" width="6" height="6" fill="#ff3b5c"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

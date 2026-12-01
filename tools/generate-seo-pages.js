@@ -3944,7 +3944,7 @@ function generateArticleHtml(article) {
     ...(article.sources ? { "citation": article.sources.map(src => ({ "@type": "CreativeWork", "name": src.name, "url": src.url })) } : {}),
     "author": { "@type": "Organization", "name": "Universal Code Maker", "url": `${SITE_URL}/` },
     "publisher": { "@type": "Organization", "name": "Universal Code Maker", "url": `${SITE_URL}/` },
-    "image": `${SITE_URL}/assets/og-preview.png?v=2`
+    "image": `${SITE_URL}/assets/og-preview.png?v=3`
   };
 
   const faqJsonLd = {
@@ -4118,11 +4118,11 @@ function headTopHtml(meta, pageUrl) {
   <meta property="og:description" content="${page.metaDescription}">
   <meta property="og:url" content="${pageUrl}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="${SITE_URL}/assets/og-preview.png?v=2">
+  <meta property="og:image" content="${SITE_URL}/assets/og-preview.png?v=3">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${page.metaTitle}">
   <meta name="twitter:description" content="${page.metaDescription}">
-  <meta name="twitter:image" content="${SITE_URL}/assets/og-preview.png?v=2">
+  <meta name="twitter:image" content="${SITE_URL}/assets/og-preview.png?v=3">
 
   <!-- Self-hosted fonts (declared in ../css/v2-theme.css); preload visible above the fold -->
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
