@@ -381,6 +381,22 @@
         "@type": "Answer",
         "text": "No. It runs in your web browser, with no sign-up. When the barcode is ready, download it as SVG, PNG or EPS."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How much text fits in a PDF417?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to about 1,850 text characters or 2,710 digits in the largest symbol (up to 90 rows and 30 data columns). A label usually holds far less, and less text gives a smaller code that is easier to print and read."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which error correction level does it use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool picks it for you: level 2 for short text, rising to level 5 for long text, and higher when the symbol has spare room. PDF417 has levels 0 to 8; higher levels let a scanner recover more damaged parts but make the code larger."
+      }
     }
   ]
 }
@@ -619,6 +635,42 @@ ZONE:A3"></textarea>
       </div>
     </section>
 
+    <!-- Practical guide: how to make it, print it, and what to avoid -->
+    <section class="guide-card" aria-labelledby="guide-title">
+      <h2 id="guide-title" class="guide-title">How to make, print and test a PDF417 code</h2>
+      <div class="guide-grid">
+        <div class="guide-block guide-steps">
+          <h3>Step by step</h3>
+          <ol>
+            <li>Type your text in the tool above, one item per line (for example an order number, a batch and a storage zone). Shorter text makes a smaller code.</li>
+            <li>Check <strong>What's inside this code</strong>: it shows exactly what a scanner will read.</li>
+            <li>To change the shape, open the full studio and set <strong>Data Columns</strong>: more columns for a wide, short label, fewer for a narrow, tall one. The data stays the same; only the shape changes.</li>
+            <li>Download <strong>SVG</strong> for label software and print files, or <strong>PNG</strong> (2× or 4×) for documents. The full studio also exports EPS.</li>
+            <li>Print one label and scan it with the scanner your system uses before printing the rest.</li>
+          </ol>
+          <a href="../index.html?symbology=pdf417" class="guide-cta">Open the PDF417 generator &rarr;</a>
+        </div>
+        <div class="guide-block">
+          <h3>Printing &amp; size</h3>
+          <ul>
+            <li><strong>Row height:</strong> each row is drawn 3 modules tall, the minimum the PDF417 standard allows. Resize the image with width and height locked together; squashing it makes the rows too short.</li>
+            <li><strong>Margin:</strong> keep at least 2 modules of clear space on every side. This tool adds 10 modules by default.</li>
+            <li><strong>Module width:</strong> check the smallest module your scanner can read in its manual. Microscan's examples use 10 mil (0.254 mm).</li>
+            <li><strong>Scanners:</strong> PDF417 is read by 2D imagers, raster laser scanners and some linear scanners. Test with the one that will read it.</li>
+            <li><strong>Print at 100%:</strong> "fit to page" in a print dialog can shrink the code below what your scanner reads.</li>
+          </ul>
+        </div>
+        <div class="guide-block guide-mistakes">
+          <h3>Common mistakes</h3>
+          <ul>
+            <li><strong>Stretching the image to fill a box.</strong> Change the shape with Data Columns in the studio instead.</li>
+            <li><strong>Cutting off the margin</strong> when placing the code on a label.</li>
+            <li><strong>Putting too much on one label.</strong> A PDF417 can hold up to about 1,850 text characters, but long text makes a large, dense code. Keep only what the reader needs.</li>
+            <li><strong>Not testing the printed label</strong> with the actual scanner before a batch run.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
     
     <!-- Is this the right format? (batch 5: the page's own questions only, plain section) -->
     
@@ -643,6 +695,7 @@ ZONE:A3"></textarea>
       <ul>
           <li><a href="https://en.wikipedia.org/wiki/PDF417" target="_blank" rel="noopener noreferrer">Wikipedia: PDF417</a>: Overview of PDF417 codewords, layout, capacity, and error-correction concepts.</li>
           <li><a href="https://www.iso.org/standard/65502.html" target="_blank" rel="noopener noreferrer">ISO/IEC 15438 Standard</a>: International standard specification for PDF417 stacked linear symbology.</li>
+          <li><a href="https://assets.omron.com/m/4d2d6895740e4ffb/original/Fundamentals-of-PDF417-Symbology.pdf" target="_blank" rel="noopener noreferrer">Microscan (Omron): Fundamentals of PDF417 Symbology</a>: Technical note (2015) on capacity, rows and columns, error correction levels and the scanners that read PDF417.</li>
       </ul>
       <p class="page-supplies">Printing supplies on Amazon: <a href="https://www.amazon.com/s?k=thermal+barcode+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Thermal Label Printers</a>, <a href="https://www.amazon.com/s?k=avery+5160+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Avery 5160 Labels (30-Up)</a>, <a href="https://www.amazon.com/s?k=2D+bluetooth+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">2D Bluetooth Scanners</a> and <a href="https://www.amazon.com/s?k=direct+thermal+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Thermal Shipping Rolls</a> (affiliate links; Universal Code Maker is an Amazon Associate and earns from qualifying purchases).</p>
     </section>
@@ -693,6 +746,26 @@ ZONE:A3"></textarea>
       </summary>
       <div class="faq-answer">
         <p>No. It runs in your web browser, with no sign-up. When the barcode is ready, download it as SVG, PNG or EPS.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>How much text fits in a PDF417?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Up to about 1,850 text characters or 2,710 digits in the largest symbol (up to 90 rows and 30 data columns). A label usually holds far less, and less text gives a smaller code that is easier to print and read.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Which error correction level does it use?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>The tool picks it for you: level 2 for short text, rising to level 5 for long text, and higher when the symbol has spare room. PDF417 has levels 0 to 8; higher levels let a scanner recover more damaged parts but make the code larger.</p>
       </div>
     </details>
   

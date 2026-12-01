@@ -1743,6 +1743,11 @@ const ENRICHMENTS = {
         "name": "ISO/IEC 15438 Standard",
         "desc": "International standard specification for PDF417 stacked linear symbology.",
         "url": "https://www.iso.org/standard/65502.html"
+      },
+      {
+        "name": "Microscan (Omron): Fundamentals of PDF417 Symbology",
+        "desc": "Technical note (2015) on capacity, rows and columns, error correction levels and the scanners that read PDF417.",
+        "url": "https://assets.omron.com/m/4d2d6895740e4ffb/original/Fundamentals-of-PDF417-Symbology.pdf"
       }
     ]
   },
@@ -2571,6 +2576,39 @@ const ENRICHMENTS = {
  * HTML is allowed in the strings (links, <strong>); keep claims true to what the studio does.
  */
 const GUIDES = {
+  // UCM-IMP-05 phase 2, page 1 (owner "yes" 2026-12-01). Facts and sources: projects/universalcodemaker/80_growth/sources/pdf417-guide.md
+  "pdf417-barcode-generator": {
+    "howTo": [
+      "Type your text in the tool above, one item per line (for example an order number, a batch and a storage zone). Shorter text makes a smaller code.",
+      "Check <strong>What's inside this code</strong>: it shows exactly what a scanner will read.",
+      "To change the shape, open the full studio and set <strong>Data Columns</strong>: more columns for a wide, short label, fewer for a narrow, tall one. The data stays the same; only the shape changes.",
+      "Download <strong>SVG</strong> for label software and print files, or <strong>PNG</strong> (2× or 4×) for documents. The full studio also exports EPS.",
+      "Print one label and scan it with the scanner your system uses before printing the rest."
+    ],
+    "print": [
+      "<strong>Row height:</strong> each row is drawn 3 modules tall, the minimum the PDF417 standard allows. Resize the image with width and height locked together; squashing it makes the rows too short.",
+      "<strong>Margin:</strong> keep at least 2 modules of clear space on every side. This tool adds 10 modules by default.",
+      "<strong>Module width:</strong> check the smallest module your scanner can read in its manual. Microscan's examples use 10 mil (0.254 mm).",
+      "<strong>Scanners:</strong> PDF417 is read by 2D imagers, raster laser scanners and some linear scanners. Test with the one that will read it.",
+      "<strong>Print at 100%:</strong> \"fit to page\" in a print dialog can shrink the code below what your scanner reads."
+    ],
+    "mistakes": [
+      "<strong>Stretching the image to fill a box.</strong> Change the shape with Data Columns in the studio instead.",
+      "<strong>Cutting off the margin</strong> when placing the code on a label.",
+      "<strong>Putting too much on one label.</strong> A PDF417 can hold up to about 1,850 text characters, but long text makes a large, dense code. Keep only what the reader needs.",
+      "<strong>Not testing the printed label</strong> with the actual scanner before a batch run."
+    ],
+    "moreFaqs": [
+      {
+        "q": "How much text fits in a PDF417?",
+        "a": "Up to about 1,850 text characters or 2,710 digits in the largest symbol (up to 90 rows and 30 data columns). A label usually holds far less, and less text gives a smaller code that is easier to print and read."
+      },
+      {
+        "q": "Which error correction level does it use?",
+        "a": "The tool picks it for you: level 2 for short text, rising to level 5 for long text, and higher when the symbol has spare room. PDF417 has levels 0 to 8; higher levels let a scanner recover more damaged parts but make the code larger."
+      }
+    ]
+  },
   "upi-qr-code-generator": {
     "title": "How UPI QR codes work, and how to use them safely",
     "howTo": [

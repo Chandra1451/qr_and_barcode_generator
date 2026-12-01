@@ -757,3 +757,12 @@ test('STATIC-B5-01 tool pages use the lighter template: no "Why use" block, gene
     expect(html, `${p}: heading repeated as a subheading`).not.toMatch(/>Before you print<\/h2>\s*<h3>Before you /);
   }
 });
+
+test('STATIC-PDF417-01 the PDF417 page has its guide, six FAQs in page and structured data, and the Microscan source (UCM-IMP-05 phase 2)', () => {
+  const html = readSiteFile('pages/pdf417-barcode-generator.html');
+  expect(html).toContain('class="guide-card"');
+  for (const h of ['Step by step', 'Printing &amp; size', 'Common mistakes']) expect(html, h).toContain(`<h3>${h}</h3>`);
+  expect((html.match(/class="faq-item"/g) || []).length).toBe(6);
+  expect((html.match(/"@type": "Question"/g) || []).length).toBe(6);
+  expect(html).toContain('Fundamentals-of-PDF417-Symbology.pdf');
+});

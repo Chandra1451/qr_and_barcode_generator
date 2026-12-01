@@ -25,6 +25,7 @@ export const CHANGES = [
     'Calmer pages: text pages no longer sit in heavy boxes, the studio has fewer decorative icons, colour presets have plain names (Black, Navy, Dark green, Dark red, White on black), and a new gradient starts from black to navy.',
     'A new link-preview image (the picture shown when someone shares a link to this site) with the name Universal Code Maker.',
     'Tool pages are shorter and plainer: no repeated "Why use" boxes; each page has "Is this the right format?" and one "Before you print" section with its cautions and official sources.',
+    'The <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> has a short guide: how to make, print and test a PDF417 label, with sources.',
   ] },
   { date: '2026-11-28', items: [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> now explains fixed sizes; the <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> lists EPS downloads.',

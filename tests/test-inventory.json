@@ -195,6 +195,7 @@
    "00-static.spec.mjs › STATIC-PAGE · page structure › STATIC-PAGE-05 privacy-policy.html: title ≤ 60 and description 70–160 characters",
    "00-static.spec.mjs › STATIC-PAGE · page structure › STATIC-PAGE-05 symbology-docs.html: title ≤ 60 and description 70–160 characters",
    "00-static.spec.mjs › STATIC-PAGE · page structure › STATIC-PAGE-05 terms.html: title ≤ 60 and description 70–160 characters",
+   "00-static.spec.mjs › STATIC-PDF417-01 the PDF417 page has its guide, six FAQs in page and structured data, and the Microscan source (UCM-IMP-05 phase 2)",
    "00-static.spec.mjs › STATIC-REDIRECT-01 retired /v2/ and /classic/ URLs keep their permanent redirects",
    "00-static.spec.mjs › STATIC-REDIRECT-02 http, www and the Hostinger preview address all redirect to https://universalcodemaker.com in one hop",
    "00-static.spec.mjs › STATIC-REG · generator registry schema › STATIC-REG-01 generator ids are unique and categories are known",
@@ -1889,7 +1890,7 @@
   ]
  },
  "assertions": {
-  "e2e/specs/00-static.spec.mjs": 126,
+  "e2e/specs/00-static.spec.mjs": 132,
   "e2e/specs/01-smoke.spec.mjs": 13,
   "e2e/specs/02-studio-boot.spec.mjs": 5,
   "e2e/specs/03-controls.spec.mjs": 41,
