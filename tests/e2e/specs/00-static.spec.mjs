@@ -741,3 +741,19 @@ test('STATIC-OG-01 every page links the current link-preview card, which is 1200
   expect(card).toContain('Universal Code Maker');
   expect(card, 'no interpunct lists on the card').not.toContain('·');
 });
+
+test('STATIC-B5-01 tool pages use the lighter template: no "Why use" block, generic decision sentence or supply chips; one "Before you print" section (UCM-IMP-05)', () => {
+  // Tool pages have the specs card; the guide pages (India, check digit, Amazon, how-to, UPC vs EAN-13) do not.
+  const tools = ALL_PAGES.filter((p) => p.startsWith('pages/') && readSiteFile(p).includes('<section class="content-grid">'));
+  expect(tools.length, 'tool pages found').toBeGreaterThanOrEqual(24);
+  for (const p of tools) {
+    const full = readSiteFile(p);
+    // Page body only: the inline <style> in each tool page still carries unused rules (a separate clean-up).
+    const html = full.slice(full.indexOf('<main'), full.indexOf('</main>'));
+    expect(html, `${p}: Why use block`).not.toMatch(/>\s*Why use /);
+    expect(html, `${p}: generic decision sentence`).not.toContain('The right format depends on where the product is sold');
+    expect(html, `${p}: supply chips`).not.toContain('hardware-pill');
+    expect((html.match(/class="doc-section page-before-print"/g) || []).length, `${p}: Before you print`).toBe(1);
+    expect(html, `${p}: heading repeated as a subheading`).not.toMatch(/>Before you print<\/h2>\s*<h3>Before you /);
+  }
+});

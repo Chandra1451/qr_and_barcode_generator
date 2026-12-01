@@ -1452,3 +1452,30 @@ body {
   line-height: 1.45;
 }
 
+
+/* Tool pages, batch 5 (UCM-IMP-05): "Good to know" inside the specs card; plain fit and before-print sections. */
+.good-to-know-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.5rem;
+  color: var(--text-primary);
+}
+.good-to-know {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.good-to-know li {
+  margin-bottom: 0.45rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.page-fit h3,
+.page-before-print h3 {
+  font-size: 1.05rem;
+  margin: 1.1rem 0 0.35rem;
+}
+.page-supplies {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+}

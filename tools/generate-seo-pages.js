@@ -29,7 +29,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_URL = 'https://universalcodemaker.com';
 // Cache-busting version for shared CSS (served with a 1-year immutable cache).
 // Keep in sync with the ?v= used on the root pages; bump whenever the CSS changes.
-const ASSET_VERSION = '3.9';
+const ASSET_VERSION = '3.10';
 const PAGES_DIR = path.join(__dirname, '..', 'pages');
 
 if (!fs.existsSync(PAGES_DIR)) {
@@ -1691,12 +1691,12 @@ const ENRICHMENTS = {
     "authorityLinks": [
       {
         "name": "Wikipedia: Aztec Code",
-        "desc": "Detailed explanation of core bullseye structure, error correction, and transit ticketing.",
+        "desc": "Overview of the bullseye finder, error correction and use on transport tickets.",
         "url": "https://en.wikipedia.org/wiki/Aztec_Code"
       },
       {
         "name": "ISO/IEC 24778 Standard",
-        "desc": "Official ISO specification for Aztec Code 2D symbology.",
+        "desc": "The ISO standard for Aztec Code.",
         "url": "https://www.iso.org/standard/82441.html"
       }
     ]
@@ -1785,7 +1785,7 @@ const ENRICHMENTS = {
     "authorityLinks": [
       {
         "name": "Wikipedia: QR Code",
-        "desc": "Comprehensive guide to QR code history, error correction, and mobile device scanning.",
+        "desc": "Overview of QR code history, error correction and phone scanning.",
         "url": "https://en.wikipedia.org/wiki/QR_code"
       },
       {
@@ -4612,6 +4612,36 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
   <script src="../js/core/header-offset.js?v=1.0"></script>
 `;
 
+// Batch 5 (UCM-IMP-05, owner "yes" 2026-12-01): the "Why use X" block is gone. Benefits that the specs card
+// does not already say are kept here, by title, and shown under "Good to know" in the specs card; the rest
+// repeated a spec row and are dropped (checked page by page on 2026-12-01). A title that does not match the
+// page's benefits stops the build, so nothing disappears silently.
+// Caution titles that only repeat the "Before you print" heading are not shown; specific ones are.
+const GENERIC_CAUTION_TITLES = ['Before you print', 'Before you use it', 'Before you share it', 'Before you print a batch', 'Rules to know', 'Rules to check'];
+
+const KEEP_BENEFITS = {
+  'amazon-fba-fnsku-barcode-generator': ['Different FNSKU per label'],
+  'avery-5160-barcode-generator': ['Any code type', 'Plain PDF'],
+  'calendar-event-qr-code-generator': ['No copying dates by hand', 'No account needed'],
+  'code-128-barcode-generator': ['Read by almost any scanner'],
+  'code-39-barcode-generator': ['Simple and widely read'],
+  'crypto-qr-code-generator': ['No long address to copy', 'Public address only'],
+  'data-matrix-generator': ['Very small', 'Reads when damaged'],
+  'email-qr-code-generator': ['The right subject every time', 'Sent from their own mail app', 'No typing the address'],
+  'google-maps-location-qr-code-generator': ['Works without an address', 'No address to retype'],
+  'google-reviews-qr-code-generator': ['Straight to the review box', 'Print once'],
+  'pdf417-barcode-generator': ['Fits long labels', 'Holds a lot of text'],
+  'phone-call-qr-code-generator': ['No misdialled numbers', 'Works without data'],
+  'plain-text-qr-code-generator': ['Readable offline'],
+  'shopify-barcode-generator': ['Your own SKUs work'],
+  'sms-qr-code-generator': ['No number to type', 'Works without data', 'Your exact wording'],
+  'upc-a-barcode-generator': ['Print-size aware'],
+  'upi-qr-code-generator': ['Works with the usual UPI apps', 'Fixed amount or open'],
+  'vcard-qr-code-generator': ['No typing for the other person', 'Works without internet'],
+  'whatsapp-qr-code-generator': ['No saving the number first', 'A greeting that tells you why', 'Works with WhatsApp Business'],
+  'wifi-qr-code-generator': ['No password to spell out', "Uses the phone's own camera", 'Nothing to keep paying for'],
+};
+
 function generatePageHtml(page) {
   const pageUrl = `${SITE_URL}/pages/${page.slug}.html`;
   const enrichment = ENRICHMENTS[page.slug] || {};
@@ -4711,42 +4741,26 @@ function generatePageHtml(page) {
     </a>
   `).join('');
 
-  const benefitsHtml = benefits.map(b => `
-    <div class="benefit-card">
-      <div class="benefit-card-header">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <${page.slug === 'ean-13-barcode-generator' ? 'h3' : 'h4'}>${b.title}</${page.slug === 'ean-13-barcode-generator' ? 'h3' : 'h4'}>
-      </div>
-      <p>${b.desc}</p>
-    </div>
-  `).join('');
+  const keepBenefits = KEEP_BENEFITS[page.slug] || [];
+  const missingBenefits = keepBenefits.filter(title => !benefits.some(b => b.title === title));
+  if (missingBenefits.length) throw new Error(`${page.slug}: KEEP_BENEFITS titles not found: ${missingBenefits.join(', ')}`);
+  const goodToKnow = benefits.filter(b => keepBenefits.includes(b.title));
+  const goodToKnowHtml = goodToKnow.length ? `
+        <h3 class="good-to-know-title">Good to know</h3>
+        <ul class="good-to-know">
+          ${goodToKnow.map(b => `<li><strong>${b.title}.</strong> ${b.desc}</li>`).join('\n          ')}
+        </ul>` : '';
 
+  // Plain lists (batch 5): no icons, no cards.
   const decisionGuideHtml = decisionGuide.map(d => `
-    <div class="decision-item">
-      <h3 style="display: flex; align-items: center; gap: 0.45rem;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--optic-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        <span>${d.q}</span>
-      </h3>
-      <p>${d.a}</p>
-    </div>
-  `).join('');
+        <h3>${d.q}</h3>
+        <p>${d.a}</p>`).join('');
 
   const cautionPointsHtml = legalCaution ? legalCaution.points.map(p => `
-    <li>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 0.15rem;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      <span>${p}</span>
-    </li>
-  `).join('') : '';
+          <li>${p}</li>`).join('') : '';
 
   const authorityLinksHtml = authorityLinks.map(a => `
-    <a href="${a.url}" target="_blank" rel="noopener noreferrer" class="authority-link-item">
-      <div class="authority-link-title">
-        <span>${a.name}</span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-      </div>
-      <div class="authority-link-desc">${a.desc}</div>
-    </a>
-  `).join('');
+          <li><a href="${a.url}" target="_blank" rel="noopener noreferrer">${a.name}</a>: ${a.desc}</li>`).join('');
 
   const isQrPage = page.category === 'Smart QR' || page.category === 'Smart QR Codes' || page.slug.includes('qr');
   let hardwareItemsHtml = '';
@@ -4868,6 +4882,11 @@ function generatePageHtml(page) {
       </a>
     `;
   }
+  // Batch 5: the supplies chip row becomes one plain sentence with the same affiliate links (as on the homepage).
+  const supplyLinks = [...hardwareItemsHtml.matchAll(/<a href="([^"]+)"[^>]*>[\s\S]*?<span>([^<]+)<\/span>/g)]
+    .map(m => `<a href="${m[1]}" target="_blank" rel="noopener noreferrer sponsored">${m[2]}</a>`);
+  const suppliesHtml = supplyLinks.length ? `
+      <p class="page-supplies">Printing supplies on Amazon: ${supplyLinks.length > 1 ? `${supplyLinks.slice(0, -1).join(', ')} and ${supplyLinks[supplyLinks.length - 1]}` : supplyLinks[0]} (affiliate links; Universal Code Maker is an Amazon Associate and earns from qualifying purchases).</p>` : '';
 
   return `${headTopHtml(page, pageUrl)}
 ${PAGE_STYLES}
@@ -4915,7 +4934,7 @@ ${siteHeaderHtml(page.queryParam, `pages/${page.slug}.html`)}
         </h2>
         <dl class="spec-table">
           ${specsListHtml}
-        </dl>
+        </dl>${goodToKnowHtml}
       </div>
 
       <div class="info-card">
@@ -4955,83 +4974,23 @@ ${siteHeaderHtml(page.queryParam, `pages/${page.slug}.html`)}
       </div>
     </section>
     ` : ''}
-    ${hardwareItemsHtml ? `<!-- Printing supplies (Amazon Associates); barcode and label pages only -->
-    <section class="hardware-box">
-      <div class="hardware-box-header">
-        <div class="hardware-box-title">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
-          Printers, labels and scanners
-        </div>
-        <div class="hardware-box-disclosure">
-          Universal Code Maker is an Amazon Associate. As an Amazon Associate, we earn from qualifying purchases.
-        </div>
-      </div>
-      <div class="hardware-pills-row">
-        ${hardwareItemsHtml}
-      </div>
-    </section>
-    ` : ''}
-
-    <!-- Why Choose This Format / Key Benefits -->
-    ${benefits.length > 0 ? `
-    <section style="margin: 2.5rem 0 2rem;">
-      <h2 style="font-family: var(--font-heading); font-size: 1.45rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        Why use ${page.shortName}
-      </h2>
-      <div class="benefits-grid">
-        ${benefitsHtml}
-      </div>
-    </section>
-    ` : ''}
-
-    <!-- Customer Logistics & Product Decision Guide -->
+    <!-- Is this the right format? (batch 5: the page's own questions only, plain section) -->
     ${decisionGuide.length > 0 ? `
-    <section class="decision-card">
-      <div class="decision-header">
-        <h2 style="display: flex; align-items: center; gap: 0.5rem;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--optic-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-          ${isQrPage ? `Is ${/^([AEIO]|SMS)/i.test(page.shortName) ? 'an' : 'a'} ${page.shortName} code the right fit?` : 'Which barcode do you need?'}
-        </h2>
-      </div>${isQrPage ? '' : `
-      <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.25rem;">
-        The right format depends on where the product is sold, what it is printed on, and which scanners will read it.
-      </p>`}
-      <div class="decision-grid">
-        ${decisionGuideHtml}
-      </div>
+    <section class="doc-section page-fit" aria-labelledby="fit-title">
+      <h2 id="fit-title">Is this the right format?</h2>${decisionGuideHtml}
     </section>
     ` : ''}
 
-    <!-- Legal Compliance, Registration Rules & Cautions -->
-    ${legalCaution ? `
-    <section class="caution-card ${page.category === 'Retail & POS' ? 'laser-alert' : ''}">
-      <div class="caution-header">
-        <span class="caution-badge ${page.category === 'Retail & POS' ? 'red' : ''}" style="display: inline-flex; align-items: center; gap: 0.4rem;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
-          Rules to know
-        </span>
-        <h3>${legalCaution.title}</h3>
-      </div>
-      <ul class="caution-list">
-        ${cautionPointsHtml}
-      </ul>
-    </section>
-    ` : ''}
-
-    <!-- Official Standards & Authoritative Documentation -->
-    ${authorityLinks.length > 0 ? `
-    <section class="authority-card">
-      <div class="authority-header">
-        <h3 style="display: flex; align-items: center; gap: 0.5rem;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--sensor-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          Sources
-        </h3>
-        <span style="font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-muted);">STANDARDS AND OFFICIAL HELP PAGES</span>
-      </div>
-      <div class="authority-links-grid">
-        ${authorityLinksHtml}
-      </div>
+    <!-- Before you print: cautions, standards and official pages, printing supplies (batch 5: one plain section) -->
+    ${legalCaution || authorityLinks.length > 0 || suppliesHtml ? `
+    <section class="doc-section page-before-print" aria-labelledby="before-print-title">
+      <h2 id="before-print-title">Before you print</h2>${legalCaution ? `${GENERIC_CAUTION_TITLES.includes(legalCaution.title) ? '' : `
+      <h3>${legalCaution.title}</h3>`}
+      <ul>${cautionPointsHtml}
+      </ul>` : ''}${authorityLinks.length > 0 ? `
+      <h3>Sources</h3>
+      <ul>${authorityLinksHtml}
+      </ul>` : ''}${suppliesHtml}
     </section>
     ` : ''}
 
