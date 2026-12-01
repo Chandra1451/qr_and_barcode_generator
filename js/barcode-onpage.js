@@ -1,9 +1,9 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02). Each <section data-bc-onpage data-generator="…"> on a page becomes
 // a small generator that reuses the studio's format rules, check digits, renderer and exporters.
 // Markup: tools/barcode-onpage-template.mjs. Behaviour matches the original EAN-13 tool (spec 18).
-import { getGenerator } from './generators/registry.js?v=3.37';
-import { engine } from './core/engine.js?v=3.37';
-import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.37';
+import { getGenerator } from './generators/registry.js?v=3.38';
+import { engine } from './core/engine.js?v=3.38';
+import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.38';
 
 const options = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: '#000000', backgroundcolor: '#ffffff' });
 
@@ -92,7 +92,10 @@ function setup(section) {
         const printed = fullNumber(payload);
         const calculated = printed !== payload;
         canvas.setAttribute('aria-label', `${name} barcode: ${printed}`);
-        status.textContent = `${isExample ? 'Demonstration only. ' : ''}${printed} — ${calculated ? 'last digit calculated' : 'check digit valid'}. Ready to download.`;
+        // ISBN without hyphens: the barcode is fine, but the "ISBN …" line above it needs the agency's hyphens,
+        // which cannot be worked out reliably from the digits (owner option 1, 2026-12-01).
+        const isbnNoHyphens = section.dataset.generator === 'isbn' && !payload.split(/\s+/)[0].includes('-');
+        status.textContent = `${isExample ? 'Demonstration only. ' : ''}${printed} — ${calculated ? 'last digit calculated' : 'check digit valid'}. Ready to download.${isbnNoHyphens ? ' To print the "ISBN …" line above the barcode, type the ISBN with the hyphens your ISBN agency gave you.' : ''}`;
       }
       downloads.forEach((button) => { button.disabled = false; });
     } catch (err) {

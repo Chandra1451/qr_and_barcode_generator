@@ -2435,6 +2435,16 @@ const ENRICHMENTS = {
         "name": "Bowker Identifier Services (US ISBN Agency)",
         "desc": "Official US provider for book ISBN registration and publisher barcodes.",
         "url": "https://www.myidentifiers.com/"
+      },
+      {
+        "name": "ISBN Users' Manual, 7th edition (International ISBN Agency, 2017)",
+        "desc": "When a new ISBN is needed (§6.1), why an ISBN is never reused (§7.8), and the ISBN line above the bar code.",
+        "url": "https://www.isbn-international.org/node/29"
+      },
+      {
+        "name": "BISG: Barcoding Guidelines for the U.S. Book Industry",
+        "desc": "Barcode position, size, colours, the ISBN line and the price add-on (updated August 2025).",
+        "url": "https://www.bisg.org/barcoding-guidelines-for-the-us-book-industry"
       }
     ]
   },
@@ -2576,6 +2586,40 @@ const ENRICHMENTS = {
  * HTML is allowed in the strings (links, <strong>); keep claims true to what the studio does.
  */
 const GUIDES = {
+  // UCM-IMP-05 phase 2, page 2 (owner "yes" 2026-12-01, option 1). Facts and sources: projects/universalcodemaker/80_growth/sources/isbn-guide.md
+  "isbn-book-barcode-generator": {
+    "title": "How to make, print and test an ISBN barcode",
+    "howTo": [
+      "Get the ISBN for this exact edition and format from your national ISBN agency. A hardback, a paperback and an e-book each need their own ISBN.",
+      "Type it above <strong>with the hyphens your agency gave you</strong>, so the tool can print the \"ISBN …\" line above the barcode. The tool checks the last digit and stops if it is wrong.",
+      "For a price add-on, type a space and the 5 digits after the ISBN, for example <strong>51999</strong> for US$19.99, or <strong>90000</strong> for no price.",
+      "Download <strong>SVG</strong> for the cover designer (the full studio also exports EPS); PNG is for documents.",
+      "Print a proof of the cover and scan the barcode with a phone app or scanner before the print run."
+    ],
+    "print": [
+      "<strong>Size:</strong> the tool makes the barcode at 100%. The US book industry guidelines (BISG) allow 80% to 200%; offset printing rarely needs more than 100%.",
+      "<strong>Full bar height:</strong> do not shorten the bars to fit; BISG says truncation should be avoided. The tool warns if the bars are shorter than full height.",
+      "<strong>Position:</strong> bottom of the back cover. The International ISBN Agency recommends the lower right; BISG asks for the bottom of the symbol to sit 1/4 inch above the edge.",
+      "<strong>Colours:</strong> dark bars on a light background, never the reverse. Black or dark blue bars on white work; avoid blue or black backgrounds. No border around the barcode.",
+      "<strong>ISBN line:</strong> the tool prints \"ISBN 978-…\" with hyphens above the barcode, about 9 point at 100%, as the ISBN manual and BISG ask."
+    ],
+    "mistakes": [
+      "<strong>One ISBN for every format.</strong> Each format or edition needs its own ISBN, and a used ISBN can never be reused for another book.",
+      "<strong>Shrinking the barcode to fit a tight design,</strong> below 80% or with shortened bars.",
+      "<strong>A barcode in a box or on a coloured panel</strong> that makes the background dark or blue.",
+      "<strong>A price add-on that no longer matches the cover price.</strong> Use 90000 if you do not want a price in the barcode, after checking with your retailers."
+    ],
+    "moreFaqs": [
+      {
+        "q": "Does a reprint need a new ISBN?",
+        "a": "Not if nothing changes: an unchanged reprint in the same format keeps its ISBN. A new edition or a new format needs a new one (ISBN Users' Manual, §6.1)."
+      },
+      {
+        "q": "Do I have to include the price add-on?",
+        "a": "In the US, BISG now lets publishers leave it out after agreeing with their trading partners; some retailers still require it. 90000 means \"no price\". Check with your distributor."
+      }
+    ]
+  },
   // UCM-IMP-05 phase 2, page 1 (owner "yes" 2026-12-01). Facts and sources: projects/universalcodemaker/80_growth/sources/pdf417-guide.md
   "pdf417-barcode-generator": {
     "howTo": [

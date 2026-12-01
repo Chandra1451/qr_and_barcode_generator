@@ -1,6 +1,6 @@
 // UPC-A ↔ EAN-13 converter (UCM-UPCEAN-01). A UPC-A becomes an EAN-13 by adding a leading 0; the check digit stays
 // the same because a 0 adds nothing to the GS1 sum (GS1 General Specifications 7.9.1). Nothing typed is sent or saved.
-import { calculateMod10 } from './core/checksums.js?v=3.37';
+import { calculateMod10 } from './core/checksums.js?v=3.38';
 
 const form = document.getElementById('uec-form');
 const input = document.getElementById('uec-number');

@@ -6,7 +6,7 @@
  * compliant with ISO 2108, Amazon KDP, and IngramSpark publishing specifications.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.37';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.38';
 
 export default {
   id: "isbn",
@@ -99,6 +99,10 @@ export default {
       scale: options.scale || 3,
       height: bwipHeightMm(options.height || 22.85, this.moduleMm), // bars print this many mm tall
       includetext: options.includetext !== false,
+      // "ISBN 978-…" line above the barcode: 9 point or larger (BISG Barcoding Guidelines, updated Aug 2025).
+      // bwip-js sizes text in points of a 1-point module; our module is 0.330 mm (0.935 pt), so the default
+      // 8.5 printed at about 7.9 pt. 9.7 gives about 9.07 pt at 100% (owner option 1, 2026-12-01).
+      ...(unHyphenated ? {} : { isbntextsize: 9.7 }),
       guardwhitespace: options.includetext !== false, // ">" quiet-zone marker only alongside the digits
       paddingwidth: options.padding !== undefined ? options.padding : 10,
       paddingheight: options.padding !== undefined ? options.padding : 10

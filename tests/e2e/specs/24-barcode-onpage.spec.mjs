@@ -88,3 +88,19 @@ test('ONPAGE-07 every page with the tool loads the shared script once; the old E
   }
   expect((await request.get('/js/ean-onpage.js')).status()).toBe(404);
 });
+
+// UCM-IMP-05 phase 2 (owner option 1, 2026-12-01): without hyphens the "ISBN …" line cannot be printed, so the tool says so.
+test('ONPAGE-07 isbn: digits without hyphens get a note about the ISBN line; the hyphenated form does not', async ({ page }) => {
+  await page.goto('/pages/isbn-book-barcode-generator.html');
+  const isbn = page.getByLabel('ISBN', { exact: true });
+  const generate = page.getByRole('button', { name: 'Generate barcode', exact: true });
+  const status = page.locator('#isbn-status');
+  await isbn.fill('9780306406157');
+  await generate.click();
+  await expect(status).toContainText('Ready to download');
+  await expect(status).toContainText('type the ISBN with the hyphens your ISBN agency gave you');
+  await isbn.fill('978-0-306-40615-7');
+  await generate.click();
+  await expect(status).toContainText('Ready to download');
+  await expect(status).not.toContainText('hyphens');
+});

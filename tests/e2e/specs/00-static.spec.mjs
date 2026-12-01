@@ -766,3 +766,13 @@ test('STATIC-PDF417-01 the PDF417 page has its guide, six FAQs in page and struc
   expect((html.match(/"@type": "Question"/g) || []).length).toBe(6);
   expect(html).toContain('Fundamentals-of-PDF417-Symbology.pdf');
 });
+
+test('STATIC-ISBN-01 ISBN line about 9 point at 100%, ISBN guide with six FAQs and its sources (UCM-IMP-05 phase 2, page 2)', () => {
+  expect(readSiteFile('js/generators/retail/isbn.js')).toContain('isbntextsize: 9.7');
+  const html = readSiteFile('pages/isbn-book-barcode-generator.html');
+  expect(html).toContain('class="guide-card"');
+  expect((html.match(/class="faq-item"/g) || []).length).toBe(6);
+  expect((html.match(/"@type": "Question"/g) || []).length).toBe(6);
+  expect(html).toContain('https://www.isbn-international.org/node/29');
+  expect(html).toContain('https://www.bisg.org/barcoding-guidelines-for-the-us-book-industry');
+});

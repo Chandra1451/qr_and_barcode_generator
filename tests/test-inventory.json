@@ -66,6 +66,7 @@
    "00-static.spec.mjs › STATIC-INDEXNOW · release notifications are constrained and deployable › STATIC-INDEXNOW-01 key file name and contents match the submission tool",
    "00-static.spec.mjs › STATIC-INDEXNOW · release notifications are constrained and deployable › STATIC-INDEXNOW-02 dry run accepts sitemap URLs and rejects unsafe or unlisted URLs",
    "00-static.spec.mjs › STATIC-INDEXNOW · release notifications are constrained and deployable › STATIC-INDEXNOW-03 manual deployment package includes the public key file",
+   "00-static.spec.mjs › STATIC-ISBN-01 ISBN line about 9 point at 100%, ISBN guide with six FAQs and its sources (UCM-IMP-05 phase 2, page 2)",
    "00-static.spec.mjs › STATIC-LINK · links, deep links, sitemap › STATIC-LINK-01 every internal href/src points to an existing file",
    "00-static.spec.mjs › STATIC-LINK · links, deep links, sitemap › STATIC-LINK-02 same-page #anchors exist",
    "00-static.spec.mjs › STATIC-LINK · links, deep links, sitemap › STATIC-LINK-03 studio deep links use real generator, wizard and preset ids",
@@ -1258,6 +1259,7 @@
    "24-barcode-onpage.spec.mjs › ONPAGE-05 upc-a: 11 digits get the check digit calculated",
    "24-barcode-onpage.spec.mjs › ONPAGE-06 isbn: a 5-digit price add-on after a space is accepted and drawn",
    "24-barcode-onpage.spec.mjs › ONPAGE-07 every page with the tool loads the shared script once; the old EAN-only files are gone",
+   "24-barcode-onpage.spec.mjs › ONPAGE-07 isbn: digits without hyphens get a note about the ISBN line; the hyphenated form does not",
    "25-qr-onpage.spec.mjs › QRP-01 location: the code holds exactly the shown text; PNG and SVG downloads read back the same",
    "25-qr-onpage.spec.mjs › QRP-01 whatsapp: the code holds exactly the shown text; PNG and SVG downloads read back the same",
    "25-qr-onpage.spec.mjs › QRP-01 wifi: the code holds exactly the shown text; PNG and SVG downloads read back the same",
@@ -1636,6 +1638,7 @@
    "24-barcode-onpage.spec.mjs › ONPAGE-05 upc-a: 11 digits get the check digit calculated",
    "24-barcode-onpage.spec.mjs › ONPAGE-06 isbn: a 5-digit price add-on after a space is accepted and drawn",
    "24-barcode-onpage.spec.mjs › ONPAGE-07 every page with the tool loads the shared script once; the old EAN-only files are gone",
+   "24-barcode-onpage.spec.mjs › ONPAGE-07 isbn: digits without hyphens get a note about the ISBN line; the hyphenated form does not",
    "25-qr-onpage.spec.mjs › QRP-01 location: the code holds exactly the shown text; PNG and SVG downloads read back the same",
    "25-qr-onpage.spec.mjs › QRP-01 whatsapp: the code holds exactly the shown text; PNG and SVG downloads read back the same",
    "25-qr-onpage.spec.mjs › QRP-01 wifi: the code holds exactly the shown text; PNG and SVG downloads read back the same",
@@ -1890,7 +1893,7 @@
   ]
  },
  "assertions": {
-  "e2e/specs/00-static.spec.mjs": 132,
+  "e2e/specs/00-static.spec.mjs": 138,
   "e2e/specs/01-smoke.spec.mjs": 13,
   "e2e/specs/02-studio-boot.spec.mjs": 5,
   "e2e/specs/03-controls.spec.mjs": 41,
@@ -1921,7 +1924,7 @@
   "e2e/specs/21-site-nav.spec.mjs": 41,
   "e2e/specs/22-not-found.spec.mjs": 5,
   "e2e/specs/23-studio-loading.spec.mjs": 44,
-  "e2e/specs/24-barcode-onpage.spec.mjs": 21,
+  "e2e/specs/24-barcode-onpage.spec.mjs": 25,
   "e2e/specs/25-qr-onpage.spec.mjs": 18,
   "e2e/specs/26-text-barcode-onpage.spec.mjs": 17,
   "e2e/specs/27-upc-ean-converter.spec.mjs": 19,
@@ -2027,6 +2030,11 @@
     "file": "../js/wizards/qr-wizards.js",
     "match": "919876543210",
     "reason": "Intentional visitor-facing international phone-number example in the WhatsApp wizard placeholder."
+   },
+   {
+    "file": "../js/barcode-onpage.js",
+    "match": "978-0-306-40615-7",
+    "reason": "NEEDS REASON"
    }
   ]
  },
