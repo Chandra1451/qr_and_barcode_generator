@@ -1545,6 +1545,16 @@ const ENRICHMENTS = {
         "name": "ISO/IEC 15417 Standard",
         "desc": "International standard for Code 128 symbology format.",
         "url": "https://www.iso.org/standard/43896.html"
+      },
+      {
+        "name": "Precision ID: Code 128 FAQ and General Specifications",
+        "desc": "Quiet zone, bar height, smallest bar width and how long a Code 128 barcode is.",
+        "url": "https://www.precisionid.com/code-128-faq/"
+      },
+      {
+        "name": "TEC-IT: Barcode printing and decoding issues",
+        "desc": "Matching bar widths to printer dots, and other print settings that cause failed scans.",
+        "url": "https://www.tec-it.com/en/support/faq/barcode/printing-decoding/Default.aspx"
       }
     ]
   },
@@ -2591,6 +2601,39 @@ const ENRICHMENTS = {
  * HTML is allowed in the strings (links, <strong>); keep claims true to what the studio does.
  */
 const GUIDES = {
+  // UCM-IMP-05 phase 2, page 4 (owner "yes" 2026-12-01). Facts and sources: projects/universalcodemaker/80_growth/sources/code-128-guide.md
+  "code-128-barcode-generator": {
+    "title": "How to make, print and test a Code 128 label",
+    "howTo": [
+      "Open the full studio from this page; Code 128 is selected.",
+      "Type the SKU, location or number exactly as your system stores it. Letters, digits, spaces and punctuation all work; the check character is added for you.",
+      "Download <strong>SVG</strong> or <strong>EPS</strong> for label software, <strong>PNG</strong> for documents, or print <strong>Avery label sheets</strong> straight from the studio.",
+      "Print one label on the real printer and stock, and scan it with the scanner that will read it, before printing the rest."
+    ],
+    "print": [
+      "<strong>Label printers:</strong> set the narrow bar to whole printer dots. On a 203 dpi printer that is 2 dots (0.250 mm); on a 300 dpi printer, 3 dots (0.254 mm). The studio's SVG uses 0.353 mm bars, about 2.8 dots at 203 dpi, so set the module width in your label software rather than stretching the image.",
+      "<strong>Quiet zone:</strong> keep clear space on each side of at least 10 bar widths or 0.25 inch, whichever is greater.",
+      "<strong>Height:</strong> at least 15% of the barcode's length or 0.25 inch, whichever is greater. The studio starts at 35 mm.",
+      "<strong>Length:</strong> each character adds 11 bar widths, so long values make long barcodes; at 0.25 mm bars a 10-character SKU is about 36 mm plus the quiet zones.",
+      "<strong>Laser and inkjet printers:</strong> turn off toner saving and print at the printer's highest resolution."
+    ],
+    "mistakes": [
+      "<strong>Stretching the image to fit the label width.</strong> Change the module width in the label software, or shorten the value.",
+      "<strong>Cutting the quiet zone</strong> with a label edge or a nearby line of text.",
+      "<strong>Scaling a PNG</strong> instead of using SVG or EPS; bars blur and widths drift.",
+      "<strong>Expecting GS1-128.</strong> This tool makes plain Code 128; GS1-128 needs FNC1 and Application Identifiers (see the questions below)."
+    ],
+    "moreFaqs": [
+      {
+        "q": "How long will my barcode be?",
+        "a": "Each character takes 11 bar widths, plus 35 for the start, check and stop characters. At 0.25 mm bars, 10 characters come to about 36 mm, plus the quiet zones (at least 0.25 inch each side). Long runs of digits are packed two per character, so number-only values are shorter."
+      },
+      {
+        "q": "What size should the bars be on my label printer?",
+        "a": "A whole number of printer dots: 2 dots (0.250 mm) on 203 dpi, 3 dots (0.254 mm) on 300 dpi. The smallest commonly quoted bar width for Code 128 is 7.5 mil (0.19 mm); check your scanner's manual."
+      }
+    ]
+  },
   // UCM-IMP-05 phase 2, page 3 (owner "yes" 2026-12-01). Facts and sources: projects/universalcodemaker/80_growth/sources/data-matrix-guide.md
   "data-matrix-generator": {
     "title": "How to make, print and test a Data Matrix code",

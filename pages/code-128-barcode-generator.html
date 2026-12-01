@@ -380,6 +380,22 @@
         "@type": "Answer",
         "text": "It depends on your printer and scanner. Keep the quiet zone clear on both sides, print a proof at the final size and scan it with the scanner you will actually use."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How long will my barcode be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each character takes 11 bar widths, plus 35 for the start, check and stop characters. At 0.25 mm bars, 10 characters come to about 36 mm, plus the quiet zones (at least 0.25 inch each side). Long runs of digits are packed two per character, so number-only values are shorter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What size should the bars be on my label printer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A whole number of printer dots: 2 dots (0.250 mm) on 203 dpi, 3 dots (0.254 mm) on 300 dpi. The smallest commonly quoted bar width for Code 128 is 7.5 mil (0.19 mm); check your scanner's manual."
+      }
     }
   ]
 }
@@ -610,6 +626,41 @@
       </div>
     </section>
 
+    <!-- Practical guide: how to make it, print it, and what to avoid -->
+    <section class="guide-card" aria-labelledby="guide-title">
+      <h2 id="guide-title" class="guide-title">How to make, print and test a Code 128 label</h2>
+      <div class="guide-grid">
+        <div class="guide-block guide-steps">
+          <h3>Step by step</h3>
+          <ol>
+            <li>Open the full studio from this page; Code 128 is selected.</li>
+            <li>Type the SKU, location or number exactly as your system stores it. Letters, digits, spaces and punctuation all work; the check character is added for you.</li>
+            <li>Download <strong>SVG</strong> or <strong>EPS</strong> for label software, <strong>PNG</strong> for documents, or print <strong>Avery label sheets</strong> straight from the studio.</li>
+            <li>Print one label on the real printer and stock, and scan it with the scanner that will read it, before printing the rest.</li>
+          </ol>
+          <a href="../index.html?symbology=code-128" class="guide-cta">Open the Code 128 generator &rarr;</a>
+        </div>
+        <div class="guide-block">
+          <h3>Printing &amp; size</h3>
+          <ul>
+            <li><strong>Label printers:</strong> set the narrow bar to whole printer dots. On a 203 dpi printer that is 2 dots (0.250 mm); on a 300 dpi printer, 3 dots (0.254 mm). The studio's SVG uses 0.353 mm bars, about 2.8 dots at 203 dpi, so set the module width in your label software rather than stretching the image.</li>
+            <li><strong>Quiet zone:</strong> keep clear space on each side of at least 10 bar widths or 0.25 inch, whichever is greater.</li>
+            <li><strong>Height:</strong> at least 15% of the barcode's length or 0.25 inch, whichever is greater. The studio starts at 35 mm.</li>
+            <li><strong>Length:</strong> each character adds 11 bar widths, so long values make long barcodes; at 0.25 mm bars a 10-character SKU is about 36 mm plus the quiet zones.</li>
+            <li><strong>Laser and inkjet printers:</strong> turn off toner saving and print at the printer's highest resolution.</li>
+          </ul>
+        </div>
+        <div class="guide-block guide-mistakes">
+          <h3>Common mistakes</h3>
+          <ul>
+            <li><strong>Stretching the image to fit the label width.</strong> Change the module width in the label software, or shorten the value.</li>
+            <li><strong>Cutting the quiet zone</strong> with a label edge or a nearby line of text.</li>
+            <li><strong>Scaling a PNG</strong> instead of using SVG or EPS; bars blur and widths drift.</li>
+            <li><strong>Expecting GS1-128.</strong> This tool makes plain Code 128; GS1-128 needs FNC1 and Application Identifiers (see the questions below).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
     
     <!-- Is this the right format? (batch 5: the page's own questions only, plain section) -->
     
@@ -637,6 +688,8 @@
           <li><a href="https://en.wikipedia.org/wiki/Code_128" target="_blank" rel="noopener noreferrer">Wikipedia: Code 128 Barcode</a>: Complete encoding table, subset A/B/C definitions, and Modulo 103 checksum calculation.</li>
           <li><a href="https://www.gs1.org/standards/barcodes/gs1-128" target="_blank" rel="noopener noreferrer">GS1-128 Logistics Standard</a>: Official GS1 specifications for supply chain logistics identification.</li>
           <li><a href="https://www.iso.org/standard/43896.html" target="_blank" rel="noopener noreferrer">ISO/IEC 15417 Standard</a>: International standard for Code 128 symbology format.</li>
+          <li><a href="https://www.precisionid.com/code-128-faq/" target="_blank" rel="noopener noreferrer">Precision ID: Code 128 FAQ and General Specifications</a>: Quiet zone, bar height, smallest bar width and how long a Code 128 barcode is.</li>
+          <li><a href="https://www.tec-it.com/en/support/faq/barcode/printing-decoding/Default.aspx" target="_blank" rel="noopener noreferrer">TEC-IT: Barcode printing and decoding issues</a>: Matching bar widths to printer dots, and other print settings that cause failed scans.</li>
       </ul>
       <p class="page-supplies">Printing supplies on Amazon: <a href="https://www.amazon.com/s?k=thermal+barcode+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Thermal Label Printers</a>, <a href="https://www.amazon.com/s?k=avery+5160+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Avery 5160 Labels (30-Up)</a>, <a href="https://www.amazon.com/s?k=2D+bluetooth+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">2D Bluetooth Scanners</a> and <a href="https://www.amazon.com/s?k=direct+thermal+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Thermal Shipping Rolls</a> (affiliate links; Universal Code Maker is an Amazon Associate and earns from qualifying purchases).</p>
     </section>
@@ -687,6 +740,26 @@
       </summary>
       <div class="faq-answer">
         <p>It depends on your printer and scanner. Keep the quiet zone clear on both sides, print a proof at the final size and scan it with the scanner you will actually use.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>How long will my barcode be?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Each character takes 11 bar widths, plus 35 for the start, check and stop characters. At 0.25 mm bars, 10 characters come to about 36 mm, plus the quiet zones (at least 0.25 inch each side). Long runs of digits are packed two per character, so number-only values are shorter.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>What size should the bars be on my label printer?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>A whole number of printer dots: 2 dots (0.250 mm) on 203 dpi, 3 dots (0.254 mm) on 300 dpi. The smallest commonly quoted bar width for Code 128 is 7.5 mil (0.19 mm); check your scanner's manual.</p>
       </div>
     </details>
   

@@ -28,6 +28,7 @@ export const CHANGES = [
     'The <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> has a short guide: how to make, print and test a PDF417 label, with sources.',
     'The <a href="pages/isbn-book-barcode-generator.html">ISBN page</a> has a guide (one ISBN per format, size, position, colours, the price add-on), the ISBN line above the barcode is now about 9 point at full size, and the tool says when hyphens are needed to print that line.',
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> has a short guide: how big it prints, margins, scanners and keeping a series the same size.',
+    'The <a href="pages/code-128-barcode-generator.html">Code 128 page</a> has a guide for label printers: bar widths in whole printer dots, quiet zone, height and length.',
   ] },
   { date: '2026-11-28', items: [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> now explains fixed sizes; the <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> lists EPS downloads.',

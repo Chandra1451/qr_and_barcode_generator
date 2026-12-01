@@ -784,3 +784,12 @@ test('STATIC-DM-01 the Data Matrix page has its guide, six FAQs in page and stru
   expect((html.match(/"@type": "Question"/g) || []).length).toBe(6);
   expect(html).toContain('codereader/basic_2d/datamatrix.jsp');
 });
+
+test('STATIC-C128-01 the Code 128 page has its guide, six FAQs in page and structured data, and the two printing sources (UCM-IMP-05 phase 2, page 4)', () => {
+  const html = readSiteFile('pages/code-128-barcode-generator.html');
+  expect(html).toContain('class="guide-card"');
+  expect((html.match(/class="faq-item"/g) || []).length).toBe(6);
+  expect((html.match(/"@type": "Question"/g) || []).length).toBe(6);
+  expect(html).toContain('https://www.precisionid.com/code-128-faq/');
+  expect(html).toContain('tec-it.com/en/support/faq/barcode/printing-decoding');
+});
