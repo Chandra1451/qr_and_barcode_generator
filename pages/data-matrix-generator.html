@@ -381,6 +381,22 @@
         "@type": "Answer",
         "text": "Many phone scanner apps and most 2D barcode scanners read Data Matrix, but the iPhone and Android camera apps may not. Test with the device your users have."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How much text fits in a Data Matrix?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to 3,116 digits, 2,335 letters and digits, or 1,556 bytes in the largest square symbol (144 × 144 modules). Labels usually hold far less, and less data gives a smaller code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a rectangular Data Matrix?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standard has six rectangular sizes, from 8 × 18 to 16 × 48 modules. This tool makes square symbols only."
+      }
     }
   ]
 }
@@ -617,6 +633,41 @@
       </div>
     </section>
 
+    <!-- Practical guide: how to make it, print it, and what to avoid -->
+    <section class="guide-card" aria-labelledby="guide-title">
+      <h2 id="guide-title" class="guide-title">How to make, print and test a Data Matrix code</h2>
+      <div class="guide-grid">
+        <div class="guide-block guide-steps">
+          <h3>Step by step</h3>
+          <ol>
+            <li>Type your text in the tool above, for example a serial or part number. Shorter text makes a smaller code.</li>
+            <li>Check <strong>What's inside this code</strong>: it shows exactly what a scanner will read.</li>
+            <li>Download <strong>SVG</strong> for labels and print files, or <strong>PNG</strong> (2× or 4×) for documents. The full studio also exports EPS and lets you fix the <strong>Symbol Size</strong> (10 × 10 up to 144 × 144) so every label in a series has the same size.</li>
+            <li>Print one label and scan it with the camera-based scanner that will read it before printing the rest.</li>
+          </ol>
+          <a href="../index.html?symbology=data-matrix" class="guide-cta">Open the Data Matrix generator &rarr;</a>
+        </div>
+        <div class="guide-block">
+          <h3>Printing &amp; size</h3>
+          <ul>
+            <li><strong>How big it prints:</strong> the size is the number of modules times the module size. This page's SVG uses 0.71 mm modules, so a short serial number (14 × 14 modules) is about 1 cm square, plus the margin. At 0.25 mm modules a 10 × 10 code is 2.5 mm square.</li>
+            <li><strong>Scaling:</strong> resize the SVG with width and height locked together. Check the smallest module your scanner reads in its manual before making it tiny.</li>
+            <li><strong>Margin:</strong> keep at least 1 module of clear space on every side; the tool on this page adds 10.</li>
+            <li><strong>Scanners:</strong> Data Matrix is found with image processing, so it needs a camera-based (2D) scanner.</li>
+            <li><strong>Contrast:</strong> dark modules on a light background; test the printed label, not the screen.</li>
+          </ul>
+        </div>
+        <div class="guide-block guide-mistakes">
+          <h3>Common mistakes</h3>
+          <ul>
+            <li><strong>Using it for GS1 DataMatrix on medicines or regulated products.</strong> This tool makes plain Data Matrix; GS1 DataMatrix needs a different data structure (see the questions below).</li>
+            <li><strong>Cutting off the margin</strong> when placing the code on a label or part.</li>
+            <li><strong>Printing too small for the scanner</strong> after scaling down.</li>
+            <li><strong>Letting Auto pick different sizes across a series</strong> when labels must match: fix the Symbol Size in the studio.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
     
     <!-- Is this the right format? (batch 5: the page's own questions only, plain section) -->
     
@@ -644,6 +695,7 @@
           <li><a href="https://en.wikipedia.org/wiki/Data_Matrix" target="_blank" rel="noopener noreferrer">Wikipedia: Data Matrix</a>: Details on ECC 200 error correction, symbol sizes, and encoding modes.</li>
           <li><a href="https://www.gs1.org/standards/barcodes/datamatrix" target="_blank" rel="noopener noreferrer">GS1 DataMatrix Healthcare Guide</a>: Official GS1 implementation guidelines for pharmaceuticals and medical devices.</li>
           <li><a href="https://www.iso.org/standard/80926.html" target="_blank" rel="noopener noreferrer">ISO/IEC 16022 Standard</a>: International standard for Data Matrix 2D barcode symbology.</li>
+          <li><a href="https://www.keyence.com/ss/products/auto_id/codereader/basic_2d/datamatrix.jsp" target="_blank" rel="noopener noreferrer">KEYENCE: What is a DataMatrix code?</a>: Symbol sizes, capacity, error correction and how readers find the code.</li>
       </ul>
       <p class="page-supplies">Printing supplies on Amazon: <a href="https://www.amazon.com/s?k=thermal+barcode+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Thermal Label Printers</a>, <a href="https://www.amazon.com/s?k=avery+5160+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Avery 5160 Labels (30-Up)</a>, <a href="https://www.amazon.com/s?k=2D+bluetooth+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">2D Bluetooth Scanners</a> and <a href="https://www.amazon.com/s?k=direct+thermal+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Thermal Shipping Rolls</a> (affiliate links; Universal Code Maker is an Amazon Associate and earns from qualifying purchases).</p>
     </section>
@@ -694,6 +746,26 @@
       </summary>
       <div class="faq-answer">
         <p>Many phone scanner apps and most 2D barcode scanners read Data Matrix, but the iPhone and Android camera apps may not. Test with the device your users have.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>How much text fits in a Data Matrix?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Up to 3,116 digits, 2,335 letters and digits, or 1,556 bytes in the largest square symbol (144 × 144 modules). Labels usually hold far less, and less data gives a smaller code.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Can I make a rectangular Data Matrix?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>The standard has six rectangular sizes, from 8 × 18 to 16 × 48 modules. This tool makes square symbols only.</p>
       </div>
     </details>
   

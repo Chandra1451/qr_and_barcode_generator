@@ -776,3 +776,11 @@ test('STATIC-ISBN-01 ISBN line about 9 point at 100%, ISBN guide with six FAQs a
   expect(html).toContain('https://www.isbn-international.org/node/29');
   expect(html).toContain('https://www.bisg.org/barcoding-guidelines-for-the-us-book-industry');
 });
+
+test('STATIC-DM-01 the Data Matrix page has its guide, six FAQs in page and structured data, and the KEYENCE source (UCM-IMP-05 phase 2, page 3)', () => {
+  const html = readSiteFile('pages/data-matrix-generator.html');
+  expect(html).toContain('class="guide-card"');
+  expect((html.match(/class="faq-item"/g) || []).length).toBe(6);
+  expect((html.match(/"@type": "Question"/g) || []).length).toBe(6);
+  expect(html).toContain('codereader/basic_2d/datamatrix.jsp');
+});

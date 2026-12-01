@@ -1653,6 +1653,11 @@ const ENRICHMENTS = {
         "name": "ISO/IEC 16022 Standard",
         "desc": "International standard for Data Matrix 2D barcode symbology.",
         "url": "https://www.iso.org/standard/80926.html"
+      },
+      {
+        "name": "KEYENCE: What is a DataMatrix code?",
+        "desc": "Symbol sizes, capacity, error correction and how readers find the code.",
+        "url": "https://www.keyence.com/ss/products/auto_id/codereader/basic_2d/datamatrix.jsp"
       }
     ]
   },
@@ -2586,6 +2591,39 @@ const ENRICHMENTS = {
  * HTML is allowed in the strings (links, <strong>); keep claims true to what the studio does.
  */
 const GUIDES = {
+  // UCM-IMP-05 phase 2, page 3 (owner "yes" 2026-12-01). Facts and sources: projects/universalcodemaker/80_growth/sources/data-matrix-guide.md
+  "data-matrix-generator": {
+    "title": "How to make, print and test a Data Matrix code",
+    "howTo": [
+      "Type your text in the tool above, for example a serial or part number. Shorter text makes a smaller code.",
+      "Check <strong>What's inside this code</strong>: it shows exactly what a scanner will read.",
+      "Download <strong>SVG</strong> for labels and print files, or <strong>PNG</strong> (2× or 4×) for documents. The full studio also exports EPS and lets you fix the <strong>Symbol Size</strong> (10 × 10 up to 144 × 144) so every label in a series has the same size.",
+      "Print one label and scan it with the camera-based scanner that will read it before printing the rest."
+    ],
+    "print": [
+      "<strong>How big it prints:</strong> the size is the number of modules times the module size. This page's SVG uses 0.71 mm modules, so a short serial number (14 × 14 modules) is about 1 cm square, plus the margin. At 0.25 mm modules a 10 × 10 code is 2.5 mm square.",
+      "<strong>Scaling:</strong> resize the SVG with width and height locked together. Check the smallest module your scanner reads in its manual before making it tiny.",
+      "<strong>Margin:</strong> keep at least 1 module of clear space on every side; the tool on this page adds 10.",
+      "<strong>Scanners:</strong> Data Matrix is found with image processing, so it needs a camera-based (2D) scanner.",
+      "<strong>Contrast:</strong> dark modules on a light background; test the printed label, not the screen."
+    ],
+    "mistakes": [
+      "<strong>Using it for GS1 DataMatrix on medicines or regulated products.</strong> This tool makes plain Data Matrix; GS1 DataMatrix needs a different data structure (see the questions below).",
+      "<strong>Cutting off the margin</strong> when placing the code on a label or part.",
+      "<strong>Printing too small for the scanner</strong> after scaling down.",
+      "<strong>Letting Auto pick different sizes across a series</strong> when labels must match: fix the Symbol Size in the studio."
+    ],
+    "moreFaqs": [
+      {
+        "q": "How much text fits in a Data Matrix?",
+        "a": "Up to 3,116 digits, 2,335 letters and digits, or 1,556 bytes in the largest square symbol (144 × 144 modules). Labels usually hold far less, and less data gives a smaller code."
+      },
+      {
+        "q": "Can I make a rectangular Data Matrix?",
+        "a": "The standard has six rectangular sizes, from 8 × 18 to 16 × 48 modules. This tool makes square symbols only."
+      }
+    ]
+  },
   // UCM-IMP-05 phase 2, page 2 (owner "yes" 2026-12-01, option 1). Facts and sources: projects/universalcodemaker/80_growth/sources/isbn-guide.md
   "isbn-book-barcode-generator": {
     "title": "How to make, print and test an ISBN barcode",
