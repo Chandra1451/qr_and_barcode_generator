@@ -802,3 +802,17 @@ test('STATIC-ITF14-01 the ITF-14 page has its guide, five FAQs in page and struc
   expect(html).toContain('gs1uk.org/knowledge-hub/barcodes/how-big-should-an-itf-14-barcode-be');
   expect(html).toContain('gs1.se/en/standards-and-services/use-itf-14/');
 });
+
+test('STATIC-CSS-01 generated pages link the shared tool-pages.css right after site-nav.css and carry no copy of it inline (UCM-CSS-01)', () => {
+  const generated = ALL_PAGES.filter((p) => p.startsWith('pages/'));
+  expect(generated.length).toBeGreaterThanOrEqual(30);
+  for (const p of generated) {
+    const html = readSiteFile(p);
+    const nav = html.indexOf('css/site-nav.css?v=');
+    const shared = html.indexOf('css/tool-pages.css?v=');
+    expect(nav, `${p}: site-nav.css linked`).toBeGreaterThan(-1);
+    expect(shared, `${p}: tool-pages.css linked after site-nav.css (the inline block's old place)`).toBeGreaterThan(nav);
+    const inline = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+    expect(inline, `${p}: shared rules still inline`).not.toMatch(/\.spec-row\s*\{|\.faq-item\s*\{|\.related-card\s*\{/);
+  }
+});
