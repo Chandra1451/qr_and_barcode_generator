@@ -101,6 +101,20 @@ function eanDiagramHtml(id) {
   </figure>`;
 }
 
+// UCM-EAN-QP-01 (owner-approved wording 2026-12-01). Facts: projects/universalcodemaker/80_growth/sources/ean13-quality-pass.md
+function ean13DigitsHtml() {
+  return `    <section class="doc-section" id="what-the-13-digits-mean" aria-labelledby="ean-digits-title">
+      <h2 id="ean-digits-title">What the 13 digits mean</h2>
+      <p>An EAN-13 barcode carries a 13-digit number, the GTIN-13. GS1 splits it into three parts:</p>
+      <ul>
+        <li><strong>Company number (GS1 Company Prefix):</strong> issued to your company by a GS1 organisation, such as GS1 US or GS1 India. Its first digits show which GS1 organisation issued it, not where the product was made: GS1 says the prefix "makes the ID number unique worldwide but does not identify the origin of the item".</li>
+        <li><strong>Item number:</strong> the part your company gives each product. Company prefixes come in different lengths, so the item part is longer or shorter to match.</li>
+        <li><strong>Check digit:</strong> the 13th digit, calculated from the first 12. Scanners use it to confirm the number was read correctly. Type 12 digits in the tool above and it works this one out for you.</li>
+      </ul>
+      <p class="facts-checked">Source: <a href="https://ref.gs1.org/standards/genspecs/" target="_blank" rel="noopener noreferrer">GS1 General Specifications</a>, Release 26.0 (January 2026), pages 36, 81-82 and 570.</p>
+    </section>`;
+}
+
 function eanPackagingHtml() {
   return `<section class="ean-workflow" aria-labelledby="ean-input-title">
     <h2 id="ean-input-title">Check what the tool will encode</h2>
@@ -144,8 +158,8 @@ const SEO_PAGES = [
     shortName: 'EAN-13',
     queryParam: 'symbology=ean-13',
     category: 'Retail & POS',
-    metaTitle: 'Free EAN-13 Barcode Generator: SVG, EPS & PNG',
-    metaDescription: 'Make EAN-13 barcode images from your product number. Calculate or check the last digit, export SVG, EPS or PNG, and follow practical printing guidance.',
+    metaTitle: 'EAN-13 Barcode Generator: Make a 13-Digit Product Barcode',
+    metaDescription: 'Make an EAN-13 barcode from your 13-digit product number (GTIN-13). See what the 13 digits mean, calculate or check the last digit, and export SVG, EPS or PNG.',
     h1: 'Free EAN-13 Barcode Generator',
     lead: 'Make an EAN-13 barcode image from your existing product number. Enter 12 digits to calculate the check digit, or all 13 digits to check it. Download SVG, EPS or PNG for your artwork and labels.',
     technicalSpec: {
@@ -1415,7 +1429,7 @@ const ENRICHMENTS = {
       }
     ],
     "legalCaution": {
-      "title": "Identifier Options & Printing Checks",
+      "title": "Identifier options and printing checks",
       "points": [
         "GS1 licensing options vary by country; GS1 US offers individual GTINs as well as company prefixes. See the product-barcode guide for obtaining and assigning numbers.",
         "Always keep the quiet zones clear (3.63 mm on the left, 2.31 mm on the right at the target size). Text or artwork inside them, or shortened (truncated) bars, make the barcode harder to scan; GS1 advises against both.",
@@ -3131,7 +3145,7 @@ const ARTICLES = [
       { name: 'GS1 GTIN Management Standard, Release 1.1', url: 'https://ref.gs1.org/standards/gtin-management/', checked: '2026-11-23' },
       { name: 'GS1 Sweden: Guidelines for size', url: 'https://gs1.se/en/guides/how-to-guides/size-guide/', checked: '2026-11-23' },
       { name: 'GS1: Solution provider 2D readiness (Ambition 2027)', url: 'https://ref.gs1.org/sme-guidance/solution-provider-2d-readiness/', checked: '2026-11-23' },
-      { name: 'GS1 US: Get a barcode (fees)', url: 'https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode', checked: '2026-11-23' },
+      { name: 'GS1 US: Get a barcode (fees)', url: 'https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode', checked: '2026-12-01' },
       { name: 'GS1 US: What is a Company Prefix?', url: 'https://www.gs1us.org/upcs-barcodes-prefixes/what-is-a-prefix', checked: '2026-11-23' },
       { name: 'GS1 US: What is a GTIN?', url: 'https://www.gs1us.org/upcs-barcodes-prefixes/what-is-a-gtin', checked: '2026-11-23' },
       { name: 'GS1 Canada: The 2005 Sunrise Date for North American Companies (March 2003)', url: 'https://www.gs1ca.org/files/edu_sunrise2005executivesummary_v1_en.pdf', checked: '2026-11-23' },
@@ -3371,7 +3385,7 @@ const ARTICLES = [
 
         <div class="content-grid" style="margin: 1.5rem 0 2rem;">
           <div class="info-card" style="border-top: 4px solid var(--accent);">
-            <h3 class="info-card-title">Make a UPC-A Barcode</h3>
+            <h3 class="info-card-title">Make a UPC-A barcode</h3>
             <p>For products sold in the United States or Canada. Enter 11 data digits to calculate the 12th check digit, or all 12 digits to verify.</p>
             <ul style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.75rem 0 1.25rem 1.2rem;">
               <li>12 digits (GTIN-12)</li>
@@ -3384,7 +3398,7 @@ const ARTICLES = [
           </div>
 
           <div class="info-card" style="border-top: 4px solid var(--optic-blue);">
-            <h3 class="info-card-title">Make an EAN-13 Barcode</h3>
+            <h3 class="info-card-title">Make an EAN-13 barcode</h3>
             <p>For products sold internationally, outside North America, or on global Amazon stores. Generate directly on the page or open in the studio.</p>
             <ul style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.75rem 0 1.25rem 1.2rem;">
               <li>13 digits (GTIN-13)</li>
@@ -3511,7 +3525,7 @@ const ARTICLES = [
       { name: 'Amazon: FBA Barcode Choice and Labeling FAQ', url: 'https://sellercentral.amazon.com/help/hub/reference/external/GEFKUGES6NSE7CBP', checked: '2026-11-23' },
       { name: 'Amazon.in: FBA product barcode requirements', url: 'https://sellercentral.amazon.in/help/hub/reference/external/G201100910', checked: '2026-11-23' },
       { name: 'Amazon.in: Requirements for product UPCs and GTINs', url: 'https://sellercentral.amazon.in/help/hub/reference/external/G200317470', checked: '2026-11-23' },
-      { name: 'GS1 US: Get a barcode (fees)', url: 'https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode', checked: '2026-11-23' },
+      { name: 'GS1 US: Get a barcode (fees)', url: 'https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode', checked: '2026-12-01' },
       { name: 'GS1 US: What is a Company Prefix?', url: 'https://www.gs1us.org/upcs-barcodes-prefixes/what-is-a-prefix', checked: '2026-11-23' },
       { name: 'GS1 India: Register for barcodes', url: 'https://www.gs1india.org/register-for-barcodes', checked: '2026-11-23' },
       { name: 'GS1 India: MSME barcode reimbursement', url: 'https://www.gs1india.org/msme', checked: '2026-11-23' },
@@ -3737,7 +3751,7 @@ const ARTICLES = [
       { name: 'GS1 General Specifications Standard, Release 26.0 (5.2.3.4, 5.12.2.2, 7.9.1)', url: 'https://ref.gs1.org/standards/genspecs/', checked: '2026-11-23' },
       { name: 'GS1 US: What is a GTIN?', url: 'https://www.gs1us.org/upcs-barcodes-prefixes/what-is-a-gtin', checked: '2026-11-23' },
       { name: 'GS1 Canada: The 2005 Sunrise Date for North American Companies (March 2003)', url: 'https://www.gs1ca.org/files/edu_sunrise2005executivesummary_v1_en.pdf', checked: '2026-11-23' },
-      { name: 'GS1 US: Get a barcode (fees)', url: 'https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode', checked: '2026-11-23' },
+      { name: 'GS1 US: Get a barcode (fees)', url: 'https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode', checked: '2026-12-01' },
       { name: 'GS1 UK fees (owner check of the GS1 UK fee page)', url: 'https://www.gs1uk.org/', checked: '2026-11-23' },
       { name: 'Amazon: Listing requirements, Product IDs (GTINs)', url: 'https://sellercentral.amazon.com/help/hub/reference/external/G200317470', checked: '2026-11-23' },
       { name: 'Amazon: Guidelines for UPC and GTIN', url: 'https://sellercentral.amazon.com/help/hub/reference/external/G5JQC6VY6BVYWDPT', checked: '2026-11-23' },
@@ -3761,6 +3775,7 @@ const ARTICLES = [
         id: 'short-answer',
         h2: 'The short answer',
         html: `
+        <p>What the 13 digits of an EAN-13 mean: see <a href="ean-13-barcode-generator.html#what-the-13-digits-mean">the EAN-13 generator</a>.</p>
         <div class="ean-callout" style="margin-bottom: 1.5rem;">
           <strong>Quick rule of thumb:</strong>
           <ul style="margin: 0.5rem 0 0 1.25rem;">
@@ -4024,7 +4039,7 @@ const ARTICLES = [
         <p>Once you have your GS1-assigned number, select the generator below to create print-ready vector artwork or label sheets:</p>
         <div class="content-grid" style="margin: 1.5rem 0 2rem;">
           <div class="info-card" style="border-top: 4px solid var(--accent);">
-            <h3 class="info-card-title">Make a UPC-A Barcode</h3>
+            <h3 class="info-card-title">Make a UPC-A barcode</h3>
             <p>For products sold in the United States or Canada. Enter 11 data digits to calculate the 12th check digit, or all 12 digits to verify.</p>
             <ul style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.75rem 0 1.25rem 1.2rem;">
               <li>12 digits (GTIN-12)</li>
@@ -4037,7 +4052,7 @@ const ARTICLES = [
           </div>
 
           <div class="info-card" style="border-top: 4px solid var(--optic-blue);">
-            <h3 class="info-card-title">Make an EAN-13 Barcode</h3>
+            <h3 class="info-card-title">Make an EAN-13 barcode</h3>
             <p>For products sold internationally, outside North America, or on global Amazon stores. Generate directly on the page or open in the studio.</p>
             <ul style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.75rem 0 1.25rem 1.2rem;">
               <li>13 digits (GTIN-13)</li>
@@ -4050,7 +4065,7 @@ const ARTICLES = [
           </div>
 
           <div class="info-card" style="border-top: 4px solid var(--sensor-green);">
-            <h3 class="info-card-title">How to Get a Barcode for Your Product</h3>
+            <h3 class="info-card-title">How to get a barcode for your product</h3>
             <p>Step-by-step walkthrough: licensing your GTIN, assigning variant numbers per SKU, and testing proofs before printing.</p>
             <ul style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.75rem 0 1.25rem 1.2rem;">
               <li>4-step packaging pipeline</li>
@@ -4253,17 +4268,17 @@ ${sectionsHtml}
     </div>
 
     <section class="faq-section" id="faq">
-      <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text-primary);">Frequently Asked Questions</h2>
+      <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text-primary);">Frequently asked questions</h2>
       <div class="faq-accordion">
         ${faqItemsHtml}
       </div>
     </section>
 
-    <!-- Related Guides & Barcode Tools -->
+    <!-- Related guides and barcode tools -->
     <section style="margin-bottom: 3rem;">
       <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        Related Guides &amp; Barcode Tools
+        Related guides and barcode tools
       </h2>
       <div class="related-grid">
         ${((article.relatedSlugs && article.relatedSlugs.length > 0)
@@ -4861,7 +4876,7 @@ ${siteHeaderHtml(page.queryParam, `pages/${page.slug}.html`)}
         </svg>
         ${page.slug === 'ean-13-barcode-generator' ? 'Launch studio for full customization' : page.slug === 'upi-qr-code-generator' ? 'Open the full studio (colours, logo)' : `Open the ${page.shortName} generator`}
       </a>${hasEanWorkflow(page.slug) ? identifierNoticeHtml() : ''}
-    </section>${page.slug === 'ean-13-barcode-generator' ? '\n' + eanPackagingHtml() : ''}
+    </section>${page.slug === 'ean-13-barcode-generator' ? '\n' + ean13DigitsHtml() + '\n' + eanPackagingHtml() : ''}
 
     <!-- Technical Specs & Use Cases Grid -->
     <section class="content-grid">

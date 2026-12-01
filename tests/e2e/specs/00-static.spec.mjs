@@ -816,3 +816,16 @@ test('STATIC-CSS-01 generated pages link the shared tool-pages.css right after s
     expect(inline, `${p}: shared rules still inline`).not.toMatch(/\.spec-row\s*\{|\.faq-item\s*\{|\.related-card\s*\{/);
   }
 });
+
+test('STATIC-EANQP-01 the EAN-13 page answers what the 13 digits mean (GS1-sourced) and the UPC vs EAN-13 guide links to it, not repeating it (UCM-EAN-QP-01)', () => {
+  const ean = readSiteFile('pages/ean-13-barcode-generator.html');
+  expect(ean).toContain('<title>EAN-13 Barcode Generator: Make a 13-Digit Product Barcode</title>');
+  expect(ean).toContain('id="what-the-13-digits-mean"');
+  expect(ean).toContain('does not identify the origin of the item');
+  const guide = readSiteFile('pages/upc-vs-ean-13-barcode.html');
+  expect(guide).toContain('ean-13-barcode-generator.html#what-the-13-digits-mean');
+  expect(guide).not.toContain('does not identify the origin of the item');
+  for (const p of ALL_PAGES.filter((x) => x.startsWith('pages/'))) {
+    expect(readSiteFile(p), `${p}: Title Case template headings`).not.toMatch(/>Frequently Asked Questions<|Related Guides &amp; Barcode Tools|Identifier Options &/);
+  }
+});

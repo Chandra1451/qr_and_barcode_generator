@@ -10,8 +10,8 @@
   <meta charset="UTF-8">
   <script>/* Saved theme before the page is drawn: no light or dark flash (UCM-DARK-02). Same defaults as js/v2-nav.js. */try{var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('ucm_theme')||'light');d.setAttribute('data-accent',localStorage.getItem('ucm_accent')||'crimson')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free EAN-13 Barcode Generator: SVG, EPS & PNG</title>
-  <meta name="description" content="Make EAN-13 barcode images from your product number. Calculate or check the last digit, export SVG, EPS or PNG, and follow practical printing guidance.">
+  <title>EAN-13 Barcode Generator: Make a 13-Digit Product Barcode</title>
+  <meta name="description" content="Make an EAN-13 barcode from your 13-digit product number (GTIN-13). See what the 13 digits mean, calculate or check the last digit, and export SVG, EPS or PNG.">
   <link rel="canonical" href="https://universalcodemaker.com/pages/ean-13-barcode-generator.html">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
@@ -26,14 +26,14 @@
   <link rel="manifest" href="../site.webmanifest">
 
   <!-- Open Graph & Social -->
-  <meta property="og:title" content="Free EAN-13 Barcode Generator: SVG, EPS & PNG">
-  <meta property="og:description" content="Make EAN-13 barcode images from your product number. Calculate or check the last digit, export SVG, EPS or PNG, and follow practical printing guidance.">
+  <meta property="og:title" content="EAN-13 Barcode Generator: Make a 13-Digit Product Barcode">
+  <meta property="og:description" content="Make an EAN-13 barcode from your 13-digit product number (GTIN-13). See what the 13 digits mean, calculate or check the last digit, and export SVG, EPS or PNG.">
   <meta property="og:url" content="https://universalcodemaker.com/pages/ean-13-barcode-generator.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://universalcodemaker.com/assets/og-preview.png?v=3">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Free EAN-13 Barcode Generator: SVG, EPS & PNG">
-  <meta name="twitter:description" content="Make EAN-13 barcode images from your product number. Calculate or check the last digit, export SVG, EPS or PNG, and follow practical printing guidance.">
+  <meta name="twitter:title" content="EAN-13 Barcode Generator: Make a 13-Digit Product Barcode">
+  <meta name="twitter:description" content="Make an EAN-13 barcode from your 13-digit product number (GTIN-13). See what the 13 digits mean, calculate or check the last digit, and export SVG, EPS or PNG.">
   <meta name="twitter:image" content="https://universalcodemaker.com/assets/og-preview.png?v=3">
 
   <!-- Self-hosted fonts (declared in ../css/v2-theme.css); preload visible above the fold -->
@@ -89,7 +89,7 @@
   "@type": "WebApplication",
   "name": "EAN-13 Barcode Generator - Universal Code Maker",
   "url": "https://universalcodemaker.com/pages/ean-13-barcode-generator.html",
-  "description": "Make EAN-13 barcode images from your product number. Calculate or check the last digit, export SVG, EPS or PNG, and follow practical printing guidance.",
+  "description": "Make an EAN-13 barcode from your 13-digit product number (GTIN-13). See what the 13 digits mean, calculate or check the last digit, and export SVG, EPS or PNG.",
   "applicationCategory": "UtilityApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Works in all modern browsers.",
@@ -322,6 +322,16 @@
         Launch studio for full customization
       </a><aside class="identifier-notice" aria-label="Product identifier notice"><strong>Product identifier notice</strong><p>Use the number assigned to your product. Universal Code Maker creates the barcode image; obtain the identifier from the appropriate issuer and check your retailer's requirements. <a href="./how-to-get-a-barcode-for-your-product.html">How to get a barcode for your product</a> explains the steps.</p></aside>
     </section>
+    <section class="doc-section" id="what-the-13-digits-mean" aria-labelledby="ean-digits-title">
+      <h2 id="ean-digits-title">What the 13 digits mean</h2>
+      <p>An EAN-13 barcode carries a 13-digit number, the GTIN-13. GS1 splits it into three parts:</p>
+      <ul>
+        <li><strong>Company number (GS1 Company Prefix):</strong> issued to your company by a GS1 organisation, such as GS1 US or GS1 India. Its first digits show which GS1 organisation issued it, not where the product was made: GS1 says the prefix "makes the ID number unique worldwide but does not identify the origin of the item".</li>
+        <li><strong>Item number:</strong> the part your company gives each product. Company prefixes come in different lengths, so the item part is longer or shorter to match.</li>
+        <li><strong>Check digit:</strong> the 13th digit, calculated from the first 12. Scanners use it to confirm the number was read correctly. Type 12 digits in the tool above and it works this one out for you.</li>
+      </ul>
+      <p class="facts-checked">Source: <a href="https://ref.gs1.org/standards/genspecs/" target="_blank" rel="noopener noreferrer">GS1 General Specifications</a>, Release 26.0 (January 2026), pages 36, 81-82 and 570.</p>
+    </section>
 <section class="ean-workflow" aria-labelledby="ean-input-title">
     <h2 id="ean-input-title">Check what the tool will encode</h2>
     <p>Enter the first 12 data digits of a GTIN-13 to calculate digit 13, or enter all 13 digits to check the last digit. A complete 12-digit GTIN-12 belongs in the <a href="./upc-a-barcode-generator.html">UPC-A generator</a>. Need help deciding between the two? Read our side-by-side technical comparison: <a href="./upc-vs-ean-13-barcode.html">UPC vs EAN-13: Which Barcode Do You Need?</a>, or follow our complete seller walkthrough: <a href="./how-to-get-a-barcode-for-your-product.html">How to Get a Barcode for Your Product</a>.</p>
@@ -461,7 +471,7 @@
     
     <section class="doc-section page-before-print" aria-labelledby="before-print-title">
       <h2 id="before-print-title">Before you print</h2>
-      <h3>Identifier Options & Printing Checks</h3>
+      <h3>Identifier options and printing checks</h3>
       <ul>
           <li>GS1 licensing options vary by country; GS1 US offers individual GTINs as well as company prefixes. See the product-barcode guide for obtaining and assigning numbers.</li>
           <li>Always keep the quiet zones clear (3.63 mm on the left, 2.31 mm on the right at the target size). Text or artwork inside them, or shortened (truncated) bars, make the barcode harder to scan; GS1 advises against both.</li>

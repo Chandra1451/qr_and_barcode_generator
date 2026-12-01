@@ -30,6 +30,7 @@ export const CHANGES = [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> has a short guide: how big it prints, margins, scanners and keeping a series the same size.',
     'The <a href="pages/code-128-barcode-generator.html">Code 128 page</a> has a guide for label printers: bar widths in whole printer dots, quiet zone, height and length.',
     'The <a href="pages/itf-14-barcode-generator.html">ITF-14 page</a> has a guide for cartons: bar width for corrugated board, bar height and bearer bars, with GS1 sources.',
+    'The <a href="pages/ean-13-barcode-generator.html#what-the-13-digits-mean">EAN-13 page</a> now explains what the 13 digits mean, from GS1\'s own standard.',
   ] },
   { date: '2026-11-28', items: [
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> now explains fixed sizes; the <a href="pages/pdf417-barcode-generator.html">PDF417 page</a> lists EPS downloads.',
