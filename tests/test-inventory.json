@@ -243,6 +243,7 @@
    "00-static.spec.mjs › STATIC-WIZ · QR wizards › STATIC-WIZ-02 vcard: default values compile to a non-empty payload",
    "00-static.spec.mjs › STATIC-WIZ · QR wizards › STATIC-WIZ-02 whatsapp: default values compile to a non-empty payload",
    "00-static.spec.mjs › STATIC-WIZ · QR wizards › STATIC-WIZ-02 wifi: default values compile to a non-empty payload",
+   "00-static.spec.mjs › STATIC-WORD-01 keyword wording: check digit \"checker\", bulk \"QR code\", Code 128 plain title, UPC-A \"Universal Product Code\" (UCM-WORD-01)",
    "00-static.spec.mjs › TRACE-01 every feature has draft acceptance checks that point to existing test IDs"
   ],
   "desktop": [
@@ -1910,7 +1911,7 @@
   ]
  },
  "assertions": {
-  "e2e/specs/00-static.spec.mjs": 162,
+  "e2e/specs/00-static.spec.mjs": 166,
   "e2e/specs/01-smoke.spec.mjs": 13,
   "e2e/specs/02-studio-boot.spec.mjs": 5,
   "e2e/specs/03-controls.spec.mjs": 41,

@@ -36,7 +36,7 @@
 - [Google Review QR Code Generator](https://universalcodemaker.com/pages/google-reviews-qr-code-generator.html)
 - [Amazon FBA FNSKU Barcode Generator](https://universalcodemaker.com/pages/amazon-fba-fnsku-barcode-generator.html)
 - [Avery 5160 Barcode Label Generator](https://universalcodemaker.com/pages/avery-5160-barcode-generator.html)
-- [Bulk Barcode Generator (Excel, CSV, sequences)](https://universalcodemaker.com/pages/bulk-barcode-generator-excel.html)
+- [Bulk Barcode and QR Code Generator (Excel, CSV, sequences)](https://universalcodemaker.com/pages/bulk-barcode-generator-excel.html)
 - [Shopify Barcode Generator](https://universalcodemaker.com/pages/shopify-barcode-generator.html)
 
 ## Guides

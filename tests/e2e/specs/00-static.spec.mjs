@@ -817,6 +817,22 @@ test('STATIC-CSS-01 generated pages link the shared tool-pages.css right after s
   }
 });
 
+test('STATIC-WORD-01 keyword wording: check digit "checker", bulk "QR code", Code 128 plain title, UPC-A "Universal Product Code" (UCM-WORD-01)', () => {
+  const pages = {
+    'pages/check-digit-calculator.html': ['GTIN Check Digit Calculator &amp; Checker: EAN-13, UPC-A', 'GTIN Check Digit Calculator and Checker'],
+    'pages/bulk-barcode-generator-excel.html': ['Free Bulk Barcode &amp; QR Code Generator: Excel and CSV', 'Free Bulk Barcode &amp; QR Code Generator'],
+    'pages/code-128-barcode-generator.html': ['Free Code 128 Barcode Generator Online: SVG, PNG, EPS', 'Free Code 128 Barcode Generator'],
+    'pages/upc-a-barcode-generator.html': ['Free UPC-A Barcode Generator (Universal Product Code)', 'Free UPC-A Barcode Generator'],
+  };
+  for (const [page, [title, h1]] of Object.entries(pages)) {
+    const html = readSiteFile(page).replace(/&(?!amp;|#|[a-z]+;)/g, '&amp;');
+    expect(html, `${page} title`).toContain(`<title>${title}</title>`);
+    expect(html, `${page} H1`).toContain(`<h1 class="hero-title">${h1}</h1>`);
+  }
+  expect(readSiteFile('pages/upc-a-barcode-generator.html')).toContain('Make a UPC-A (Universal Product Code) barcode');
+  expect(readSiteFile('pages/code-128-barcode-generator.html')).not.toContain('High-Density Shipping');
+});
+
 test('STATIC-EANQP-01 the EAN-13 page answers what the 13 digits mean (GS1-sourced) and the UPC vs EAN-13 guide links to it, not repeating it (UCM-EAN-QP-01)', () => {
   const ean = readSiteFile('pages/ean-13-barcode-generator.html');
   expect(ean).toContain('<title>EAN-13 Barcode Generator: Make a 13-Digit Product Barcode</title>');
