@@ -2,6 +2,11 @@
 // Add an entry at each release that visitors would notice, and list corrections too. Source: 70_delivery/releases.md.
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
+  { date: '2026-12-11', items: [
+    'The <a href="barcode-scanner.html">scanner</a> on phones: "Use camera" comes first, a frame shows where to hold the code, and when a code is read the picture holds still with a green frame before the result. Light, zoom and camera-switch buttons appear when your camera offers them, and "Scan another" starts the camera again.',
+    'Scanned EAN-13, EAN-8, UPC-A, ISBN and ITF-14 codes now say that their check digit is correct, with a link to the <a href="pages/check-digit-calculator.html">check digit calculator</a>.',
+    'Correction: since 11 October, UPC-A barcodes had a ">" mark printed over the check digit (the last digit, right of the bars). The mark is gone; the bars themselves were not affected.',
+  ] },
   { date: '2026-11-29', items: [
     'Corrections: the studio now names the right standard for each format (Code 39, ITF-14, Data Matrix, Aztec and PDF417 showed Code 128\'s), and format cards no longer label Code 39 and Code 128 as GS1 formats.',
     'Format descriptions now say what each format holds, without claims we could not check.',
