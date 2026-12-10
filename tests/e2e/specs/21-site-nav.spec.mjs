@@ -59,7 +59,7 @@ test('NAV-04 a menu link takes you to that page', async ({ page }) => {
   const link = page.locator('#site-nav a', { hasText: 'Check digit calculator' });
   await link.click();
   await page.waitForURL(/\/pages\/check-digit-calculator\.html$/);
-  await expect(page.locator('h1')).toHaveText('GTIN Check Digit Calculator');
+  await expect(page.locator('h1')).toHaveText('GTIN Check Digit Calculator and Checker');
 });
 
 test('NAV-05 without JavaScript the Menu button jumps to the footer directory', async ({ browser }) => {
