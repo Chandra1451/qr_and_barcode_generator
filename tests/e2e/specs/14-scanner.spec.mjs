@@ -195,6 +195,143 @@ test.describe('SCAN · camera (browser fake camera)', () => {
   });
 });
 
+// UCM-SCAN-01: the scanner on phones.
+test.describe('SCAN · phones (UCM-SCAN-01)', () => {
+  test('SCAN-50 on a small phone the camera button comes first and sits inside the first screen; wording fits the device', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto(SCANNER);
+    const cam = await page.locator('#scan-camera-btn').boundingBox();
+    const drop = await page.locator('#scan-drop').boundingBox();
+    expect(cam.y + cam.height, 'camera button bottom inside the 664 px first screen').toBeLessThanOrEqual(664);
+    expect(cam.y, 'camera above the upload box').toBeLessThan(drop.y);
+    const touch = await page.evaluate(() => matchMedia('(hover: none) and (pointer: coarse)').matches);
+    const fine = page.locator('.scan-drop-title .scan-text-fine');
+    const phone = page.locator('.scan-drop-title .scan-text-touch');
+    await expect(touch ? phone : fine).toBeVisible();
+    await expect(touch ? fine : phone).toBeHidden();
+  });
+
+  test('SCAN-51 the aiming-frame maths and the check digit line helpers', async ({ page }) => {
+    await page.goto(SCANNER);
+    const out = await page.evaluate(async () => {
+      const src = document.querySelector('script[src*="js/reader/scanner.js"]').getAttribute('src');
+      const m = await import(new URL(src, document.baseURI).href);
+      return {
+        // 1280x720 shown in 640x360 (no crop): frame = 10%..90% x 25%..75% of the picture.
+        same: m.aimRegion(1280, 720, 640, 360),
+        // Portrait 720x1280 shown in a 380x400 box (object-fit: cover crops top and bottom).
+        portrait: m.aimRegion(720, 1280, 380, 400),
+        ean: m.correctCheckDigit('EAN13', '4006381333931'),
+        eanBad: m.correctCheckDigit('EAN13', '4006381333932'),
+        upc: m.correctCheckDigit('UPCA', '036000291452'),
+        itf: m.correctCheckDigit('ITF14', '10012345000017'),
+        upce: m.correctCheckDigit('UPCE', '01234565'),
+        qr: m.correctCheckDigit('QRCode', '4006381333931')
+      };
+    });
+    expect(out.same).toEqual({ sx: 128, sy: 180, sw: 1024, sh: 360 });
+    // scale = max(380/720, 400/1280) = 0.5278; shown frame is 720 wide, 758 tall, centred vertically.
+    expect(out.portrait.sx).toBe(72);
+    expect(out.portrait.sw).toBe(576);
+    expect(out.portrait.sh).toBe(379);
+    expect(out.portrait.sy).toBe(451); // (0.25 × 400 + 137.8) / 0.5278 = 450.5
+    expect(out.ean).toBe('1');
+    expect(out.eanBad).toBeNull();
+    expect(out.upc).toBe('2');
+    expect(out.itf).toBe('7');
+    expect(out.upce, 'UPC-E check digit is not plain Mod-10 over the 8 digits').toBeNull();
+    expect(out.qr).toBeNull();
+  });
+});
+
+/**
+ * Stand-in camera for SCAN-52/53: a canvas stream showing the given PNG in the middle of a 1280x720 picture.
+ * caps = what the camera claims to support (torch, zoom); cams = how many cameras the device lists.
+ */
+async function canvasCamera(page, png, { caps = {}, cams = 1, hold = false } = {}) {
+  await page.addInitScript(({ b64, caps, cams, hold }) => {
+    const applied = [];
+    window.__applied = applied;
+    // hold: show an empty picture until the test sets window.__showCode, so it can use the buttons first.
+    window.__showCode = !hold;
+    navigator.mediaDevices.getUserMedia = async () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1280;
+      canvas.height = 720;
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+      img.src = 'data:image/png;base64,' + b64;
+      await img.decode();
+      const draw = () => {
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, 1280, 720);
+        if (!window.__showCode) return;
+        const s = Math.min(420 / img.width, 300 / img.height);
+        ctx.drawImage(img, 640 - (img.width * s) / 2, 360 - (img.height * s) / 2, img.width * s, img.height * s);
+      };
+      draw();
+      const stream = canvas.captureStream(15);
+      setInterval(draw, 60); // a canvas stream only sends frames when it is drawn
+      const track = stream.getVideoTracks()[0];
+      track.getCapabilities = () => ({ ...caps });
+      track.getSettings = () => ({ deviceId: 'cam-0', zoom: caps.zoom ? caps.zoom.min : undefined });
+      track.applyConstraints = async (c) => { applied.push(JSON.stringify(c)); };
+      return stream;
+    };
+    navigator.mediaDevices.enumerateDevices = async () =>
+      Array.from({ length: cams }, (_, i) => ({ kind: 'videoinput', deviceId: 'cam-' + i, label: '', groupId: '' }));
+  }, { b64: png.toString('base64'), caps, cams, hold });
+}
+
+test.describe('SCAN · camera reads through the aiming frame (UCM-SCAN-01)', () => {
+  test('SCAN-52 a QR code shown to the camera is read; "Scan another" starts the camera again', async ({ studio, page }) => {
+    const png = await qrPng(studio, page, 'CAMERA-SCAN-52');
+    await canvasCamera(page, png);
+    await page.goto(SCANNER);
+    await page.locator('#scan-camera-btn').click();
+    await expect(page.locator('.scan-aim')).toBeVisible();
+    await expect(page.locator('.scan-aim-hint')).toContainText('inside the frame');
+    await expect(page.locator('#scan-status')).toHaveAttribute('data-kind', 'ok', { timeout: DECODE_TIMEOUT });
+    expect(await resultTexts(page)).toContain('CAMERA-SCAN-52');
+    await expect(page.locator('#scan-camera-box')).toBeHidden();
+    await expect(page.locator('.scan-result-check'), 'no check digit line for a QR code').toHaveCount(0);
+    // No light, zoom or switch on a camera that does not offer them.
+    await page.locator('#scan-again').click();
+    await expect(page.locator('#scan-camera-box')).toBeVisible();
+    await expect(page.locator('#scan-torch')).toBeHidden();
+    await expect(page.locator('#scan-zoom-in')).toBeHidden();
+    await expect(page.locator('#scan-switch')).toBeHidden();
+    await expect(page.locator('#scan-status')).toHaveAttribute('data-kind', 'ok', { timeout: DECODE_TIMEOUT });
+  });
+
+  test('SCAN-53 an EAN-13 read says its check digit is correct; light, zoom and switch appear when the camera offers them', async ({ studio, page }) => {
+    await studio.open('?symbology=ean-13');
+    const before = await studio.fingerprint();
+    await studio.setPayload('400638133393');
+    await studio.waitForChange(before, { what: 'the EAN-13 preview' });
+    await studio.waitForStableRender();
+    const png = await studio.previewPng();
+    await canvasCamera(page, png, { caps: { torch: true, zoom: { min: 1, max: 5, step: 0.1 } }, cams: 2, hold: true });
+    await page.goto(SCANNER);
+    await page.locator('#scan-camera-btn').click();
+    await expect(page.locator('#scan-torch')).toBeVisible();
+    await expect(page.locator('#scan-switch')).toBeVisible();
+    await expect(page.locator('#scan-zoom-out')).toBeDisabled();
+    await page.locator('#scan-zoom-in').click();
+    await expect(page.locator('#scan-zoom-out')).toBeEnabled();
+    await page.locator('#scan-torch').click();
+    await expect(page.locator('#scan-torch')).toHaveAttribute('aria-pressed', 'true');
+    const applied = await page.evaluate(() => window.__applied.join(' '));
+    expect(applied).toContain('"zoom":1.5');
+    expect(applied).toContain('"torch":true');
+    await page.evaluate(() => { window.__showCode = true; });
+    await expect(page.locator('#scan-status')).toHaveAttribute('data-kind', 'ok', { timeout: DECODE_TIMEOUT });
+    expect(await resultTexts(page)).toContain('4006381333931');
+    await expect(page.locator('.scan-result-check')).toContainText('Check digit 1 is correct');
+    await expect(page.locator('.scan-result-check a')).toHaveAttribute('href', 'pages/check-digit-calculator.html');
+  });
+});
+
 test('SCAN-32 nothing but the inputs shows before a scan (no empty preview or camera box)', async ({ page }) => {
   await page.goto(SCANNER);
   await expect(page.locator('#scan-preview')).toBeHidden();

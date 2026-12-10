@@ -44,7 +44,7 @@
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.10">
   <link rel="stylesheet" href="css/v2-pages.css?v=3.10">
-  <link rel="stylesheet" href="css/v2-scanner.css?v=1.2">
+  <link rel="stylesheet" href="css/v2-scanner.css?v=1.3">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -287,9 +287,9 @@
             <polyline points="17 8 12 3 7 8" />
             <line x1="12" y1="3" x2="12" y2="15" />
           </svg>
-          <span class="scan-drop-title">Choose an image, drop it here, or paste it</span>
-          <span class="scan-drop-hint">PNG, JPG, WebP, GIF, BMP or SVG, up to 25 MB. Paste with Ctrl+V /
-            &#8984;+V.</span>
+          <span class="scan-drop-title"><span class="scan-text-fine">Choose an image, drop it here, or paste it</span><span class="scan-text-touch">Or choose a photo or screenshot</span></span>
+          <span class="scan-drop-hint">PNG, JPG, WebP, GIF, BMP or SVG, up to 25 MB.<span class="scan-text-fine"> Paste with Ctrl+V /
+            &#8984;+V.</span></span>
           <input type="file" id="scan-file" class="scan-file-input" accept="image/*">
         </label>
         <div class="scan-camera-col">
@@ -304,8 +304,18 @@
       </div>
 
       <div class="scan-camera-box" id="scan-camera-box" hidden>
-        <video id="scan-video" playsinline muted aria-label="Camera preview"></video>
-        <button type="button" class="btn btn-ink btn-sm" id="scan-camera-stop">Stop camera</button>
+        <div class="scan-viewfinder">
+          <video id="scan-video" playsinline muted aria-label="Camera preview"></video>
+          <div class="scan-aim" aria-hidden="true"></div>
+        </div>
+        <p class="scan-aim-hint">Hold the code inside the frame, about a hand’s width away.</p>
+        <div class="scan-camera-tools">
+          <button type="button" class="btn btn-ink btn-sm" id="scan-torch" aria-pressed="false" hidden>Light on</button>
+          <button type="button" class="btn btn-ink btn-sm" id="scan-zoom-out" aria-label="Zoom out" hidden>−</button>
+          <button type="button" class="btn btn-ink btn-sm" id="scan-zoom-in" aria-label="Zoom in" hidden>+</button>
+          <button type="button" class="btn btn-ink btn-sm" id="scan-switch" hidden>Switch camera</button>
+          <button type="button" class="btn btn-ink btn-sm" id="scan-camera-stop">Stop camera</button>
+        </div>
       </div>
 
       <p class="scan-status" id="scan-status" role="status" aria-live="polite"></p>
@@ -599,7 +609,7 @@
   <script src="js/core/header-offset.js?v=1.0"></script>
 
   <!-- Scanner (loads the local ZXing reader on demand) -->
-  <script type="module" src="js/reader/scanner.js?v=1.3"></script>
+  <script type="module" src="js/reader/scanner.js?v=1.4"></script>
 </body>
 
 </html>

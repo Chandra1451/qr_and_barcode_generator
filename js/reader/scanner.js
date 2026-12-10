@@ -15,12 +15,21 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
+import { validateMod10 } from '../core/checksums.js?v=3.38';
+
 const VENDOR_DIR = 'js/vendor/zxing-wasm-3.1.4/';
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const MAX_SIDE = 2400; // px; larger images are scaled down before decoding
 const MAX_PIXELS = 100e6; // a small file can still unpack into a huge bitmap ("decompression bomb")
 const CAMERA_MAX_SIDE = 1280;
 const CAMERA_INTERVAL_MS = 250;
+const CAMERA_FAST_INTERVAL_MS = 100; // used when the last frame decoded quickly (fast phones)
+const CAMERA_FULL_FRAME_EVERY = 4; // every 4th frame reads the whole picture; the others read the aiming frame
+// The aiming frame drawn over the video (.scan-aim in css/v2-scanner.css), as fractions of the visible video.
+export const AIM_BOX = { left: 0.1, top: 0.25, width: 0.8, height: 0.5 };
+// Formats whose last digit is a GS1 Mod-10 check digit over the whole number (UPC-E is left out: its check
+// digit is calculated on the expanded UPC-A number).
+const GS1_MOD10_FORMATS = new Set(['EAN13', 'EAN8', 'UPCA', 'ISBN', 'ITF14']);
 export const HANDOFF_KEY = 'ucm_scan_handoff';
 
 const READER_OPTIONS = {
@@ -134,6 +143,32 @@ export function describeContent(text) {
   return 'Text';
 }
 
+/**
+ * The check digit of a decoded GS1 number (EAN-13, EAN-8, UPC-A, ISBN, ITF-14) if it is correct, else null.
+ * Uses the same GS1 Mod-10 routine as the check digit calculator page.
+ */
+export function correctCheckDigit(format, text) {
+  if (!GS1_MOD10_FORMATS.has(normaliseFormat(format))) return null;
+  const t = String(text || '').trim();
+  if (!/^(\d{8}|\d{12,14})$/.test(t)) return null;
+  return validateMod10(t) ? t.slice(-1) : null;
+}
+
+/**
+ * Which part of the camera frame is inside the aiming frame, in video pixels. The video is shown with
+ * object-fit: cover, so the element shows only the middle of the frame; map the aiming frame through that.
+ */
+export function aimRegion(videoWidth, videoHeight, shownWidth, shownHeight, box = AIM_BOX) {
+  const scale = Math.max(shownWidth / videoWidth, shownHeight / videoHeight);
+  const offsetX = (videoWidth * scale - shownWidth) / 2;
+  const offsetY = (videoHeight * scale - shownHeight) / 2;
+  const sx = Math.max(0, (box.left * shownWidth + offsetX) / scale);
+  const sy = Math.max(0, (box.top * shownHeight + offsetY) / scale);
+  const sw = Math.min(videoWidth - sx, (box.width * shownWidth) / scale);
+  const sh = Math.min(videoHeight - sy, (box.height * shownHeight) / scale);
+  return { sx: Math.round(sx), sy: Math.round(sy), sw: Math.round(sw), sh: Math.round(sh) };
+}
+
 /** Returns a URL object only for plain http(s) links; everything else is not linkable. */
 export function safeHttpUrl(text) {
   const t = text.trim();
@@ -207,8 +242,11 @@ async function decodeImageData(imageData, options = READER_OPTIONS) {
   });
 }
 
-/** Draw an image source into a canvas no larger than maxSide and return its pixels. */
-function toImageData(source, width, height, maxSide, scaleUp = 1) {
+/**
+ * Draw an image source (or the crop part of it) into a canvas no larger than maxSide and return its pixels.
+ * crop = { sx, sy, sw, sh } in source pixels; width/height are then the crop size.
+ */
+function toImageData(source, width, height, maxSide, scaleUp = 1, crop = null) {
   let scale = Math.min(1, maxSide / Math.max(width, height)) * scaleUp;
   const w = Math.max(1, Math.round(width * scale));
   const h = Math.max(1, Math.round(height * scale));
@@ -220,7 +258,8 @@ function toImageData(source, width, height, maxSide, scaleUp = 1) {
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, w, h);
   ctx.imageSmoothingEnabled = scaleUp <= 1;
-  ctx.drawImage(source, 0, 0, w, h);
+  if (crop) ctx.drawImage(source, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, w, h);
+  else ctx.drawImage(source, 0, 0, w, h);
   return ctx.getImageData(0, 0, w, h);
 }
 
@@ -258,6 +297,10 @@ class ScannerPage {
       cameraStop: root.querySelector('#scan-camera-stop'),
       cameraBox: root.querySelector('#scan-camera-box'),
       video: root.querySelector('#scan-video'),
+      torch: root.querySelector('#scan-torch'),
+      zoomOut: root.querySelector('#scan-zoom-out'),
+      zoomIn: root.querySelector('#scan-zoom-in'),
+      switchCam: root.querySelector('#scan-switch'),
       status: root.querySelector('#scan-status'),
       results: root.querySelector('#scan-results'),
       preview: root.querySelector('#scan-preview')
@@ -265,6 +308,10 @@ class ScannerPage {
     this.stream = null;
     this.cameraTimer = null;
     this.previewUrl = null;
+    this.frameNo = 0;
+    this.deviceId = null; // the camera in use, so "Scan another" reopens the same one
+    this.torchOn = false;
+    this.zoom = null; // { min, max, inc, value } when the camera supports zoom
     this.bind();
     // Tests wait for this before choosing a file, so a script that never started is reported as such.
     root.dataset.ready = 'true';
@@ -303,6 +350,10 @@ class ScannerPage {
     }
     cameraBtn.addEventListener('click', () => this.startCamera());
     cameraStop.addEventListener('click', () => this.stopCamera());
+    this.dom.torch.addEventListener('click', () => this.toggleTorch());
+    this.dom.zoomOut.addEventListener('click', () => this.stepZoom(-1));
+    this.dom.zoomIn.addEventListener('click', () => this.stepZoom(1));
+    this.dom.switchCam.addEventListener('click', () => this.switchCamera());
 
     // Never leave the camera running in the background.
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.stopCamera(); });
@@ -383,19 +434,25 @@ class ScannerPage {
     }
   }
 
-  async startCamera() {
+  async startCamera(deviceId = this.deviceId) {
     if (this.stream) return;
     this.clearResults();
     this.showPreview(null);
     this.setStatus('Asking for camera permission…', 'busy');
+    const size = { width: { ideal: 1280 }, height: { ideal: 720 } };
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
-        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
+        video: deviceId ? { deviceId: { exact: deviceId }, ...size } : { facingMode: { ideal: 'environment' }, ...size }
       });
     } catch (err) {
       this.stream = null;
       const denied = err && (err.name === 'NotAllowedError' || err.name === 'SecurityError');
+      if (deviceId && !denied) {
+        // The remembered camera is gone (unplugged, or a different device); fall back to the back camera.
+        this.deviceId = null;
+        return this.startCamera(null);
+      }
       this.setStatus(denied
         ? 'Camera access was blocked. Allow the camera in your browser settings, or upload a photo instead.'
         : 'No camera could be started on this device. You can upload a photo instead.', 'error');
@@ -415,31 +472,139 @@ class ScannerPage {
         .then(() => { if (this.stream) pointCamera(); })
         .catch(() => this.setStatus('The reader could not start. Check your connection and reload the page.', 'error'));
     }
+    this.frameNo = 0;
+    this.setupCameraControls();
     this.scheduleFrame();
   }
 
-  scheduleFrame() {
-    this.cameraTimer = setTimeout(() => this.scanFrame(), CAMERA_INTERVAL_MS);
+  /** Light, zoom and camera switch appear only when this camera and browser support them: no dead buttons. */
+  async setupCameraControls() {
+    const { torch, zoomOut, zoomIn, switchCam } = this.dom;
+    const stream = this.stream;
+    const track = stream?.getVideoTracks()[0];
+    if (!track) return;
+    const settings = typeof track.getSettings === 'function' ? track.getSettings() : {};
+    if (settings.deviceId) this.deviceId = settings.deviceId;
+    const caps = typeof track.getCapabilities === 'function' ? (track.getCapabilities() || {}) : {};
+
+    this.torchOn = false;
+    torch.hidden = !caps.torch;
+    torch.setAttribute('aria-pressed', 'false');
+    torch.textContent = 'Light on';
+
+    const z = caps.zoom;
+    if (z && typeof z.min === 'number' && typeof z.max === 'number' && z.max > z.min) {
+      this.zoom = { min: z.min, max: z.max, inc: Math.max(z.step || 0.1, (z.max - z.min) / 8), value: settings.zoom ?? z.min };
+      zoomOut.hidden = false;
+      zoomIn.hidden = false;
+      this.updateZoomButtons();
+    } else {
+      this.zoom = null;
+      zoomOut.hidden = true;
+      zoomIn.hidden = true;
+    }
+
+    // Keep refocusing as the phone moves closer, where the camera allows it. Failing is harmless.
+    if (Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) {
+      track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+    }
+
+    // Camera names are only listed after permission is given, so ask now.
+    try {
+      const cams = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
+      if (this.stream === stream) switchCam.hidden = cams.length < 2;
+    } catch {
+      switchCam.hidden = true;
+    }
+  }
+
+  async toggleTorch() {
+    const track = this.stream?.getVideoTracks()[0];
+    if (!track) return;
+    const want = !this.torchOn;
+    try {
+      await track.applyConstraints({ advanced: [{ torch: want }] });
+      this.torchOn = want;
+      this.dom.torch.setAttribute('aria-pressed', String(want));
+      this.dom.torch.textContent = want ? 'Light off' : 'Light on';
+    } catch {
+      this.dom.torch.hidden = true; // the camera refused after all
+    }
+  }
+
+  updateZoomButtons() {
+    if (!this.zoom) return;
+    const { min, max, value } = this.zoom;
+    this.dom.zoomOut.disabled = value <= min + 1e-6;
+    this.dom.zoomIn.disabled = value >= max - 1e-6;
+  }
+
+  async stepZoom(direction) {
+    const track = this.stream?.getVideoTracks()[0];
+    if (!track || !this.zoom) return;
+    const { min, max, inc, value } = this.zoom;
+    const next = Math.min(max, Math.max(min, Math.round((value + direction * inc) * 100) / 100));
+    try {
+      await track.applyConstraints({ advanced: [{ zoom: next }] });
+      this.zoom.value = next;
+      this.updateZoomButtons();
+    } catch {
+      this.dom.zoomOut.hidden = true;
+      this.dom.zoomIn.hidden = true;
+    }
+  }
+
+  async switchCamera() {
+    let cams = [];
+    try {
+      cams = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
+    } catch { /* keep the current camera */ }
+    if (cams.length < 2) return;
+    const i = cams.findIndex((d) => d.deviceId === this.deviceId);
+    const next = cams[(i + 1) % cams.length].deviceId;
+    this.stopCamera();
+    this.deviceId = next;
+    await this.startCamera(next);
+  }
+
+  scheduleFrame(delay = CAMERA_INTERVAL_MS) {
+    this.cameraTimer = setTimeout(() => this.scanFrame(), delay);
   }
 
   async scanFrame() {
     const { video } = this.dom;
     if (!this.stream) return;
+    let delay = CAMERA_INTERVAL_MS;
     if (video.readyState >= 2 && video.videoWidth) {
       try {
-        const data = toImageData(video, video.videoWidth, video.videoHeight, CAMERA_MAX_SIDE);
+        const started = performance.now();
+        const vw = video.videoWidth;
+        const vh = video.videoHeight;
+        // Mostly read the aiming frame at full detail; every few frames read the whole picture too,
+        // for codes held outside the frame.
+        const full = this.frameNo % CAMERA_FULL_FRAME_EVERY === CAMERA_FULL_FRAME_EVERY - 1;
+        this.frameNo += 1;
+        let data;
+        if (full || !video.clientWidth || !video.clientHeight) {
+          data = toImageData(video, vw, vh, CAMERA_MAX_SIDE);
+        } else {
+          const crop = aimRegion(vw, vh, video.clientWidth, video.clientHeight);
+          data = toImageData(video, crop.sw, crop.sh, CAMERA_MAX_SIDE, 1, crop);
+        }
         const results = await decodeImageData(data, { ...READER_OPTIONS, maxNumberOfSymbols: 4 });
         if (!this.stream) return;
         if (results.length) {
           this.stopCamera();
-          this.showResults(results);
+          try { navigator.vibrate?.(60); } catch { /* not supported */ }
+          this.showResults(results, { fromCamera: true });
           return;
         }
+        if (performance.now() - started < 80) delay = CAMERA_FAST_INTERVAL_MS;
       } catch (err) {
         console.error('[Scanner]', err);
       }
     }
-    if (this.stream) this.scheduleFrame();
+    if (this.stream) this.scheduleFrame(delay);
   }
 
   stopCamera() {
@@ -449,17 +614,23 @@ class ScannerPage {
       this.stream.getTracks().forEach((t) => t.stop());
       this.stream = null;
     }
-    const { video, cameraBox, cameraBtn } = this.dom;
+    const { video, cameraBox, cameraBtn, torch, zoomOut, zoomIn, switchCam } = this.dom;
     video.srcObject = null;
     cameraBox.hidden = true;
     cameraBtn.hidden = false;
+    torch.hidden = true;
+    zoomOut.hidden = true;
+    zoomIn.hidden = true;
+    switchCam.hidden = true;
+    this.torchOn = false;
+    this.zoom = null;
   }
 
   clearResults() {
     this.dom.results.replaceChildren();
   }
 
-  showResults(results) {
+  showResults(results, { fromCamera = false } = {}) {
     this.clearResults();
     if (!results.length) {
       this.setStatus('No QR code or barcode found. Try a sharper, well-lit photo with the whole code in view.', 'error');
@@ -467,6 +638,15 @@ class ScannerPage {
     }
     this.setStatus(results.length === 1 ? 'Found 1 code.' : `Found ${results.length} codes.`, 'ok');
     results.forEach((r, i) => this.dom.results.appendChild(this.renderResult(r, i)));
+    if (fromCamera) {
+      const again = document.createElement('button');
+      again.type = 'button';
+      again.className = 'btn btn-laser scan-again';
+      again.id = 'scan-again';
+      again.textContent = 'Scan another';
+      again.addEventListener('click', () => this.startCamera());
+      this.dom.results.appendChild(again);
+    }
     // On phones the result lands below the fold; bring it into view.
     const box = this.dom.status.getBoundingClientRect();
     if (box.top < 0 || box.bottom > window.innerHeight) {
@@ -493,6 +673,16 @@ class ScannerPage {
     const body = el('pre', 'scan-result-text', text);
     body.tabIndex = 0;
     card.appendChild(body);
+
+    // EAN, UPC-A, ISBN, ITF-14: say that the last digit checks out, and where to check other numbers.
+    const check = correctCheckDigit(result.format, text);
+    if (check !== null) {
+      const p = el('p', 'scan-result-check', `Check digit ${check} is correct (GS1 method). `);
+      const link = el('a', '', 'Check another number');
+      link.href = 'pages/check-digit-calculator.html';
+      p.appendChild(link);
+      card.appendChild(p);
+    }
 
     // UPI payment requests: show the fields in words. Plain text only; nothing becomes a link.
     const upi = upiDetails(text);

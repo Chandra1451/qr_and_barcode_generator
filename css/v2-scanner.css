@@ -92,16 +92,86 @@
   text-align: center;
 }
 
+/* The video and the aiming frame share one box, so the frame sits exactly over the picture.
+   The frame's position must match AIM_BOX in js/reader/scanner.js (10% sides, 25% top and bottom). */
+.scan-viewfinder {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto 0.5rem;
+  overflow: hidden;
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  background: #000;
+}
+
 .scan-camera-box video {
   display: block;
   width: 100%;
-  max-width: 560px;
   max-height: 60vh;
-  margin: 0 auto 0.75rem;
+  margin: 0;
   background: #000;
-  border: var(--border-ink);
-  border-radius: var(--radius-sm);
   object-fit: cover;
+}
+
+.scan-aim {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 25%;
+  bottom: 25%;
+  border: 3px solid #fff;
+  border-radius: 6px;
+  /* Dim everything outside the frame. */
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.38);
+  pointer-events: none;
+}
+
+.scan-aim-hint {
+  margin: 0 auto 0.75rem;
+  max-width: 560px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.scan-camera-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.scan-camera-tools .btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.scan-camera-tools .btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Desktop wording ("drop it here, or paste it") on devices with a mouse; phone wording on touch-only screens. */
+.scan-text-touch { display: none; }
+
+@media (hover: none) and (pointer: coarse) {
+  .scan-text-fine { display: none; }
+  .scan-text-touch { display: inline; }
+}
+
+.scan-result-check {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: var(--sensor-green-text);
+  font-weight: 600;
+}
+
+.scan-result-check a {
+  font-weight: 600;
+}
+
+.scan-again {
+  justify-self: center;
+  min-height: 44px;
 }
 
 .scan-status {
@@ -207,7 +277,10 @@
 @media (max-width: 720px) {
   .scan-app { padding: 1rem; }
   .scan-inputs { grid-template-columns: 1fr; }
-  .scan-drop { min-height: 150px; }
+  /* On phones the camera is the main way in: put it first, full width, inside the first screen. */
+  .scan-camera-col { order: -1; padding: 1rem; }
+  .scan-camera-col .btn { width: 100%; min-height: 48px; justify-content: center; }
+  .scan-drop { min-height: 110px; padding: 1rem; }
 }
 
 /* UPI payment request details, shown as plain text (UCM-IN-02, 2026-11-22) */
