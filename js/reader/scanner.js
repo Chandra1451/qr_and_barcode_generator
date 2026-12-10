@@ -15,7 +15,7 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
-import { validateMod10 } from '../core/checksums.js?v=3.38';
+import { validateMod10 } from '../core/checksums.js?v=3.39';
 
 const VENDOR_DIR = 'js/vendor/zxing-wasm-3.1.4/';
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
@@ -24,6 +24,9 @@ const MAX_PIXELS = 100e6; // a small file can still unpack into a huge bitmap ("
 const CAMERA_MAX_SIDE = 1280;
 const CAMERA_INTERVAL_MS = 250;
 const CAMERA_FAST_INTERVAL_MS = 100; // used when the last frame decoded quickly (fast phones)
+// After a read, the picture holds still with a green frame this long before the result shows,
+// so people can see that it worked (phone test 2026-12-11: an instant close looked like a crash).
+const CAMERA_HIT_HOLD_MS = 800;
 const CAMERA_FULL_FRAME_EVERY = 4; // every 4th frame reads the whole picture; the others read the aiming frame
 // The aiming frame drawn over the video (.scan-aim in css/v2-scanner.css), as fractions of the visible video.
 export const AIM_BOX = { left: 0.1, top: 0.25, width: 0.8, height: 0.5 };
@@ -309,6 +312,7 @@ class ScannerPage {
     this.cameraTimer = null;
     this.previewUrl = null;
     this.frameNo = 0;
+    this.hitTimer = null;
     this.deviceId = null; // the camera in use, so "Scan another" reopens the same one
     this.torchOn = false;
     this.zoom = null; // { min, max, inc, value } when the camera supports zoom
@@ -462,7 +466,14 @@ class ScannerPage {
     video.srcObject = this.stream;
     cameraBox.hidden = false;
     cameraBtn.hidden = true;
+    this.root.classList.add('is-camera-on');
     try { await video.play(); } catch { /* autoplay of muted inline video is allowed; ignore */ }
+    // On phones the camera box sits below the fold; bring the whole of it into view.
+    const box = cameraBox.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > window.innerHeight) {
+      const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      cameraBox.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    }
     const pointCamera = () => this.setStatus('Point the camera at a QR code or barcode…', 'busy');
     if (decoderReady) {
       pointCamera();
@@ -594,9 +605,7 @@ class ScannerPage {
         const results = await decodeImageData(data, { ...READER_OPTIONS, maxNumberOfSymbols: 4 });
         if (!this.stream) return;
         if (results.length) {
-          this.stopCamera();
-          try { navigator.vibrate?.(60); } catch { /* not supported */ }
-          this.showResults(results, { fromCamera: true });
+          this.showHit(results);
           return;
         }
         if (performance.now() - started < 80) delay = CAMERA_FAST_INTERVAL_MS;
@@ -607,9 +616,27 @@ class ScannerPage {
     if (this.stream) this.scheduleFrame(delay);
   }
 
+  /** A code was read: hold the picture still with a green frame, then show the result. */
+  showHit(results) {
+    clearTimeout(this.cameraTimer);
+    this.cameraTimer = null;
+    this.dom.video.pause();
+    this.root.classList.add('is-camera-hit');
+    this.setStatus(results.length === 1 ? 'Code found.' : `${results.length} codes found.`, 'ok');
+    try { navigator.vibrate?.(60); } catch { /* not supported */ }
+    this.hitTimer = setTimeout(() => {
+      this.hitTimer = null;
+      this.stopCamera();
+      this.showResults(results, { fromCamera: true });
+    }, CAMERA_HIT_HOLD_MS);
+  }
+
   stopCamera() {
     clearTimeout(this.cameraTimer);
     this.cameraTimer = null;
+    clearTimeout(this.hitTimer);
+    this.hitTimer = null;
+    this.root.classList.remove('is-camera-on', 'is-camera-hit');
     if (this.stream) {
       this.stream.getTracks().forEach((t) => t.stop());
       this.stream = null;

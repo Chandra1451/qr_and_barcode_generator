@@ -971,6 +971,35 @@ test.describe('EXP-GUARD · GS1 guard bars and digit layout', () => {
       if (id === 'upc-a') expect(rightInk, 'UPC-A check digit right of the end guard').toBeGreaterThan(50);
     });
   }
+
+  // UPC-A prints its check digit right of the end guard, exactly where bwip-js draws the ">" quiet-zone
+  // marker, so the two overlapped (owner phone test 2026-12-11). EAN-13 keeps its marker: its last digit
+  // is under the bars.
+  for (const [id, marker] of [['upc-a', false], ['ean-13', true]]) {
+    test(`EXP-GUARD-03 ${id}: ">" quiet-zone marker ${marker ? 'drawn' : 'not drawn (it would cover the check digit)'}`, async ({ studio, page }) => {
+      await page.addInitScript(() => {
+        let lib;
+        window.__bwipCalls = [];
+        Object.defineProperty(window, 'bwipjs', {
+          configurable: true,
+          get: () => lib,
+          set: (v) => {
+            for (const fn of ['toCanvas', 'toSVG']) {
+              const real = v[fn];
+              if (typeof real === 'function') v[fn] = (...args) => { window.__bwipCalls.push(args.at(-1)?.bcid ? { ...args.at(-1) } : {}); return real.apply(v, args); };
+            }
+            lib = v;
+          }
+        });
+      });
+      await studio.open(`?symbology=${id}`);
+      await studio.waitForStableRender();
+      const bcid = id === 'upc-a' ? 'upca' : 'ean13';
+      const calls = await page.evaluate((b) => window.__bwipCalls.filter((c) => c.bcid === b), bcid);
+      expect(calls.length, `${bcid} rendered through bwip-js`).toBeGreaterThan(0);
+      for (const c of calls) expect(Boolean(c.guardwhitespace), `guardwhitespace for ${bcid}`).toBe(marker);
+    });
+  }
 });
 
 // UCM-DM-01: the chosen Data Matrix size reaches the vector download, not only the preview. Modules are

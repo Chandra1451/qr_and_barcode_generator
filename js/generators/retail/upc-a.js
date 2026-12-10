@@ -5,8 +5,8 @@
  * Powered by bwip-js (bcid: upca). Standard retail barcode in North America (USA & Canada).
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.38';
-import { computeUpcA } from '../../core/checksums.js?v=3.38';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.39';
+import { computeUpcA } from '../../core/checksums.js?v=3.39';
 
 export default {
   id: "upc-a",
@@ -85,7 +85,9 @@ export default {
       scale: options.scale || 3,
       height: bwipHeightMm(options.height || 22.85, this.moduleMm), // bars print this many mm tall
       includetext: options.includetext !== false,
-      guardwhitespace: options.includetext !== false, // ">" quiet-zone marker only alongside the digits
+      // No ">" quiet-zone marker: UPC-A prints its check digit outside the right guard, exactly where
+      // bwip-js draws the marker, so the two overlapped (owner phone test 2026-12-11).
+      guardwhitespace: false,
       barcolor: options.barcolor,
       backgroundcolor: options.backgroundcolor,
       transparentBg: options.transparentBg,

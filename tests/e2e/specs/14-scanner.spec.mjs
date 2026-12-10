@@ -291,8 +291,14 @@ test.describe('SCAN · camera reads through the aiming frame (UCM-SCAN-01)', () 
     await page.locator('#scan-camera-btn').click();
     await expect(page.locator('.scan-aim')).toBeVisible();
     await expect(page.locator('.scan-aim-hint')).toContainText('inside the frame');
-    await expect(page.locator('#scan-status')).toHaveAttribute('data-kind', 'ok', { timeout: DECODE_TIMEOUT });
+    // A read first holds the picture still with a green frame, so it is clear something happened.
+    await expect(page.locator('#scanner-app')).toHaveClass(/is-camera-hit/, { timeout: DECODE_TIMEOUT });
+    await expect(page.locator('#scan-status')).toHaveText('Code found.');
+    await expect(page.locator('#scan-camera-box')).toBeVisible();
+    expect(await page.evaluate(() => document.querySelector('#scan-video').paused), 'picture held still').toBe(true);
+    await expect(page.locator('.scan-result-text')).toHaveCount(1);
     expect(await resultTexts(page)).toContain('CAMERA-SCAN-52');
+    await expect(page.locator('#scanner-app')).not.toHaveClass(/is-camera-(hit|on)/);
     await expect(page.locator('#scan-camera-box')).toBeHidden();
     await expect(page.locator('.scan-result-check'), 'no check digit line for a QR code').toHaveCount(0);
     // No light, zoom or switch on a camera that does not offer them.
@@ -325,10 +331,28 @@ test.describe('SCAN · camera reads through the aiming frame (UCM-SCAN-01)', () 
     expect(applied).toContain('"zoom":1.5');
     expect(applied).toContain('"torch":true');
     await page.evaluate(() => { window.__showCode = true; });
-    await expect(page.locator('#scan-status')).toHaveAttribute('data-kind', 'ok', { timeout: DECODE_TIMEOUT });
+    await expect(page.locator('.scan-result-text')).toHaveCount(1, { timeout: DECODE_TIMEOUT });
     expect(await resultTexts(page)).toContain('4006381333931');
     await expect(page.locator('.scan-result-check')).toContainText('Check digit 1 is correct');
     await expect(page.locator('.scan-result-check a')).toHaveAttribute('href', 'pages/check-digit-calculator.html');
+  });
+
+  test('SCAN-54 on a small phone the running camera view is on screen without scrolling; the upload box returns on Stop', async ({ studio, page }) => {
+    const png = await qrPng(studio, page, 'CAMERA-SCAN-54');
+    await canvasCamera(page, png, { hold: true });
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto(SCANNER);
+    await page.locator('#scan-camera-btn').click();
+    await expect(page.locator('#scan-video')).toBeVisible();
+    await expect(page.locator('#scan-drop'), 'upload box steps aside while the camera runs').toBeHidden();
+    await expect.poll(async () => {
+      const v = await page.locator('.scan-viewfinder').boundingBox();
+      const header = await page.locator('.v2-header').boundingBox();
+      return v && v.y >= header.y + header.height - 1 && v.y + v.height <= 664;
+    }, { message: 'whole camera view below the header and inside the screen' }).toBe(true);
+    await page.locator('#scan-camera-stop').click();
+    await expect(page.locator('#scan-drop')).toBeVisible();
+    await expect(page.locator('#scan-camera-btn')).toBeVisible();
   });
 });
 

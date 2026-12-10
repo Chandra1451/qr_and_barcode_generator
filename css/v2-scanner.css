@@ -125,6 +125,11 @@
   box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.38);
   pointer-events: none;
 }
+/* A code was read: the picture holds still and the frame turns green for a moment (UCM-SCAN-01). */
+.is-camera-hit .scan-aim {
+  border-color: var(--sensor-green);
+  border-width: 5px;
+}
 
 .scan-aim-hint {
   margin: 0 auto 0.75rem;
@@ -281,6 +286,8 @@
   .scan-camera-col { order: -1; padding: 1rem; }
   .scan-camera-col .btn { width: 100%; min-height: 48px; justify-content: center; }
   .scan-drop { min-height: 110px; padding: 1rem; }
+  /* While the camera runs, the upload box steps aside so the camera view sits near the top. */
+  .is-camera-on .scan-inputs { display: none; }
 }
 
 /* UPI payment request details, shown as plain text (UCM-IN-02, 2026-11-22) */
