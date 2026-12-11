@@ -1,7 +1,7 @@
 // Shared on-page QR tool (UCM-ONPAGE-02 group 2): markup for the Maps, Wi-Fi and WhatsApp QR pages.
 // Fields mirror the QR types in js/wizards/qr-wizards.js (same ids); labels here are the plain on-page wording.
 // The script (js/qr-onpage.js) turns the fields into the code's text with the studio's own compile().
-export const QR_ONPAGE_VERSION = '1.8';
+export const QR_ONPAGE_VERSION = '1.9';
 
 export const QR_ONPAGE = {
   'google-maps-location-qr-code-generator': {
@@ -77,6 +77,7 @@ export function qrOnpageHtml(slug) {
             <p id="${p}-status" class="qrp-status" role="status" aria-live="polite" aria-atomic="true">Fill in the form to begin.</p>
             <details class="qrp-inside" id="${p}-inside-box" hidden><summary>What's inside this code</summary><code id="${p}-inside"></code></details>
             <div class="qrp-downloads" aria-label="QR code downloads"><button type="button" data-qr-export="png2" disabled>Download PNG</button><button type="button" data-qr-export="png4" disabled>PNG 4×</button><button type="button" data-qr-export="svg" disabled>SVG</button></div>
+            <div class="qrp-check"><button type="button" id="${p}-check" disabled>Check it scans</button><p id="${p}-check-result" class="scan-check-output" role="status" aria-live="polite" hidden></p></div>
             <p class="qrp-note">${esc(c.note)} Scan it with your phone before printing.</p>
           </div>
         </div>

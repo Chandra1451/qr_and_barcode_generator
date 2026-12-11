@@ -15,9 +15,11 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
-import { validateMod10 } from '../core/checksums.js?v=3.40';
+import { validateMod10 } from '../core/checksums.js?v=3.41';
+import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.41';
 
-const VENDOR_DIR = 'js/vendor/zxing-wasm-3.1.4/';
+export { normaliseFormat };
+
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const MAX_SIDE = 2400; // px; larger images are scaled down before decoding
 const MAX_PIXELS = 100e6; // a small file can still unpack into a huge bitmap ("decompression bomb")
@@ -34,24 +36,6 @@ export const AIM_BOX = { left: 0.1, top: 0.25, width: 0.8, height: 0.5 };
 // digit is calculated on the expanded UPC-A number).
 const GS1_MOD10_FORMATS = new Set(['EAN13', 'EAN8', 'UPCA', 'ISBN', 'ITF14']);
 export const HANDOFF_KEY = 'ucm_scan_handoff';
-
-const READER_OPTIONS = {
-  formats: [],
-  tryHarder: true,
-  tryRotate: true,
-  tryInvert: true,
-  tryDownscale: true,
-  maxNumberOfSymbols: 8
-};
-
-// zxing-wasm 3.x reports canonical names (EAN13, UPCA, ITF14, ISBN, Code39Std, AztecCode,
-// QRCodeModel2...); 2.x reported labels (EAN-13, UPC-A, ITF). Map old names onto new ones
-// so the rest of this file only deals with one set.
-const LEGACY_FORMAT_NAMES = {
-  'EAN-13': 'EAN13', 'EAN-8': 'EAN8', 'UPC-A': 'UPCA', 'UPC-E': 'UPCE',
-  rMQRCode: 'RMQRCode', DataBarExpanded: 'DataBarExp', DataBarLimited: 'DataBarLtd'
-};
-export const normaliseFormat = (format) => LEGACY_FORMAT_NAMES[format] || format;
 
 const FORMAT_NAMES = {
   QRCode: 'QR Code', QRCodeModel1: 'QR Code (Model 1)', QRCodeModel2: 'QR Code',
@@ -186,85 +170,7 @@ export function safeHttpUrl(text) {
 
 /* ------------------------------------------------------------------ decoder */
 
-let decoderPromise = null;
-let decoderReady = false;
-
-// Shown only if a scan starts before the idle-time warm-up has finished.
-// Measured 2026-10-11: ~12.7 KB script + ~413 KB WebAssembly as transferred (compressed).
 const LOADING_READER = 'Loading the reader (about 0.4 MB, first scan only)…';
-
-function loadDecoder() {
-  if (decoderPromise) return decoderPromise;
-  decoderPromise = new Promise((resolve, reject) => {
-    if (window.ZXingWASM) return resolve(window.ZXingWASM);
-    const script = document.createElement('script');
-    script.src = VENDOR_DIR + 'zxing-reader.iife.js';
-    script.async = true;
-    script.onload = () => (window.ZXingWASM ? resolve(window.ZXingWASM) : reject(new Error('Reader did not initialise')));
-    script.onerror = () => reject(new Error('Could not load the reader'));
-    document.head.appendChild(script);
-  }).then(async (zx) => {
-    // Load the .wasm from this site, never from the library's default CDN.
-    const wasmUrl = new URL(VENDOR_DIR + 'zxing_reader.wasm', document.baseURI).href;
-    await zx.prepareZXingModule({
-      overrides: { locateFile: (path, prefix) => (path.endsWith('.wasm') ? wasmUrl : prefix + path) },
-      fireImmediately: true
-    });
-    decoderReady = true;
-    return zx;
-  }).catch((err) => {
-    decoderPromise = null; // allow a retry
-    throw err;
-  });
-  return decoderPromise;
-}
-
-/**
- * zxing-wasm 3.x reports a UPC-A symbol as EAN-13 with a leading zero ("0012345678905");
- * 2.x reported UPC-A ("012345678905"). The bars are identical (a UPC-A is an EAN-13 whose
- * first digit is 0), so report it as UPC-A, as shoppers and the studio know it.
- */
-function asUpcA(r) {
-  if (normaliseFormat(r.format) === 'EAN13' && /^0\d{12}$/.test(r.text)) {
-    return { ...r, isValid: r.isValid, format: 'UPCA', text: r.text.slice(1) };
-  }
-  return r;
-}
-
-async function decodeImageData(imageData, options = READER_OPTIONS) {
-  const zx = await loadDecoder();
-  const results = (await zx.readBarcodes(imageData, options)).map(asUpcA);
-  // Same symbol can be reported twice (e.g. rotated pass); keep one of each.
-  const seen = new Set();
-  return results.filter((r) => {
-    if (!r.isValid) return false;
-    const key = r.format + '\u0000' + r.text;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-}
-
-/**
- * Draw an image source (or the crop part of it) into a canvas no larger than maxSide and return its pixels.
- * crop = { sx, sy, sw, sh } in source pixels; width/height are then the crop size.
- */
-function toImageData(source, width, height, maxSide, scaleUp = 1, crop = null) {
-  let scale = Math.min(1, maxSide / Math.max(width, height)) * scaleUp;
-  const w = Math.max(1, Math.round(width * scale));
-  const h = Math.max(1, Math.round(height * scale));
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  // White backing so transparent PNG/SVG codes (dark modules on nothing) still read.
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, w, h);
-  ctx.imageSmoothingEnabled = scaleUp <= 1;
-  if (crop) ctx.drawImage(source, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, w, h);
-  else ctx.drawImage(source, 0, 0, w, h);
-  return ctx.getImageData(0, 0, w, h);
-}
 
 async function fileToDrawable(file) {
   if (typeof createImageBitmap === 'function' && file.type !== 'image/svg+xml') {
@@ -400,7 +306,7 @@ class ScannerPage {
     }
     this.showPreview(file);
     this.clearResults();
-    if (!decoderReady) {
+    if (!isDecoderReady()) {
       this.setStatus(LOADING_READER, 'busy');
       try {
         await loadDecoder();
@@ -475,7 +381,7 @@ class ScannerPage {
       cameraBox.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
     }
     const pointCamera = () => this.setStatus('Point the camera at a QR code or barcode…', 'busy');
-    if (decoderReady) {
+    if (isDecoderReady()) {
       pointCamera();
     } else {
       this.setStatus(LOADING_READER, 'busy');

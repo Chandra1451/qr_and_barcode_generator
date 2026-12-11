@@ -9,6 +9,7 @@ export const CHANGES = [
     'The <a href="pages/bulk-barcode-generator-excel.html">bulk page</a> now asks first: "Make QR codes in bulk" or "Make barcodes in bulk". The batch window says which code type it will make.',
     'The <a href="pages/avery-5160-barcode-generator.html">Avery 5160 page</a> shows a real QR label made with the label maker, and a button that opens a QR label sheet.',
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> explains how a Data Matrix code differs from a QR code.',
+    '"Check it scans": in the studio and on the tool pages that make codes, one button reads your code back in your browser and says whether it matches what you entered. It does not replace a test print: printers and phone cameras differ.',
   ] },
   { date: '2026-11-29', items: [
     'Corrections: the studio now names the right standard for each format (Code 39, ITF-14, Data Matrix, Aztec and PDF417 showed Code 128\'s), and format cards no longer label Code 39 and Code 128 as GS1 formats.',

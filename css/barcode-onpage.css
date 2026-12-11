@@ -46,3 +46,13 @@ a.bc-full-studio:focus-visible { outline:3px solid var(--accent-text); outline-o
 .bc-inside summary { cursor:pointer; font-weight:700; min-height:32px; display:flex; align-items:center; }
 .bc-inside summary:focus-visible { outline:3px solid var(--accent-text); outline-offset:3px; }
 .bc-inside code { display:block; margin-top:.4rem; padding:.6rem .7rem; background:var(--surface-alt); border:1px solid var(--border); border-radius:4px; font:500 .85rem var(--font-mono); overflow-wrap:anywhere; white-space:pre-wrap; }
+
+/* Check it scans (UCM-IDEAS-02 Release B): read the preview back in this browser. */
+.bc-check { margin-top:.65rem; }
+.bc-check button { width:100%; }
+.bc-onpage .scan-check-output { margin:.65rem 0 0; padding:.1rem 0 .1rem .75rem; border-left:4px solid var(--text-secondary); font-size:.88rem; line-height:1.5; color:var(--text-primary); overflow-wrap:anywhere; }
+.bc-onpage .scan-check-output[hidden] { display:none; }
+.bc-onpage .scan-check-output[data-kind="ok"] { border-left-color:var(--sensor-green); }
+.bc-onpage .scan-check-output[data-kind="error"] { border-left-color:var(--scanner-laser); }
+.bc-onpage .scan-check-main { display:block; font-weight:700; }
+.bc-onpage .scan-check-note { display:block; margin-top:.2rem; color:var(--text-secondary); }

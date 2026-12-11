@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.40';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.40';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.41';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.41';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,13 +23,14 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.40';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.40';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.40';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.40';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.40';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.40';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.40';
+} from './generators/registry.js?v=3.41';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.41';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.41';
+import { mountScanCheck } from './reader/scan-check.js?v=3.41';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.41';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.41';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.41';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.41';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -38,7 +39,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.40';
+} from './export/label-maker.js?v=3.41';
 
 class V2StudioApp {
   constructor() {
@@ -125,6 +126,7 @@ class V2StudioApp {
     this.bindLogoStudioEvents();
     this.bindBatchModalEvents();
     this.bindPdfModalEvents();
+    this.bindScanCheck();
     this.bindLabelMakerEvents();
     this.bindQuickLaunchEvents();
     this.updateBatchSeqPreview();
@@ -288,6 +290,8 @@ class V2StudioApp {
       scaleFactorSelect: document.getElementById('scale-factor-select'),
       btnOpenPdfModal: document.getElementById('btn-open-pdf-modal'),
       btnCopyClipboard: document.getElementById('btn-copy-clipboard'),
+      btnCheckScan: document.getElementById('btn-check-scan'),
+      scanCheckOutput: document.getElementById('scan-check-output'),
       btnOpenBatchModal: document.getElementById('btn-open-batch-modal'),
 
       // Avery PDF Modal
@@ -1130,6 +1134,11 @@ class V2StudioApp {
       this.hideEngineStatus();
     }
 
+    // A new drawing makes any earlier check out of date.
+    this.lastRender = null;
+    this.resetScanCheck?.();
+    this.setScanCheckReady(false);
+
     // Validation
     const validation = engine.validate(this.currentGenerator, payload);
     if (!validation.valid) {
@@ -1164,6 +1173,10 @@ class V2StudioApp {
       const options = this.getCompiledRenderOptions(isQR);
 
       await engine.render(this.currentGenerator, payload, options, targets);
+      if (validation.valid && payload) {
+        this.lastRender = { generatorId: this.currentGenerator.id, payload, isQR };
+        this.setScanCheckReady(true);
+      }
       this.applyControlHints(payload, options);
 
       // Trigger Laser Sweep Animation
@@ -1284,7 +1297,7 @@ class V2StudioApp {
 
   /** Download and copy buttons need a drawn code: disabled while the engine loads or has failed. */
   setActionsWaiting(waiting) {
-    const ids = ['btnDownloadSvg', 'btnDownloadEps', 'btnDownloadPng', 'btnCopyClipboard', 'btnOpenPdfModal', 'btnOpenLabelModal'];
+    const ids = ['btnDownloadSvg', 'btnDownloadEps', 'btnDownloadPng', 'btnCopyClipboard', 'btnCheckScan', 'btnOpenPdfModal', 'btnOpenLabelModal'];
     for (const id of ids) {
       const btn = this.dom[id];
       if (!btn) continue;
@@ -1808,6 +1821,28 @@ class V2StudioApp {
     } catch (err) {
       this.showToast(loadFailureMessage(err) || `Clipboard copy failed: ${err.message}`, true);
     }
+  }
+
+  /* --- Check it scans (UCM-IDEAS-02 Release B) --- */
+  bindScanCheck() {
+    if (!this.dom.btnCheckScan || !this.dom.scanCheckOutput) return;
+    this.resetScanCheck = mountScanCheck({
+      button: this.dom.btnCheckScan,
+      output: this.dom.scanCheckOutput,
+      getSubject: () => {
+        const r = this.lastRender;
+        if (!r) return null;
+        const source = r.isQR ? this.dom.qrStyledContainer.querySelector('canvas') : this.dom.previewCanvas;
+        return source ? { source, generatorId: r.generatorId, payload: r.payload } : null;
+      }
+    });
+  }
+
+  /** Check it scans is offered only for a valid code that drew; the engine-loading wait also disables it. */
+  setScanCheckReady(ready) {
+    const btn = this.dom.btnCheckScan;
+    if (!btn || btn.dataset.waiting === 'true') return;
+    btn.disabled = !ready;
   }
 
   /* --- Avery PDF Modal --- */

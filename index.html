@@ -154,7 +154,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.10">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.24">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.25">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.2">
   <script type="module" src="js/core/site-nav.js?v=1.2"></script>
@@ -815,6 +815,10 @@
                 Copy
               </button>
             </div>
+
+            <!-- Check it scans (UCM-IDEAS-02 Release B): read the preview back in this browser -->
+            <button type="button" class="btn btn-ink btn-scan-check" id="btn-check-scan" disabled>Check it scans</button>
+            <p class="scan-check-output" id="scan-check-output" role="status" aria-live="polite" hidden></p>
 
             <button type="button" class="btn btn-ink" id="btn-open-pdf-modal" style="width: 100%;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -1530,6 +1534,6 @@
 
   <!-- Application Module Entrypoint -->
   <script src="js/core/header-offset.js?v=1.0"></script>
-  <script type="module" src="js/v2-studio.js?v=3.40"></script>
+  <script type="module" src="js/v2-studio.js?v=3.41"></script>
 </body>
 </html>

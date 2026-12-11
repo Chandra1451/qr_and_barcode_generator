@@ -1278,6 +1278,24 @@ h1, h2, h3, h4 {
   .action-row-main { grid-template-columns: 1fr; }
 }
 
+/* Check it scans (UCM-IDEAS-02 Release B): result under the button; the coloured rule marks the
+   outcome, the words carry it (text stays in the body colour for contrast). */
+.btn-scan-check { width: 100%; }
+.scan-check-output {
+  margin: 0;
+  padding: 0.1rem 0 0.1rem 0.75rem;
+  border-left: 4px solid var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.scan-check-output[hidden] { display: none; }
+.scan-check-output[data-kind="ok"] { border-left-color: var(--sensor-green); }
+.scan-check-output[data-kind="error"] { border-left-color: var(--scanner-laser); }
+.scan-check-output .scan-check-main { display: block; font-weight: 600; }
+.scan-check-output .scan-check-note { display: block; margin-top: 0.2rem; color: var(--text-secondary); }
+
 @media (max-width: 420px) {
   .action-dock .btn {
     padding-left: 0.8rem;

@@ -1,9 +1,10 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02). Each <section data-bc-onpage data-generator="…"> on a page becomes
 // a small generator that reuses the studio's format rules, check digits, renderer and exporters.
 // Markup: tools/barcode-onpage-template.mjs. Behaviour matches the original EAN-13 tool (spec 18).
-import { getGenerator } from './generators/registry.js?v=3.40';
-import { engine } from './core/engine.js?v=3.40';
-import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.40';
+import { getGenerator } from './generators/registry.js?v=3.41';
+import { engine } from './core/engine.js?v=3.41';
+import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.41';
+import { mountScanCheck } from './reader/scan-check.js?v=3.41';
 
 const options = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: '#000000', backgroundcolor: '#ffffff' });
 
@@ -29,8 +30,25 @@ function setup(section) {
   let revision = 0;
   let readyPayload = '';
   let isExample = false;
+  // Check it scans (UCM-IDEAS-02 Release B): reads the preview canvas back; enabled with the downloads.
+  const checkButton = el('check');
+  const checkResult = el('check-result');
+  const resetCheck = checkButton && checkResult
+    ? mountScanCheck({
+      button: checkButton,
+      output: checkResult,
+      getSubject: () => {
+        const canvas = preview.querySelector('canvas');
+        return readyPayload && canvas ? { source: canvas, generatorId: section.dataset.generator, payload: readyPayload } : null;
+      }
+    })
+    : () => {};
 
-  const disableDownloads = () => { downloads.forEach((button) => { button.disabled = true; }); };
+  const disableDownloads = () => {
+    resetCheck();
+    downloads.forEach((button) => { button.disabled = true; });
+    if (checkButton) checkButton.disabled = true;
+  };
   const clearPreview = (message = 'Your barcode will appear here.') => {
     const hint = document.createElement('p');
     hint.textContent = message;
@@ -98,6 +116,7 @@ function setup(section) {
         status.textContent = `${isExample ? 'Demonstration only. ' : ''}${printed} — ${calculated ? 'last digit calculated' : 'check digit valid'}. Ready to download.${isbnNoHyphens ? ' To print the "ISBN …" line above the barcode, type the ISBN with the hyphens your ISBN agency gave you.' : ''}`;
       }
       downloads.forEach((button) => { button.disabled = false; });
+      if (checkButton) checkButton.disabled = false;
     } catch (err) {
       if (current !== revision) return;
       clearPreview('Preview unavailable.');
@@ -127,7 +146,7 @@ function setup(section) {
     if (!readyPayload) return;
     const payload = readyPayload;
     const previousMessage = status.textContent;
-    disableDownloads();
+    downloads.forEach((item) => { item.disabled = true; });
     input.disabled = generateButton.disabled = exampleButton.disabled = true;
     status.textContent = 'Preparing your download…';
     try {

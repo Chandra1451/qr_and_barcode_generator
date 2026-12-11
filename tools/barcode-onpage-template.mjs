@@ -1,7 +1,7 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02): one markup builder and one script for every tool page that has it.
 // Each entry is keyed by the page slug. `prefix` keeps element ids unique and stable (EAN-13 keeps its "ean-" ids).
 // Wording sources: the generators' own input rules; ISBN agency sentence: projects/universalcodemaker/80_growth/sources/isbn-onpage.md.
-export const BARCODE_ONPAGE_VERSION = '1.8';
+export const BARCODE_ONPAGE_VERSION = '1.9';
 
 // Print note for the number formats (group 1). Text formats (group 3) give their own `printNote`.
 const NUMBER_PRINT_NOTE = 'Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run.';
@@ -83,6 +83,7 @@ export function barcodeOnpageHtml(slug) {
             <div id="${p}-preview" class="bc-preview" aria-label="Barcode preview"><p>Your barcode will appear here.</p></div>
             <p id="${p}-status" class="bc-status" role="status" aria-live="polite" aria-atomic="true">${c.startHint}</p>${isText ? `\n            <details class="bc-inside" id="${p}-inside-box" hidden><summary>What's inside this code</summary><code id="${p}-inside"></code></details>` : ''}
             <div class="bc-downloads" aria-label="Barcode downloads"><button type="button" data-bc-export="svg" disabled>Download SVG</button><button type="button" data-bc-export="png2" disabled>PNG 2×</button><button type="button" data-bc-export="png4" disabled>PNG 4×</button></div>
+            <div class="bc-check"><button type="button" id="${p}-check" disabled>Check it scans</button><p id="${p}-check-result" class="scan-check-output" role="status" aria-live="polite" hidden></p></div>
             <p class="bc-print-help">${c.printNote || NUMBER_PRINT_NOTE}</p>
           </div>
         </div>

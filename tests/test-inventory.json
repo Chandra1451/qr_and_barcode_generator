@@ -1319,7 +1319,19 @@
    "29-bulk-avery-dm.spec.mjs › IDEA-A-03 \"Make barcodes in bulk\" opens with Code 128 named and SKU examples; another type picked in the studio is named next time",
    "29-bulk-avery-dm.spec.mjs › IDEA-A-04 Avery page: a real QR label picture and a button that opens the label maker with QR Code on Avery 5160",
    "29-bulk-avery-dm.spec.mjs › IDEA-A-05 the Avery example label really reads as this site's address",
-   "29-bulk-avery-dm.spec.mjs › IDEA-A-06 Data Matrix page answers \"Is a Data Matrix code the same as a QR code?\" on the page and in its FAQ data"
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-06 Data Matrix page answers \"Is a Data Matrix code the same as a QR code?\" on the page and in its FAQ data",
+   "30-check-it-scans.spec.mjs › CHECK-01 studio: EAN-13 entered without its last digit reads back with the check digit and matches",
+   "30-check-it-scans.spec.mjs › CHECK-02 studio: each barcode type and the QR code read back and match",
+   "30-check-it-scans.spec.mjs › CHECK-03 studio: the result goes away when the code changes, and an unreadable preview says so",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page Data Matrix: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page EAN-13: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page Google Maps QR: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page ISBN: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page PDF417: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page UPC-A: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page WhatsApp QR: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page Wi-Fi QR: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-05 tool page: a different code in the preview is reported as different; editing hides the result"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1709,7 +1721,19 @@
    "29-bulk-avery-dm.spec.mjs › IDEA-A-03 \"Make barcodes in bulk\" opens with Code 128 named and SKU examples; another type picked in the studio is named next time",
    "29-bulk-avery-dm.spec.mjs › IDEA-A-04 Avery page: a real QR label picture and a button that opens the label maker with QR Code on Avery 5160",
    "29-bulk-avery-dm.spec.mjs › IDEA-A-05 the Avery example label really reads as this site's address",
-   "29-bulk-avery-dm.spec.mjs › IDEA-A-06 Data Matrix page answers \"Is a Data Matrix code the same as a QR code?\" on the page and in its FAQ data"
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-06 Data Matrix page answers \"Is a Data Matrix code the same as a QR code?\" on the page and in its FAQ data",
+   "30-check-it-scans.spec.mjs › CHECK-01 studio: EAN-13 entered without its last digit reads back with the check digit and matches",
+   "30-check-it-scans.spec.mjs › CHECK-02 studio: each barcode type and the QR code read back and match",
+   "30-check-it-scans.spec.mjs › CHECK-03 studio: the result goes away when the code changes, and an unreadable preview says so",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page Data Matrix: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page EAN-13: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page Google Maps QR: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page ISBN: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page PDF417: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page UPC-A: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page WhatsApp QR: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page Wi-Fi QR: the example reads back and matches (reader loads from /pages/)",
+   "30-check-it-scans.spec.mjs › CHECK-05 tool page: a different code in the preview is reported as different; editing hides the result"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1962,7 +1986,8 @@
   "e2e/specs/26-text-barcode-onpage.spec.mjs": 17,
   "e2e/specs/27-upc-ean-converter.spec.mjs": 19,
   "e2e/specs/28-homepage-order.spec.mjs": 33,
-  "e2e/specs/29-bulk-avery-dm.spec.mjs": 27
+  "e2e/specs/29-bulk-avery-dm.spec.mjs": 27,
+  "e2e/specs/30-check-it-scans.spec.mjs": 27
  },
  "allowedSkips": [
   {

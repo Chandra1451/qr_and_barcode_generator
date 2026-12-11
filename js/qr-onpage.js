@@ -2,9 +2,10 @@
 // QR maker that turns its fields into the code's text with the studio's own compile() (js/wizards/qr-wizards.js),
 // so the page and the studio always make the same code. Markup: tools/qr-onpage-template.mjs.
 // What is typed here stays in this browser: the code is made here and the fields are not saved (spec 25 checks both).
-import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.40';
-import { engine } from './core/engine.js?v=3.40';
-import { downloadBlob } from './export/image-exporter.js?v=3.40';
+import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.41';
+import { engine } from './core/engine.js?v=3.41';
+import { downloadBlob } from './export/image-exporter.js?v=3.41';
+import { mountScanCheck } from './reader/scan-check.js?v=3.41';
 
 const STYLE = Object.freeze({
   dotsType: 'square', dotsColor: '#000000', cornerType: 'square', cornerColor: '#000000',
@@ -57,6 +58,23 @@ function setup(section) {
 
   const read = () => Object.fromEntries(inputs.map((i) => [i.dataset.field, i.type === 'checkbox' ? i.checked : i.value]));
   const setDownloads = (on) => { downloads.forEach((b) => { b.disabled = !on; }); };
+  // Check it scans (UCM-IDEAS-02 Release B): reads the preview image back once it has loaded.
+  const checkButton = el('check');
+  const checkResult = el('check-result');
+  const resetCheck = checkButton && checkResult
+    ? mountScanCheck({
+      button: checkButton,
+      output: checkResult,
+      getSubject: () => {
+        const img = preview.querySelector('img');
+        return ready && img?.complete && img.naturalWidth ? { source: img, generatorId: 'qr-code', payload: ready } : null;
+      }
+    })
+    : () => {};
+  const setCheck = (on) => {
+    if (!on) resetCheck();
+    if (checkButton) checkButton.disabled = !on;
+  };
   const hint = (message = 'Your QR code will appear here.') => {
     const para = document.createElement('p');
     para.textContent = message;
@@ -70,6 +88,7 @@ function setup(section) {
     isExample = false;
     markInvalid(false);
     setDownloads(false);
+    setCheck(false);
     hint();
     insideBox.hidden = true;
     status.textContent = 'Changed. Select Make QR code to update the preview.';
@@ -81,6 +100,7 @@ function setup(section) {
     const current = ++revision;
     ready = '';
     setDownloads(false);
+    setCheck(false);
     hint();
     insideBox.hidden = true;
     const data = read();
@@ -108,6 +128,7 @@ function setup(section) {
       ready = text;
       status.textContent = `${isExample ? 'Demonstration only. ' : ''}Ready to download.`;
       setDownloads(true);
+      setCheck(true);
     } catch {
       if (current !== revision) return;
       hint('Preview unavailable.');

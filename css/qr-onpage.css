@@ -37,3 +37,13 @@
   .qrp-actions button { flex:1 1 120px; }
   .qrp-downloads button { flex:1 1 auto; }
 }
+
+/* Check it scans (UCM-IDEAS-02 Release B): read the preview back in this browser. */
+.qrp-check { margin-top:.65rem; }
+.qrp-check button { width:100%; }
+.qrp-onpage .scan-check-output { margin:.65rem 0 0; padding:.1rem 0 .1rem .75rem; border-left:4px solid var(--text-secondary); font-size:.88rem; line-height:1.5; color:var(--text-primary); overflow-wrap:anywhere; }
+.qrp-onpage .scan-check-output[hidden] { display:none; }
+.qrp-onpage .scan-check-output[data-kind="ok"] { border-left-color:var(--sensor-green); }
+.qrp-onpage .scan-check-output[data-kind="error"] { border-left-color:var(--scanner-laser); }
+.qrp-onpage .scan-check-main { display:block; font-weight:700; }
+.qrp-onpage .scan-check-note { display:block; margin-top:.2rem; color:var(--text-secondary); }
