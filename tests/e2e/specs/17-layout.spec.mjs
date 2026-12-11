@@ -16,7 +16,9 @@ async function measure(page) {
     const headerH = header ? header.getBoundingClientRect().height : 0;
 
     const sticky = [];
-    window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) / 2);
+    // Instant scrolls: the site sets scroll-behavior: smooth, and a smooth scroll still running could move
+    // the page after scrollIntoView below (seen once in 780 runs: #symbologies measured 2119px above the top).
+    window.scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) / 2, behavior: 'instant' });
     await frame();
     for (const el of document.querySelectorAll('body *')) {
       if (el === header || header?.contains(el) || getComputedStyle(el).position !== 'sticky') continue;
@@ -34,7 +36,7 @@ async function measure(page) {
       const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
       if (!atBottom) anchors.push({ id, top: Math.round(t.getBoundingClientRect().top) });
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
     return { headerH: Math.round(headerH), sticky, anchors };
   });
 }
