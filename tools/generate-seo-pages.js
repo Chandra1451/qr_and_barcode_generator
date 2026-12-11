@@ -2250,7 +2250,7 @@ const ENRICHMENTS = {
         "name": "Amazon (US): Use Amazon barcodes for FBA",
         "desc": "Label size, contents, placement, printer and label paper rules.",
         "url": "https://sellercentral.amazon.com/help/hub/reference/external/G200141490",
-        "checked": "2026-11-23"
+        "checked": "2026-12-11"
       },
       {
         "name": "Amazon (US): FBA barcode choice and labeling FAQ",
@@ -2263,6 +2263,24 @@ const ENRICHMENTS = {
         "desc": "Labelling rules for Amazon.in fulfilment centres.",
         "url": "https://sellercentral.amazon.in/help/hub/reference/external/G201100910",
         "checked": "2026-11-23"
+      },
+      {
+        "name": "Amazon (India): Use Amazon barcodes for FBA",
+        "desc": "Printer and label paper rules, including 300 dpi and 24 months.",
+        "url": "https://sellercentral.amazon.in/help/hub/reference/external/G200141490",
+        "checked": "2026-12-11"
+      },
+      {
+        "name": "Amazon (UK): Use Amazon barcodes for FBA",
+        "desc": "The same label rules with sizes in millimetres.",
+        "url": "https://sellercentral.amazon.co.uk/help/hub/reference/external/G200141490",
+        "checked": "2026-12-11"
+      },
+      {
+        "name": "Amazon (US): Shipping label requirements",
+        "desc": "Box ID and pallet label sizes and placement.",
+        "url": "https://sellercentral.amazon.com/help/hub/reference/external/G200178470",
+        "checked": "2026-12-11"
       }
     ]
   },
@@ -2888,6 +2906,42 @@ const GUIDES = {
       {
         "q": "Will the QR code still work if my business moves?",
         "a": "It keeps pointing to the old place, because the location is stored in the code itself. Make and print a new code after a move."
+      }
+    ]
+  },
+  "amazon-fba-fnsku-barcode-generator": {
+    // UCM-SELL-01 R1 (2026-12-11): Amazon label sizes, from 80_growth/sources/product-and-amazon-guides.md
+    // ("FNSKU page practical guide" section; Seller Central pages read in a browser 2026-12-11).
+    "title": "How to make, print and check FNSKU labels",
+    "howTo": [
+      "Copy the <strong>FNSKU</strong> shown for your listing in Seller Central.",
+      "Open the generator with the button above. It opens Code 128 with the <strong>Amazon FBA / FNSKU</strong> label preset. Paste the FNSKU as the code.",
+      "In the label maker, type the product name in <strong>Product / Item Title</strong> and check the condition in <strong>Location / Footnote</strong>. It starts as New; change it for used or refurbished stock.",
+      "Choose <strong>Avery Sheet (PDF)</strong> for 30 labels on a US Letter sheet, <strong>Print Thermal Roll</strong> for a thermal printer, or <strong>Single PDF</strong> or <strong>300 DPI PNG</strong> for one label. Every label on a sheet gets the same FNSKU, so make one sheet per product.",
+      "Print at <strong>Actual size / 100%</strong>, scan one printed label, then label your units."
+    ],
+    "print": [
+      "<strong>Label size:</strong> Amazon allows labels between 1 × 2 in and 2 × 3 in (it gives 1 × 3 in and 2 × 2 in as examples). This preset is 1 × 2-5/8 in, the 30-per-sheet size.",
+      "<strong>Sheets Seller Central prints:</strong> 30 per US Letter sheet (1 × 2-5/8 in), and on A4 21 per sheet (63.5 × 38.1 mm), 24 (63.5 × 33.9 mm, among other sizes), 27 (63.5 × 29.6 mm), 40 (52.5 × 29.7 mm) and 44 (48.5 × 25.4 mm). The label maker here has the 30-per-sheet Letter layout and Avery L7160 (21 per A4 sheet).",
+      "<strong>White space:</strong> Amazon asks for 0.25 in at the sides and 0.125 in at the top and bottom, around the barcode and around the label's text. The preset keeps this space.",
+      "<strong>Printer:</strong> laser or thermal, not inkjet. Amazon's India and UK pages add two points: print at 300 dpi or more, and labels must stay readable and scannable for 24 months.",
+      "<strong>Scale:</strong> set printer scaling to None or 100%.",
+      "<strong>Box and pallet labels are different:</strong> Amazon makes the box ID labels for each shipment in Seller Central: 3⅓ × 4 in, or 4 × 6 in if you choose thermal paper (Amazon US). Each pallet needs four pallet labels, one at the top centre of each side. This tool doesn't make them."
+    ],
+    "mistakes": [
+      "<strong>A label on a curve or corner</strong> of the package, or closer than 0.25 in to the packaging edge.",
+      "<strong>Smudged print, or a label on a reflective surface.</strong> Amazon lists barcodes that cannot be scanned as a common problem.",
+      "<strong>The wrong label on a unit.</strong> Amazon counts a barcode that doesn't match the product as a mislabelled unit.",
+      "<strong>Printer scaling left on \"Fit to page\"</strong>. Amazon asks for scaling set to None or 100%, so the labels print at their real size."
+    ],
+    "moreFaqs": [
+      {
+        "q": "What size are Amazon FNSKU labels?",
+        "a": "Amazon allows labels from 1 × 2 in to 2 × 3 in. The common sheet is 30 per US Letter page, 1 × 2-5/8 in each, which is what this tool makes. On A4, Seller Central also prints 21, 24, 27, 40 and 44 labels per sheet."
+      },
+      {
+        "q": "What size is an Amazon box label?",
+        "a": "Amazon makes the box ID labels for each shipment: 3⅓ × 4 in, or 4 × 6 in if you print on thermal paper (Amazon US help). They are separate from the FNSKU labels on each unit, and this tool doesn't make them."
       }
     ]
   },
@@ -3787,7 +3841,7 @@ const ARTICLES = [
     h1: 'UPC vs EAN-13: Which Barcode Do You Need?',
     lead: 'UPC-A (12 digits) and EAN-13 (13 digits) are the primary barcodes used at retail checkout around the world. They share the same physical size, bar geometry and scanner compatibility. The difference lies in where your product number originates, how quiet zones are arranged, and where you sell.',
     datePublished: '2026-10-14',
-    dateModified: '2026-11-23',
+    dateModified: '2026-12-11',
     sources: [
       { name: 'GS1 General Specifications Standard, Release 26.0 (5.2.3.4, 5.12.2.2, 7.9.1)', url: 'https://ref.gs1.org/standards/genspecs/', checked: '2026-11-23' },
       { name: 'GS1 US: What is a GTIN?', url: 'https://www.gs1us.org/upcs-barcodes-prefixes/what-is-a-gtin', checked: '2026-11-23' },
@@ -3798,6 +3852,8 @@ const ARTICLES = [
       { name: 'Amazon: Guidelines for UPC and GTIN', url: 'https://sellercentral.amazon.com/help/hub/reference/external/G5JQC6VY6BVYWDPT', checked: '2026-11-23' },
       { name: 'Amazon.in: Requirements for product UPCs and GTINs', url: 'https://sellercentral.amazon.in/help/hub/reference/external/G200317470', checked: '2026-11-23' },
       { name: 'GS1 US: What is a Company Prefix?', url: 'https://www.gs1us.org/upcs-barcodes-prefixes/what-is-a-prefix', checked: '2026-11-23' },
+      { name: 'Walmart Marketplace: Product Identifiers', url: 'https://marketplacelearn.walmart.com/guides/Item%20setup/Item%20setup/Choose-a-product-identifier', checked: '2026-12-11' },
+      { name: 'Walmart Marketplace: WFS shipping plans, Print labels', url: 'https://marketplacelearn.walmart.com/guides/WFS-inbound-orders-Labels', checked: '2026-12-11' },
     ],
     relatedSlugs: [
       'how-to-get-a-barcode-for-your-product',
@@ -3828,7 +3884,7 @@ const ARTICLES = [
         <ul>
           <li><strong>Both scan at checkout worldwide.</strong> Since 1 January 2005 (GS1\'s "Sunrise 2005"), US and Canadian companies have been expected to scan and process EAN-13 as well as 12-digit UPC symbols at the checkout.</li>
           <li><strong>Use the format your number was issued in.</strong> If your GS1 certificate assigns a 12-digit number (GTIN-12), encode it in UPC-A. If it assigns a 13-digit number (GTIN-13), encode it in EAN-13. Do not invent digits or buy separate numbers for different countries.</li>
-          <li><strong>International sellers exporting to North America:</strong> If your domestic product carries a valid GS1-issued EAN-13, most US retailers and marketplaces accept it without relabelling. Confirm with your distributor or buyer whether they require a 12-digit UPC-A for legacy inventory systems.</li>
+          <li><strong>International sellers exporting to North America:</strong> If your domestic product carries a valid GS1-issued EAN-13, most US retailers and marketplaces accept it without relabelling. Confirm with your distributor or buyer whether they require a 12-digit UPC-A for legacy inventory systems. Walmart's fulfilment service is one place that does not accept EAN on item labels (<a href="#ean-in-the-us">see below</a>).</li>
         </ul>`
       },
       {
@@ -3993,6 +4049,7 @@ const ARTICLES = [
           <li>GS1 US says that under the Sunrise 2005 initiative "retailers and trading partners updated their systems to be capable of scanning and processing both UPC and EAN barcodes" (<a href="https://www.gs1us.org/upcs-barcodes-prefixes/what-is-a-gtin" target="_blank" rel="noopener noreferrer">GS1 US: What is a GTIN?</a>).</li>
           <li>GS1 US also notes that all GTIN types are intended for global use.</li>
           <li>Amazon accepts UPC, EAN, JAN and ISBN product numbers per <a href="https://sellercentral.amazon.com/help/hub/reference/external/G200317470" target="_blank" rel="noopener noreferrer">Amazon GTIN requirements</a> (see also our guide: <a href="./do-i-need-a-barcode-to-sell-on-amazon.html">Do I need a barcode to sell on Amazon?</a>).</li>
+          <li><strong>Walmart is different for stock it stores.</strong> A Walmart listing accepts a 13-digit EAN (<a href="https://marketplacelearn.walmart.com/guides/Item%20setup/Item%20setup/Choose-a-product-identifier" target="_blank" rel="noopener noreferrer">Walmart: Product Identifiers</a>). But items you send to Walmart Fulfillment Services (WFS) need "a readable and scannable label with GTIN (14 digits) or UPC (12 digits)" on each unit, and Walmart's WFS guide says "EAN, vendor SKU number and FNSKU number are not acceptable barcodes" there (<a href="https://marketplacelearn.walmart.com/guides/WFS-inbound-orders-Labels" target="_blank" rel="noopener noreferrer">Walmart: WFS shipping plans, Print labels</a>). If you plan to use WFS with an EAN-13 product, check the item-label options in Seller Center before you send stock.</li>
         </ul>
         <p>If you're supplying a particular retailer, check with your buyer which number format their systems expect.</p>`
       },

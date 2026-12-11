@@ -3,6 +3,8 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-11', items: [
+    'The <a href="pages/amazon-fba-fnsku-barcode-generator.html">Amazon FNSKU page</a> has a step-by-step guide: the label sizes Amazon allows (1 × 2 in to 2 × 3 in), the sheets Seller Central prints, white space, printer type and scaling, and how box and pallet labels differ. Sources include Amazon\'s India, UK and shipping-label help pages.',
+    'The <a href="pages/upc-vs-ean-13-barcode.html">UPC vs EAN-13 guide</a> now notes that Walmart Fulfillment Services does not accept EAN on item labels, with links to Walmart\'s pages.',
     'Corrections on the <a href="pages/shopify-barcode-generator.html">Shopify page</a>: it said Google Shopping generally asks for GS1-issued numbers. Google asks for a GTIN only when your product already has one. Amazon and Walmart do ask for GTINs for most products, with exemptions in some cases. Sources for Shopify\'s CSV export and Walmart\'s rules are now listed. The page also notes that on the 2.25 × 1.25 inch price tag the barcode is a little under the 1 inch height Shopify suggests, so test-scan a printed tag or use taller labels.',
     'Corrections on the <a href="pages/upi-qr-code-generator.html">UPI QR page</a>: one source link had stopped working and one pointed to the Reserve Bank of India home page rather than a guideline. Both are replaced by NPCI\'s current UPI page. The "at least about 4 cm" size advice had no source and is now "print it large enough and test it with your phone".',
     'The Shopify, UPI QR and <a href="pages/amazon-fba-fnsku-barcode-generator.html">Amazon FNSKU</a> pages now show when their sources were last checked.',

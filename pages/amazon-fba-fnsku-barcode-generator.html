@@ -110,6 +110,22 @@
         "@type": "Answer",
         "text": "No. FNSKU labels are built in your browser, and the generator does not upload your FNSKUs, product titles or SKU lists."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What size are Amazon FNSKU labels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Amazon allows labels from 1 × 2 in to 2 × 3 in. The common sheet is 30 per US Letter page, 1 × 2-5/8 in each, which is what this tool makes. On A4, Seller Central also prints 21, 24, 27, 40 and 44 labels per sheet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What size is an Amazon box label?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Amazon makes the box ID labels for each shipment: 3⅓ × 4 in, or 4 × 6 in if you print on thermal paper (Amazon US help). They are separate from the FNSKU labels on each unit, and this tool doesn't make them."
+      }
     }
   ]
 }
@@ -325,6 +341,43 @@
       </div>
     </section>
 
+    <!-- Practical guide: how to make it, print it, and what to avoid -->
+    <section class="guide-card" aria-labelledby="guide-title">
+      <h2 id="guide-title" class="guide-title">How to make, print and check FNSKU labels</h2>
+      <div class="guide-grid">
+        <div class="guide-block guide-steps">
+          <h3>Step by step</h3>
+          <ol>
+            <li>Copy the <strong>FNSKU</strong> shown for your listing in Seller Central.</li>
+            <li>Open the generator with the button above. It opens Code 128 with the <strong>Amazon FBA / FNSKU</strong> label preset. Paste the FNSKU as the code.</li>
+            <li>In the label maker, type the product name in <strong>Product / Item Title</strong> and check the condition in <strong>Location / Footnote</strong>. It starts as New; change it for used or refurbished stock.</li>
+            <li>Choose <strong>Avery Sheet (PDF)</strong> for 30 labels on a US Letter sheet, <strong>Print Thermal Roll</strong> for a thermal printer, or <strong>Single PDF</strong> or <strong>300 DPI PNG</strong> for one label. Every label on a sheet gets the same FNSKU, so make one sheet per product.</li>
+            <li>Print at <strong>Actual size / 100%</strong>, scan one printed label, then label your units.</li>
+          </ol>
+          <a href="../index.html?symbology=code-128&preset=amazon-fnsku-5160&label=1" class="guide-cta">Open the Amazon FBA / FNSKU generator &rarr;</a>
+        </div>
+        <div class="guide-block">
+          <h3>Printing &amp; size</h3>
+          <ul>
+            <li><strong>Label size:</strong> Amazon allows labels between 1 × 2 in and 2 × 3 in (it gives 1 × 3 in and 2 × 2 in as examples). This preset is 1 × 2-5/8 in, the 30-per-sheet size.</li>
+            <li><strong>Sheets Seller Central prints:</strong> 30 per US Letter sheet (1 × 2-5/8 in), and on A4 21 per sheet (63.5 × 38.1 mm), 24 (63.5 × 33.9 mm, among other sizes), 27 (63.5 × 29.6 mm), 40 (52.5 × 29.7 mm) and 44 (48.5 × 25.4 mm). The label maker here has the 30-per-sheet Letter layout and Avery L7160 (21 per A4 sheet).</li>
+            <li><strong>White space:</strong> Amazon asks for 0.25 in at the sides and 0.125 in at the top and bottom, around the barcode and around the label's text. The preset keeps this space.</li>
+            <li><strong>Printer:</strong> laser or thermal, not inkjet. Amazon's India and UK pages add two points: print at 300 dpi or more, and labels must stay readable and scannable for 24 months.</li>
+            <li><strong>Scale:</strong> set printer scaling to None or 100%.</li>
+            <li><strong>Box and pallet labels are different:</strong> Amazon makes the box ID labels for each shipment in Seller Central: 3⅓ × 4 in, or 4 × 6 in if you choose thermal paper (Amazon US). Each pallet needs four pallet labels, one at the top centre of each side. This tool doesn't make them.</li>
+          </ul>
+        </div>
+        <div class="guide-block guide-mistakes">
+          <h3>Common mistakes</h3>
+          <ul>
+            <li><strong>A label on a curve or corner</strong> of the package, or closer than 0.25 in to the packaging edge.</li>
+            <li><strong>Smudged print, or a label on a reflective surface.</strong> Amazon lists barcodes that cannot be scanned as a common problem.</li>
+            <li><strong>The wrong label on a unit.</strong> Amazon counts a barcode that doesn't match the product as a mislabelled unit.</li>
+            <li><strong>Printer scaling left on "Fit to page"</strong>. Amazon asks for scaling set to None or 100%, so the labels print at their real size.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
     
     <!-- Is this the right format? (batch 5: the page's own questions only, plain section) -->
     
@@ -351,6 +404,9 @@
           <li><a href="https://sellercentral.amazon.com/help/hub/reference/external/G200141490" target="_blank" rel="noopener noreferrer">Amazon (US): Use Amazon barcodes for FBA</a>: Label size, contents, placement, printer and label paper rules.</li>
           <li><a href="https://sellercentral.amazon.com/help/hub/reference/external/GEFKUGES6NSE7CBP" target="_blank" rel="noopener noreferrer">Amazon (US): FBA barcode choice and labeling FAQ</a>: The 31 March 2026 change: brand owners and resellers.</li>
           <li><a href="https://sellercentral.amazon.in/help/hub/reference/external/G201100910" target="_blank" rel="noopener noreferrer">Amazon (India): FBA product barcode requirements</a>: Labelling rules for Amazon.in fulfilment centres.</li>
+          <li><a href="https://sellercentral.amazon.in/help/hub/reference/external/G200141490" target="_blank" rel="noopener noreferrer">Amazon (India): Use Amazon barcodes for FBA</a>: Printer and label paper rules, including 300 dpi and 24 months.</li>
+          <li><a href="https://sellercentral.amazon.co.uk/help/hub/reference/external/G200141490" target="_blank" rel="noopener noreferrer">Amazon (UK): Use Amazon barcodes for FBA</a>: The same label rules with sizes in millimetres.</li>
+          <li><a href="https://sellercentral.amazon.com/help/hub/reference/external/G200178470" target="_blank" rel="noopener noreferrer">Amazon (US): Shipping label requirements</a>: Box ID and pallet label sizes and placement.</li>
       </ul>
       <p class="sources-checked">Sources last checked: <time datetime="2026-11-23">23 November 2026</time>.</p>
       <p class="page-supplies">Printing supplies on Amazon: <a href="https://www.amazon.com/s?k=thermal+barcode+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Thermal Label Printers</a>, <a href="https://www.amazon.com/s?k=avery+5160+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Avery 5160 Labels (30-Up)</a>, <a href="https://www.amazon.com/s?k=2D+bluetooth+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">2D Bluetooth Scanners</a> and <a href="https://www.amazon.com/s?k=direct+thermal+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">Thermal Shipping Rolls</a> (affiliate links; Universal Code Maker is an Amazon Associate and earns from qualifying purchases).</p>
@@ -402,6 +458,26 @@
       </summary>
       <div class="faq-answer">
         <p>No. FNSKU labels are built in your browser, and the generator does not upload your FNSKUs, product titles or SKU lists.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>What size are Amazon FNSKU labels?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Amazon allows labels from 1 × 2 in to 2 × 3 in. The common sheet is 30 per US Letter page, 1 × 2-5/8 in each, which is what this tool makes. On A4, Seller Central also prints 21, 24, 27, 40 and 44 labels per sheet.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>What size is an Amazon box label?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Amazon makes the box ID labels for each shipment: 3⅓ × 4 in, or 4 × 6 in if you print on thermal paper (Amazon US help). They are separate from the FNSKU labels on each unit, and this tool doesn't make them.</p>
       </div>
     </details>
   
