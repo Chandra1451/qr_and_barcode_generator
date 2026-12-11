@@ -1501,7 +1501,8 @@ const ENRICHMENTS = {
       {
         "name": "Wikipedia: Universal Product Code (UPC)",
         "desc": "History, 12-digit encoding structure, and parity check details.",
-        "url": "https://en.wikipedia.org/wiki/Universal_Product_Code"
+        "url": "https://en.wikipedia.org/wiki/Universal_Product_Code",
+        "checked": "2026-12-11"
       },
       {
         "name": "GS1 US Official Barcode Portal",
@@ -1618,9 +1619,10 @@ const ENRICHMENTS = {
     },
     "authorityLinks": [
       {
-        "name": "Wikipedia: ITF-14 Barcode",
-        "desc": "Overview of Interleaved 2 of 5 shipping carton symbology and bearer bar rules.",
-        "url": "https://en.wikipedia.org/wiki/ITF-14"
+        "name": "Wikipedia: Interleaved 2 of 5 (covers ITF-14)",
+        "desc": "How ITF-14 uses Interleaved 2 of 5 on cartons, and what the bearer bar is for.",
+        "url": "https://en.wikipedia.org/wiki/Interleaved_2_of_5",
+        "checked": "2026-12-11"
       },
       {
         "name": "GS1 Official ITF-14 Standard",
@@ -2494,19 +2496,22 @@ const ENRICHMENTS = {
     },
     "authorityLinks": [
       {
-        "name": "International ISBN Agency Official Portal",
-        "desc": "Global standard administrator for book numbering and publisher prefixes.",
-        "url": "https://www.isbn-international.org/"
+        "name": "International ISBN Agency",
+        "desc": "The registration authority for ISBN worldwide, working through about 150 national and regional agencies.",
+        "url": "https://www.isbn-international.org/",
+        "checked": "2026-12-11"
       },
       {
-        "name": "Bowker Identifier Services (US ISBN Agency)",
-        "desc": "Official US provider for book ISBN registration and publisher barcodes.",
-        "url": "https://www.myidentifiers.com/"
+        "name": "Bowker: U.S. ISBN Agency",
+        "desc": "The only official source of ISBNs in the US and its territories. It also sells book barcodes.",
+        "url": "https://www.myidentifiers.com/",
+        "checked": "2026-12-11"
       },
       {
         "name": "ISBN Users' Manual, 7th edition (International ISBN Agency, 2017)",
         "desc": "When a new ISBN is needed (§6.1), why an ISBN is never reused (§7.8), and the ISBN line above the bar code.",
-        "url": "https://www.isbn-international.org/node/29"
+        "url": "https://www.isbn-international.org/node/29",
+        "checked": "2026-12-11"
       },
       {
         "name": "BISG: Barcoding Guidelines for the U.S. Book Industry",
