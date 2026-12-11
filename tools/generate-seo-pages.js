@@ -2612,6 +2612,7 @@ const ENRICHMENTS = {
       "title": "Rules to know",
       "points": [
         "Retailers check UPCs in the GS1 database; don't print UPCs you haven't licensed.",
+        "Shopify suggests a barcode at least 1.5 inches wide and 1 inch tall. On a 2.25 × 1.25 inch tag the barcode comes out a little under 1 inch tall, so test-scan a printed tag first. For a full-size barcode, use 2-inch-tall labels such as Avery 5163.",
         "Test-scan a printed label with your Shopify POS scanner before labelling stock."
       ]
     },
