@@ -10,6 +10,7 @@ export const CHANGES = [
     'The <a href="pages/avery-5160-barcode-generator.html">Avery 5160 page</a> shows a real QR label made with the label maker, and a button that opens a QR label sheet.',
     'The <a href="pages/data-matrix-generator.html">Data Matrix page</a> explains how a Data Matrix code differs from a QR code.',
     '"Check it scans": in the studio and on the tool pages that make codes, one button reads your code back in your browser and says whether it matches what you entered. It does not replace a test print: printers and phone cameras differ.',
+    'The <a href="barcode-scanner.html">scanner</a> can scan several codes in a row: turn on "Scan several" in the camera view and each new code is added to a list, which you can copy or download as a CSV file. The list is kept only while the page is open.',
   ] },
   { date: '2026-11-29', items: [
     'Corrections: the studio now names the right standard for each format (Code 39, ITF-14, Data Matrix, Aztec and PDF417 showed Code 128\'s), and format cards no longer label Code 39 and Code 128 as GS1 formats.',

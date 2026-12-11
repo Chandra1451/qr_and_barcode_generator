@@ -1331,7 +1331,12 @@
    "30-check-it-scans.spec.mjs › CHECK-04 tool page UPC-A: the example reads back and matches (reader loads from /pages/)",
    "30-check-it-scans.spec.mjs › CHECK-04 tool page WhatsApp QR: the example reads back and matches (reader loads from /pages/)",
    "30-check-it-scans.spec.mjs › CHECK-04 tool page Wi-Fi QR: the example reads back and matches (reader loads from /pages/)",
-   "30-check-it-scans.spec.mjs › CHECK-05 tool page: a different code in the preview is reported as different; editing hides the result"
+   "30-check-it-scans.spec.mjs › CHECK-05 tool page: a different code in the preview is reported as different; editing hides the result",
+   "31-scan-several.spec.mjs › SEV · Scan several (UCM-IDEAS-02 Release C) › SEV-01 two codes in turn are each listed once; the camera keeps running; a code after another code is listed again",
+   "31-scan-several.spec.mjs › SEV · Scan several (UCM-IDEAS-02 Release C) › SEV-02 the same code is listed again after 2 seconds out of view",
+   "31-scan-several.spec.mjs › SEV · Scan several (UCM-IDEAS-02 Release C) › SEV-03 Copy all, Download CSV (formula guard) and Clear",
+   "31-scan-several.spec.mjs › SEV · Scan several (UCM-IDEAS-02 Release C) › SEV-04 switching Scan several off returns to single scans; the list stays",
+   "31-scan-several.spec.mjs › SEV · Scan several (UCM-IDEAS-02 Release C) › SEV-05 the list stops at 500 codes; every formula start character is guarded"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1733,7 +1738,12 @@
    "30-check-it-scans.spec.mjs › CHECK-04 tool page UPC-A: the example reads back and matches (reader loads from /pages/)",
    "30-check-it-scans.spec.mjs › CHECK-04 tool page WhatsApp QR: the example reads back and matches (reader loads from /pages/)",
    "30-check-it-scans.spec.mjs › CHECK-04 tool page Wi-Fi QR: the example reads back and matches (reader loads from /pages/)",
-   "30-check-it-scans.spec.mjs › CHECK-05 tool page: a different code in the preview is reported as different; editing hides the result"
+   "30-check-it-scans.spec.mjs › CHECK-05 tool page: a different code in the preview is reported as different; editing hides the result",
+   "31-scan-several.spec.mjs › SEV · Scan several (UCM-IDEAS-02 Release C) › SEV-01 two codes in turn are each listed once; the camera keeps running; a code after another code is listed again",
+   "31-scan-several.spec.mjs › SEV · Scan several (UCM-IDEAS-02 Release C) › SEV-02 the same code is listed again after 2 seconds out of view",
+   "31-scan-several.spec.mjs › SEV · Scan several (UCM-IDEAS-02 Release C) › SEV-03 Copy all, Download CSV (formula guard) and Clear",
+   "31-scan-several.spec.mjs › SEV · Scan several (UCM-IDEAS-02 Release C) › SEV-04 switching Scan several off returns to single scans; the list stays",
+   "31-scan-several.spec.mjs › SEV · Scan several (UCM-IDEAS-02 Release C) › SEV-05 the list stops at 500 codes; every formula start character is guarded"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1987,7 +1997,8 @@
   "e2e/specs/27-upc-ean-converter.spec.mjs": 19,
   "e2e/specs/28-homepage-order.spec.mjs": 33,
   "e2e/specs/29-bulk-avery-dm.spec.mjs": 27,
-  "e2e/specs/30-check-it-scans.spec.mjs": 27
+  "e2e/specs/30-check-it-scans.spec.mjs": 27,
+  "e2e/specs/31-scan-several.spec.mjs": 51
  },
  "allowedSkips": [
   {

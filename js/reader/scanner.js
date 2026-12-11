@@ -17,6 +17,7 @@
 
 import { validateMod10 } from '../core/checksums.js?v=3.41';
 import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.41';
+import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.41';
 
 export { normaliseFormat };
 
@@ -29,6 +30,8 @@ const CAMERA_FAST_INTERVAL_MS = 100; // used when the last frame decoded quickly
 // After a read, the picture holds still with a green frame this long before the result shows,
 // so people can see that it worked (phone test 2026-12-11: an instant close looked like a crash).
 const CAMERA_HIT_HOLD_MS = 800;
+// Scan several: the frame turns green this long for each added code while the camera keeps running.
+const CAMERA_SEVERAL_FLASH_MS = 300;
 const CAMERA_FULL_FRAME_EVERY = 4; // every 4th frame reads the whole picture; the others read the aiming frame
 // The aiming frame drawn over the video (.scan-aim in css/v2-scanner.css), as fractions of the visible video.
 export const AIM_BOX = { left: 0.1, top: 0.25, width: 0.8, height: 0.5 };
@@ -212,7 +215,8 @@ class ScannerPage {
       switchCam: root.querySelector('#scan-switch'),
       status: root.querySelector('#scan-status'),
       results: root.querySelector('#scan-results'),
-      preview: root.querySelector('#scan-preview')
+      preview: root.querySelector('#scan-preview'),
+      several: root.querySelector('#scan-several')
     };
     this.stream = null;
     this.cameraTimer = null;
@@ -222,6 +226,18 @@ class ScannerPage {
     this.deviceId = null; // the camera in use, so "Scan another" reopens the same one
     this.torchOn = false;
     this.zoom = null; // { min, max, inc, value } when the camera supports zoom
+    // Scan several (UCM-IDEAS-02 Release C): off by default; codes go to a list kept in memory only.
+    this.several = false;
+    this.flashTimer = null;
+    this.repeat = createRepeatFilter();
+    this.list = createScanList({
+      box: root.querySelector('#scan-list'),
+      count: root.querySelector('#scan-list-count'),
+      items: root.querySelector('#scan-list-items'),
+      copy: root.querySelector('#scan-list-copy'),
+      csv: root.querySelector('#scan-list-csv'),
+      clear: root.querySelector('#scan-list-clear')
+    }, formatLabel);
     this.bind();
     // Tests wait for this before choosing a file, so a script that never started is reported as such.
     root.dataset.ready = 'true';
@@ -264,6 +280,7 @@ class ScannerPage {
     this.dom.zoomOut.addEventListener('click', () => this.stepZoom(-1));
     this.dom.zoomIn.addEventListener('click', () => this.stepZoom(1));
     this.dom.switchCam.addEventListener('click', () => this.switchCamera());
+    this.dom.several.addEventListener('click', () => this.toggleSeveral());
 
     // Never leave the camera running in the background.
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.stopCamera(); });
@@ -380,7 +397,11 @@ class ScannerPage {
       const smooth = !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       cameraBox.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
     }
-    const pointCamera = () => this.setStatus('Point the camera at a QR code or barcode…', 'busy');
+    this.repeat.reset();
+    if (this.several) this.list.show();
+    const pointCamera = () => this.setStatus(this.several
+      ? 'Scan several is on. Point the camera at each code in turn.'
+      : 'Point the camera at a QR code or barcode…', 'busy');
     if (isDecoderReady()) {
       pointCamera();
     } else {
@@ -511,8 +532,12 @@ class ScannerPage {
         const results = await decodeImageData(data, { ...READER_OPTIONS, maxNumberOfSymbols: 4 });
         if (!this.stream) return;
         if (results.length) {
-          this.showHit(results);
-          return;
+          if (this.several) {
+            this.addSeveral(results);
+          } else {
+            this.showHit(results);
+            return;
+          }
         }
         if (performance.now() - started < 80) delay = CAMERA_FAST_INTERVAL_MS;
       } catch (err) {
@@ -520,6 +545,40 @@ class ScannerPage {
       }
     }
     if (this.stream) this.scheduleFrame(delay);
+  }
+
+  toggleSeveral() {
+    this.several = !this.several;
+    this.dom.several.setAttribute('aria-pressed', String(this.several));
+    this.repeat.reset();
+    if (this.several) {
+      this.clearResults();
+      this.list.show();
+      if (this.stream) this.setStatus('Scan several is on. Point the camera at each code in turn.', 'busy');
+    } else {
+      this.list.hideIfEmpty();
+      if (this.stream) this.setStatus('Point the camera at a QR code or barcode…', 'busy');
+    }
+  }
+
+  /** Scan several: add new codes to the list, flash the frame green and keep the camera running. */
+  addSeveral(results) {
+    const fresh = this.repeat.fresh(results, performance.now());
+    if (!fresh.length) return;
+    if (this.list.full()) {
+      this.setStatus(`The list is full (${MAX_ROWS} codes). Download or clear it to scan more.`, 'error');
+      return;
+    }
+    const added = this.list.add(fresh);
+    this.root.classList.add('is-camera-hit');
+    clearTimeout(this.flashTimer);
+    this.flashTimer = setTimeout(() => {
+      this.flashTimer = null;
+      this.root.classList.remove('is-camera-hit');
+    }, CAMERA_SEVERAL_FLASH_MS);
+    try { navigator.vibrate?.(60); } catch { /* not supported */ }
+    const total = this.list.size();
+    this.setStatus(`${added === 1 ? 'Code added' : `${added} codes added`} (${total} scanned).`, 'ok');
   }
 
   /** A code was read: hold the picture still with a green frame, then show the result. */
@@ -542,6 +601,8 @@ class ScannerPage {
     this.cameraTimer = null;
     clearTimeout(this.hitTimer);
     this.hitTimer = null;
+    clearTimeout(this.flashTimer);
+    this.flashTimer = null;
     this.root.classList.remove('is-camera-on', 'is-camera-hit');
     if (this.stream) {
       this.stream.getTracks().forEach((t) => t.stop());

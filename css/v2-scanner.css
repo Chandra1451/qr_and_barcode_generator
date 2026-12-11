@@ -309,3 +309,65 @@
   color: var(--text-primary);
   overflow-wrap: anywhere;
 }
+
+/* Scan several (UCM-IDEAS-02 Release C): switch in the camera tools, list under the results. */
+.scan-camera-tools .scan-several[aria-pressed="true"] {
+  background: var(--sensor-green-tint);
+  border-color: var(--sensor-green-text);
+  color: var(--sensor-green-text);
+}
+.scan-list {
+  margin-top: 1.25rem;
+  border-top: var(--border-ink);
+  padding-top: 1rem;
+}
+.scan-list[hidden] { display: none; }
+.scan-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+.scan-list-count {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.scan-list-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.scan-list-actions .btn { min-height: 44px; }
+.scan-list-actions .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.scan-list-items {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  max-height: 22rem;
+  overflow-y: auto;
+}
+.scan-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: var(--border-subtle);
+}
+.scan-list-text {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.scan-list-format {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+.scan-list-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}

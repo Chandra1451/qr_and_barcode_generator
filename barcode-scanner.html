@@ -44,7 +44,7 @@
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.10">
   <link rel="stylesheet" href="css/v2-pages.css?v=3.10">
-  <link rel="stylesheet" href="css/v2-scanner.css?v=1.3">
+  <link rel="stylesheet" href="css/v2-scanner.css?v=1.4">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -299,7 +299,7 @@
               <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
               <circle cx="12" cy="13" r="4" />
             </svg> Use camera</button>
-          <p>Your browser will ask for permission. The camera stops as soon as a code is found.</p>
+          <p>Your browser will ask for permission. The camera stops as soon as a code is found, unless you turn on Scan several.</p>
         </div>
       </div>
 
@@ -314,6 +314,7 @@
           <button type="button" class="btn btn-ink btn-sm" id="scan-zoom-out" aria-label="Zoom out" hidden>−</button>
           <button type="button" class="btn btn-ink btn-sm" id="scan-zoom-in" aria-label="Zoom in" hidden>+</button>
           <button type="button" class="btn btn-ink btn-sm" id="scan-switch" hidden>Switch camera</button>
+          <button type="button" class="btn btn-ink btn-sm scan-several" id="scan-several" aria-pressed="false">Scan several</button>
           <button type="button" class="btn btn-ink btn-sm" id="scan-camera-stop">Stop camera</button>
         </div>
       </div>
@@ -321,6 +322,20 @@
       <p class="scan-status" id="scan-status" role="status" aria-live="polite"></p>
       <img class="scan-preview" id="scan-preview" alt="The image you chose" hidden>
       <div class="scan-results" id="scan-results"></div>
+
+      <!-- Scan several (UCM-IDEAS-02 Release C): kept in memory only -->
+      <section class="scan-list" id="scan-list" aria-labelledby="scan-list-count" hidden>
+        <div class="scan-list-head">
+          <h2 class="scan-list-count" id="scan-list-count">0 scanned</h2>
+          <div class="scan-list-actions">
+            <button type="button" class="btn btn-ink btn-sm" id="scan-list-copy" disabled>Copy all</button>
+            <button type="button" class="btn btn-ink btn-sm" id="scan-list-csv" disabled>Download CSV</button>
+            <button type="button" class="btn btn-ink btn-sm" id="scan-list-clear" disabled>Clear</button>
+          </div>
+        </div>
+        <ol class="scan-list-items" id="scan-list-items"></ol>
+        <p class="scan-list-note">The list is kept only while this page is open.</p>
+      </section>
 
       <p class="scan-privacy-note">
         Decoding runs locally with the open-source ZXing-C++ reader (<a
@@ -609,7 +624,7 @@
   <script src="js/core/header-offset.js?v=1.0"></script>
 
   <!-- Scanner (loads the local ZXing reader on demand) -->
-  <script type="module" src="js/reader/scanner.js?v=1.7"></script>
+  <script type="module" src="js/reader/scanner.js?v=1.8"></script>
 </body>
 
 </html>
