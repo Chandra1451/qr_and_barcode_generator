@@ -6,8 +6,8 @@
  * directly in client-side browser memory using jsPDF.
  */
 
-import { loadJsPdf } from '../core/dynamic-loader.js?v=3.43';
-import { engine } from '../core/engine.js?v=3.43';
+import { loadJsPdf } from '../core/dynamic-loader.js?v=3.44';
+import { engine } from '../core/engine.js?v=3.44';
 
 export const AVERY_TEMPLATES = {
   'avery-5160': {
@@ -62,6 +62,81 @@ export const AVERY_TEMPLATES = {
     marginTop: 15.1,
     marginLeft: 7.2,
     gutterH: 2.5,
+    gutterV: 0
+  },
+  // A4 sheets for Amazon's A4 FNSKU sizes (UCM-SELL-01 R2). Makers' figures, read 2026-12-11:
+  // 24-up Label Planet LP24/63, 27-up LP27/63, 40-up HERMA 8698 (Word template; edge to edge, no margins),
+  // 44-up AALabels D044 (PDF template, measured). Source note: 80_growth/sources/a4-label-sheet-layouts.md.
+  'a4-24-63x34': {
+    id: 'a4-24-63x34',
+    name: 'A4 sheet, 24 per sheet (63.5mm × 33.9mm)',
+    description: '24 labels per sheet (3 cols × 8 rows, 63.5mm × 33.9mm)',
+    format: 'a4',
+    unit: 'mm',
+    pageWidth: 210,
+    pageHeight: 297,
+    cols: 3,
+    rows: 8,
+    perSheet: 24,
+    labelWidth: 63.5,
+    labelHeight: 33.9,
+    marginTop: 12.9,
+    marginLeft: 7.25,
+    gutterH: 2.5,
+    gutterV: 0
+  },
+  'a4-27-63x30': {
+    id: 'a4-27-63x30',
+    name: 'A4 sheet, 27 per sheet (63.5mm × 29.6mm)',
+    description: '27 labels per sheet (3 cols × 9 rows, 63.5mm × 29.6mm)',
+    format: 'a4',
+    unit: 'mm',
+    pageWidth: 210,
+    pageHeight: 297,
+    cols: 3,
+    rows: 9,
+    perSheet: 27,
+    labelWidth: 63.5,
+    labelHeight: 29.6,
+    marginTop: 15.3,
+    marginLeft: 7.25,
+    gutterH: 2.5,
+    gutterV: 0
+  },
+  'a4-40-52x30': {
+    id: 'a4-40-52x30',
+    name: 'A4 sheet, 40 per sheet (52.5mm × 29.7mm, no margins)',
+    description: '40 labels per sheet (4 cols × 10 rows, 52.5mm × 29.7mm), edge to edge',
+    format: 'a4',
+    unit: 'mm',
+    pageWidth: 210,
+    pageHeight: 297,
+    cols: 4,
+    rows: 10,
+    perSheet: 40,
+    labelWidth: 52.5,
+    labelHeight: 29.7,
+    marginTop: 0,
+    marginLeft: 0,
+    gutterH: 0,
+    gutterV: 0
+  },
+  'a4-44-48x25': {
+    id: 'a4-44-48x25',
+    name: 'A4 sheet, 44 per sheet (48.5mm × 25.4mm)',
+    description: '44 labels per sheet (4 cols × 11 rows, 48.5mm × 25.4mm)',
+    format: 'a4',
+    unit: 'mm',
+    pageWidth: 210,
+    pageHeight: 297,
+    cols: 4,
+    rows: 11,
+    perSheet: 44,
+    labelWidth: 48.5,
+    labelHeight: 25.4,
+    marginTop: 8.8,
+    marginLeft: 3.5,
+    gutterH: 3.0,
     gutterV: 0
   },
   'single-center': {

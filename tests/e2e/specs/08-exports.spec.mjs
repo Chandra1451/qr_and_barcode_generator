@@ -792,6 +792,100 @@ test.describe('EXP-LBL · label maker exports', () => {
   });
 });
 
+// Amazon's A4 FNSKU sheets (UCM-SELL-01 R2). Expected layouts are the sheet makers' figures, written here
+// independently of the app code (projects/universalcodemaker/80_growth/sources/a4-label-sheet-layouts.md):
+// 21-up Avery L7160; 24-up Label Planet LP24/63; 27-up LP27/63; 40-up HERMA 8698 (edge to edge); 44-up AALabels D044.
+const A4_FNSKU = [
+  { preset: 'amazon-fnsku-a4-21', wMm: 63.5, hMm: 38.1, cols: 3, rows: 7, top: 15.1, left: 7.2, pitchX: 66.0, pitchY: 38.1 },
+  { preset: 'amazon-fnsku-a4-24', wMm: 63.5, hMm: 33.9, cols: 3, rows: 8, top: 12.9, left: 7.25, pitchX: 66.0, pitchY: 33.9 },
+  { preset: 'amazon-fnsku-a4-27', wMm: 63.5, hMm: 29.6, cols: 3, rows: 9, top: 15.3, left: 7.25, pitchX: 66.0, pitchY: 29.6 },
+  { preset: 'amazon-fnsku-a4-40', wMm: 52.5, hMm: 29.7, cols: 4, rows: 10, top: 0, left: 0, pitchX: 52.5, pitchY: 29.7 },
+  { preset: 'amazon-fnsku-a4-44', wMm: 48.5, hMm: 25.4, cols: 4, rows: 11, top: 8.8, left: 3.5, pitchX: 51.5, pitchY: 25.4 },
+];
+
+/** Image placements ("w 0 0 h x y cm /Ix Do") in a jsPDF file, converted to mm from the top-left corner. */
+function pdfImagePlacements(buf) {
+  const text = buf.toString('latin1');
+  const PT = 25.4 / 72;
+  const pageH = Number((text.match(/\/MediaBox\s*\[\s*0 0 [\d.]+ ([\d.]+)/) || [])[1]) * PT;
+  const out = [];
+  const re = /stream\r?\n/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const end = text.indexOf('endstream', m.index);
+    let body;
+    try { body = zlib.inflateSync(buf.subarray(m.index + m[0].length, end)).toString('latin1'); } catch { continue; }
+    for (const c of body.matchAll(/([\d.]+) 0 0 ([\d.]+) ([-\d.]+) ([-\d.]+) cm\s*\/I\w*\s+Do/g)) {
+      const [w, h, x, y] = c.slice(1, 5).map(Number);
+      out.push({ x: x * PT, y: pageH - (y + h) * PT, w: w * PT, h: h * PT });
+    }
+  }
+  return { pageH, placements: out };
+}
+
+test.describe('EXP-A4 · Amazon FNSKU labels on A4 sheets', () => {
+  for (const L of A4_FNSKU) {
+    const n = L.cols * L.rows;
+
+    test(`EXP-55 ${L.preset}: label keeps Amazon's white space and scans; the sheet PDF has all ${n} labels where the maker puts them`, async ({ studio, page }) => {
+      await studio.open(`?symbology=code-128&preset=${L.preset}&label=1`, { waitForRender: false });
+      await expect(page.locator('#label-maker-modal')).toHaveClass(/open/);
+      await expect(page.locator('#payload-input'), 'preset must not supply a test FNSKU').toHaveValue('');
+      await expect(page.locator('#label-field-footnote'), 'condition starts as New').toHaveValue('New');
+      await expect(page.locator('#label-dimension-badge')).toContainText(`${L.wMm}mm × ${L.hMm}mm (${n} per sheet)`);
+      await page.locator('#label-field-sku').fill('X00TEST123');
+      await studio.waitForStableRender();
+      await page.locator('#label-field-title').fill('Organic Dark Roast Coffee');
+      await page.waitForTimeout(500);
+
+      const png = await studio.download(page.locator('#btn-export-label-png'));
+      const img = readPng(png.buffer);
+      const ppi = img.width / (L.wMm / 25.4);
+      expect(relDiff(img.width / img.height, L.wMm / L.hMm), 'label PNG proportions ≠ label size').toBeLessThan(0.02);
+      let minX = img.width, maxX = -1, minY = img.height, maxY = -1;
+      for (let y = 0; y < img.height; y++) {
+        for (let x = 0; x < img.width; x++) {
+          const i = (y * img.width + x) * 4;
+          if (img.data[i + 3] > 128 && img.data[i] + img.data[i + 1] + img.data[i + 2] < 600) {
+            minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+          }
+        }
+      }
+      expect(maxX, 'label has no ink').toBeGreaterThan(0);
+      expect(minX, 'left white space < 0.25"').toBeGreaterThanOrEqual(Math.floor(0.25 * ppi));
+      expect(img.width - 1 - maxX, 'right white space < 0.25"').toBeGreaterThanOrEqual(Math.floor(0.25 * ppi));
+      expect(minY, 'top white space < 0.125"').toBeGreaterThanOrEqual(Math.floor(0.125 * ppi));
+      expect(img.height - 1 - maxY, 'bottom white space < 0.125"').toBeGreaterThanOrEqual(Math.floor(0.125 * ppi));
+      expect(await decodeFirst(png.buffer), 'FNSKU barcode does not scan').toBe('X00TEST123');
+
+      const sheet = await studio.download(page.locator('#btn-export-label-sheet'));
+      expect(pdfInfo(sheet.buffer).isPdf).toBe(true);
+      const { pageH, placements } = pdfImagePlacements(sheet.buffer);
+      expect(Math.abs(pageH - 297), 'sheet is not A4 portrait').toBeLessThan(0.5);
+      expect(placements, 'labels on the sheet').toHaveLength(n);
+      placements.forEach((p, i) => {
+        const col = i % L.cols, row = Math.floor(i / L.cols);
+        const where = `label ${i + 1} (row ${row + 1}, col ${col + 1})`;
+        expect(Math.abs(p.x - (L.left + col * L.pitchX)), `${where} x`).toBeLessThan(0.2);
+        expect(Math.abs(p.y - (L.top + row * L.pitchY)), `${where} y`).toBeLessThan(0.2);
+        expect(Math.abs(p.w - L.wMm), `${where} width`).toBeLessThan(0.2);
+        expect(Math.abs(p.h - L.hMm), `${where} height`).toBeLessThan(0.2);
+        expect(p.x + p.w, `${where} runs off the page`).toBeLessThanOrEqual(210.2);
+        expect(p.y + p.h, `${where} runs off the page`).toBeLessThanOrEqual(297.2);
+      });
+    });
+  }
+
+  test('EXP-56 the Letter FNSKU sheet still places 30 labels', async ({ studio, page }) => {
+    await studio.open('?symbology=code-128&preset=amazon-fnsku-5160&label=1', { waitForRender: false });
+    await page.locator('#label-field-sku').fill('X00TEST123');
+    await studio.waitForStableRender();
+    await page.waitForTimeout(500);
+    const sheet = await studio.download(page.locator('#btn-export-label-sheet'));
+    expect(pdfImagePlacements(sheet.buffer).placements).toHaveLength(30);
+  });
+});
+
 // PRINT SIZE — downloads carry the barcode's real size (js/core/print-size.js; research and
 // sources in projects/universalcodemaker/20_features/print-size.md). Registry-driven: every
 // barcode generator, using its declared module width (moduleMm, default 1 pt = 0.3528 mm).

@@ -3,13 +3,12 @@
  * Universal QR, Barcode & Code Generator Suite
  * 
  * Generates composite product labels (Title, Price, Barcode/QR, SKU, Footnote)
- * with 300+ DPI precision for direct thermal printers (Zebra, Rollo, MUNBYN, Brother)
- * and Avery multi-label sheets.
+ * at 300 DPI for thermal label printers, and lays them out on multi-label sheets.
  */
 
-import { loadJsPdf } from '../core/dynamic-loader.js?v=3.43';
-import { AVERY_TEMPLATES, calculateLabelPositions } from './pdf-exporter.js?v=3.43';
-import { pngBlobWithDpi } from '../core/print-size.js?v=3.43';
+import { loadJsPdf } from '../core/dynamic-loader.js?v=3.44';
+import { AVERY_TEMPLATES, calculateLabelPositions } from './pdf-exporter.js?v=3.44';
+import { pngBlobWithDpi } from '../core/print-size.js?v=3.44';
 
 export const LABEL_PRESETS = {
   'retail-225-125': {
@@ -103,6 +102,68 @@ export const LABEL_PRESETS = {
     description: 'Amazon FBA unit label: Code 128 FNSKU, product name, condition, with Amazon\'s 0.25" / 0.125" white space',
     defaultLayout: 'amazon-fba',
     averyTemplateId: 'avery-5160'
+  },
+  // Amazon's A4 FNSKU sheets (Seller Central's list, UCM-SELL-01 R2). Sizes as Amazon gives them; sheet
+  // layouts in pdf-exporter.js. Named by size only: brands' sheets can differ slightly, so users test-print.
+  'amazon-fnsku-a4-21': {
+    id: 'amazon-fnsku-a4-21',
+    name: 'Amazon FBA / FNSKU (A4, 21 per sheet • 63.5mm × 38.1mm)',
+    category: 'fba',
+    widthIn: 63.5/25.4,
+    heightIn: 38.1/25.4,
+    widthMm: 63.5,
+    heightMm: 38.1,
+    description: 'Amazon FBA unit label on an A4 sheet, 21 per sheet, with Amazon\'s 0.25" / 0.125" white space',
+    defaultLayout: 'amazon-fba',
+    averyTemplateId: 'avery-l7160'
+  },
+  'amazon-fnsku-a4-24': {
+    id: 'amazon-fnsku-a4-24',
+    name: 'Amazon FBA / FNSKU (A4, 24 per sheet • 63.5mm × 33.9mm)',
+    category: 'fba',
+    widthIn: 63.5/25.4,
+    heightIn: 33.9/25.4,
+    widthMm: 63.5,
+    heightMm: 33.9,
+    description: 'Amazon FBA unit label on an A4 sheet, 24 per sheet, with Amazon\'s 0.25" / 0.125" white space',
+    defaultLayout: 'amazon-fba',
+    averyTemplateId: 'a4-24-63x34'
+  },
+  'amazon-fnsku-a4-27': {
+    id: 'amazon-fnsku-a4-27',
+    name: 'Amazon FBA / FNSKU (A4, 27 per sheet • 63.5mm × 29.6mm)',
+    category: 'fba',
+    widthIn: 63.5/25.4,
+    heightIn: 29.6/25.4,
+    widthMm: 63.5,
+    heightMm: 29.6,
+    description: 'Amazon FBA unit label on an A4 sheet, 27 per sheet, with Amazon\'s 0.25" / 0.125" white space',
+    defaultLayout: 'amazon-fba',
+    averyTemplateId: 'a4-27-63x30'
+  },
+  'amazon-fnsku-a4-40': {
+    id: 'amazon-fnsku-a4-40',
+    name: 'Amazon FBA / FNSKU (A4, 40 per sheet • 52.5mm × 29.7mm, no margins)',
+    category: 'fba',
+    widthIn: 52.5/25.4,
+    heightIn: 29.7/25.4,
+    widthMm: 52.5,
+    heightMm: 29.7,
+    description: 'Amazon FBA unit label on an A4 sheet, 40 per sheet (no sheet margins), with Amazon\'s 0.25" / 0.125" white space',
+    defaultLayout: 'amazon-fba',
+    averyTemplateId: 'a4-40-52x30'
+  },
+  'amazon-fnsku-a4-44': {
+    id: 'amazon-fnsku-a4-44',
+    name: 'Amazon FBA / FNSKU (A4, 44 per sheet • 48.5mm × 25.4mm)',
+    category: 'fba',
+    widthIn: 48.5/25.4,
+    heightIn: 25.4/25.4,
+    widthMm: 48.5,
+    heightMm: 25.4,
+    description: 'Amazon FBA unit label on an A4 sheet, 44 per sheet, with Amazon\'s 0.25" / 0.125" white space',
+    defaultLayout: 'amazon-fba',
+    averyTemplateId: 'a4-44-48x25'
   }
 };
 

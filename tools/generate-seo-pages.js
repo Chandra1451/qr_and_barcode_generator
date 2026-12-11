@@ -2917,15 +2917,16 @@ const GUIDES = {
       "Copy the <strong>FNSKU</strong> shown for your listing in Seller Central.",
       "Open the generator with the button above. It opens Code 128 with the <strong>Amazon FBA / FNSKU</strong> label preset. Paste the FNSKU as the code.",
       "In the label maker, type the product name in <strong>Product / Item Title</strong> and check the condition in <strong>Location / Footnote</strong>. It starts as New; change it for used or refurbished stock.",
-      "Choose <strong>Avery Sheet (PDF)</strong> for 30 labels on a US Letter sheet, <strong>Print Thermal Roll</strong> for a thermal printer, or <strong>Single PDF</strong> or <strong>300 DPI PNG</strong> for one label. Every label on a sheet gets the same FNSKU, so make one sheet per product.",
+      "For label sheets, pick yours in the size list (30 per US Letter sheet, or A4 with 21, 24, 27, 40 or 44 per sheet) and choose <strong>Label Sheet (PDF)</strong>. For a thermal printer choose <strong>Print Thermal Roll</strong>; for one label, <strong>Single PDF</strong> or <strong>300 DPI PNG</strong>. Every label on a sheet gets the same FNSKU, so make one sheet per product.",
       "Print at <strong>Actual size / 100%</strong>, scan one printed label, then label your units."
     ],
     "print": [
       "<strong>Label size:</strong> Amazon allows labels between 1 × 2 in and 2 × 3 in (it gives 1 × 3 in and 2 × 2 in as examples). This preset is 1 × 2-5/8 in, the 30-per-sheet size.",
-      "<strong>Sheets Seller Central prints:</strong> 30 per US Letter sheet (1 × 2-5/8 in), and on A4 21 per sheet (63.5 × 38.1 mm), 24 (63.5 × 33.9 mm, among other sizes), 27 (63.5 × 29.6 mm), 40 (52.5 × 29.7 mm) and 44 (48.5 × 25.4 mm). The label maker here has the 30-per-sheet Letter layout and Avery L7160 (21 per A4 sheet).",
+      "<strong>Sheets Seller Central prints:</strong> 30 per US Letter sheet (1 × 2-5/8 in), and on A4 21 per sheet (63.5 × 38.1 mm), 24 (63.5 × 33.9 mm, among other sizes), 27 (63.5 × 29.6 mm), 40 (52.5 × 29.7 mm) and 44 (48.5 × 25.4 mm). The label maker has the 30-per-sheet Letter layout and the A4 layouts for 21, 24 (63.5 × 33.9 mm), 27, 40 and 44 per sheet.",
       "<strong>White space:</strong> Amazon asks for 0.25 in at the sides and 0.125 in at the top and bottom, around the barcode and around the label's text. The preset keeps this space.",
       "<strong>Printer:</strong> laser or thermal, not inkjet. Amazon's India and UK pages add two points: print at 300 dpi or more, and labels must stay readable and scannable for 24 months.",
       "<strong>Scale:</strong> set printer scaling to None or 100%.",
+      "<strong>Test sheet first:</strong> label sheets of the same size differ slightly between brands. Print one page on plain paper and hold it against your label sheet before you print on labels. The A4 40-per-sheet layout has no margins, and many printers can't print right to the paper edge, so check the outer labels on that test page.",
       "<strong>Box and pallet labels are different:</strong> Amazon makes the box ID labels for each shipment in Seller Central: 3⅓ × 4 in, or 4 × 6 in if you choose thermal paper (Amazon US). Each pallet needs four pallet labels, one at the top centre of each side. This tool doesn't make them."
     ],
     "mistakes": [
@@ -2962,7 +2963,7 @@ const GUIDES = {
       "Make your code in the studio: any of the 10 formats, including <strong>QR codes</strong> for links, Wi-Fi, contact cards or Google reviews. For QR codes, keep the content short (a short link rather than a long one) so the dots stay big enough for a small label.",
       "Open the <strong>Physical Label Maker</strong> and choose <strong>Avery® 5160 — 30 Labels / Sheet</strong>. The button above opens it with this preset.",
       "Pick the <strong>Split</strong> layout to put a QR code on the left and your title, price or SKU on the right. Barcodes work in the other layouts too.",
-      "Click <strong>Avery Sheet (PDF)</strong>. Every label on the sheet gets the same design. To print only the code, without text, use <strong>Print Avery PDF Label Sheet</strong> in the studio instead (1 to 300 labels).",
+      "Click <strong>Label Sheet (PDF)</strong>. Every label on the sheet gets the same design. To print only the code, without text, use <strong>Print Avery PDF Label Sheet</strong> in the studio instead (1 to 300 labels).",
       "Print one page on plain paper at <strong>Actual size / 100%</strong>, hold it against a label sheet to check the alignment, then print on the labels and scan one with your phone."
     ],
     "print": [

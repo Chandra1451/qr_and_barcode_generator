@@ -1220,7 +1220,7 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--optic-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
           <div>
             <h3 class="tactile-title" style="margin-bottom: 0.1rem;">Label maker</h3>
-            <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;">Direct Thermal Rolls &amp; Avery Sheet System</span>
+            <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;">Thermal label rolls and label sheets</span>
           </div>
         </div>
         <button type="button" class="btn btn-ink btn-sm" id="btn-close-label-modal" aria-label="Close Label Maker Modal">
@@ -1238,7 +1238,7 @@
             <div class="form-group">
               <label class="form-label" for="label-preset-select">Label Dimensions &amp; Target Printer</label>
               <select class="symbology-select-box" id="label-preset-select">
-                <optgroup label="Direct Thermal Roll (Zebra, Rollo, MUNBYN, Brother)">
+                <optgroup label="Thermal label rolls">
                   <option value="retail-225-125" selected>Retail Price Tag — 2.25" × 1.25" (57mm × 32mm)</option>
                   <option value="asset-200-100">Compact Asset / Jewelry — 2.0" × 1.0" (51mm × 25mm)</option>
                   <option value="bin-300-200">Warehouse Shelf &amp; Bin — 3.0" × 2.0" (76mm × 51mm)</option>
@@ -1246,6 +1246,11 @@
                 </optgroup>
                 <optgroup label="Amazon FBA &amp; Marketplace Standards">
                   <option value="amazon-fnsku-5160">Amazon FBA / FNSKU — 1.0" × 2.625" (Avery 5160 / Thermal)</option>
+                  <option value="amazon-fnsku-a4-21">Amazon FNSKU — A4, 21 per sheet (63.5mm × 38.1mm)</option>
+                  <option value="amazon-fnsku-a4-24">Amazon FNSKU — A4, 24 per sheet (63.5mm × 33.9mm)</option>
+                  <option value="amazon-fnsku-a4-27">Amazon FNSKU — A4, 27 per sheet (63.5mm × 29.6mm)</option>
+                  <option value="amazon-fnsku-a4-40">Amazon FNSKU — A4, 40 per sheet (52.5mm × 29.7mm), no margins: print a test sheet first</option>
+                  <option value="amazon-fnsku-a4-44">Amazon FNSKU — A4, 44 per sheet (48.5mm × 25.4mm)</option>
                 </optgroup>
                 <optgroup label="Avery® Laser / Inkjet Desktop Sheets">
                   <option value="avery-5160">Avery® 5160 — 30 Labels / Sheet (1.0" × 2.625")</option>
@@ -1347,7 +1352,7 @@
 
             <div class="label-hint-box" style="display: flex; align-items: center; gap: 0.5rem;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--sensor-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              <span>Ready for direct thermal rolls (Zebra, MUNBYN, Rollo) or Avery sheets. Zero margin clipping.</span>
+              <span>For thermal label printers or label sheets. Label sheets differ slightly between brands, so print one test sheet on plain paper first and hold it against your labels.</span>
             </div>
           </div>
         </div>
@@ -1362,7 +1367,7 @@
         </button>
         <button type="button" class="btn btn-ink btn-sm" id="btn-export-label-sheet">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M6 8h12M6 12h12M6 16h8"/></svg>
-          Avery Sheet (PDF)
+          Label Sheet (PDF)
         </button>
         <button type="button" class="btn btn-ink btn-sm" id="btn-export-label-pdf">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1534,6 +1539,6 @@
 
   <!-- Application Module Entrypoint -->
   <script src="js/core/header-offset.js?v=1.0"></script>
-  <script type="module" src="js/v2-studio.js?v=3.43"></script>
+  <script type="module" src="js/v2-studio.js?v=3.44"></script>
 </body>
 </html>

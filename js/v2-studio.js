@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.43';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.43';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.44';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.44';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,14 +23,14 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.43';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.43';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.43';
-import { mountScanCheck } from './reader/scan-check.js?v=3.43';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.43';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.43';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.43';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.43';
+} from './generators/registry.js?v=3.44';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.44';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.44';
+import { mountScanCheck } from './reader/scan-check.js?v=3.44';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.44';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.44';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.44';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.44';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -39,7 +39,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.43';
+} from './export/label-maker.js?v=3.44';
 
 class V2StudioApp {
   constructor() {
@@ -176,7 +176,7 @@ class V2StudioApp {
     const paramPreset = urlParams.get('preset');
     const paramLabel = urlParams.get('label') || urlParams.get('labelmaker');
 
-    if (paramPreset === 'amazon-fnsku-5160' && !paramPayload && targetGenId === 'code-128') {
+    if (LABEL_PRESETS[paramPreset]?.category === 'fba' && !paramPayload && targetGenId === 'code-128') {
       this.dom.payloadInput.value = '';
       this.scheduleRender();
     }
@@ -1916,7 +1916,7 @@ class V2StudioApp {
           });
         }
       }
-      if (preset.id === 'amazon-fnsku-5160') {
+      if (preset.category === 'fba') {
         // The FNSKU line is the barcode's own value (renderLabelPreview); the name must be the real product's.
         if (this.dom.labelFieldTitle && this.dom.labelFieldTitle.value === this.currentGenerator.name) {
           this.dom.labelFieldTitle.value = '';
@@ -1926,8 +1926,12 @@ class V2StudioApp {
         }
       }
       if (this.dom.labelDimensionBadge) {
-        const catLabel = preset.category === 'thermal' ? 'Thermal Roll' : preset.category === 'fba' ? 'FBA 30-Up / Roll' : 'Sheet';
-        this.dom.labelDimensionBadge.textContent = `${preset.widthIn}" × ${preset.heightIn}" • ${preset.widthMm}mm × ${preset.heightMm}mm (${catLabel})`;
+        const sheet = AVERY_TEMPLATES[preset.averyTemplateId];
+        const catLabel = preset.category === 'thermal' ? 'Thermal Roll'
+          : preset.id === 'amazon-fnsku-5160' ? '30 per sheet / Roll'
+          : sheet ? `${sheet.perSheet} per sheet` : 'Sheet';
+        const inch = (v) => Number(v.toFixed(3));
+        this.dom.labelDimensionBadge.textContent = `${inch(preset.widthIn)}" × ${inch(preset.heightIn)}" • ${preset.widthMm}mm × ${preset.heightMm}mm (${catLabel})`;
       }
       this.renderLabelPreview();
     });
@@ -2001,17 +2005,17 @@ class V2StudioApp {
       }
     });
 
-    // Export: Avery Sheet PDF
+    // Export: Label Sheet PDF (one design repeated across the preset's sheet)
     this.dom.btnExportLabelSheet?.addEventListener('click', () => this.runBusy(this.dom.btnExportLabelSheet, 'Preparing PDF…', async () => {
       try {
         const preset = LABEL_PRESETS[this.labelState.presetId];
         const templateId = preset?.averyTemplateId || 'avery-5160';
-        await exportLabelSheetPdf({
+        const res = await exportLabelSheetPdf({
           canvas: this.dom.labelPreviewCanvas,
           templateId,
-          quantity: 30
+          quantity: AVERY_TEMPLATES[templateId]?.perSheet || 30
         });
-        this.showToast(`Avery Sheet (${templateId}) PDF generated!`);
+        this.showToast(`Sheet PDF ready: ${res.count} labels. Print at Actual size / 100%.`);
       } catch (err) {
         this.showToast(loadFailureMessage(err) || `Avery sheet failed: ${err.message}`, true);
       }
@@ -2039,7 +2043,7 @@ class V2StudioApp {
     // Default layout: 2D = side-by-side, Amazon FBA = amazon-fba, 1D = vertical-stack
     const isSquare2D = ['qr-code', 'data-matrix', 'aztec'].includes(this.currentGenerator.id);
     let targetLayout = isSquare2D ? 'side-by-side' : 'vertical-stack';
-    if (this.labelState.presetId === 'amazon-fnsku-5160') {
+    if (LABEL_PRESETS[this.labelState.presetId]?.category === 'fba') {
       targetLayout = 'amazon-fba';
       // FNSKU line = the barcode's payload (renderLabelPreview); product name starts empty so it isn't
       // printed with a placeholder by mistake.

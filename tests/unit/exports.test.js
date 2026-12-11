@@ -19,6 +19,21 @@ export async function runExportTests(assert) {
   assert.isTrue(Boolean(AVERY_TEMPLATES['avery-l7160']), 'Avery L7160 template is defined');
   assert.isTrue(Boolean(AVERY_TEMPLATES['single-center']), 'Single Centered Display template is defined');
 
+  // A4 sheets for Amazon's A4 FNSKU sizes (UCM-SELL-01 R2): every label inside the A4 page, the right count,
+  // and margins + labels + gaps adding up to the page (makers' figures are symmetric).
+  for (const [id, per] of [['a4-24-63x34', 24], ['a4-27-63x30', 27], ['a4-40-52x30', 40], ['a4-44-48x25', 44]]) {
+    const t = AVERY_TEMPLATES[id];
+    assert.isTrue(Boolean(t), `${id} template is defined`);
+    assert.equal(t.perSheet, per, `${id} holds ${per} labels`);
+    assert.equal(t.cols * t.rows, per, `${id} cols × rows = ${per}`);
+    const { positions } = calculateLabelPositions(id, per);
+    assert.equal(positions.length, per, `${id} places all ${per} labels`);
+    const right = 2 * t.marginLeft + t.cols * t.labelWidth + (t.cols - 1) * t.gutterH;
+    const down = 2 * t.marginTop + t.rows * t.labelHeight + (t.rows - 1) * t.gutterV;
+    assert.isTrue(Math.abs(right - 210) < 0.05, `${id} widths add up to 210mm (${right.toFixed(2)})`);
+    assert.isTrue(Math.abs(down - 297) < 0.05, `${id} heights add up to 297mm (${down.toFixed(2)})`);
+  }
+
   // Test 2: Avery 5160 Math Specifications
   const tpl5160 = AVERY_TEMPLATES['avery-5160'];
   assert.equal(tpl5160.cols, 3, 'Avery 5160 has 3 columns');

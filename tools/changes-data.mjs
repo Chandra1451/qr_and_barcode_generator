@@ -3,6 +3,8 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-11', items: [
+    'The label maker has five more <a href="pages/amazon-fba-fnsku-barcode-generator.html">Amazon FNSKU</a> layouts, for A4 sheets of 21, 24, 27, 40 and 44 labels, the A4 sizes Seller Central prints. The 40-per-sheet layout has no margins, so print a test sheet first. The sheet button is now called "Label Sheet (PDF)".',
+    'The label maker no longer names thermal printer brands we have not tested, and its "Zero margin clipping" line is replaced by advice to print a test sheet first.',
     'The <a href="pages/amazon-fba-fnsku-barcode-generator.html">Amazon FNSKU page</a> has a step-by-step guide: the label sizes Amazon allows (1 × 2 in to 2 × 3 in), the sheets Seller Central prints, white space, printer type and scaling, and how box and pallet labels differ. Sources include Amazon\'s India, UK and shipping-label help pages.',
     'The <a href="pages/upc-vs-ean-13-barcode.html">UPC vs EAN-13 guide</a> now notes that Walmart Fulfillment Services does not accept EAN on item labels, with links to Walmart\'s pages.',
     'Corrections on the <a href="pages/shopify-barcode-generator.html">Shopify page</a>: it said Google Shopping generally asks for GS1-issued numbers. Google asks for a GTIN only when your product already has one. Amazon and Walmart do ask for GTINs for most products, with exemptions in some cases. Sources for Shopify\'s CSV export and Walmart\'s rules are now listed. The page also notes that on the 2.25 × 1.25 inch price tag the barcode is a little under the 1 inch height Shopify suggests, so test-scan a printed tag or use taller labels.',
