@@ -63,7 +63,7 @@
    "00-static.spec.mjs › STATIC-CONSENT · Analytics waits for consent on every page › STATIC-CONSENT-02 the loader only loads Analytics on GRANTED or NOT_APPLICABLE",
    "00-static.spec.mjs › STATIC-CONSENT-03 the shared loader adds the Cloudflare Web Analytics beacon (cookie-free visit counts)",
    "00-static.spec.mjs › STATIC-CSS-01 generated pages link the shared tool-pages.css right after site-nav.css and carry no copy of it inline (UCM-CSS-01)",
-   "00-static.spec.mjs › STATIC-DM-01 the Data Matrix page has its guide, six FAQs in page and structured data, and the KEYENCE source (UCM-IMP-05 phase 2, page 3)",
+   "00-static.spec.mjs › STATIC-DM-01 the Data Matrix page has its guide, seven FAQs in page and structured data (the seventh: Data Matrix vs QR, UCM-IDEAS-02), and the KEYENCE source (UCM-IMP-05 phase 2, page 3)",
    "00-static.spec.mjs › STATIC-EANQP-01 the EAN-13 page answers what the 13 digits mean (GS1-sourced) and the UPC vs EAN-13 guide links to it, not repeating it (UCM-EAN-QP-01)",
    "00-static.spec.mjs › STATIC-FACTS · formats and site metadata state checked facts › STATIC-FACTS-01 every format names its own checked standard",
    "00-static.spec.mjs › STATIC-FACTS · formats and site metadata state checked facts › STATIC-FACTS-02 no unchecked format claims, grades or banned counts in site copy",
