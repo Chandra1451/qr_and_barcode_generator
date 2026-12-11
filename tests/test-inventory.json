@@ -808,6 +808,7 @@
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?label=open&preset=avery-5160 (from pages/avery-5160-barcode-generator.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=aztec (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=code-128 (from symbology-docs.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=code-128&batch=open (from pages/bulk-barcode-generator-excel.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=code-128&preset=amazon-fnsku-5160&label=1 (from pages/amazon-fba-fnsku-barcode-generator.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=code-39 (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=code128 (from symbology-docs.html)",
@@ -819,6 +820,8 @@
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=itf-14 (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=itf14 (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=pdf417 (from symbology-docs.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&batch=open&batchmode=list (from pages/bulk-barcode-generator-excel.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&label=open&preset=avery-5160 (from pages/avery-5160-barcode-generator.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&wizard=google_review (from pages/google-reviews-qr-code-generator.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&wizard=location (from pages/google-maps-location-qr-code-generator.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&wizard=upi (from pages/upi-qr-code-generator.html)",
@@ -1310,7 +1313,13 @@
    "28-homepage-order.spec.mjs › HOME-06 412px: Download PNG and Download SVG are equal, side by side, PNG first",
    "28-homepage-order.spec.mjs › HOME-07 dark theme: dark preview stage and scrollbars; light theme keeps the white stage",
    "28-homepage-order.spec.mjs › HOME-08 1366px: the Recents clear button sits on the same row as the recent codes",
-   "28-homepage-order.spec.mjs › HOME-08 412px: the Recents clear button sits on the same row as the recent codes"
+   "28-homepage-order.spec.mjs › HOME-08 412px: the Recents clear button sits on the same row as the recent codes",
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-01 bulk page: two equal buttons pick QR codes or barcodes, with a note and a QR use-case link",
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-02 \"Make QR codes in bulk\" opens the batch window on the paste tab, says QR Code and shows web-address examples",
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-03 \"Make barcodes in bulk\" opens with Code 128 named and SKU examples; another type picked in the studio is named next time",
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-04 Avery page: a real QR label picture and a button that opens the label maker with QR Code on Avery 5160",
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-05 the Avery example label really reads as this site's address",
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-06 Data Matrix page answers \"Is a Data Matrix code the same as a QR code?\" on the page and in its FAQ data"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1694,7 +1703,13 @@
    "28-homepage-order.spec.mjs › HOME-06 412px: Download PNG and Download SVG are equal, side by side, PNG first",
    "28-homepage-order.spec.mjs › HOME-07 dark theme: dark preview stage and scrollbars; light theme keeps the white stage",
    "28-homepage-order.spec.mjs › HOME-08 1366px: the Recents clear button sits on the same row as the recent codes",
-   "28-homepage-order.spec.mjs › HOME-08 412px: the Recents clear button sits on the same row as the recent codes"
+   "28-homepage-order.spec.mjs › HOME-08 412px: the Recents clear button sits on the same row as the recent codes",
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-01 bulk page: two equal buttons pick QR codes or barcodes, with a note and a QR use-case link",
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-02 \"Make QR codes in bulk\" opens the batch window on the paste tab, says QR Code and shows web-address examples",
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-03 \"Make barcodes in bulk\" opens with Code 128 named and SKU examples; another type picked in the studio is named next time",
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-04 Avery page: a real QR label picture and a button that opens the label maker with QR Code on Avery 5160",
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-05 the Avery example label really reads as this site's address",
+   "29-bulk-avery-dm.spec.mjs › IDEA-A-06 Data Matrix page answers \"Is a Data Matrix code the same as a QR code?\" on the page and in its FAQ data"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1946,7 +1961,8 @@
   "e2e/specs/25-qr-onpage.spec.mjs": 18,
   "e2e/specs/26-text-barcode-onpage.spec.mjs": 17,
   "e2e/specs/27-upc-ean-converter.spec.mjs": 19,
-  "e2e/specs/28-homepage-order.spec.mjs": 33
+  "e2e/specs/28-homepage-order.spec.mjs": 33,
+  "e2e/specs/29-bulk-avery-dm.spec.mjs": 27
  },
  "allowedSkips": [
   {
@@ -2057,5 +2073,5 @@
   ]
  },
  "_about": "Test inventory for test-integrity.mjs (kit core 05, D2). Every change to this file is shown to the owner: removed tests, new skips and allowed hits need a reason.",
- "updated": "2026-12-10"
+ "updated": "2026-12-11"
 }

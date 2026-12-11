@@ -2126,6 +2126,15 @@ h1, h2, h3, h4 {
 }
 
 /* --- Batch Modal Dual Tabs --- */
+/* Which code type the batch makes (UCM-IDEAS-02). */
+.batch-type-line {
+  margin: 0 0 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.batch-type-line strong { color: var(--text-primary); }
+
 .batch-tab-nav {
   display: flex;
   gap: 0.5rem;

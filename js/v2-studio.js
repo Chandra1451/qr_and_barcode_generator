@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.39';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.39';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.40';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.40';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,13 +23,13 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.39';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.39';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.39';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.39';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.39';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.39';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.39';
+} from './generators/registry.js?v=3.40';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.40';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.40';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.40';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.40';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.40';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.40';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -38,7 +38,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.39';
+} from './export/label-maker.js?v=3.40';
 
 class V2StudioApp {
   constructor() {
@@ -195,13 +195,9 @@ class V2StudioApp {
 
     const paramBatch = urlParams.get('batch');
     if (paramBatch === 'open' || paramBatch === 'true') {
-      setTimeout(() => {
-        if (this.dom.batchModal) {
-          this.dom.batchProgressBox.style.display = 'none';
-          this.dom.batchProgressFill.style.width = '0%';
-          this.dom.batchModal.classList.add('open');
-        }
-      }, 150);
+      // batchmode=list opens the paste tab (bulk page "Make QR codes in bulk", UCM-IDEAS-02).
+      const mode = urlParams.get('batchmode') === 'list' ? 'csv' : null;
+      setTimeout(() => this.openBatchModal({ mode }), 150);
     }
   }
 
@@ -524,6 +520,7 @@ class V2StudioApp {
     if (!gen) return;
 
     this.currentGenerator = gen;
+    this.updateBatchTypeUi?.();
     this.dom.symbologySelect.value = gen.id;
     this.dom.symbologyDesc.textContent = gen.description;
 
@@ -2206,13 +2203,7 @@ class V2StudioApp {
 
   /* --- Batch Modal & Sequence Generator --- */
   bindBatchModalEvents() {
-    this.dom.btnOpenBatchModal?.addEventListener('click', () => {
-      this.dom.batchProgressBox.style.display = 'none';
-      this.dom.batchProgressFill.style.width = '0%';
-      this.showBatchMessage('');
-      this.updateBatchFormatUi();
-      this.dom.batchModal.classList.add('open');
-    });
+    this.dom.btnOpenBatchModal?.addEventListener('click', () => this.openBatchModal());
     this.dom.btnCloseBatchModal?.addEventListener('click', () => {
       this.dom.batchModal.classList.remove('open');
     });
@@ -2221,21 +2212,8 @@ class V2StudioApp {
     });
 
     // Batch Tabs
-    this.dom.tabBatchSeq?.addEventListener('click', () => {
-      this.activeBatchMode = 'seq';
-      this.dom.tabBatchSeq.classList.add('active');
-      this.dom.tabBatchCsv.classList.remove('active');
-      this.dom.batchSeqPanel.style.display = 'block';
-      this.dom.batchCsvPanel.style.display = 'none';
-    });
-
-    this.dom.tabBatchCsv?.addEventListener('click', () => {
-      this.activeBatchMode = 'csv';
-      this.dom.tabBatchCsv.classList.add('active');
-      this.dom.tabBatchSeq.classList.remove('active');
-      this.dom.batchCsvPanel.style.display = 'block';
-      this.dom.batchSeqPanel.style.display = 'none';
-    });
+    this.dom.tabBatchSeq?.addEventListener('click', () => this.setBatchMode('seq'));
+    this.dom.tabBatchCsv?.addEventListener('click', () => this.setBatchMode('csv'));
 
     // Sequence Inputs Live Update
     [this.dom.batchPrefix, this.dom.batchStart, this.dom.batchCount, this.dom.batchPad, this.dom.batchSuffix].forEach(input => {
@@ -2273,6 +2251,39 @@ class V2StudioApp {
   }
 
   /** Shows the Avery options only for the Avery PDF format, and names the action. */
+  /** Open the batch window; `mode` 'csv' starts on the paste tab. */
+  openBatchModal({ mode = null } = {}) {
+    if (!this.dom.batchModal) return;
+    this.dom.batchProgressBox.style.display = 'none';
+    this.dom.batchProgressFill.style.width = '0%';
+    this.showBatchMessage('');
+    this.updateBatchFormatUi();
+    this.updateBatchTypeUi();
+    if (mode) this.setBatchMode(mode);
+    this.dom.batchModal.classList.add('open');
+  }
+
+  setBatchMode(mode) {
+    const csv = mode === 'csv';
+    this.activeBatchMode = csv ? 'csv' : 'seq';
+    this.dom.tabBatchCsv?.classList.toggle('active', csv);
+    this.dom.tabBatchSeq?.classList.toggle('active', !csv);
+    if (this.dom.batchCsvPanel) this.dom.batchCsvPanel.style.display = csv ? 'block' : 'none';
+    if (this.dom.batchSeqPanel) this.dom.batchSeqPanel.style.display = csv ? 'none' : 'block';
+  }
+
+  /** The batch window names the code type it will make; QR codes get web-address examples. */
+  updateBatchTypeUi() {
+    const gen = this.currentGenerator;
+    const name = document.getElementById('batch-type-name');
+    if (name && gen) name.textContent = gen.name;
+    if (this.dom.batchCsvInput) {
+      this.dom.batchCsvInput.placeholder = gen?.id === 'qr-code'
+        ? 'https://example.com/menu\nhttps://example.com/booking\nhttps://example.com/reviews'
+        : 'SKU-1001\nSKU-1002\nSKU-1003';
+    }
+  }
+
   updateBatchFormatUi() {
     const isAvery = this.dom.batchFormatSelect?.value === 'avery-pdf';
     if (this.dom.batchScaleGroup) this.dom.batchScaleGroup.hidden = isAvery;

@@ -15,7 +15,7 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
-import { validateMod10 } from '../core/checksums.js?v=3.39';
+import { validateMod10 } from '../core/checksums.js?v=3.40';
 
 const VENDOR_DIR = 'js/vendor/zxing-wasm-3.1.4/';
 const MAX_FILE_BYTES = 25 * 1024 * 1024;

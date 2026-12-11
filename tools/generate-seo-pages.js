@@ -1308,6 +1308,13 @@ const SEO_PAGES = [
     name: 'Bulk Barcode Generator from Excel',
     shortName: 'Bulk Excel / CSV',
     queryParam: 'batch=open',
+    // UCM-IDEAS-02 idea 4: the studio starts on QR Code, so one plain "open batch" button made QR codes
+    // without saying so. Two buttons pick the type before the batch window opens.
+    ctas: [
+      { label: 'Make QR codes in bulk', query: 'symbology=qr-code&batch=open&batchmode=list' },
+      { label: 'Make barcodes in bulk', query: 'symbology=code-128&batch=open' }
+    ],
+    ctaNote: 'QR codes: paste web addresses or text, one per line. Barcodes: paste numbers or SKUs, or make a numbered series. You can change the code type in the studio.',
     category: 'Logistics & 1D',
     metaTitle: 'Free Bulk Barcode & QR Code Generator: Excel and CSV',
     metaDescription: 'Free bulk barcode and QR code generator. Paste a column from Excel or a CSV, or make a numbered series, and download up to 200 codes as a ZIP or label sheets.',
@@ -1325,7 +1332,7 @@ const SEO_PAGES = [
     useCases: [
       "Labels for a whole product range",
       "Numbered asset tags and serial labels",
-      "QR codes for a list of web addresses",
+      '<a href="../index.html?symbology=qr-code&amp;batch=open&amp;batchmode=list">QR codes for a list of web addresses</a>',
       "A sheet of different FNSKU or SKU labels"
     ],
     faqs: [
@@ -2721,6 +2728,10 @@ const GUIDES = {
       {
         "q": "Can I make a rectangular Data Matrix?",
         "a": "The standard has six rectangular sizes, from 8 × 18 to 16 × 48 modules. This tool makes square symbols only."
+      },
+      {
+        "q": "Is a Data Matrix code the same as a QR code?",
+        "a": "No. Both are square 2D codes, but they are different formats with their own standards: Data Matrix is ISO/IEC 16022 and QR Code is ISO/IEC 18004. You can tell them apart by their edges and corners: a QR code has a square position pattern in three of its corners, while a Data Matrix code has an L-shaped frame and dotted lines around its edges. If people will scan your code with a phone, test it with the phones they use. The <a href=\"../barcode-scanner.html\">scanner on this site</a> reads both."
       }
     ]
   },
@@ -2863,6 +2874,17 @@ const GUIDES = {
   },
   "avery-5160-barcode-generator": {
     "title": "How to print QR codes and barcodes on Avery 5160 labels",
+    // UCM-IDEAS-02 idea 5: a real label from our own label maker (tools: made 2026-12-11 with the studio's
+    // default QR, which reads as https://universalcodemaker.com) and a button that opens it with QR Code.
+    "example": {
+      "src": "../assets/examples/avery-5160-qr-label.png",
+      "width": 394,
+      "height": 150,
+      "alt": "An Avery 5160 label with a QR code on the left and the words Scan to see our menu, Table 12 on the right",
+      "caption": "One label made with the label maker, Split layout. The QR code on it opens this site.",
+      "ctaLabel": "Open a QR label sheet",
+      "ctaQuery": "symbology=qr-code&label=open&preset=avery-5160"
+    },
     "howTo": [
       "Make your code in the studio: any of the 10 formats, including <strong>QR codes</strong> for links, Wi-Fi, contact cards or Google reviews. For QR codes, keep the content short (a short link rather than a long one) so the dots stay big enough for a small label.",
       "Open the <strong>Physical Label Maker</strong> and choose <strong>Avery® 5160 — 30 Labels / Sheet</strong>. The button above opens it with this preset.",
@@ -4365,7 +4387,7 @@ function headTopHtml(meta, pageUrl) {
 }
 
 // UCM-CSS-01 (2026-12-01): the shared styles live in css/tool-pages.css, linked where the inline block was.
-const TOOL_PAGES_CSS_VERSION = '1.0';
+const TOOL_PAGES_CSS_VERSION = '1.1';
 const PAGE_STYLES = `  <link rel="stylesheet" href="../css/tool-pages.css?v=${TOOL_PAGES_CSS_VERSION}">`;
 
 // Only on guides that show a facts-checked date, so other pages stay byte-for-byte unchanged (UCM-KW-03).
@@ -4378,6 +4400,16 @@ const FACTS_CHECKED_STYLES = `
   </style>`;
 
 // `queryParam` sets which format/QR type the "Launch Studio" button opens.
+// Two equal hero buttons and a one-line note, for pages where the visitor picks the code type first
+// (UCM-IDEAS-02 idea 4, bulk page). Pages without `ctas` keep the single button.
+function heroCtaPairHtml(page) {
+  const esc = (q) => q.replace(/&/g, '&amp;');
+  const buttons = page.ctas.map((c) => `<a href="../index.html?${esc(c.query)}" class="cta-launch-btn">${c.label}</a>`).join('\n        ');
+  return `<div class="cta-pair">
+        ${buttons}
+      </div>${page.ctaNote ? `\n      <p class="cta-note">${page.ctaNote}</p>` : ''}`;
+}
+
 function siteHeaderHtml(queryParam, currentPath) {
   const page = { queryParam };
   return `  <!-- Site Header -->
@@ -4870,12 +4902,12 @@ ${siteHeaderHtml(page.queryParam, `pages/${page.slug}.html`)}
       <h1 class="hero-title">${page.h1}</h1>
       <p class="hero-lead">${page.lead}</p>${BARCODE_ONPAGE[page.slug] ? '\n      ' + barcodeOnpageHtml(page.slug) : ''}${QR_ONPAGE[page.slug] ? '\n      ' + qrOnpageHtml(page.slug) : ''}${page.slug === 'upi-qr-code-generator' ? '\n      ' + upiOnpageHtml() : ''}
       
-      <a href="../index.html?${page.queryParam}" class="${BARCODE_ONPAGE[page.slug] ? 'bc-full-studio' : 'cta-launch-btn'}">
+      ${page.ctas ? heroCtaPairHtml(page) : `<a href="../index.html?${page.queryParam}" class="${BARCODE_ONPAGE[page.slug] ? 'bc-full-studio' : 'cta-launch-btn'}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="5 3 19 12 5 21 5 3"></polygon>
         </svg>
         ${page.slug === 'ean-13-barcode-generator' ? 'Launch studio for full customization' : page.slug === 'upi-qr-code-generator' ? 'Open the full studio (colours, logo)' : `Open the ${page.shortName} generator`}
-      </a>${hasEanWorkflow(page.slug) ? identifierNoticeHtml() : ''}
+      </a>`}${hasEanWorkflow(page.slug) ? identifierNoticeHtml() : ''}
     </section>${page.slug === 'ean-13-barcode-generator' ? '\n' + ean13DigitsHtml() + '\n' + eanPackagingHtml() : ''}
 
     <!-- Technical Specs & Use Cases Grid -->
@@ -4910,7 +4942,12 @@ ${siteHeaderHtml(page.queryParam, `pages/${page.slug}.html`)}
           <ol>
             ${guide.howTo.map(step => `<li>${step}</li>`).join('\n            ')}
           </ol>
-          <a href="../index.html?${page.queryParam}" class="guide-cta">Open the ${page.shortName} generator &rarr;</a>
+          <a href="../index.html?${page.queryParam}" class="guide-cta">Open the ${page.shortName} generator &rarr;</a>${guide.example ? `
+          <figure class="guide-example">
+            <img src="${guide.example.src}" width="${guide.example.width}" height="${guide.example.height}" alt="${guide.example.alt}" loading="lazy" decoding="async">
+            <figcaption>${guide.example.caption}</figcaption>
+          </figure>
+          <a href="../index.html?${guide.example.ctaQuery.replace(/&/g, '&amp;')}" class="guide-cta">${guide.example.ctaLabel} &rarr;</a>` : ''}
         </div>
         <div class="guide-block">
           <h3>Printing &amp; size</h3>

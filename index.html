@@ -154,7 +154,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.10">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.23">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.24">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.2">
   <script type="module" src="js/core/site-nav.js?v=1.2"></script>
@@ -1071,6 +1071,8 @@
         </button>
       </div>
       <div class="tactile-modal-body">
+        <!-- Which code type the batch makes (UCM-IDEAS-02): the studio starts on QR Code, so say it. -->
+        <p class="batch-type-line" id="batch-type-line">Making: <strong id="batch-type-name">QR Code</strong>. To make another type, close this window and pick it in the studio.</p>
         <!-- Batch Mode Tabs -->
         <div class="batch-tab-nav">
           <button type="button" class="batch-tab-btn active" id="tab-batch-seq" data-mode="seq">
@@ -1528,6 +1530,6 @@
 
   <!-- Application Module Entrypoint -->
   <script src="js/core/header-offset.js?v=1.0"></script>
-  <script type="module" src="js/v2-studio.js?v=3.39"></script>
+  <script type="module" src="js/v2-studio.js?v=3.40"></script>
 </body>
 </html>

@@ -67,7 +67,7 @@ export default defineConfig({
     {
       // Real phone emulation (touch, DPR, 412px). Layout/consistency specs, plus the scanner (mostly used on phones).
       name: 'phone',
-      testMatch: [/01-smoke\.spec\.mjs/, /10-consistency\.spec\.mjs/, /14-scanner\.spec\.mjs/, /18-ean-onpage\.spec\.mjs/, /20-check-digit\.spec\.mjs/, /21-site-nav\.spec\.mjs/, /22-not-found\.spec\.mjs/, /23-studio-loading\.spec\.mjs/, /24-barcode-onpage\.spec\.mjs/, /25-qr-onpage\.spec\.mjs/, /26-text-barcode-onpage\.spec\.mjs/, /27-upc-ean-converter\.spec\.mjs/, /28-homepage-order\.spec\.mjs/],
+      testMatch: [/01-smoke\.spec\.mjs/, /10-consistency\.spec\.mjs/, /14-scanner\.spec\.mjs/, /18-ean-onpage\.spec\.mjs/, /20-check-digit\.spec\.mjs/, /21-site-nav\.spec\.mjs/, /22-not-found\.spec\.mjs/, /23-studio-loading\.spec\.mjs/, /24-barcode-onpage\.spec\.mjs/, /25-qr-onpage\.spec\.mjs/, /26-text-barcode-onpage\.spec\.mjs/, /27-upc-ean-converter\.spec\.mjs/, /28-homepage-order\.spec\.mjs/, /29-bulk-avery-dm\.spec\.mjs/],
       use: { ...devices['Pixel 7'], ...browserUse },
     },
     {
