@@ -1456,8 +1456,9 @@ const ENRICHMENTS = {
       },
       {
         "name": "ISO/IEC 15420 International Standard",
-        "desc": "ISO standard specification for EAN/UPC bar code symbology.",
-        "url": "https://www.iso.org/standard/84892.html"
+        "desc": "The EAN/UPC bar code symbology specification (edition 3, 2025).",
+        "url": "https://www.iso.org/standard/84892.html",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -1512,8 +1513,9 @@ const ENRICHMENTS = {
       },
       {
         "name": "ISO/IEC 15420 International Standard",
-        "desc": "ISO barcode symbology specification for EAN/UPC linear barcodes.",
-        "url": "https://www.iso.org/standard/84892.html"
+        "desc": "The EAN/UPC bar code symbology specification (edition 3, 2025).",
+        "url": "https://www.iso.org/standard/84892.html",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -1623,11 +1625,6 @@ const ENRICHMENTS = {
         "desc": "How ITF-14 uses Interleaved 2 of 5 on cartons, and what the bearer bar is for.",
         "url": "https://en.wikipedia.org/wiki/Interleaved_2_of_5",
         "checked": "2026-12-11"
-      },
-      {
-        "name": "GS1 Official ITF-14 Standard",
-        "desc": "GS1 general specifications for outer carton trade item identification.",
-        "url": "https://www.gs1.org/standards/barcodes/itf-14"
       },
       {
         "name": "ISO/IEC 16390 Standard",

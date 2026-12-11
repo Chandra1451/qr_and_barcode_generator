@@ -2,6 +2,9 @@
 // Add an entry at each release that visitors would notice, and list corrections too. Source: 70_delivery/releases.md.
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
+  { date: '2026-12-12', items: [
+    'The <a href="pages/upc-a-barcode-generator.html">UPC-A</a> and <a href="pages/itf-14-barcode-generator.html">ITF-14</a> pages now show when their sources were last checked. The ITF-14 page no longer links to a GS1 page that has been removed; GS1 UK\'s ITF-14 size guide and the ISO standard are still listed.',
+  ] },
   { date: '2026-12-11', items: [
     'Fix on the <a href="barcode-scanner.html">scanner</a>: switching "Scan several" on or off could show a code the camera read just before the switch. A picture read in one mode is now never handled in the other.',
     'The <a href="pages/isbn-book-barcode-generator.html">ISBN page</a> now shows when its sources were last checked. Its links to the International ISBN Agency and to Bowker (the U.S. ISBN Agency) describe them in their own words. On the <a href="pages/itf-14-barcode-generator.html">ITF-14 page</a>, the Wikipedia link now goes straight to the "Interleaved 2 of 5" article, which covers ITF-14.',
