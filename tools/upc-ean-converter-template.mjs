@@ -1,7 +1,7 @@
 // UPC-A ↔ EAN-13 converter (UCM-UPCEAN-01), placed in the "Converting between UPC-A and EAN-13" section of the
 // UPC vs EAN-13 guide. Fact: a leading 0 keeps the check digit (GS1 General Specifications 7.9.1;
 // projects/universalcodemaker/80_growth/sources/upc-vs-ean-13-barcode.md). No barcode is drawn; links go to the generators.
-export const UPC_EAN_CONVERTER_VERSION = '1.8';
+export const UPC_EAN_CONVERTER_VERSION = '1.9';
 
 export function upcEanConverterHtml() {
   return `

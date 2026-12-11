@@ -1,10 +1,10 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02). Each <section data-bc-onpage data-generator="…"> on a page becomes
 // a small generator that reuses the studio's format rules, check digits, renderer and exporters.
 // Markup: tools/barcode-onpage-template.mjs. Behaviour matches the original EAN-13 tool (spec 18).
-import { getGenerator } from './generators/registry.js?v=3.41';
-import { engine } from './core/engine.js?v=3.41';
-import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.41';
-import { mountScanCheck } from './reader/scan-check.js?v=3.41';
+import { getGenerator } from './generators/registry.js?v=3.42';
+import { engine } from './core/engine.js?v=3.42';
+import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.42';
+import { mountScanCheck } from './reader/scan-check.js?v=3.42';
 
 const options = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: '#000000', backgroundcolor: '#ffffff' });
 

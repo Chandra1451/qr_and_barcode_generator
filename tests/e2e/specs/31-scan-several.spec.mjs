@@ -176,7 +176,7 @@ test.describe('SEV · Scan several (UCM-IDEAS-02 Release C)', () => {
   test('SEV-05 the list stops at 500 codes; every formula start character is guarded', async ({ page }) => {
     await page.goto(SCANNER);
     const out = await page.evaluate(async () => {
-      const m = await import('/js/reader/scan-list.js?v=3.41');
+      const m = await import('/js/reader/scan-list.js?v=3.42');
       const el = (tag) => document.createElement(tag);
       const dom = { box: el('section'), count: el('h2'), items: el('ol'), copy: el('button'), csv: el('button'), clear: el('button') };
       const list = m.createScanList(dom, (f) => f);
