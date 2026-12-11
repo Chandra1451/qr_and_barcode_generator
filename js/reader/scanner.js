@@ -15,9 +15,9 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
-import { validateMod10 } from '../core/checksums.js?v=3.44';
-import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.44';
-import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.44';
+import { validateMod10 } from '../core/checksums.js?v=3.45';
+import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.45';
+import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.45';
 
 export { normaliseFormat };
 
@@ -228,6 +228,8 @@ class ScannerPage {
     this.zoom = null; // { min, max, inc, value } when the camera supports zoom
     // Scan several (UCM-IDEAS-02 Release C): off by default; codes go to a list kept in memory only.
     this.several = false;
+    // Raised on each Scan several switch, so a frame read in one mode isn't handled in the other.
+    this.modeChanges = 0;
     this.flashTimer = null;
     this.repeat = createRepeatFilter();
     this.list = createScanList({
@@ -529,9 +531,11 @@ class ScannerPage {
           const crop = aimRegion(vw, vh, video.clientWidth, video.clientHeight);
           data = toImageData(video, crop.sw, crop.sh, CAMERA_MAX_SIDE, 1, crop);
         }
+        const mode = this.modeChanges;
         const results = await decodeImageData(data, { ...READER_OPTIONS, maxNumberOfSymbols: 4 });
         if (!this.stream) return;
-        if (results.length) {
+        // Scan several was switched while this frame was being read: drop it; the next frame uses the new mode.
+        if (results.length && mode === this.modeChanges) {
           if (this.several) {
             this.addSeveral(results);
           } else {
@@ -549,6 +553,7 @@ class ScannerPage {
 
   toggleSeveral() {
     this.several = !this.several;
+    this.modeChanges += 1;
     this.dom.several.setAttribute('aria-pressed', String(this.several));
     this.repeat.reset();
     if (this.several) {

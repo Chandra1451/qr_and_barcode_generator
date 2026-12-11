@@ -3,6 +3,7 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-11', items: [
+    'Fix on the <a href="barcode-scanner.html">scanner</a>: switching "Scan several" on or off could show a code the camera read just before the switch. A picture read in one mode is now never handled in the other.',
     'The <a href="pages/isbn-book-barcode-generator.html">ISBN page</a> now shows when its sources were last checked. Its links to the International ISBN Agency and to Bowker (the U.S. ISBN Agency) describe them in their own words. On the <a href="pages/itf-14-barcode-generator.html">ITF-14 page</a>, the Wikipedia link now goes straight to the "Interleaved 2 of 5" article, which covers ITF-14.',
     'The label maker has five more <a href="pages/amazon-fba-fnsku-barcode-generator.html">Amazon FNSKU</a> layouts, for A4 sheets of 21, 24, 27, 40 and 44 labels, the A4 sizes Seller Central prints. The 40-per-sheet layout has no margins, so print a test sheet first. The sheet button is now called "Label Sheet (PDF)".',
     'The label maker no longer names thermal printer brands we have not tested, and its "Zero margin clipping" line is replaced by advice to print a test sheet first.',
