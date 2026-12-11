@@ -7,9 +7,9 @@
  * and Avery multi-label sheets.
  */
 
-import { loadJsPdf } from '../core/dynamic-loader.js?v=3.42';
-import { AVERY_TEMPLATES, calculateLabelPositions } from './pdf-exporter.js?v=3.42';
-import { pngBlobWithDpi } from '../core/print-size.js?v=3.42';
+import { loadJsPdf } from '../core/dynamic-loader.js?v=3.43';
+import { AVERY_TEMPLATES, calculateLabelPositions } from './pdf-exporter.js?v=3.43';
+import { pngBlobWithDpi } from '../core/print-size.js?v=3.43';
 
 export const LABEL_PRESETS = {
   'retail-225-125': {
@@ -20,7 +20,7 @@ export const LABEL_PRESETS = {
     heightIn: 1.25,
     widthMm: 57.15,
     heightMm: 31.75,
-    description: 'Most popular retail price tag (Zebra, Rollo, MUNBYN, Brother)',
+    description: 'Common retail price tag size',
     defaultLayout: 'vertical-stack'
   },
   'asset-200-100': {

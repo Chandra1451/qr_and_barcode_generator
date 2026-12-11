@@ -3,6 +3,9 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-11', items: [
+    'Corrections on the <a href="pages/shopify-barcode-generator.html">Shopify page</a>: it said Google Shopping generally asks for GS1-issued numbers. Google asks for a GTIN only when your product already has one. Amazon and Walmart do ask for GTINs for most products, with exemptions in some cases. Sources for Shopify\'s CSV export and Walmart\'s rules are now listed.',
+    'Corrections on the <a href="pages/upi-qr-code-generator.html">UPI QR page</a>: one source link had stopped working and one pointed to the Reserve Bank of India home page rather than a guideline. Both are replaced by NPCI\'s current UPI page. The "at least about 4 cm" size advice had no source and is now "print it large enough and test it with your phone".',
+    'The Shopify, UPI QR and <a href="pages/amazon-fba-fnsku-barcode-generator.html">Amazon FNSKU</a> pages now show when their sources were last checked.',
     'The <a href="barcode-scanner.html">scanner</a> on phones: "Use camera" comes first, a frame shows where to hold the code, and when a code is read the picture holds still with a green frame before the result. Light, zoom and camera-switch buttons appear when your camera offers them, and "Scan another" starts the camera again.',
     'Scanned EAN-13, EAN-8, UPC-A, ISBN and ITF-14 codes now say that their check digit is correct, with a link to the <a href="pages/check-digit-calculator.html">check digit calculator</a>.',
     'Correction: since 11 October, UPC-A barcodes had a ">" mark printed over the check digit (the last digit, right of the bars). The mark is gone; the bars themselves were not affected.',

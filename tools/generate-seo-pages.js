@@ -1383,7 +1383,7 @@ const SEO_PAGES = [
     faqs: [
       {
         q: "Do I need GS1 barcodes for Shopify?",
-        a: "It depends on where you sell. If you only sell on your online store or in-person using Shopify POS, you usually do not need GS1 barcodes; Code 128 labels made from your own SKUs work fine with a scanner. If you list products on channels such as Amazon, Walmart or Google Shopping, they generally ask for GS1-issued UPC or EAN numbers (GTINs), though the rules and exemptions differ by channel. Check each channel's current requirements before you print."
+        a: "It depends on where you sell. If you only sell on your online store or in-person using Shopify POS, you usually do not need GS1 barcodes; Code 128 labels made from your own SKUs work fine with a scanner. If you list products on Amazon or Walmart, they ask for a GTIN (a UPC or EAN number from GS1) for most products, and both let you request an exemption in some cases. Google Shopping asks for the GTIN only if your product already has one. Check each channel's current requirements before you print."
       },
       {
         q: "How do I make labels for my whole catalogue?",
@@ -1506,7 +1506,8 @@ const ENRICHMENTS = {
       {
         "name": "GS1 US Official Barcode Portal",
         "desc": "Official guide for obtaining genuine US retail barcode prefixes.",
-        "url": "https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode"
+        "url": "https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode",
+        "checked": "2026-11-23"
       },
       {
         "name": "ISO/IEC 15420 International Standard",
@@ -1629,17 +1630,20 @@ const ENRICHMENTS = {
       {
         "name": "ISO/IEC 16390 Standard",
         "desc": "International standard for Interleaved 2 of 5 barcode specifications.",
-        "url": "https://www.iso.org/standard/43898.html"
+        "url": "https://www.iso.org/standard/43898.html",
+        "checked": "2026-11-29"
       },
       {
         "name": "GS1 UK: How big should an ITF-14 barcode be?",
         "desc": "Bar widths from 0.495 mm to 1.016 mm, the 31.75 mm bar height and bearer bars (reviewed November 2024).",
-        "url": "https://gs1uk.org/knowledge-hub/barcodes/how-big-should-an-itf-14-barcode-be"
+        "url": "https://gs1uk.org/knowledge-hub/barcodes/how-big-should-an-itf-14-barcode-be",
+        "checked": "2026-12-01"
       },
       {
         "name": "GS1 Sweden: Use ITF-14",
         "desc": "Bearer bars, quiet zones and printing ITF-14 on corrugated boxes.",
-        "url": "https://gs1.se/en/standards-and-services/use-itf-14/"
+        "url": "https://gs1.se/en/standards-and-services/use-itf-14/",
+        "checked": "2026-12-01"
       }
     ]
   },
@@ -2245,17 +2249,20 @@ const ENRICHMENTS = {
       {
         "name": "Amazon (US): Use Amazon barcodes for FBA",
         "desc": "Label size, contents, placement, printer and label paper rules.",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/G200141490"
+        "url": "https://sellercentral.amazon.com/help/hub/reference/external/G200141490",
+        "checked": "2026-11-23"
       },
       {
         "name": "Amazon (US): FBA barcode choice and labeling FAQ",
         "desc": "The 31 March 2026 change: brand owners and resellers.",
-        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GEFKUGES6NSE7CBP"
+        "url": "https://sellercentral.amazon.com/help/hub/reference/external/GEFKUGES6NSE7CBP",
+        "checked": "2026-11-23"
       },
       {
         "name": "Amazon (India): FBA product barcode requirements",
         "desc": "Labelling rules for Amazon.in fulfilment centres.",
-        "url": "https://sellercentral.amazon.in/help/hub/reference/external/G201100910"
+        "url": "https://sellercentral.amazon.in/help/hub/reference/external/G201100910",
+        "checked": "2026-11-23"
       }
     ]
   },
@@ -2388,14 +2395,10 @@ const ENRICHMENTS = {
     },
     "authorityLinks": [
       {
-        "name": "NPCI: Unified Payments Interface (UPI)",
-        "desc": "National Payments Corporation of India official technical architecture and linking specifications.",
-        "url": "https://www.npci.org.in/what-we-do/upi/product-overview"
-      },
-      {
-        "name": "Reserve Bank of India: Digital Payment Guidelines",
-        "desc": "RBI regulatory frameworks for electronic payments and QR-based merchant acceptance.",
-        "url": "https://www.rbi.org.in/"
+        "name": "NPCI: UPI",
+        "desc": "NPCI's page about UPI, the payment system these codes use.",
+        "url": "https://www.npci.org.in/product/upi",
+        "checked": "2026-12-11"
       }
     ]
   },
@@ -2490,7 +2493,8 @@ const ENRICHMENTS = {
       {
         "name": "BISG: Barcoding Guidelines for the U.S. Book Industry",
         "desc": "Barcode position, size, colours, the ISBN line and the price add-on (updated August 2025).",
-        "url": "https://www.bisg.org/barcoding-guidelines-for-the-us-book-industry"
+        "url": "https://www.bisg.org/barcoding-guidelines-for-the-us-book-industry",
+        "checked": "2026-12-01"
       }
     ]
   },
@@ -2600,7 +2604,7 @@ const ENRICHMENTS = {
         "a": "Code 128 from your SKUs is usually enough."
       },
       {
-        "q": "Also selling on Amazon, Walmart or Google Shopping?",
+        "q": "Also selling on Amazon or Walmart?",
         "a": "Get GS1 numbers and use UPC-A or EAN-13."
       }
     ],
@@ -2613,14 +2617,28 @@ const ENRICHMENTS = {
     },
     "authorityLinks": [
       {
-        "name": "Shopify Help Center: Barcodes and Shopify POS",
-        "desc": "Official Shopify guide for setting up product barcodes and scanner hardware.",
-        "url": "https://help.shopify.com/en/manual/products/details/barcodes"
+        "name": "Shopify Help Center: Barcodes",
+        "desc": "Adding a barcode to products and variants, and finding them by scanning in Shopify POS.",
+        "url": "https://help.shopify.com/en/manual/products/details/barcodes",
+        "checked": "2026-12-11"
       },
       {
-        "name": "Google Merchant Center: Unique Product Identifiers (GTIN)",
-        "desc": "Google requirements for retail barcodes when listing e-commerce products.",
-        "url": "https://support.google.com/merchants/answer/160161"
+        "name": "Shopify Help Center: Exporting products",
+        "desc": "Exporting your products to a CSV file.",
+        "url": "https://help.shopify.com/en/manual/products/import-export/export-products",
+        "checked": "2026-12-11"
+      },
+      {
+        "name": "Walmart Marketplace Learn: Troubleshoot product ID errors",
+        "desc": "Every item needs a product ID; license a GTIN from GS1 or request a GTIN exemption.",
+        "url": "https://marketplacelearn.walmart.com/guides/Item%20setup/Troubleshooting/Troubleshoot-product-ID-errors",
+        "checked": "2026-12-11"
+      },
+      {
+        "name": "Google Merchant Center: About unique product identifiers",
+        "desc": "When Google asks for a GTIN, and when a product needs none.",
+        "url": "https://support.google.com/merchants/answer/160161",
+        "checked": "2026-12-11"
       }
     ]
   },
@@ -2812,7 +2830,7 @@ const GUIDES = {
       "Download the poster, print it, and put it where customers stand to pay."
     ],
     "print": [
-      "<strong>Size:</strong> A5 suits a counter stand and A4 suits a wall. Customers scan from close by, so keep the code at least about 4 cm wide.",
+      "<strong>Size:</strong> A5 suits a counter stand and A4 suits a wall. Print it large enough to scan easily from where customers stand, and test it with your phone before putting it up.",
       "<strong>Paper:</strong> black on white. A matte laminate or a plastic sleeve protects it; a glossy cover can reflect light and make scanning harder.",
       "<strong>Placement:</strong> at the counter, around chest height, where a customer's phone can reach it easily. Replace it if it fades or tears.",
       "<strong>UPI ID in text:</strong> keep it under the code, as the poster does, for customers who prefer to type it."
@@ -4746,6 +4764,12 @@ function generatePageHtml(page) {
 
   const authorityLinksHtml = authorityLinks.map(a => `
           <li><a href="${a.url}" target="_blank" rel="noopener noreferrer">${a.name}</a>: ${a.desc}</li>`).join('');
+  // UCM-RECHECK-01: show a checked date only when every source link has one, and show the
+  // oldest, so the line never claims more than the least recently checked source supports.
+  const sourcesCheckedIso = authorityLinks.length > 0 && authorityLinks.every(a => /^\d{4}-\d{2}-\d{2}$/.test(a.checked || ''))
+    ? authorityLinks.map(a => a.checked).sort()[0] : '';
+  const sourcesCheckedHtml = sourcesCheckedIso ? `
+      <p class="sources-checked">Sources last checked: <time datetime="${sourcesCheckedIso}">${longDate(sourcesCheckedIso)}</time>.</p>` : '';
 
   const isQrPage = page.category === 'Smart QR' || page.category === 'Smart QR Codes' || page.slug.includes('qr');
   let hardwareItemsHtml = '';
@@ -4980,7 +5004,7 @@ ${siteHeaderHtml(page.queryParam, `pages/${page.slug}.html`)}
       </ul>` : ''}${authorityLinks.length > 0 ? `
       <h3>Sources</h3>
       <ul>${authorityLinksHtml}
-      </ul>` : ''}${suppliesHtml}
+      </ul>${sourcesCheckedHtml}` : ''}${suppliesHtml}
     </section>
     ` : ''}
 
