@@ -4,6 +4,7 @@
 export const CHANGES = [
   { date: '2026-12-12', items: [
     'The <a href="pages/upc-a-barcode-generator.html">UPC-A</a> and <a href="pages/itf-14-barcode-generator.html">ITF-14</a> pages now show when their sources were last checked. The ITF-14 page no longer links to a GS1 page that has been removed; GS1 UK\'s ITF-14 size guide and the ISO standard are still listed.',
+    'Removed two more links to GS1 pages that no longer exist, from the <a href="pages/code-128-barcode-generator.html">Code 128</a> and <a href="pages/data-matrix-generator.html">Data Matrix</a> pages.',
   ] },
   { date: '2026-12-11', items: [
     'Fix on the <a href="barcode-scanner.html">scanner</a>: switching "Scan several" on or off could show a code the camera read just before the switch. A picture read in one mode is now never handled in the other.',

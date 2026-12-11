@@ -1562,11 +1562,6 @@ const ENRICHMENTS = {
         "url": "https://en.wikipedia.org/wiki/Code_128"
       },
       {
-        "name": "GS1-128 Logistics Standard",
-        "desc": "Official GS1 specifications for supply chain logistics identification.",
-        "url": "https://www.gs1.org/standards/barcodes/gs1-128"
-      },
-      {
         "name": "ISO/IEC 15417 Standard",
         "desc": "International standard for Code 128 symbology format.",
         "url": "https://www.iso.org/standard/43896.html"
@@ -1687,11 +1682,6 @@ const ENRICHMENTS = {
         "name": "Wikipedia: Data Matrix",
         "desc": "Details on ECC 200 error correction, symbol sizes, and encoding modes.",
         "url": "https://en.wikipedia.org/wiki/Data_Matrix"
-      },
-      {
-        "name": "GS1 DataMatrix Healthcare Guide",
-        "desc": "Official GS1 implementation guidelines for pharmaceuticals and medical devices.",
-        "url": "https://www.gs1.org/standards/barcodes/datamatrix"
       },
       {
         "name": "ISO/IEC 16022 Standard",
