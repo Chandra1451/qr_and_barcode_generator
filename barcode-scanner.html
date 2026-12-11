@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Online Barcode &amp; QR Code Scanner (Photo or Camera)</title>
   <meta name="description"
-    content="Scan barcodes and QR codes from a photo, screenshot or your camera. Decoded in your browser; images are not uploaded. Reads UPC, EAN, QR, Data Matrix, PDF417.">
+    content="Scan barcodes and QR codes from a photo, screenshot or camera, one at a time or several in a row with a CSV download. Decoded in your browser, not uploaded.">
   <link rel="canonical" href="https://universalcodemaker.com/barcode-scanner.html">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#ff2a4b">
@@ -129,7 +129,23 @@
       "name": "Can I scan with my phone camera?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Tap “Use camera” and allow camera access when your browser asks. The camera is only used while scanning, stops as soon as a code is found or you leave the page, and can be turned off with the Stop button at any time."
+        "text": "Yes. Tap “Use camera” and allow camera access when your browser asks. The camera is only used while scanning, stops as soon as a code is found (unless Scan several is on) or when you leave the page, and can be turned off with the Stop button at any time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I scan several barcodes at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A photo or screenshot with several codes shows all of them, up to 8 in one image. With the camera, turn on Scan several: the camera keeps running and adds each new code to a list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I scan barcodes into Excel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a file, yes. Turn on Scan several, scan the codes, then choose Download CSV and open the file in Excel or Google Sheets. The scanner does not type into a spreadsheet while you scan."
       }
     },
     {
@@ -357,6 +373,17 @@
       </ol>
     </section>
 
+    <!-- Scan several (UCM-KW-04) -->
+    <section class="doc-section">
+      <h2>Scan several codes and save them as a list</h2>
+      <p>Turn on <em>Scan several</em> in the camera view. The camera keeps running and adds each new code to a list
+        under it, newest first. Holding the same code in view does not add it again.</p>
+      <p>When you are done, <em>Copy all</em> copies the codes, one per line, and <em>Download CSV</em> saves a file
+        with the text, format and time of each scan. Spreadsheet apps such as Excel and Google Sheets open CSV files.</p>
+      <p>The list is kept only while this page is open and is not uploaded. For codes that are already together in one
+        photo or screenshot, upload the picture instead: every code in it is listed.</p>
+    </section>
+
     <section class="doc-section">
       <h2>Supported barcode types</h2>
       <p><strong>2D codes:</strong> QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417 and MaxiCode.</p>
@@ -431,8 +458,14 @@
         strong glare and very steep angles. Screenshots of on-screen codes work best.</p>
       <h3>Can I scan with my phone camera?</h3>
       <p>Yes. Tap “Use camera” and allow camera access when your browser asks. The camera is only used while scanning,
-        stops as soon as a code is found or you leave the page, and can be turned off with the Stop button at any time.
-      </p>
+        stops as soon as a code is found (unless Scan several is on) or when you leave the page, and can be turned off
+        with the Stop button at any time.</p>
+      <h3>Can I scan several barcodes at once?</h3>
+      <p>Yes. A photo or screenshot with several codes shows all of them, up to 8 in one image. With the camera, turn on
+        Scan several: the camera keeps running and adds each new code to a list.</p>
+      <h3>Can I scan barcodes into Excel?</h3>
+      <p>As a file, yes. Turn on Scan several, scan the codes, then choose Download CSV and open the file in Excel or
+        Google Sheets. The scanner does not type into a spreadsheet while you scan.</p>
       <h3>Is scanning free?</h3>
       <p>Yes. The scanner is free for personal and commercial use, with no sign-up and no limit on the number of scans.
       </p>

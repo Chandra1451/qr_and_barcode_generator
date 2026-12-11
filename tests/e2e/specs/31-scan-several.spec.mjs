@@ -194,4 +194,17 @@ test.describe('SEV · Scan several (UCM-IDEAS-02 Release C)', () => {
     expect(out.count).toBe('500 scanned');
     expect(out.cells).toEqual(['"\'=1"', '"\'+1"', '"\'-1"', '"\'@x"', '"\'\tx"', '"\'\rx"', '"a=1"', '""']);
   });
+
+  test('SEV-06 the scanner page explains Scan several, with two FAQs in the page and in the FAQ data (UCM-KW-04)', async ({ page }) => {
+    await page.goto(SCANNER);
+    await expect(page.locator('h2', { hasText: 'Scan several codes and save them as a list' })).toHaveCount(1);
+    await expect(page.locator('h3', { hasText: 'Can I scan several barcodes at once?' })).toHaveCount(1);
+    await expect(page.locator('h3', { hasText: 'Can I scan barcodes into Excel?' })).toHaveCount(1);
+    const names = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .map((s) => JSON.parse(s.textContent)).filter((d) => d['@type'] === 'FAQPage')
+      .flatMap((d) => d.mainEntity.map((q) => q.name)));
+    expect(names).toContain('Can I scan several barcodes at once?');
+    expect(names).toContain('Can I scan barcodes into Excel?');
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /several in a row with a CSV download/);
+  });
 });
