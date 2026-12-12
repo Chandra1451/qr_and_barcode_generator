@@ -57,6 +57,28 @@ async function switchingCamera(page, pngs) {
 }
 
 const show = (page, i) => page.evaluate((n) => { window.__code = n; }, i);
+
+/**
+ * Blank the stand-in camera and wait until the video element really shows the empty picture. The
+ * canvas redraws every 60 ms and the stream runs at 15 fps, so the old code can stay on screen for a
+ * frame or two; a step that depends on the mode (Scan several on or off) must not start before then.
+ */
+async function showBlank(page) {
+  await show(page, -1);
+  await expect.poll(() => page.evaluate(() => {
+    const v = document.getElementById('scan-video');
+    if (!v || !v.videoWidth) return false;
+    const c = document.createElement('canvas');
+    c.width = 42;
+    c.height = 30;
+    const x = c.getContext('2d');
+    // The code is drawn inside a 420 x 300 box at the centre of a 1280 x 720 picture.
+    const sx = v.videoWidth / 1280;
+    const sy = v.videoHeight / 720;
+    x.drawImage(v, 430 * sx, 210 * sy, 420 * sx, 300 * sy, 0, 0, 42, 30);
+    return x.getImageData(0, 0, 42, 30).data.every((d, i) => i % 4 === 3 || d > 240);
+  }), { message: 'the camera picture still shows the previous code' }).toBe(true);
+}
 const rowTexts = (page) => page.locator('#scan-list-items .scan-list-text').allTextContents();
 
 async function startSeveral(page) {
@@ -110,7 +132,7 @@ test.describe('SEV · Scan several (UCM-IDEAS-02 Release C)', () => {
     await startSeveral(page);
     await show(page, 0);
     await expect(page.locator('#scan-list-count')).toHaveText('1 scanned', { timeout: DECODE_TIMEOUT });
-    await show(page, -1);
+    await showBlank(page);
     await page.waitForTimeout(2600);
     await expect(page.locator('#scan-list-count')).toHaveText('1 scanned');
     await show(page, 0);
@@ -161,7 +183,7 @@ test.describe('SEV · Scan several (UCM-IDEAS-02 Release C)', () => {
     await startSeveral(page);
     await show(page, 0);
     await expect(page.locator('#scan-list-count')).toHaveText('1 scanned', { timeout: DECODE_TIMEOUT });
-    await show(page, -1);
+    await showBlank(page);
     await page.locator('#scan-several').click();
     await expect(page.locator('#scan-several')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#scan-status')).toContainText('Point the camera');
