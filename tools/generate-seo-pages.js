@@ -1447,12 +1447,14 @@ const ENRICHMENTS = {
       {
         "name": "GS1 UK: Check Digits",
         "desc": "How the last digit is calculated and what it checks.",
-        "url": "https://www.gs1uk.org/knowledge-hub/standards/what-is-a-check-digit"
+        "url": "https://www.gs1uk.org/knowledge-hub/standards/what-is-a-check-digit",
+        "checked": "2026-12-12"
       },
       {
         "name": "GS1 Sweden: Consumer-Item Sizes",
         "desc": "Application-specific dimensions, bar heights and quiet zones.",
-        "url": "https://gs1.se/en/guides/how-to-guides/size-guide/"
+        "url": "https://gs1.se/en/guides/how-to-guides/size-guide/",
+        "checked": "2026-12-12"
       },
       {
         "name": "ISO/IEC 15420 International Standard",
@@ -1559,7 +1561,8 @@ const ENRICHMENTS = {
       {
         "name": "Wikipedia: Code 128 Barcode",
         "desc": "Complete encoding table, subset A/B/C definitions, and Modulo 103 checksum calculation.",
-        "url": "https://en.wikipedia.org/wiki/Code_128"
+        "url": "https://en.wikipedia.org/wiki/Code_128",
+        "checked": "2026-12-12"
       },
       {
         "name": "ISO/IEC 15417 Standard",
@@ -1569,12 +1572,14 @@ const ENRICHMENTS = {
       {
         "name": "Precision ID: Code 128 FAQ and General Specifications",
         "desc": "Quiet zone, bar height, smallest bar width and how long a Code 128 barcode is.",
-        "url": "https://www.precisionid.com/code-128-faq/"
+        "url": "https://www.precisionid.com/code-128-faq/",
+        "checked": "2026-12-12"
       },
       {
         "name": "TEC-IT: Barcode printing and decoding issues",
         "desc": "Matching bar widths to printer dots, and other print settings that cause failed scans.",
-        "url": "https://www.tec-it.com/en/support/faq/barcode/printing-decoding/Default.aspx"
+        "url": "https://www.tec-it.com/en/support/faq/barcode/printing-decoding/Default.aspx",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -1681,7 +1686,8 @@ const ENRICHMENTS = {
       {
         "name": "Wikipedia: Data Matrix",
         "desc": "Details on ECC 200 error correction, symbol sizes, and encoding modes.",
-        "url": "https://en.wikipedia.org/wiki/Data_Matrix"
+        "url": "https://en.wikipedia.org/wiki/Data_Matrix",
+        "checked": "2026-12-12"
       },
       {
         "name": "ISO/IEC 16022 Standard",
@@ -1691,7 +1697,8 @@ const ENRICHMENTS = {
       {
         "name": "KEYENCE: What is a DataMatrix code?",
         "desc": "Symbol sizes, capacity, error correction and how readers find the code.",
-        "url": "https://www.keyence.com/ss/products/auto_id/codereader/basic_2d/datamatrix.jsp"
+        "url": "https://www.keyence.com/ss/products/auto_id/codereader/basic_2d/datamatrix.jsp",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -1731,7 +1738,8 @@ const ENRICHMENTS = {
       {
         "name": "Wikipedia: Aztec Code",
         "desc": "Overview of the bullseye finder, error correction and use on transport tickets.",
-        "url": "https://en.wikipedia.org/wiki/Aztec_Code"
+        "url": "https://en.wikipedia.org/wiki/Aztec_Code",
+        "checked": "2026-12-12"
       },
       {
         "name": "ISO/IEC 24778 Standard",
@@ -1775,8 +1783,9 @@ const ENRICHMENTS = {
     "authorityLinks": [
       {
         "name": "Wikipedia: PDF417",
-        "desc": "Overview of PDF417 codewords, layout, capacity, and error-correction concepts.",
-        "url": "https://en.wikipedia.org/wiki/PDF417"
+        "desc": "How PDF417 is built: codewords, rows and error correction.",
+        "url": "https://en.wikipedia.org/wiki/PDF417",
+        "checked": "2026-12-12"
       },
       {
         "name": "ISO/IEC 15438 Standard",
@@ -1786,7 +1795,8 @@ const ENRICHMENTS = {
       {
         "name": "Microscan (Omron): Fundamentals of PDF417 Symbology",
         "desc": "Technical note (2015) on capacity, rows and columns, error correction levels and the scanners that read PDF417.",
-        "url": "https://assets.omron.com/m/4d2d6895740e4ffb/original/Fundamentals-of-PDF417-Symbology.pdf"
+        "url": "https://assets.omron.com/m/4d2d6895740e4ffb/original/Fundamentals-of-PDF417-Symbology.pdf",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -1830,12 +1840,8 @@ const ENRICHMENTS = {
       {
         "name": "Wikipedia: QR Code",
         "desc": "Overview of QR code history, error correction and phone scanning.",
-        "url": "https://en.wikipedia.org/wiki/QR_code"
-      },
-      {
-        "name": "Wi-Fi Alliance QR Standards",
-        "desc": "Official Wi-Fi Easy Connect (DPP) and network setup guidelines.",
-        "url": "https://www.wi-fi.org/"
+        "url": "https://en.wikipedia.org/wiki/QR_code",
+        "checked": "2026-12-12"
       },
       {
         "name": "ISO/IEC 18004 Standard",
@@ -1883,13 +1889,15 @@ const ENRICHMENTS = {
     "authorityLinks": [
       {
         "name": "Wikipedia: vCard Standard",
-        "desc": "Complete history, syntax, and field properties of the vCard standard format.",
-        "url": "https://en.wikipedia.org/wiki/VCard"
+        "desc": "vCard syntax, with a table of fields across versions 2.1, 3.0 and 4.0.",
+        "url": "https://en.wikipedia.org/wiki/VCard",
+        "checked": "2026-12-12"
       },
       {
         "name": "IETF RFC 2426 (vCard 3.0)",
         "desc": "The vCard version this generator writes.",
-        "url": "https://datatracker.ietf.org/doc/html/rfc2426"
+        "url": "https://datatracker.ietf.org/doc/html/rfc2426",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -1927,19 +1935,22 @@ const ENRICHMENTS = {
     },
     "authorityLinks": [
       {
-        "name": "Bitcoin BIP-0021 URI Standard",
-        "desc": "Official Bitcoin Improvement Proposal for payment request URI formatting.",
-        "url": "https://github.com/bitcoin/bips/blob/master/bip-0021.mediawiki"
+        "name": "Bitcoin BIP 21: payment URI scheme",
+        "desc": "The original bitcoin: payment link format (2012). It is now marked closed and replaced by BIP 321.",
+        "url": "https://github.com/bitcoin/bips/blob/master/bip-0021.mediawiki",
+        "checked": "2026-12-12"
       },
       {
         "name": "Ethereum EIP-681 Standard",
         "desc": "Ethereum standard for URL format for transaction requests.",
-        "url": "https://eips.ethereum.org/EIPS/eip-681"
+        "url": "https://eips.ethereum.org/EIPS/eip-681",
+        "checked": "2026-12-12"
       },
       {
         "name": "Solana Pay Specification",
-        "desc": "Standard specification for Solana payment request URLs and merchant transfers.",
-        "url": "https://github.com/solana-foundation/pay/blob/main/typescript/packages/solana-pay/spec/SPEC.md"
+        "desc": "How Solana Pay transfer request links are written, for SOL and SPL token transfers.",
+        "url": "https://github.com/solana-foundation/pay/blob/main/typescript/packages/solana-pay/spec/SPEC.md",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -1978,13 +1989,15 @@ const ENRICHMENTS = {
     "authorityLinks": [
       {
         "name": "IETF RFC 6068 (mailto URI Scheme)",
-        "desc": "Official Internet standard specifying mailto uniform resource identifiers.",
-        "url": "https://datatracker.ietf.org/doc/html/rfc6068"
+        "desc": "The IETF specification for mailto: links (Proposed Standard, 2010).",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6068",
+        "checked": "2026-12-12"
       },
       {
         "name": "Wikipedia: Mailto",
-        "desc": "Overview of mailto protocol, syntax parameters, and client handling.",
-        "url": "https://en.wikipedia.org/wiki/Mailto"
+        "desc": "How mailto: links are written, with subject, cc and body examples.",
+        "url": "https://en.wikipedia.org/wiki/Mailto",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -2024,7 +2037,8 @@ const ENRICHMENTS = {
       {
         "name": "IETF RFC 5724 (SMS URI Standard)",
         "desc": "Official RFC standard specification for SMS URI schemes.",
-        "url": "https://datatracker.ietf.org/doc/html/rfc5724"
+        "url": "https://datatracker.ietf.org/doc/html/rfc5724",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -2064,7 +2078,8 @@ const ENRICHMENTS = {
       {
         "name": "IETF RFC 3966 (tel: URI Scheme)",
         "desc": "Official RFC specifying the telephone subscriber URI format.",
-        "url": "https://datatracker.ietf.org/doc/html/rfc3966"
+        "url": "https://datatracker.ietf.org/doc/html/rfc3966",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -2104,12 +2119,14 @@ const ENRICHMENTS = {
       {
         "name": "IETF RFC 5545 (iCalendar Standard)",
         "desc": "Official RFC standard specification for electronic calendaring and scheduling.",
-        "url": "https://datatracker.ietf.org/doc/html/rfc5545"
+        "url": "https://datatracker.ietf.org/doc/html/rfc5545",
+        "checked": "2026-12-12"
       },
       {
         "name": "Wikipedia: iCalendar",
-        "desc": "Overview of iCalendar structure, recurrence rules, and client compatibility.",
-        "url": "https://en.wikipedia.org/wiki/ICalendar"
+        "desc": "How an iCalendar file is laid out, and which calendar apps support it.",
+        "url": "https://en.wikipedia.org/wiki/ICalendar",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -2153,7 +2170,8 @@ const ENRICHMENTS = {
       {
         "name": "Google Maps URL Scheme Documentation",
         "desc": "Official developer documentation for universal cross-platform map links.",
-        "url": "https://developers.google.com/maps/documentation/urls/get-started"
+        "url": "https://developers.google.com/maps/documentation/urls/get-started",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -2192,8 +2210,9 @@ const ENRICHMENTS = {
     "authorityLinks": [
       {
         "name": "Wikipedia: QR Code",
-        "desc": "Technical specifications, version matrices (1–40), and character capacities.",
-        "url": "https://en.wikipedia.org/wiki/QR_code"
+        "desc": "QR code versions 1 to 40, error correction levels and the capacity of the largest code.",
+        "url": "https://en.wikipedia.org/wiki/QR_code",
+        "checked": "2026-12-12"
       },
       {
         "name": "ISO/IEC 18004 Standard",
@@ -2307,14 +2326,16 @@ const ENRICHMENTS = {
     },
     "authorityLinks": [
       {
-        "name": "Google Business Profile: Customer Reviews Policy",
-        "desc": "Official rules and best practices for requesting Google customer reviews.",
-        "url": "https://support.google.com/business/answer/3474122"
+        "name": "Google Business Profile Help: Tips to get more reviews",
+        "desc": "Google's advice on asking customers for reviews, including with a link or QR code, and its ban on incentives.",
+        "url": "https://support.google.com/business/answer/3474122",
+        "checked": "2026-12-12"
       },
       {
         "name": "Google: Maps user-contributed content policy",
         "desc": "Google's rules for reviews, including no review gating and no incentives.",
-        "url": "https://support.google.com/contributionpolicy/answer/7400114"
+        "url": "https://support.google.com/contributionpolicy/answer/7400114",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -2357,9 +2378,10 @@ const ENRICHMENTS = {
         "url": "https://faq.whatsapp.com/5913398998672934"
       },
       {
-        "name": "WhatsApp Business Policy",
-        "desc": "Terms and compliance guidelines for commercial communication on WhatsApp.",
-        "url": "https://www.whatsapp.com/legal/business-policy/"
+        "name": "WhatsApp Business Messaging Policy",
+        "desc": "WhatsApp's rules for businesses that message people, including getting their opt-in first.",
+        "url": "https://whatsappbusiness.com/policy/",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -2445,7 +2467,8 @@ const ENRICHMENTS = {
       {
         "name": "Avery 5160 Template",
         "desc": "Avery's official template page for 1\" × 2-5/8\" address labels (30 per sheet).",
-        "url": "https://www.avery.com/templates/5160"
+        "url": "https://www.avery.com/templates/5160",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -2542,9 +2565,10 @@ const ENRICHMENTS = {
     },
     "authorityLinks": [
       {
-        "name": "AIM, the barcode industry association",
-        "desc": "The industry body behind the original Code 39 specification (ANSI/AIM BC1).",
-        "url": "https://www.aimglobal.org/"
+        "name": "AIM Standards",
+        "desc": "AIM's Technical Symbology Committee wrote barcode standards that were later submitted to ISO.",
+        "url": "https://www.aimglobal.org/aim-standards/",
+        "checked": "2026-12-12"
       }
     ]
   },
@@ -2582,14 +2606,10 @@ const ENRICHMENTS = {
     },
     "authorityLinks": [
       {
-        "name": "IETF RFC 4180: Common Format for CSV Files",
-        "desc": "Standard specification for Comma-Separated Values MIME type.",
-        "url": "https://www.ietf.org/rfc/rfc4180.txt"
-      },
-      {
-        "name": "GS1 General Specifications for Automated Identification",
-        "desc": "Global retail guidelines for sequential inventory and serial number assignment.",
-        "url": "https://www.gs1.org/"
+        "name": "RFC 4180: Common Format and MIME Type for CSV Files",
+        "desc": "The usual reference for CSV file layout. It is an informational RFC, not a formal standard.",
+        "url": "https://www.rfc-editor.org/rfc/rfc4180.txt",
+        "checked": "2026-12-12"
       }
     ]
   },

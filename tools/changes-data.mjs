@@ -2,6 +2,11 @@
 // Add an entry at each release that visitors would notice, and list corrections too. Source: 70_delivery/releases.md.
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
+  { date: '2026-12-13', items: [
+    'Checked the further-reading links on 19 tool pages against what each page says. Twelve more pages now show when their sources were last checked: <a href="pages/ean-13-barcode-generator.html">EAN-13</a>, <a href="pages/vcard-qr-code-generator.html">vCard</a>, <a href="pages/crypto-qr-code-generator.html">crypto</a>, <a href="pages/email-qr-code-generator.html">email</a>, <a href="pages/sms-qr-code-generator.html">SMS</a>, <a href="pages/phone-call-qr-code-generator.html">phone call</a>, <a href="pages/calendar-event-qr-code-generator.html">calendar event</a>, <a href="pages/google-maps-location-qr-code-generator.html">Google Maps</a>, <a href="pages/google-reviews-qr-code-generator.html">Google reviews</a>, <a href="pages/avery-5160-barcode-generator.html">Avery 5160</a>, <a href="pages/code-39-barcode-generator.html">Code 39</a> and <a href="pages/bulk-barcode-generator-excel.html">bulk</a>.',
+    'Corrections to link descriptions: Bitcoin BIP 21 is now marked as replaced by BIP 321; the mailto and CSV specifications are no longer called formal standards; the Code 39 page no longer says AIM wrote the original Code 39 specification, which AIM\'s own pages do not say. Two links that had moved now point to their new addresses.',
+    'Removed two links whose descriptions did not match the page: the Wi-Fi Alliance home page on the <a href="pages/wifi-qr-code-generator.html">Wi-Fi QR page</a> and the GS1 home page on the bulk page.',
+  ] },
   { date: '2026-12-12', items: [
     'The <a href="pages/upc-a-barcode-generator.html">UPC-A</a> and <a href="pages/itf-14-barcode-generator.html">ITF-14</a> pages now show when their sources were last checked. The ITF-14 page no longer links to a GS1 page that has been removed; GS1 UK\'s ITF-14 size guide and the ISO standard are still listed.',
     'Removed two more links to GS1 pages that no longer exist, from the <a href="pages/code-128-barcode-generator.html">Code 128</a> and <a href="pages/data-matrix-generator.html">Data Matrix</a> pages.',
