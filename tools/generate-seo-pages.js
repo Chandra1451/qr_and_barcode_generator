@@ -1567,7 +1567,8 @@ const ENRICHMENTS = {
       {
         "name": "ISO/IEC 15417 Standard",
         "desc": "International standard for Code 128 symbology format.",
-        "url": "https://www.iso.org/standard/43896.html"
+        "url": "https://www.iso.org/standard/43896.html",
+        "checked": "2026-12-13"
       },
       {
         "name": "Precision ID: Code 128 FAQ and General Specifications",
@@ -1692,7 +1693,8 @@ const ENRICHMENTS = {
       {
         "name": "ISO/IEC 16022 Standard",
         "desc": "International standard for Data Matrix 2D barcode symbology.",
-        "url": "https://www.iso.org/standard/80926.html"
+        "url": "https://www.iso.org/standard/80926.html",
+        "checked": "2026-12-13"
       },
       {
         "name": "KEYENCE: What is a DataMatrix code?",
@@ -1744,7 +1746,8 @@ const ENRICHMENTS = {
       {
         "name": "ISO/IEC 24778 Standard",
         "desc": "The ISO standard for Aztec Code.",
-        "url": "https://www.iso.org/standard/82441.html"
+        "url": "https://www.iso.org/standard/82441.html",
+        "checked": "2026-12-13"
       }
     ]
   },
@@ -1790,7 +1793,8 @@ const ENRICHMENTS = {
       {
         "name": "ISO/IEC 15438 Standard",
         "desc": "International standard specification for PDF417 stacked linear symbology.",
-        "url": "https://www.iso.org/standard/65502.html"
+        "url": "https://www.iso.org/standard/65502.html",
+        "checked": "2026-12-13"
       },
       {
         "name": "Microscan (Omron): Fundamentals of PDF417 Symbology",
@@ -1846,7 +1850,8 @@ const ENRICHMENTS = {
       {
         "name": "ISO/IEC 18004 Standard",
         "desc": "International standard for the QR Code symbology (2024 edition).",
-        "url": "https://www.iso.org/standard/83389.html"
+        "url": "https://www.iso.org/standard/83389.html",
+        "checked": "2026-12-13"
       }
     ]
   },
@@ -2217,7 +2222,8 @@ const ENRICHMENTS = {
       {
         "name": "ISO/IEC 18004 Standard",
         "desc": "Official ISO standard for QR Code symbology.",
-        "url": "https://www.iso.org/standard/83389.html"
+        "url": "https://www.iso.org/standard/83389.html",
+        "checked": "2026-12-13"
       }
     ]
   },
@@ -2375,7 +2381,8 @@ const ENRICHMENTS = {
       {
         "name": "WhatsApp Official: How to Use Click to Chat",
         "desc": "Official documentation for the wa.me protocol and URL-encoded messaging parameters.",
-        "url": "https://faq.whatsapp.com/5913398998672934"
+        "url": "https://faq.whatsapp.com/5913398998672934",
+        "checked": "2026-12-13"
       },
       {
         "name": "WhatsApp Business Messaging Policy",
