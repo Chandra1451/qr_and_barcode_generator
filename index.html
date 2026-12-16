@@ -154,7 +154,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.12">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.26">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.27">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.2">
   <script type="module" src="js/core/site-nav.js?v=1.2"></script>
@@ -1144,6 +1144,19 @@
             </div>
             <textarea class="tactile-textarea" id="batch-csv-input" style="min-height: 120px; font-family: var(--font-mono); font-size: 0.85rem;" placeholder="SKU-1001&#10;SKU-1002&#10;SKU-1003"></textarea>
           </div>
+          <div class="batch-csv-tools">
+            <button type="button" class="btn btn-ink btn-sm" id="btn-batch-csv-open">Open CSV file</button>
+            <input type="file" id="batch-csv-file" accept=".csv,.tsv,.txt" hidden>
+            <label class="toggle-checkbox-label" for="batch-csv-header">
+              <input type="checkbox" id="batch-csv-header">
+              <span>First row is column names</span>
+            </label>
+          </div>
+          <div class="form-group batch-csv-column-group" id="batch-csv-column-group" hidden>
+            <label class="form-label" for="batch-csv-column" style="font-size: 0.82rem;">Use column</label>
+            <select class="symbology-select-box" id="batch-csv-column" style="padding: 0.45rem 0.65rem; font-size: 0.88rem;"></select>
+          </div>
+          <p class="batch-csv-summary" id="batch-csv-summary" aria-live="polite" hidden></p>
         </div>
 
         <div class="style-grid-2" style="margin-top: 1rem;">
@@ -1540,6 +1553,6 @@
 
   <!-- Application Module Entrypoint -->
   <script src="js/core/header-offset.js?v=1.0"></script>
-  <script type="module" src="js/v2-studio.js?v=3.46"></script>
+  <script type="module" src="js/v2-studio.js?v=3.47"></script>
 </body>
 </html>

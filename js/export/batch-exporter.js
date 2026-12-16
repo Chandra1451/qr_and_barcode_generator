@@ -7,10 +7,11 @@
  * Zero server communication, zero data leakage.
  */
 
-import { engine } from '../core/engine.js?v=3.46';
-import { loadJsZip } from '../core/dynamic-loader.js?v=3.46';
-import { downloadBlob, applySvgCornerRadius } from './image-exporter.js?v=3.46';
-import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize } from '../core/print-size.js?v=3.46';
+import { engine } from '../core/engine.js?v=3.47';
+import { loadJsZip } from '../core/dynamic-loader.js?v=3.47';
+import { downloadBlob, applySvgCornerRadius } from './image-exporter.js?v=3.47';
+import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize } from '../core/print-size.js?v=3.47';
+import { parseDelimited, pickColumn } from './csv-reader.js?v=3.47';
 
 /**
  * Generates an array of sequenced alphanumeric string payloads
@@ -51,25 +52,19 @@ export function generateSequenceList({
 export const BATCH_LIMIT = 200;
 
 /**
- * Parses pasted lines or CSV (first column) into values with their original line numbers,
- * so errors can point at the line the user typed. Blank lines are skipped.
+ * Parses pasted lines, CSV or tab-separated columns (js/export/csv-reader.js) into the values of one
+ * column with their source line numbers, so errors can point at the line the user typed.
+ * Blank lines and empty cells are skipped (empty cells are counted). Column 1 unless another is chosen;
+ * with `hasHeader` the first row holds column names and is not a value.
  * @param {string} rawText
  * @param {number} [limit]
- * @returns {{ entries: { value: string, line: number }[], leftOut: number }}
+ * @param {{ hasHeader?: boolean, column?: number }} [choice]
+ * @returns {{ entries: { value: string, line: number }[], leftOut: number, emptyCells: number, multiCells: number, error: null|{ line: number } }}
  */
-export function parseCsvOrLinesDetailed(rawText, limit = BATCH_LIMIT) {
-  if (!rawText || typeof rawText !== 'string') return { entries: [], leftOut: 0 };
-
-  const entries = [];
-  rawText.split(/\r?\n/).forEach((raw, i) => {
-    const line = raw.trim();
-    if (!line) return;
-    // If CSV format (comma separated), pick the first column
-    const val = line.includes(',') ? line.split(',')[0].trim().replace(/^["']|["']$/g, '') : line;
-    if (val.length > 0) entries.push({ value: val, line: i + 1 });
-  });
-
-  return { entries: entries.slice(0, limit), leftOut: Math.max(0, entries.length - limit) };
+export function parseCsvOrLinesDetailed(rawText, limit = BATCH_LIMIT, { hasHeader = false, column = 0 } = {}) {
+  const { rows, error } = parseDelimited(rawText);
+  if (error) return { entries: [], leftOut: 0, emptyCells: 0, multiCells: 0, error };
+  return { ...pickColumn(rows, { column, hasHeader, limit }), error: null };
 }
 
 /**

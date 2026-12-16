@@ -1884,8 +1884,44 @@ h1, h2, h3, h4 {
 #batch-scale-group[hidden],
 #batch-avery-template-group[hidden],
 #batch-avery-caption-row[hidden],
+.batch-csv-column-group[hidden],
+.batch-csv-summary[hidden],
 .batch-message-box[hidden] {
   display: none;
+}
+
+/* Bulk list from a CSV file or spreadsheet columns (UCM-BATCH-02) */
+.batch-csv-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.6rem;
+}
+
+.batch-csv-column-group {
+  margin-top: 0.65rem;
+}
+
+.batch-csv-column-group select {
+  width: 100%;
+  max-width: 100%;
+}
+
+.batch-csv-summary {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.batch-csv-summary.is-error {
+  color: var(--text-primary);
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--scanner-laser-tint);
+  border: 2px solid var(--scanner-laser);
 }
 
 /* Invalid lines (error) or values left out (info), as plain text lines */

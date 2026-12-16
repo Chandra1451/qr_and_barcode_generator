@@ -1,7 +1,9 @@
 // SECURITY & PRIVACY — the site's promises: nothing typed leaves the browser, and no
 // input (typed, pasted, or arriving through a link) can run script on the page.
 
+import path from 'node:path';
 import { test, expect } from '../support/fixtures.mjs';
+import { SITE_ROOT } from '../support/catalog.mjs';
 
 const XSS = '<img src=x onerror="window.__xss=(window.__xss||0)+1">';
 const XSS_SCRIPT = '"><svg onload="window.__xss=(window.__xss||0)+1">';
@@ -54,6 +56,20 @@ test.describe('SEC · no script injection', () => {
     await page.locator('#tab-batch-csv').click();
     await page.locator('#batch-csv-input').fill(`${XSS}\n${XSS_SCRIPT}`);
     await expectNoXss(page, 'label/PDF/batch fields');
+  });
+
+  test('SEC-07 a CSV column name with HTML is shown as text in the column list and counts line (UCM-BATCH-02)', async ({ studio, page }) => {
+    await studio.open('?symbology=code-128');
+    await page.locator('#btn-open-batch-modal').click();
+    await page.locator('#tab-batch-csv').click();
+    const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.locator('#btn-batch-csv-open').click()]);
+    await chooser.setFiles(path.join(SITE_ROOT, 'tests/fixtures/csv/header-html.csv'));
+    const header = '<img src=x onerror="window.__xss=(window.__xss||0)+1">';
+    await expect(page.locator('#batch-csv-column option').first()).toHaveText(header);
+    await page.locator('#batch-csv-column').selectOption('0');
+    await expect(page.locator('#batch-csv-summary')).toHaveText(`2 codes from column ${header}.`);
+    expect(await page.locator('#batch-csv-panel img, #batch-message-box img').count(), 'markup injected via CSV column names').toBe(0);
+    await expectNoXss(page, 'CSV column names');
   });
 
   test('SEC-06 a malicious SVG logo cannot run script', async ({ studio, page }) => {

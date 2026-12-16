@@ -21,6 +21,8 @@ const MIME = {
   '.webmanifest': 'application/manifest+json',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
+  '.csv': 'text/csv; charset=utf-8',
+  '.tsv': 'text/tab-separated-values; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -48,7 +50,8 @@ const server = http.createServer((req, res) => {
   }
 
   // Production parity: .htaccess blocks these folders.
-  const isUnitRunner = urlPath === '/tests/test-runner.html' || urlPath.startsWith('/tests/unit/');
+  // The in-browser unit tests and their made-up CSV fixtures (UCM-BATCH-02) stay reachable locally.
+  const isUnitRunner = urlPath === '/tests/test-runner.html' || urlPath.startsWith('/tests/unit/') || urlPath.startsWith('/tests/fixtures/');
   if (/^\/(tools|tests)(\/|$)/.test(urlPath) && !isUnitRunner) return send404(res, urlPath);
 
   // Production parity: .htaccess 301s the retired /v2/ and /classic/ studios to the homepage, keeping the query.

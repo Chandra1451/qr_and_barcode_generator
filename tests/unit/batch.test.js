@@ -38,7 +38,7 @@ export async function runBatchTests(assert) {
   const parsed = parseCsvOrLines(rawInput);
   assert.equal(parsed.length, 4, 'Ignores empty lines and parses 4 items');
   assert.equal(parsed[0], 'https://github.com', 'Parses plain URL');
-  assert.equal(parsed[1], 'https://google.com', 'Extracts first column from comma-separated line');
+  assert.equal(parsed[1], 'https://google.com', 'With no column chosen, column 1 of a comma-separated line is used (UCM-BATCH-02 keeps this default)');
   assert.equal(parsed[2], 'ITEM-0099', 'Strips quotes from CSV cell');
   assert.equal(parsed[3], 'SKU-8821', 'Parses simple text code');
 
@@ -60,7 +60,11 @@ export async function runBatchTests(assert) {
 
   // Test 7: Line numbers and the batch limit (problems point at the line the user typed)
   const detailed = parseCsvOrLinesDetailed('A1\n\nB2, extra column\r\n  C3  ');
-  assert.equal(JSON.stringify(detailed.entries.map((e) => [e.value, e.line])), JSON.stringify([['A1', 1], ['B2', 3], ['C3', 4]]), 'Keeps original line numbers, skips blank lines, takes the first CSV column');
+  assert.equal(JSON.stringify(detailed.entries.map((e) => [e.value, e.line])), JSON.stringify([['A1', 1], ['B2', 3], ['C3', 4]]), 'Keeps original line numbers, skips blank lines, column 1 by default');
+  // UCM-BATCH-02: the chosen column is used, a header row is not a value, empty cells are counted.
+  const chosen = parseCsvOrLinesDetailed('Title,SKU\nMug,M-1\n"Cap, red",\nTote,T-2', BATCH_LIMIT, { hasHeader: true, column: 1 });
+  assert.equal(JSON.stringify(chosen.entries.map((e) => [e.value, e.line])), JSON.stringify([['M-1', 2], ['T-2', 4]]), 'Takes the chosen column (SKU), not the first');
+  assert.equal(chosen.emptyCells, 1, 'The row with an empty SKU is counted as skipped');
   assert.equal(detailed.leftOut, 0, 'Nothing left out under the limit');
   const many = parseCsvOrLinesDetailed(Array.from({ length: BATCH_LIMIT + 5 }, (_, i) => `V${i}`).join('\n'));
   assert.equal(many.entries.length, BATCH_LIMIT, `Keeps the first ${BATCH_LIMIT} values`);

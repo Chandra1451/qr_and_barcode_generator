@@ -1069,6 +1069,7 @@
    "11-security.spec.mjs › SEC · no script injection › SEC-04 stored history from an older/poisoned session is rendered as text",
    "11-security.spec.mjs › SEC · no script injection › SEC-05 label maker, PDF title and batch list fields cannot inject HTML",
    "11-security.spec.mjs › SEC · no script injection › SEC-06 a malicious SVG logo cannot run script",
+   "11-security.spec.mjs › SEC · no script injection › SEC-07 a CSV column name with HTML is shown as text in the column list and counts line (UCM-BATCH-02)",
    "11-security.spec.mjs › SEC · privacy: nothing typed leaves the browser › SEC-10 no request carries user input (URL, body or headers) during a full session",
    "11-security.spec.mjs › SEC · privacy: nothing typed leaves the browser › SEC-11 only expected hosts are contacted",
    "11-security.spec.mjs › SEC · privacy: nothing typed leaves the browser › SEC-12 Wi-Fi password is not written to localStorage",
@@ -1362,7 +1363,16 @@
    "32-supplies.spec.mjs › SUP-02 QR pages have no Amazon links and no supplies box (owner decision 2026-11-16)",
    "32-supplies.spec.mjs › SUP-03 every page with Amazon links names the US store and says we earn from qualifying purchases",
    "32-supplies.spec.mjs › SUP-04 the guide page: disclosure first, three sections with presets and searches, sources, and a footer link on every page",
-   "32-supplies.spec.mjs › SUP-05 the supplies box does not cover any control"
+   "32-supplies.spec.mjs › SUP-05 the supplies box does not cover any control",
+   "33-batch-csv.spec.mjs › CSV-01 open a current Shopify-style export: SKU column picked for Code 128, ZIP codes scan to the SKUs",
+   "33-batch-csv.spec.mjs › CSV-02 EAN-13 picks the Barcodes column; a cell with two barcodes gives its first, and the counts say so",
+   "33-batch-csv.spec.mjs › CSV-03 older export names and a column picked by hand: the ZIP follows the choice",
+   "33-batch-csv.spec.mjs › CSV-04 columns pasted from a spreadsheet (tabs): header ticked, column chosen, unticking makes the first row a value",
+   "33-batch-csv.spec.mjs › CSV-05 a plain one-value-per-line list works as before: no column list, no counts line",
+   "33-batch-csv.spec.mjs › CSV-06 Avery PDF from an opened file: one label per filled SKU cell",
+   "33-batch-csv.spec.mjs › CSV-07 broken files: unclosed quote names its line and makes nothing; wrong type and over 5 MB are refused",
+   "33-batch-csv.spec.mjs › CSV-08 opening and reading a file sends no request at all",
+   "33-batch-csv.spec.mjs › CSV-09 the new controls fit at 320 and 375 px in both themes, with readable text"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1781,7 +1791,16 @@
    "32-supplies.spec.mjs › SUP-02 QR pages have no Amazon links and no supplies box (owner decision 2026-11-16)",
    "32-supplies.spec.mjs › SUP-03 every page with Amazon links names the US store and says we earn from qualifying purchases",
    "32-supplies.spec.mjs › SUP-04 the guide page: disclosure first, three sections with presets and searches, sources, and a footer link on every page",
-   "32-supplies.spec.mjs › SUP-05 the supplies box does not cover any control"
+   "32-supplies.spec.mjs › SUP-05 the supplies box does not cover any control",
+   "33-batch-csv.spec.mjs › CSV-01 open a current Shopify-style export: SKU column picked for Code 128, ZIP codes scan to the SKUs",
+   "33-batch-csv.spec.mjs › CSV-02 EAN-13 picks the Barcodes column; a cell with two barcodes gives its first, and the counts say so",
+   "33-batch-csv.spec.mjs › CSV-03 older export names and a column picked by hand: the ZIP follows the choice",
+   "33-batch-csv.spec.mjs › CSV-04 columns pasted from a spreadsheet (tabs): header ticked, column chosen, unticking makes the first row a value",
+   "33-batch-csv.spec.mjs › CSV-05 a plain one-value-per-line list works as before: no column list, no counts line",
+   "33-batch-csv.spec.mjs › CSV-06 Avery PDF from an opened file: one label per filled SKU cell",
+   "33-batch-csv.spec.mjs › CSV-07 broken files: unclosed quote names its line and makes nothing; wrong type and over 5 MB are refused",
+   "33-batch-csv.spec.mjs › CSV-08 opening and reading a file sends no request at all",
+   "33-batch-csv.spec.mjs › CSV-09 the new controls fit at 320 and 375 px in both themes, with readable text"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2014,14 +2033,14 @@
   "e2e/specs/08-exports.spec.mjs": 172,
   "e2e/specs/09-deep-links.spec.mjs": 22,
   "e2e/specs/10-consistency.spec.mjs": 13,
-  "e2e/specs/11-security.spec.mjs": 5,
+  "e2e/specs/11-security.spec.mjs": 8,
   "e2e/specs/12-visual.spec.mjs": 3,
   "e2e/specs/13-loading.spec.mjs": 13,
   "e2e/specs/14-scanner.spec.mjs": 97,
   "e2e/specs/15-consent.spec.mjs": 21,
   "e2e/specs/16-announce.spec.mjs": 9,
   "e2e/specs/17-layout.spec.mjs": 3,
-  "unit/batch.test.js": 25,
+  "unit/batch.test.js": 27,
   "unit/checksums.test.js": 19,
   "unit/exports.test.js": 69,
   "unit/generator-registry.test.js": 14,
@@ -2042,7 +2061,9 @@
   "e2e/specs/29-bulk-avery-dm.spec.mjs": 29,
   "e2e/specs/30-check-it-scans.spec.mjs": 27,
   "e2e/specs/31-scan-several.spec.mjs": 57,
-  "e2e/specs/32-supplies.spec.mjs": 32
+  "e2e/specs/32-supplies.spec.mjs": 32,
+  "e2e/specs/33-batch-csv.spec.mjs": 55,
+  "unit/csv-reader.test.js": 60
  },
  "allowedSkips": [
   {

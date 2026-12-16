@@ -19,6 +19,7 @@ PROJECT_MEMORY.md
 # 3. Spreadsheets & Raw Research Data
 *.xlsx
 *.csv
+!tests/fixtures/csv/*.csv
 *.zip
 research data/
 google indexing report/

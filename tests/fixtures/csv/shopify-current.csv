@@ -1,0 +1,7 @@
+﻿Title,URL handle,Description,Vendor,Tags,SKU,Barcodes,Option1 value,Price
+Example Mug,example-mug,"A mug, 350 ml. Says ""hello"" on the side.
+Dishwasher safe.",Example Goods,"kitchen, mugs",MUG-001-BLU,0012345678905,Blue,12.00
+,example-mug,,,,MUG-001-RED,0012345678912,Red,12.00
+,example-mug,,,,,0012345678929,Green,12.00
+Test Tote,test-tote,Plain tote,Example Goods,bags,TOTE-02,0020000000015;0020000000022,Natural,9.50
+,test-tote,,,,TOTE-02-BLK,,Black,9.50

@@ -1,0 +1,4 @@
+Handle,Title,Body (HTML),Vendor,Variant SKU,Variant Barcode,Variant Price
+sample-cap,Sample Cap,"Cotton cap, one size",Example Goods,CAP-10,2000000000107,15.00
+sample-cap,,,,CAP-11,2000000000206,15.00
+sample-scarf,Sample Scarf,"Wool, ""soft"" scarf",Example Goods,SCARF-7,2000000000305,22.00

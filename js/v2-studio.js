@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.46';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.46';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.47';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.47';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,14 +23,15 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.46';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.46';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.46';
-import { mountScanCheck } from './reader/scan-check.js?v=3.46';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.46';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.46';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.46';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.46';
+} from './generators/registry.js?v=3.47';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.47';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.47';
+import { mountScanCheck } from './reader/scan-check.js?v=3.47';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.47';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.47';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.47';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.47';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.47';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -39,7 +40,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.46';
+} from './export/label-maker.js?v=3.47';
 
 class V2StudioApp {
   constructor() {
@@ -322,6 +323,12 @@ class V2StudioApp {
       batchSeqPreview: document.getElementById('batch-seq-preview'),
       batchCsvInput: document.getElementById('batch-csv-input'),
       valBatchCsvCount: document.getElementById('val-batch-csv-count'),
+      btnBatchCsvOpen: document.getElementById('btn-batch-csv-open'),
+      batchCsvFile: document.getElementById('batch-csv-file'),
+      batchCsvHeader: document.getElementById('batch-csv-header'),
+      batchCsvColumnGroup: document.getElementById('batch-csv-column-group'),
+      batchCsvColumn: document.getElementById('batch-csv-column'),
+      batchCsvSummary: document.getElementById('batch-csv-summary'),
       batchFormatSelect: document.getElementById('batch-format-select'),
       batchScaleSelect: document.getElementById('batch-scale-select'),
       batchScaleGroup: document.getElementById('batch-scale-group'),
@@ -2261,13 +2268,25 @@ class V2StudioApp {
 
     // CSV Lines Counter (says so when lines are over the limit, instead of cutting silently)
     this.dom.batchCsvInput?.addEventListener('input', () => {
-      const { entries, leftOut } = parseCsvOrLinesDetailed(this.dom.batchCsvInput.value || '');
-      if (this.dom.valBatchCsvCount) {
-        this.dom.valBatchCsvCount.textContent = leftOut
-          ? `${entries.length} items (${leftOut} left out: limit ${BATCH_LIMIT})`
-          : `${entries.length} items`;
-      }
+      this.refreshBatchCsv();
       this.showBatchMessage('');
+    });
+
+    // UCM-BATCH-02: header row, column choice and a CSV file read in the browser (never uploaded).
+    this.dom.batchCsvHeader?.addEventListener('change', () => {
+      (this.batchCsvState ||= {}).headerSetByUser = true;
+      this.batchCsvState.columnsKey = null; // names changed: pick the default column again
+      this.refreshBatchCsv();
+    });
+    this.dom.batchCsvColumn?.addEventListener('change', () => {
+      (this.batchCsvState ||= {}).columnSetByUser = true;
+      this.refreshBatchCsv();
+    });
+    this.dom.btnBatchCsvOpen?.addEventListener('click', () => this.dom.batchCsvFile?.click());
+    this.dom.batchCsvFile?.addEventListener('change', () => {
+      const file = this.dom.batchCsvFile.files?.[0];
+      this.dom.batchCsvFile.value = '';
+      if (file) this.openBatchCsvFile(file);
     });
 
     this.dom.batchFormatSelect?.addEventListener('change', () => this.updateBatchFormatUi());
@@ -2311,6 +2330,88 @@ class V2StudioApp {
     if (this.dom.batchSeqPanel) this.dom.batchSeqPanel.style.display = csv ? 'none' : 'block';
   }
 
+  /** Reads a chosen .csv/.tsv/.txt file (max 5 MB) into the list box with FileReader; nothing is uploaded. */
+  openBatchCsvFile(file) {
+    const problem = checkCsvFile(file);
+    if (problem) {
+      this.showBatchMessage(problem, true);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.dom.batchCsvInput.value = String(reader.result || '');
+      this.batchCsvState = {};
+      this.refreshBatchCsv();
+      this.showBatchMessage('');
+    };
+    reader.onerror = () => this.showBatchMessage('That file could not be read. Try saving it again as CSV (UTF-8).', true);
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  /**
+   * The header box, the column list and the counts line follow the list box. The header box is ticked
+   * by itself when the first row has a known column name, and the column list picks a default for the
+   * code type; both keep the user's own choice until the first row (or the code type) changes.
+   * Returns the choice for parseCsvOrLinesDetailed.
+   */
+  refreshBatchCsv() {
+    this.batchCsvState ||= {};
+    const st = this.batchCsvState;
+    const text = this.dom.batchCsvInput?.value || '';
+    const { rows, error } = parseDelimited(text);
+    const firstRowKey = rows.length ? JSON.stringify(rows[0].cells) : '';
+    if (firstRowKey !== st.firstRowKey) {
+      st.firstRowKey = firstRowKey;
+      st.headerSetByUser = false;
+      st.columnSetByUser = false;
+      st.columnsKey = null;
+    }
+    if (this.dom.batchCsvHeader && !st.headerSetByUser) this.dom.batchCsvHeader.checked = rows.length > 0 && looksLikeHeader(rows[0].cells);
+    const hasHeader = Boolean(this.dom.batchCsvHeader?.checked);
+
+    // "Use column" list: only when rows have more than one cell. Names come from the user's file, so
+    // options are made with new Option() (text only, never HTML).
+    const many = columnCount(rows) > 1;
+    const labels = many ? columnLabels(rows, hasHeader) : [];
+    const genId = this.currentGenerator?.id || '';
+    const columnsKey = JSON.stringify([labels, genId]);
+    const select = this.dom.batchCsvColumn;
+    if (select && columnsKey !== st.columnsKey) {
+      const keep = st.columnSetByUser && st.columnsKey && JSON.parse(st.columnsKey)[1] === genId ? Number(select.value) : null;
+      st.columnsKey = columnsKey;
+      select.replaceChildren(...labels.map((label, i) => new Option(label, String(i))));
+      const pick = keep !== null && keep < labels.length ? keep : defaultColumnIndex(hasHeader ? rows[0].cells : [], genId);
+      if (keep === null) st.columnSetByUser = false;
+      if (labels.length) select.value = String(pick);
+    }
+    if (this.dom.batchCsvColumnGroup) this.dom.batchCsvColumnGroup.hidden = !many;
+    const column = many && select ? Number(select.value) || 0 : 0;
+
+    const result = parseCsvOrLinesDetailed(text, BATCH_LIMIT, { hasHeader, column });
+    if (this.dom.valBatchCsvCount) {
+      this.dom.valBatchCsvCount.textContent = result.leftOut
+        ? `${result.entries.length} items (${result.leftOut} left out: limit ${BATCH_LIMIT})`
+        : `${result.entries.length} items`;
+    }
+    const summary = this.dom.batchCsvSummary;
+    if (summary) {
+      let line = '';
+      if (error) line = unclosedQuoteMessage(error.line);
+      else if (many || hasHeader || result.emptyCells || result.multiCells) {
+        line = describeColumnCounts({
+          codes: result.entries.length + result.leftOut,
+          label: (many ? labels[column] : columnLabels(rows, hasHeader)[0]) || 'Column 1',
+          emptyCells: result.emptyCells,
+          multiCells: result.multiCells
+        });
+      }
+      summary.textContent = line;
+      summary.classList.toggle('is-error', Boolean(error));
+      summary.hidden = !line;
+    }
+    return { hasHeader, column };
+  }
+
   /** The batch window names the code type it will make; QR codes get web-address examples. */
   updateBatchTypeUi() {
     const gen = this.currentGenerator;
@@ -2321,6 +2422,7 @@ class V2StudioApp {
         ? 'https://example.com/menu\nhttps://example.com/booking\nhttps://example.com/reviews'
         : 'SKU-1001\nSKU-1002\nSKU-1003';
     }
+    this.refreshBatchCsv(); // the default column depends on the code type
   }
 
   updateBatchFormatUi() {
@@ -2353,7 +2455,13 @@ class V2StudioApp {
         const suffix = this.dom.batchSuffix?.value || '';
         entries = generateSequenceList({ prefix, start, count, padLength: pad, suffix }).map((value, i) => ({ value, line: i + 1 }));
       } else {
-        ({ entries, leftOut } = parseCsvOrLinesDetailed(this.dom.batchCsvInput?.value || ''));
+        const choice = this.refreshBatchCsv();
+        const read = parseCsvOrLinesDetailed(this.dom.batchCsvInput?.value || '', BATCH_LIMIT, choice);
+        if (read.error) {
+          this.showBatchMessage(`Nothing was made. ${unclosedQuoteMessage(read.error.line)}`, true);
+          return;
+        }
+        ({ entries, leftOut } = read);
       }
 
       if (!entries.length) {

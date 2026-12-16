@@ -1,0 +1,3 @@
+"<img src=x onerror=""window.__xss=(window.__xss||0)+1"">",SKU
+x-1,HTML-1
+x-2,HTML-2
