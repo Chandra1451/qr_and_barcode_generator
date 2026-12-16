@@ -42,6 +42,7 @@ export const NAV_GROUPS = [
   { title: 'Printing and bulk', links: [
     { href: 'pages/avery-5160-barcode-generator.html', label: 'Avery 5160 label sheets' },
     { href: 'pages/bulk-barcode-generator-excel.html', label: 'Bulk barcodes from a list' },
+    { href: 'pages/barcode-printing-supplies.html', label: 'What to print and scan barcodes with' },
   ] },
   { title: 'Guides', links: [
     { href: 'pages/how-to-get-a-barcode-for-your-product.html', label: 'How to get a barcode for your product' },

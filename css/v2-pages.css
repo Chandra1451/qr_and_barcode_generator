@@ -1475,7 +1475,30 @@ body {
   font-size: 1.05rem;
   margin: 1.1rem 0 0.35rem;
 }
-.page-supplies {
-  margin-top: 1.25rem;
-  font-size: 0.9rem;
+/* Printing supplies box on barcode tool pages (UCM-AFF-01): plain frame, after Before you print. */
+.supplies-box {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.supplies-box h2 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: var(--text-primary);
+}
+.supplies-box p {
+  margin: 0 0 0.5rem;
+  line-height: 1.55;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+.supplies-box p:last-child {
+  margin-bottom: 0;
+}
+.supplies-disclosure {
+  font-size: 0.85rem;
 }

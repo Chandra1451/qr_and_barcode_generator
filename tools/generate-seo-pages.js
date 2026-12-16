@@ -22,6 +22,9 @@ import { upcEanConverterHtml, upcEanConverterCssLink } from './upc-ean-converter
 import checkDigitArticle from './articles/check-digit-calculator.mjs';
 import { siteNavHeadHtml, siteNavButtonHtml, siteNavDialogHtml, footerGuidesColumnHtml } from './site-nav.mjs';
 import { syncRootPagesSiteNav } from './sync-site-nav.mjs';
+import { PAGE_SUPPLIES, GUIDE_SECTIONS, STORE, DISCLOSURE, SUPPLIES, supplyLinkHtml, joinAnd } from '../js/core/supplies-data.js';
+const SUPPLY_STORE_NAME = STORE.name;
+const supplyLinksFor = (ids) => joinAnd(ids.map(supplyLinkHtml));
 import { syncChangesPage } from './sync-changes.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -29,7 +32,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_URL = 'https://universalcodemaker.com';
 // Cache-busting version for shared CSS (served with a 1-year immutable cache).
 // Keep in sync with the ?v= used on the root pages; bump whenever the CSS changes.
-const ASSET_VERSION = '3.11';
+const ASSET_VERSION = '3.12';
 const PAGES_DIR = path.join(__dirname, '..', 'pages');
 
 if (!fs.existsSync(PAGES_DIR)) {
@@ -4249,6 +4252,85 @@ const ARTICLES = [
         a: 'No. One universal GS1 product identifier functions globally. Scanners in Europe can read UPC-A barcodes, and modern scanners in the US can read EAN-13 barcodes. Marketplaces such as Amazon accept both formats.'
       }
     ]
+  },
+  {
+    slug: 'barcode-printing-supplies',
+    name: 'What to print and scan barcodes with',
+    h1: 'What to print and scan barcodes with',
+    badge: 'Printing Guide',
+    queryParam: 'symbology=ean-13',
+    metaTitle: 'What to Print and Scan Barcodes With',
+    metaDescription: 'Label sheets, thermal label sizes and scanners for printing barcodes, with Amazon\'s FNSKU label rules and which scanners can read QR codes.',
+    lead: 'Which label sheets and thermal sizes fit the presets in our label maker, what Amazon asks for on FNSKU and box labels, and which scanners read which codes. Each section links the matching preset and an Amazon search.',
+    datePublished: '2026-12-16',
+    dateModified: '2026-12-16',
+    sources: [
+      { name: 'Avery: Template 5160 (Address Labels 1" x 2-5/8", 30 per sheet)', url: 'https://www.avery.com/templates/5160', checked: '2026-12-12' },
+      { name: 'Amazon Seller Central (US): Use Amazon barcodes for FBA (label size, printers, print quality)', url: 'https://sellercentral.amazon.com/help/hub/reference/external/G200141490', checked: '2026-12-11' },
+      { name: 'Amazon Seller Central (US): Shipping label requirements (box labels)', url: 'https://sellercentral.amazon.com/help/hub/reference/external/G200178470', checked: '2026-12-11' },
+      { name: 'Zebra Technologies: What Is a 2D Barcode?', url: 'https://www.zebra.com/us/en/resource-library/faq/what-is-a-2d-barcode.html', checked: '2026-12-13' },
+      { name: 'Datalogic: How to choose between laser scanner, linear or area imager solutions', url: 'https://www.datalogic.com/eng/media-center/e-books/how-to-choose-between-laser-scanner-linear-or-area-imager-solutions-datalogic-ebd-14.html', checked: '2026-12-13' },
+    ],
+    relatedSlugs: [
+      'avery-5160-barcode-generator',
+      'amazon-fba-fnsku-barcode-generator',
+      'bulk-barcode-generator-excel',
+      'itf-14-barcode-generator',
+      'data-matrix-generator',
+      'do-i-need-a-barcode-to-sell-on-amazon'
+    ],
+    ctas: [
+      { href: '../index.html?label=open&preset=avery-5160', label: 'Open the label maker' },
+      { href: '../barcode-scanner.html', label: 'Check a printed code' }
+    ],
+    sections: [
+      {
+        id: 'about-these-links',
+        h2: 'About the links on this page',
+        html: `
+        <p>The Amazon links here are searches, not product picks: we have not tested these products, and you choose what to buy. They are affiliate links to ${SUPPLY_STORE_NAME}: Universal Code Maker is an Amazon Associate and earns from qualifying purchases. Prices, delivery and stock are for the US store. Outside the US, search your own Amazon store for the same item.</p>`
+      },
+      {
+        id: 'label-sheets',
+        h2: 'Label sheets for office printers',
+        html: `
+        <p><strong>US Letter.</strong> Avery 5160 labels are 1 × 2⅝ in, 30 per sheet. The <a href="../index.html?label=open&amp;preset=avery-5160">label maker</a> has an Avery 5160 preset, an <a href="./amazon-fba-fnsku-barcode-generator.html">Amazon FNSKU</a> preset on the same sheet with Amazon's white space, and Avery 5163 (4 × 2 in).</p>
+        <p><strong>A4.</strong> Amazon Seller Central prints FNSKU labels on A4 sheets of 21, 24, 27, 40 and 44 labels. The label maker has a preset for each: 63.5 × 38.1 mm (21), 63.5 × 33.9 mm (24), 63.5 × 29.6 mm (27), 52.5 × 29.7 mm (40) and 48.5 × 25.4 mm (44). The 40-per-sheet labels have no margins: they run to the edge of the paper.</p>
+        <p>Print one test page on plain paper at Actual size first, and check it against a label sheet before printing on labels. For Amazon FNSKU labels, Amazon asks for a laser or thermal printer, not inkjet.</p>
+        <p class="supplies-links">Search on ${SUPPLY_STORE_NAME}: ${supplyLinksFor(['avery-5160', 'avery-5163', 'laser-printer'])}.</p>`
+      },
+      {
+        id: 'thermal-labels',
+        h2: 'Thermal label printers and rolls',
+        html: `
+        <p>Amazon's rules for FNSKU labels: each label between 1 × 2 in and 2 × 3 in, printed at 300 dpi or more, and readable and scannable for 24 months. Seller Central is set up for thermal printers; laser printers also work, inkjet printers don't.</p>
+        <p>The <a href="../index.html?label=open&amp;preset=retail-225-125">label maker</a> has thermal sizes of 2 × 1 in, 2.25 × 1.25 in, 3 × 2 in and 4 × 6 in. The 2 × 1 in and 2.25 × 1.25 in sizes are inside Amazon's FNSKU range.</p>
+        <p>Carton labels: Amazon's FBA box ID label is 3⅓ × 4 in, and with a thermal printer you can choose 4 × 6 in in the box label print options. For your own carton barcodes, see the <a href="./itf-14-barcode-generator.html">ITF-14 generator</a>.</p>
+        <p class="supplies-links">Search on ${SUPPLY_STORE_NAME}: ${supplyLinksFor(['thermal-printer', 'thermal-2x1', 'thermal-225x125', 'thermal-4x6'])}.</p>`
+      },
+      {
+        id: 'scanners',
+        h2: 'Barcode scanners',
+        html: `
+        <p>A 2D scanner (also called an imager) reads ordinary barcodes and 2D codes such as QR codes and <a href="./data-matrix-generator.html">Data Matrix</a>. A laser scanner reads only ordinary (1D) barcodes and can't read a code on a phone screen. If you print Data Matrix or QR codes, or customers show codes on their phones, choose a 2D scanner.</p>
+        <p>No scanner yet? Our <a href="../barcode-scanner.html">scanner page</a> reads codes from an image or your camera, in the browser, so you can check a test print.</p>
+        <p class="supplies-links">Search on ${SUPPLY_STORE_NAME}: ${supplyLinksFor(['scanner-2d'])}.</p>`
+      }
+    ],
+    faqs: [
+      {
+        q: 'Can I print Amazon FNSKU labels on an inkjet printer?',
+        a: 'Amazon says no: use a thermal or laser printer. It also asks for 300 dpi or more, and labels that stay readable and scannable for 24 months.'
+      },
+      {
+        q: 'Which scanner can read QR codes?',
+        a: 'A 2D scanner, also called an imager. It reads ordinary barcodes too. Laser scanners read only ordinary 1D barcodes.'
+      },
+      {
+        q: 'Why do the links go to the US Amazon store?',
+        a: 'Our Amazon affiliate account is with the US store for now. Prices, delivery and stock are for the US; outside the US, search your own Amazon store for the same item.'
+      }
+    ]
   }
 ];
 
@@ -4580,6 +4662,7 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
               <li><a href="../index.html">Studio</a></li>
               <li><a href="../index.html#symbologies">Symbologies Directory</a></li>
               <li><a href="../barcode-scanner.html">Barcode &amp; QR Scanner</a></li>
+            <li><a href="../pages/barcode-printing-supplies.html">Printing supplies</a></li>
             </ul>
           </div>
           <div class="footer-links-col">
@@ -4853,131 +4936,15 @@ function generatePageHtml(page) {
   const sourcesCheckedHtml = sourcesCheckedIso ? `
       <p class="sources-checked">Sources last checked: <time datetime="${sourcesCheckedIso}">${longDate(sourcesCheckedIso)}</time>.</p>` : '';
 
-  const isQrPage = page.category === 'Smart QR' || page.category === 'Smart QR Codes' || page.slug.includes('qr');
-  let hardwareItemsHtml = '';
-  if (page.slug.includes('avery-5160')) {
-    hardwareItemsHtml = `
-      <a href="https://www.amazon.com/s?k=avery+5160+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M6 8h12M6 12h12M6 16h8"/></svg>
-        <span>Avery 5160 Labels (3,000 pk)</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=hp+laserjet+pro+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-        <span>HP LaserJet Pro Printer</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=2D+bluetooth+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
-        <span>Wireless Barcode Scanner</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=avery+5163+shipping+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        <span>Avery 5163 Shipping Labels</span>
-      </a>
-    `;
-  } else if (page.slug.includes('isbn')) {
-    hardwareItemsHtml = `
-      <a href="https://www.amazon.com/s?k=postal+shipping+scale&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M12 12v3"/><circle cx="12" cy="12" r="1"/></svg>
-        <span>Postal Shipping Scale</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=brother+monochrome+laser+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-        <span>Brother Laser Printer</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=bubble+mailer+envelopes+book&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        <span>Padded Book Mailers</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=usb+handheld+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
-        <span>USB Barcode Reader</span>
-      </a>
-    `;
-  } else if (page.slug.includes('code-39')) {
-    hardwareItemsHtml = `
-      <a href="https://www.amazon.com/s?k=industrial+barcode+scanner+heavy+duty&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
-        <span>Industrial Laser Scanner</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=weatherproof+asset+tags+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-        <span>Weatherproof Asset Labels</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=zebra+thermal+desktop+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-        <span>Zebra Desktop Printer</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=2D+bluetooth+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
-        <span>Bluetooth Handheld Scanner</span>
-      </a>
-    `;
-  } else if (page.slug.includes('bulk-barcode')) {
-    hardwareItemsHtml = `
-      <a href="https://www.amazon.com/s?k=munbyn+thermal+label+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-        <span>MUNBYN Commercial Thermal Printer</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=direct+thermal+labels+4x6&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        <span>Fanfold Thermal Labels (4\" × 6\")</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=zebra+zd421+thermal+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-        <span>Zebra ZD421 Industrial Printer</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=2D+bluetooth+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
-        <span>High-Speed Desktop Scanner</span>
-      </a>
-    `;
-  } else if (page.slug.includes('shopify')) {
-    hardwareItemsHtml = `
-      <a href="https://www.amazon.com/s?k=bluetooth+thermal+barcode+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-        <span>Bluetooth Thermal Label Printer</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=wireless+pos+barcode+scanner+ipad&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
-        <span>Shopify POS Wireless Scanner</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=direct+thermal+labels+2.25x1.25&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        <span>2.25\" × 1.25\" Price Tag Rolls</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=acrylic+pos+countertop+sign+holder&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-        <span>Acrylic POS Display Stands</span>
-      </a>
-    `;
-  } else if (isQrPage) {
-    // QR pages: no affiliate block (owner decision 2026-11-16, supplies only where printing labels is the task).
-    hardwareItemsHtml = '';
-  } else {
-    hardwareItemsHtml = `
-      <a href="https://www.amazon.com/s?k=thermal+barcode+printer&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-        <span>Thermal Label Printers</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=avery+5160+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M6 8h12M6 12h12M6 16h8"/></svg>
-        <span>Avery 5160 Labels (30-Up)</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=2D+bluetooth+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
-        <span>2D Bluetooth Scanners</span>
-      </a>
-      <a href="https://www.amazon.com/s?k=direct+thermal+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored" class="hardware-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        <span>Thermal Shipping Rolls</span>
-      </a>
-    `;
-  }
-  // Batch 5: the supplies chip row becomes one plain sentence with the same affiliate links (as on the homepage).
-  const supplyLinks = [...hardwareItemsHtml.matchAll(/<a href="([^"]+)"[^>]*>[\s\S]*?<span>([^<]+)<\/span>/g)]
-    .map(m => `<a href="${m[1]}" target="_blank" rel="noopener noreferrer sponsored">${m[2]}</a>`);
-  const suppliesHtml = supplyLinks.length ? `
-      <p class="page-supplies">Printing supplies on Amazon: ${supplyLinks.length > 1 ? `${supplyLinks.slice(0, -1).join(', ')} and ${supplyLinks[supplyLinks.length - 1]}` : supplyLinks[0]} (affiliate links; Universal Code Maker is an Amazon Associate and earns from qualifying purchases).</p>` : '';
+  // Printing supplies box (UCM-AFF-01): links and choices come from js/core/supplies-data.js; QR pages have none.
+  const supplyPick = PAGE_SUPPLIES[page.slug];
+  const suppliesHtml = supplyPick ? `
+    <aside class="supplies-box" aria-labelledby="supplies-title">
+      <h2 id="supplies-title">Printing these?</h2>
+      <p>Label sizes, printers and scanners, with the facts behind them: <a href="./barcode-printing-supplies.html#${GUIDE_SECTIONS[supplyPick.section]}">What to print and scan barcodes with</a>.</p>
+      <p>Search on ${STORE.name}: ${joinAnd(supplyPick.items.map(supplyLinkHtml))}.</p>
+      <p class="supplies-disclosure">${DISCLOSURE}</p>
+    </aside>` : '';
 
   return `${headTopHtml(page, pageUrl)}
 ${PAGE_STYLES}
@@ -5078,7 +5045,7 @@ ${siteHeaderHtml(page.queryParam, `pages/${page.slug}.html`)}
     ` : ''}
 
     <!-- Before you print: cautions, standards and official pages, printing supplies (batch 5: one plain section) -->
-    ${legalCaution || authorityLinks.length > 0 || suppliesHtml ? `
+    ${legalCaution || authorityLinks.length > 0 ? `
     <section class="doc-section page-before-print" aria-labelledby="before-print-title">
       <h2 id="before-print-title">Before you print</h2>${legalCaution ? `${GENERIC_CAUTION_TITLES.includes(legalCaution.title) ? '' : `
       <h3>${legalCaution.title}</h3>`}
@@ -5086,9 +5053,9 @@ ${siteHeaderHtml(page.queryParam, `pages/${page.slug}.html`)}
       </ul>` : ''}${authorityLinks.length > 0 ? `
       <h3>Sources</h3>
       <ul>${authorityLinksHtml}
-      </ul>${sourcesCheckedHtml}` : ''}${suppliesHtml}
+      </ul>${sourcesCheckedHtml}` : ''}
     </section>
-    ` : ''}
+    ` : ''}${suppliesHtml}
 
     <!-- Interactive FAQ Section -->
     <section class="faq-section">

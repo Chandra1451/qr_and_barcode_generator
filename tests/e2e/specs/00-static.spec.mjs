@@ -271,7 +271,9 @@ test.describe('STATIC-CLAIM - public copy stays within verified product claims',
       const cited = new Set((article.citation || []).map((c) => c.url));
       if (cited.size === 0) problems.push(`${page}: no citation`);
       const body = html.match(/<article class="article-body">([\s\S]*?)<\/article>/)?.[1] ?? '';
-      for (const [, href] of body.matchAll(/href="(https?:\/\/[^"]+)"/g)) {
+      // Affiliate links (rel="sponsored") are not sources; 32-supplies.spec.mjs checks them (UCM-AFF-01).
+      for (const [tag, href] of body.matchAll(/<a\b[^>]*href="(https?:\/\/[^"]+)"[^>]*>/g)) {
+        if (/\brel="[^"]*\bsponsored\b/.test(tag)) continue;
         if (!href.startsWith('https://universalcodemaker.com') && !cited.has(href)) problems.push(`${page}: ${href} is linked but not cited`);
       }
     }
