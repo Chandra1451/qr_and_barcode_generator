@@ -64,3 +64,4 @@ google indexing report/
 # Local mutation-test sandboxes and generated reports.
 .stryker-tmp/
 tests/mutation/reports/
+pagespeed reports/
