@@ -84,7 +84,15 @@
       "name": "How do I get my data in from Excel?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Select the column of values in Excel or Google Sheets, copy it, and paste it into the batch box. One value per line. If you paste CSV text, the first column is used."
+        "text": "Select the column of values in Excel or Google Sheets, copy it, and paste it into the batch box, one value per line. You can also save the sheet as a CSV file and open it with Open CSV file, or paste several columns at once. Then choose the column under Use column. Empty cells are skipped, and the box tells you how many."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use my Shopify product export?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open the export with Open CSV file. The first row is read as column names, and the SKU column is chosen for Code 128 and QR codes, or the Barcodes column for EAN-13, UPC-A, ISBN and ITF-14. You can choose another column. If a Barcodes cell lists more than one barcode, the first is used and the box says how many cells that affected. Your file is read in your browser and isn't uploaded."
       }
     },
     {
@@ -235,7 +243,7 @@
         Logistics & 1D
       </div>
       <h1 class="hero-title">Free Bulk Barcode & QR Code Generator</h1>
-      <p class="hero-lead">Make up to 200 barcodes or QR codes at once. Paste a column from Excel or Google Sheets, paste CSV text (the first column is used), or generate a numbered series. Download them as a ZIP of image files or as Avery label sheets.</p>
+      <p class="hero-lead">Make up to 200 barcodes or QR codes at once. Paste a column from Excel or Google Sheets, open a CSV file and choose the column to use, or generate a numbered series. Download them as a ZIP of image files or as Avery label sheets.</p>
       
       <div class="cta-pair">
         <a href="../index.html?symbology=qr-code&amp;batch=open&amp;batchmode=list" class="cta-launch-btn">Make QR codes in bulk</a>
@@ -255,7 +263,7 @@
           
     <div class="spec-row">
       <dt class="spec-key">Input</dt>
-      <dd class="spec-val">Pasted lines, the first column of a CSV, or a numbered series</dd>
+      <dd class="spec-val">Pasted lines, a column you choose from a CSV file or pasted spreadsheet columns, or a numbered series</dd>
     </div>
   
     <div class="spec-row">
@@ -285,7 +293,7 @@
   
     <div class="spec-row">
       <dt class="spec-key">Privacy</dt>
-      <dd class="spec-val">Processed in your browser; the generator does not upload your list</dd>
+      <dd class="spec-val">Processed in your browser; the generator does not upload your list or your CSV file</dd>
     </div>
   
         </dl>
@@ -370,7 +378,17 @@
         <span class="faq-icon">▼</span>
       </summary>
       <div class="faq-answer">
-        <p>Select the column of values in Excel or Google Sheets, copy it, and paste it into the batch box. One value per line. If you paste CSV text, the first column is used.</p>
+        <p>Select the column of values in Excel or Google Sheets, copy it, and paste it into the batch box, one value per line. You can also save the sheet as a CSV file and open it with Open CSV file, or paste several columns at once. Then choose the column under Use column. Empty cells are skipped, and the box tells you how many.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Can I use my Shopify product export?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes. Open the export with Open CSV file. The first row is read as column names, and the SKU column is chosen for Code 128 and QR codes, or the Barcodes column for EAN-13, UPC-A, ISBN and ITF-14. You can choose another column. If a Barcodes cell lists more than one barcode, the first is used and the box says how many cells that affected. Your file is read in your browser and isn't uploaded.</p>
       </div>
     </details>
   

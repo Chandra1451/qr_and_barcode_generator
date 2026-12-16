@@ -3,6 +3,7 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-16', items: [
+    'The <a href="pages/bulk-barcode-generator-excel.html">bulk tool</a> can open a CSV file, such as a Shopify product export, and lets you choose which column to use. Empty cells are skipped and counted.',
     'New guide: <a href="pages/barcode-printing-supplies.html">What to print and scan barcodes with</a>, on label sheets, thermal label sizes and scanners, with Amazon\'s FNSKU label rules. Barcode pages now have a short Printing these? box after Before you print, in place of the line at the bottom; its Amazon links say they go to the US store.',
     'More links between related pages: the <a href="pages/code-128-barcode-generator.html">Code 128</a> page now says when Data Matrix or PDF417 fits better, the <a href="pages/bulk-barcode-generator-excel.html">bulk page</a> names them as batch options, the product barcode guides link to the matching sections of the <a href="symbology-docs.html">format reference</a>, and the vCard, email and UPI pages point to the calendar and crypto QR pages.',
     'Page headings are now in a cleaner order for screen readers: footer and contact page headings and two headings in the <a href="pages/do-i-need-a-barcode-to-sell-on-amazon.html">Amazon guide</a> changed level. Nothing looks different.',

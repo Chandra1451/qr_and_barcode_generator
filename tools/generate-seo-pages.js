@@ -1322,15 +1322,15 @@ const SEO_PAGES = [
     metaTitle: 'Free Bulk Barcode & QR Code Generator: Excel and CSV',
     metaDescription: 'Free bulk barcode and QR code generator. Paste a column from Excel or a CSV, or make a numbered series, and download up to 200 codes as a ZIP or label sheets.',
     h1: 'Free Bulk Barcode & QR Code Generator',
-    lead: "Make up to 200 barcodes or QR codes at once. Paste a column from Excel or Google Sheets, paste CSV text (the first column is used), or generate a numbered series. Download them as a ZIP of image files or as Avery label sheets.",
+    lead: "Make up to 200 barcodes or QR codes at once. Paste a column from Excel or Google Sheets, open a CSV file and choose the column to use, or generate a numbered series. Download them as a ZIP of image files or as Avery label sheets.",
     technicalSpec: {
-      input: "Pasted lines, the first column of a CSV, or a numbered series",
+      input: "Pasted lines, a column you choose from a CSV file or pasted spreadsheet columns, or a numbered series",
       series: "Prefix, start number, count, zero-padding and suffix (e.g. SKU-001 to SKU-200)",
       limit: "200 values per batch",
       outputs: "ZIP of SVG or PNG files, or Avery 5160, 5163 or L7160 PDF sheets",
       fileNames: "Numbered in order, e.g. 001_SKU-A101.svg",
       checks: "Invalid values (for example a wrong check digit) stop the batch and are listed by line",
-      privacy: "Processed in your browser; the generator does not upload your list"
+      privacy: "Processed in your browser; the generator does not upload your list or your CSV file"
     },
     useCases: [
       "Labels for a whole product range",
@@ -1341,7 +1341,11 @@ const SEO_PAGES = [
     faqs: [
       {
         q: "How do I get my data in from Excel?",
-        a: "Select the column of values in Excel or Google Sheets, copy it, and paste it into the batch box. One value per line. If you paste CSV text, the first column is used."
+        a: "Select the column of values in Excel or Google Sheets, copy it, and paste it into the batch box, one value per line. You can also save the sheet as a CSV file and open it with Open CSV file, or paste several columns at once. Then choose the column under Use column. Empty cells are skipped, and the box tells you how many."
+      },
+      {
+        q: "Can I use my Shopify product export?",
+        a: "Yes. Open the export with Open CSV file. The first row is read as column names, and the SKU column is chosen for Code 128 and QR codes, or the Barcodes column for EAN-13, UPC-A, ISBN and ITF-14. You can choose another column. If a Barcodes cell lists more than one barcode, the first is used and the box says how many cells that affected. Your file is read in your browser and isn't uploaded."
       },
       {
         q: "What happens if one value is invalid?",
@@ -1374,7 +1378,7 @@ const SEO_PAGES = [
     technicalSpec: {
       formats: "UPC-A or EAN-13 (GS1 numbers), Code 128 (your own SKUs)",
       labels: "2.25 × 1.25 in thermal price tag, or Avery 5160, 5163 and L7160 sheets",
-      bulk: "Paste a column from your Shopify product export, up to 200 values per batch",
+      bulk: "Open your Shopify product export and choose the column, up to 200 values per batch",
       shopifyField: "Shopify's Barcode field on each variant holds the number",
       privacy: "Built in your browser; the generator does not upload your product list"
     },
@@ -1390,7 +1394,7 @@ const SEO_PAGES = [
       },
       {
         q: "How do I make labels for my whole catalogue?",
-        a: "Export your products from Shopify admin as a CSV, copy the SKU or Barcode column, and paste it into the batch tool. Choose the barcode type and a label sheet, then download the PDF."
+        a: "Export your products from Shopify admin as a CSV and open the file in the batch tool with Open CSV file. Choose the barcode type; the SKU or Barcodes column is picked for you, and you can choose another. Then choose a label sheet and download the PDF."
       },
       {
         q: "Where does the number go in Shopify?",
@@ -2635,7 +2639,7 @@ const ENRICHMENTS = {
       },
       {
         "title": "Whole catalogue at once",
-        "desc": "Paste a column from your product export, up to 200 values per batch."
+        "desc": "Open your product export and choose the column, up to 200 values per batch."
       },
       {
         "title": "Price-tag size",
