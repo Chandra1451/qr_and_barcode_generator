@@ -120,10 +120,10 @@ export function siteNavDialogHtml(prefix, current) {
 export function footerGuidesColumnHtml(prefix) {
   const guides = [{ href: 'pages/check-digit-calculator.html', label: 'Check Digit Calculator' }, ...NAV_GROUPS.find((g) => g.title === 'Guides').links];
   return `<div class="v2-dir-col">
-          <h4 style="display: flex; align-items: center; gap: 0.45rem;">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             Guides &amp; Calculators
-          </h4>
+          </h2>
           <ul>${guides.map(({ href, label }) => `
             <li><a href="${prefix}${href}">${label}</a></li>`).join('')}
           </ul>

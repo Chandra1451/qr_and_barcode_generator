@@ -591,7 +591,7 @@ body {
   gap: 1.75rem;
 }
 
-.info-block h3 {
+.info-block h2 {
   font-family: var(--font-display);
   font-size: 1.1rem;
   font-weight: 700;
@@ -789,7 +789,7 @@ body {
   flex-wrap: wrap;
 }
 
-.footer-links-col h4 {
+.footer-links-col .footer-heading {
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 700;
@@ -824,7 +824,7 @@ body {
   border-bottom: 1.5px dashed var(--dot-grid-color);
 }
 
-.v2-dir-col h4 {
+.v2-dir-col .footer-heading {
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 700;

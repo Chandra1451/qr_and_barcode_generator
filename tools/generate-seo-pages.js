@@ -29,7 +29,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_URL = 'https://universalcodemaker.com';
 // Cache-busting version for shared CSS (served with a 1-year immutable cache).
 // Keep in sync with the ?v= used on the root pages; bump whenever the CSS changes.
-const ASSET_VERSION = '3.10';
+const ASSET_VERSION = '3.11';
 const PAGES_DIR = path.join(__dirname, '..', 'pages');
 
 if (!fs.existsSync(PAGES_DIR)) {
@@ -587,7 +587,7 @@ const SEO_PAGES = [
     relatedSlugs: [
       'wifi-qr-code-generator',
       'google-reviews-qr-code-generator',
-      'google-maps-location-qr-code-generator',
+      'google-maps-location-qr-code-generator', 'calendar-event-qr-code-generator',
       'upi-qr-code-generator',
       'whatsapp-qr-code-generator',
       'plain-text-qr-code-generator'
@@ -688,7 +688,7 @@ const SEO_PAGES = [
       'sms-qr-code-generator',
       'phone-call-qr-code-generator',
       'whatsapp-qr-code-generator',
-      'vcard-qr-code-generator',
+      'vcard-qr-code-generator', 'calendar-event-qr-code-generator',
       'wifi-qr-code-generator',
       'plain-text-qr-code-generator'
     ]
@@ -1156,7 +1156,7 @@ const SEO_PAGES = [
       }
     ],
     relatedSlugs: [
-      'barcode-for-products-in-india',
+      'barcode-for-products-in-india', 'crypto-qr-code-generator',
       'google-reviews-qr-code-generator',
       'google-maps-location-qr-code-generator',
       'wifi-qr-code-generator',
@@ -1314,7 +1314,7 @@ const SEO_PAGES = [
       { label: 'Make QR codes in bulk', query: 'symbology=qr-code&batch=open&batchmode=list' },
       { label: 'Make barcodes in bulk', query: 'symbology=code-128&batch=open' }
     ],
-    ctaNote: 'QR codes: paste web addresses or text, one per line. Barcodes: paste numbers or SKUs, or make a numbered series. You can change the code type in the studio.',
+    ctaNote: 'QR codes: paste web addresses or text, one per line. Barcodes: paste numbers or SKUs, or make a numbered series. You can change the code type in the studio, for example to <a href="./data-matrix-generator.html">Data Matrix</a> or <a href="./pdf417-barcode-generator.html">PDF417</a>.',
     category: 'Logistics & 1D',
     metaTitle: 'Free Bulk Barcode & QR Code Generator: Excel and CSV',
     metaDescription: 'Free bulk barcode and QR code generator. Paste a column from Excel or a CSV, or make a numbered series, and download up to 200 codes as a ZIP or label sheets.',
@@ -1548,6 +1548,10 @@ const ENRICHMENTS = {
       {
         "q": "A retailer asked for GS1-128 on cartons?",
         "a": "This generator can't make GS1-128. Use a tool that supports FNC1 and GS1 application identifiers."
+      },
+      {
+        "q": "Long value, or no room for a wide barcode?",
+        "a": "<a href=\"./data-matrix-generator.html\">Data Matrix</a> fits a serial number into a few millimetres, where a linear barcode won't fit. <a href=\"./pdf417-barcode-generator.html\">PDF417</a> holds several fields in one code."
       }
     ],
     "legalCaution": {
@@ -3490,7 +3494,7 @@ const ARTICLES = [
           <li>Add the results: 15 + 4 + 9 + 2 + 3 + 4 + 9 + 2 + 3 + 0 + 27 + 5 = <strong>83</strong>.</li>
           <li>The check digit is what you add to reach the next multiple of 10: 90 − 83 = <strong>7</strong>.</li>
         </ol>
-        <p>This is the method in the <a href="https://ref.gs1.org/standards/genspecs/" target="_blank" rel="noopener noreferrer">GS1 General Specifications</a> (section 7.9.1); our <a href="./check-digit-calculator.html">check digit calculator</a> does it for one number or a list. If your product record already includes the last digit, use the complete number and compare the result with that record.</p><p>So the full EAN-13 is <code>5901234123457</code>. The same rule works for UPC-A: <code>03600029145</code> gets check digit <strong>2</strong>.</p>`
+        <p>This is the method in the <a href="https://ref.gs1.org/standards/genspecs/" target="_blank" rel="noopener noreferrer">GS1 General Specifications</a> (section 7.9.1); our <a href="./check-digit-calculator.html">check digit calculator</a> does it for one number or a list. If your product record already includes the last digit, use the complete number and compare the result with that record.</p><p>So the full EAN-13 is <code>5901234123457</code>. The same rule works for UPC-A: <code>03600029145</code> gets check digit <strong>2</strong>.</p><p>The <a href="../symbology-docs.html#sec-ean13">format reference</a> has a section on each barcode type, including EAN-13 and UPC-A.</p>`
       },
       {
         id: 'make',
@@ -3734,7 +3738,7 @@ const ARTICLES = [
         </ul>
         <p>You can't get one if the product already has a GS1 barcode or GTIN, is already in Amazon's catalogue, or belongs to a brand that requires a UPC. Expect to send real photos of all sides of the product and packaging, with the brand name permanently on the product (printed, embossed, sewn-in or another permanent marking).</p>
         <div class="gtin-exemption-steps" style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin: 1.25rem 0;">
-          <h4 style="margin-top: 0; color: var(--text-primary); font-size: 1.05rem;">Applying for a GTIN exemption</h4>
+          <h3 style="margin-top: 0; color: var(--text-primary); font-size: 1.05rem;">Applying for a GTIN exemption</h3>
           <ol style="margin-bottom: 0; padding-left: 1.25rem;">
             <li>In Seller Central, start adding the product and choose the option to apply for a GTIN exemption. Amazon's help pages show the current screens.</li>
             <li>Have your exact brand name ready (or "Generic" for unbranded products), and the product category.</li>
@@ -3766,11 +3770,11 @@ const ARTICLES = [
           <li><strong>Label rules</strong>: 1" × 2" to 2" × 3", black on white, removable adhesive; white space of 0.25" on the sides and 0.125" at the top and bottom; FNSKU, product name and condition on the label; thermal or laser printer, never inkjet; cover every other barcode on the unit. Details and a free label maker: <a href="./amazon-fba-fnsku-barcode-generator.html">Amazon FBA FNSKU label generator</a>.</li>
         </ul>
         <div class="fba-label-specs" style="background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin: 1.25rem 0;">
-          <h4 style="margin-top: 0; color: var(--text-primary); font-size: 1.05rem;">Amazon FBA Label Dimensions &amp; Print Specifications</h4>
+          <h3 style="margin-top: 0; color: var(--text-primary); font-size: 1.05rem;">Amazon FBA Label Dimensions &amp; Print Specifications</h3>
           <ul style="margin-bottom: 0; padding-left: 1.25rem;">
             <li><strong>Standard Label Size:</strong> 1" &times; 2⅝" (25.4 mm &times; 66.7 mm) for example on 30-up Avery 5160 sheets or thermal rolls. Supported range is 1" &times; 2" up to 2" &times; 3".</li>
             <li><strong>Quiet Zones (Margins):</strong> Minimum 0.25" (6.35 mm) blank margin on left and right sides; minimum 0.125" (3.175 mm) top and bottom. Never truncate quiet zones.</li>
-            <li><strong>Required Information:</strong> FNSKU barcode in Code 128 (starts with "X"), human-readable FNSKU string, product name and item condition (e.g., "New" or "Used").</li>
+            <li><strong>Required Information:</strong> FNSKU barcode in <a href="../symbology-docs.html#sec-code128">Code 128</a> (starts with "X"), human-readable FNSKU string, product name and item condition (e.g., "New" or "Used").</li>
             <li><strong>Printer:</strong> a thermal or laser printer. Amazon says not to use inkjet printers for its labels.</li>
             <li><strong>Placement:</strong> Cover any existing manufacturer barcodes (UPC/EAN/ISBN) completely. Place on a flat, smooth surface; do not fold over edges, curves, or package seals.</li>
           </ul>
@@ -3892,7 +3896,7 @@ const ARTICLES = [
         id: 'short-answer',
         h2: 'The short answer',
         html: `
-        <p>What the 13 digits of an EAN-13 mean: see <a href="ean-13-barcode-generator.html#what-the-13-digits-mean">the EAN-13 generator</a>.</p>
+        <p>What the 13 digits of an EAN-13 mean: see <a href="ean-13-barcode-generator.html#what-the-13-digits-mean">the EAN-13 generator</a>. The format reference has a section on each: <a href="../symbology-docs.html#sec-upca">UPC-A</a> and <a href="../symbology-docs.html#sec-ean13">EAN-13</a>.</p>
         <div class="ean-callout" style="margin-bottom: 1.5rem;">
           <strong>Quick rule of thumb:</strong>
           <ul style="margin: 0.5rem 0 0 1.25rem;">
@@ -4571,7 +4575,7 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
 
         <div class="footer-links-group">
           <div class="footer-links-col">
-            <h4>Quick Links</h4>
+            <h2 class="footer-heading">Quick Links</h2>
             <ul>
               <li><a href="../index.html">Studio</a></li>
               <li><a href="../index.html#symbologies">Symbologies Directory</a></li>
@@ -4579,7 +4583,7 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
             </ul>
           </div>
           <div class="footer-links-col">
-            <h4>Standards &amp; Docs</h4>
+            <h2 class="footer-heading">Standards &amp; Docs</h2>
             <ul>
               <li><a href="../symbology-docs.html">Symbology Documentation</a></li>
               <li><a href="../about.html">About &amp; Mission</a></li>
@@ -4587,7 +4591,7 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
             </ul>
           </div>
           <div class="footer-links-col">
-            <h4>Ecosystem</h4>
+            <h2 class="footer-heading">Ecosystem</h2>
             <ul>
               <li><a href="https://primordialparadigm.com" target="_blank" rel="noopener">Primordial Paradigm ↗</a></li>
               <li><a href="../contact.html">Report Feedback</a></li>
@@ -4599,10 +4603,10 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
       <!-- 5-Column Programmatic SEO & Symbology Directory Matrix -->
       <div class="v2-footer-matrix" id="site-directory">
         <div class="v2-dir-col">
-          <h4 style="display: flex; align-items: center; gap: 0.45rem;">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
             Retail &amp; Publishing
-          </h4>
+          </h2>
           <ul>
             <li><a href="./ean-13-barcode-generator.html">EAN-13 Barcode Generator</a></li>
             <li><a href="./upc-a-barcode-generator.html">UPC-A Barcode Generator</a></li>
@@ -4613,10 +4617,10 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
         </div>
 
         <div class="v2-dir-col">
-          <h4 style="display: flex; align-items: center; gap: 0.45rem;">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
             Logistics, Sheets &amp; Bulk
-          </h4>
+          </h2>
           <ul>
             <li><a href="./avery-5160-barcode-generator.html">Avery 5160 Label Generator</a></li>
             <li><a href="./bulk-barcode-generator-excel.html">Bulk Excel Barcode Generator</a></li>
@@ -4627,10 +4631,10 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
         </div>
 
         <div class="v2-dir-col">
-          <h4 style="display: flex; align-items: center; gap: 0.45rem;">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--optic-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
             2D Industrial &amp; Density
-          </h4>
+          </h2>
           <ul>
             <li><a href="./data-matrix-generator.html">Data Matrix 2D Generator</a></li>
             <li><a href="./aztec-code-generator.html">Aztec Code Generator</a></li>
@@ -4640,10 +4644,10 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
         </div>
 
         <div class="v2-dir-col">
-          <h4 style="display: flex; align-items: center; gap: 0.45rem;">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--sensor-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             Smart QR Generators
-          </h4>
+          </h2>
           <ul>
             <li><a href="./google-reviews-qr-code-generator.html">Google Review QR</a></li>
             <li><a href="./upi-qr-code-generator.html">UPI Scan-to-Pay QR</a></li>
@@ -4656,10 +4660,10 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
         </div>
 
         <div class="v2-dir-col">
-          <h4 style="display: flex; align-items: center; gap: 0.45rem;">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             Messaging &amp; Text QR
-          </h4>
+          </h2>
           <ul>
             <li><a href="./whatsapp-qr-code-generator.html">WhatsApp Direct Chat QR</a></li>
             <li><a href="./email-qr-code-generator.html">Email Message QR Code</a></li>

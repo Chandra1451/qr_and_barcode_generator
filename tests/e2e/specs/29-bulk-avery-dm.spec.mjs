@@ -16,7 +16,10 @@ test('IDEA-A-01 bulk page: two equal buttons pick QR codes or barcodes, with a n
   const bc = page.locator('.cta-pair a', { hasText: 'Make barcodes in bulk' });
   await expect(qr).toHaveAttribute('href', QR_BATCH);
   await expect(bc).toHaveAttribute('href', BARCODE_BATCH);
-  await expect(page.locator('.cta-note')).toContainText('You can change the code type in the studio.');
+  await expect(page.locator('.cta-note')).toContainText('You can change the code type in the studio, for example to Data Matrix or PDF417.');
+  // UCM-FIX-01: the note links the two 2D formats that also work in batches.
+  await expect(page.locator('.cta-note a', { hasText: 'Data Matrix' })).toHaveAttribute('href', './data-matrix-generator.html');
+  await expect(page.locator('.cta-note a', { hasText: 'PDF417' })).toHaveAttribute('href', './pdf417-barcode-generator.html');
   await expect(page.locator('.use-case-item a', { hasText: 'QR codes for a list of web addresses' })).toHaveAttribute('href', QR_BATCH);
   // Both buttons on screen and the same size (side by side on desktop, stacked on phones).
   const [a, b] = await page.evaluate(() => [...document.querySelectorAll('.cta-pair a')].map((el) => {
