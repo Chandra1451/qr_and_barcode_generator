@@ -7,11 +7,11 @@
  * Zero server communication, zero data leakage.
  */
 
-import { engine } from '../core/engine.js?v=3.47';
-import { loadJsZip } from '../core/dynamic-loader.js?v=3.47';
-import { downloadBlob, applySvgCornerRadius } from './image-exporter.js?v=3.47';
-import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize } from '../core/print-size.js?v=3.47';
-import { parseDelimited, pickColumn } from './csv-reader.js?v=3.47';
+import { engine } from '../core/engine.js?v=3.48';
+import { loadJsZip } from '../core/dynamic-loader.js?v=3.48';
+import { downloadBlob, applySvgCornerRadius } from './image-exporter.js?v=3.48';
+import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize } from '../core/print-size.js?v=3.48';
+import { parseDelimited, pickColumn } from './csv-reader.js?v=3.48';
 
 /**
  * Generates an array of sequenced alphanumeric string payloads

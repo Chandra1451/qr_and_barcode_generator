@@ -4,6 +4,8 @@
    "00-static.spec.mjs › BUILD-01 served asset stamp matches this checkout or the expected release",
    "00-static.spec.mjs › STATIC-404-01 the 404 page uses root-absolute internal paths",
    "00-static.spec.mjs › STATIC-B5-01 tool pages use the lighter template: no \"Why use\" block, generic decision sentence or supply chips; one \"Before you print\" section (UCM-IMP-05)",
+   "00-static.spec.mjs › STATIC-BUNDLE · combined scripts match their sources › STATIC-BUNDLE-01 the combined file was built from the current source files and not edited by hand",
+   "00-static.spec.mjs › STATIC-BUNDLE · combined scripts match their sources › STATIC-BUNDLE-02 the five barcode pages load the combined file once and none of its source files",
    "00-static.spec.mjs › STATIC-C128-01 the Code 128 page has its guide, six FAQs in page and structured data, and the two printing sources (UCM-IMP-05 phase 2, page 4)",
    "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-CACHE-01 every JS change since the last studio version bump came with a new ?v=",
    "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-CACHE-02 imported modules cannot go stale independently",
@@ -208,6 +210,7 @@
    "00-static.spec.mjs › STATIC-PDF417-01 the PDF417 page has its guide, six FAQs in page and structured data, and the Microscan source (UCM-IMP-05 phase 2)",
    "00-static.spec.mjs › STATIC-REDIRECT-01 retired /v2/ and /classic/ URLs keep their permanent redirects",
    "00-static.spec.mjs › STATIC-REDIRECT-02 http, www and the Hostinger preview address all redirect to https://universalcodemaker.com in one hop",
+   "00-static.spec.mjs › STATIC-REDIRECT-03 short addresses of the info pages go to the .html page in one step",
    "00-static.spec.mjs › STATIC-REG · generator registry schema › STATIC-REG-01 generator ids are unique and categories are known",
    "00-static.spec.mjs › STATIC-REG · generator registry schema › STATIC-REG-02 aztec: default payload passes its own validation",
    "00-static.spec.mjs › STATIC-REG · generator registry schema › STATIC-REG-02 code-128: default payload passes its own validation",
@@ -2022,7 +2025,7 @@
   ]
  },
  "assertions": {
-  "e2e/specs/00-static.spec.mjs": 166,
+  "e2e/specs/00-static.spec.mjs": 180,
   "e2e/specs/01-smoke.spec.mjs": 13,
   "e2e/specs/02-studio-boot.spec.mjs": 5,
   "e2e/specs/03-controls.spec.mjs": 41,
@@ -2167,12 +2170,32 @@
     "reason": "Intentional visitor-facing international phone-number example in the WhatsApp wizard placeholder."
    },
    {
-    "file": "../js/barcode-onpage.js",
+    "file": "../js/bundles/barcode-onpage.js",
+    "match": "590123412345",
+    "reason": "The visitor-facing EAN-13 example from js/generators/retail/ean-13.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02); allowed there for the reason given on its source file."
+   },
+   {
+    "file": "../js/bundles/barcode-onpage.js",
+    "match": "9780306406157",
+    "reason": "The visitor-facing compact ISBN example from js/generators/retail/isbn.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02); allowed there for the reason given on its source file."
+   },
+   {
+    "file": "../js/bundles/barcode-onpage.js",
     "match": "978-0-306-40615-7",
-    "reason": "NEEDS REASON"
+    "reason": "The visitor-facing hyphenated ISBN example from js/generators/retail/isbn.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02); allowed there for the reason given on its source file."
+   },
+   {
+    "file": "../js/bundles/barcode-onpage.js",
+    "match": "01234567890",
+    "reason": "The visitor-facing UPC-A example from js/generators/retail/upc-a.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02); allowed there for the reason given on its source file."
+   },
+   {
+    "file": "../js/bundles/barcode-onpage.js",
+    "match": "1001234567890",
+    "reason": "The visitor-facing ITF-14 example from js/generators/logistics/itf-14.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02); allowed there for the reason given on its source file."
    }
   ]
  },
  "_about": "Test inventory for test-integrity.mjs (kit core 05, D2). Every change to this file is shown to the owner: removed tests, new skips and allowed hits need a reason.",
- "updated": "2026-12-16"
+ "updated": "2026-12-23"
 }

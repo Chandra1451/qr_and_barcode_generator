@@ -33,6 +33,9 @@
   # and passes its signals on (files were removed; Hostinger's Git deploy may leave copies behind)
   RewriteRule ^classic(/.*)?$ / [R=301,L]
 
+  # Short addresses of the info pages (404 until 2026-12-23); tests/e2e/support/static-server.mjs copies this rule
+  RewriteRule ^(contact|about|terms|privacy-policy)/?$ /$1.html [R=301,L]
+
   # Development-only folders stay in git but are not part of the public site
   RewriteRule ^(tools|tests)(/|$) - [R=404,L]
 </IfModule>

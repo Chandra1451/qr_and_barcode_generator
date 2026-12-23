@@ -5167,15 +5167,15 @@ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).for
 
 // <lastmod> = the date the page's content really last changed: today if it has uncommitted
 // content edits, otherwise the newest commit that changed its content. Changes that only bump
-// a cache-busting ?v= don't count. Stamping every URL with today's date on each run teaches
-// Google to ignore our lastmod values.
+// a cache-busting ?v= or a script's address don't count (visitors see the same page). Stamping
+// every URL with today's date on each run teaches Google to ignore our lastmod values.
 const SITE_ROOT = path.join(__dirname, '..');
 const GIT_OPTS = { cwd: SITE_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 };
 
 function isContentChange(diff) {
   const changed = (sign) => diff.split('\n')
     .filter(l => l.startsWith(sign) && !l.startsWith(sign.repeat(3)))
-    .map(l => l.slice(1).replace(/\?v=[0-9.]+/g, '?v=').trim())
+    .map(l => l.slice(1).replace(/\?v=[0-9.]+/g, '?v=').replace(/(<script\b[^>]*\bsrc=")[^"]*"/g, '$1"').trim())
     .sort()
     .join('\n');
   return changed('-') !== changed('+');

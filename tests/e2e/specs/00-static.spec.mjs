@@ -5,6 +5,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import {
   GENERATORS, BARCODE_GENERATORS, WIZARDS, SYMBOLOGY_ALIASES, ALL_PAGES, LANDING_PAGES, ROOT_PAGES,
@@ -626,6 +627,51 @@ test.describe('STATIC-CACHE · returning visitors get matching code', () => {
   });
 });
 
+// UCM-LOAD-02 (2026-12-23): the five barcode pages load one combined file instead of 20, because the host can refuse
+// some requests when a page asks for many files at once. The 20 source files stay the ones that are edited.
+test.describe('STATIC-BUNDLE · combined scripts match their sources', () => {
+  const ENTRY = 'js/barcode-onpage.js';
+  const BUNDLE = 'js/bundles/barcode-onpage.js';
+  const lf = (file) => readSiteFile(file).replace(/\r\n/g, '\n');
+  const sha256 = (text) => crypto.createHash('sha256').update(text, 'utf8').digest('hex');
+  /** The entry file and everything it imports, directly or through another file. */
+  const sourcesOf = (file, seen = new Set()) => {
+    if (seen.has(file)) return seen;
+    seen.add(file);
+    for (const m of lf(file).matchAll(/^\s*(?:import|export)\b[^;'"]*?['"](\.{1,2}\/[^'"?]+\.js)/gm)) {
+      sourcesOf(path.posix.join(path.posix.dirname(file), m[1]), seen);
+    }
+    return seen;
+  };
+
+  test('STATIC-BUNDLE-01 the combined file was built from the current source files and not edited by hand', () => {
+    const text = lf(BUNDLE);
+    const stamp = text.match(/^\/\/ COMBINED FILE[^\n]*\n\/\/ entry (\S+)\n((?:\/\/ source \S+ [0-9a-f]{64}\n)+)\/\/ code ([0-9a-f]{64})\n/);
+    expect(stamp, `${BUNDLE} has no stamp (run: node tools/build-bundles.mjs)`).toBeTruthy();
+    expect(stamp[1]).toBe(ENTRY);
+    const listed = [...stamp[2].matchAll(/^\/\/ source (\S+) (\S+)$/gm)].map((m) => ({ file: m[1], hash: m[2] }));
+    expect(listed.map((s) => s.file), 'the stamp lists exactly the files the entry script uses').toEqual([...sourcesOf(ENTRY)].sort());
+    const changed = listed.filter((s) => sha256(lf(s.file)) !== s.hash).map((s) => s.file);
+    expect(changed, 'source files changed after the combined file was built (run: node tools/build-bundles.mjs, then raise BARCODE_ONPAGE_VERSION)').toEqual([]);
+    const code = text.slice(stamp[0].length);
+    expect(sha256(code), 'the combined code was edited by hand; edit the source files and build again').toBe(stamp[3]);
+    expect(code.match(/^\s*(?:import|export)\b.*$/m), 'the combined file must not load other modules').toBeNull();
+  });
+
+  test('STATIC-BUNDLE-02 the five barcode pages load the combined file once and none of its source files', () => {
+    const sources = [...sourcesOf(ENTRY)];
+    const pages = ALL_PAGES.filter((p) => htmlOf[p].includes('data-bc-onpage '));
+    expect(pages.map((p) => path.posix.basename(p, '.html')).sort()).toEqual([
+      'data-matrix-generator', 'ean-13-barcode-generator', 'isbn-book-barcode-generator', 'pdf417-barcode-generator', 'upc-a-barcode-generator',
+    ]);
+    for (const p of pages) {
+      const scripts = [...htmlOf[p].matchAll(/<script\b[^>]*\bsrc="(?:\.\.\/|\/)?(js\/[^"?]+)/g)].map((m) => m[1]);
+      expect(scripts.filter((s) => s === BUNDLE), `${p} loads the combined file once`).toHaveLength(1);
+      expect(scripts.filter((s) => sources.includes(s)), `${p} also loads source files`).toEqual([]);
+    }
+  });
+});
+
 test('STATIC-ROOT-01 root pages list is complete', () => {
   // Guards the catalogue itself: a new root page must be added to ROOT_PAGES in support/catalog.mjs.
   const rootHtml = fs.readdirSync(SITE_ROOT).filter((f) => f.endsWith('.html'));
@@ -665,6 +711,22 @@ test('STATIC-REDIRECT-02 http, www and the Hostinger preview address all redirec
   const htaccess = readSiteFile('.htaccess');
   const block = htaccess.match(/RewriteCond %\{HTTPS\} off \[OR\]\s*\n\s*RewriteCond %\{HTTP_HOST\} \^www\\\.universalcodemaker\\\.com\$ \[NC,OR\]\s*\n\s*RewriteCond %\{HTTP_HOST\} \\\.hostingersite\\\.com\$ \[NC\]\s*\n\s*RewriteRule \^\(\.\*\)\$ https:\/\/universalcodemaker\.com\/\$1 \[L,R=301\]/);
   expect(block, 'canonical-host rule with the three conditions (https off, www, *.hostingersite.com) not found').toBeTruthy();
+});
+
+// UCM-LOAD-02 D3 (2026-12-23): these short addresses gave a 404. The real rules run only on Hostinger; the test server copies them.
+test('STATIC-REDIRECT-03 short addresses of the info pages go to the .html page in one step', async ({ request }) => {
+  expect(readSiteFile('.htaccess')).toContain('RewriteRule ^(contact|about|terms|privacy-policy)/?$ /$1.html [R=301,L]');
+  for (const name of ['contact', 'about', 'terms', 'privacy-policy']) {
+    for (const address of [`/${name}`, `/${name}/`]) {
+      const response = await request.get(address, { maxRedirects: 0 });
+      expect(response.status(), address).toBe(301);
+      expect(new URL(response.headers().location, 'https://universalcodemaker.com').pathname, address).toBe(`/${name}.html`);
+    }
+    expect((await request.get(`/${name}.html`, { maxRedirects: 0 })).status(), `/${name}.html opens directly`).toBe(200);
+  }
+  for (const address of ['/contact-us', '/about/team', '/no-such-page']) {
+    expect((await request.get(address, { maxRedirects: 0 })).status(), address).toBe(404);
+  }
 });
 
 test('STATIC-CONSENT-03 the shared loader adds the Cloudflare Web Analytics beacon (cookie-free visit counts)', () => {

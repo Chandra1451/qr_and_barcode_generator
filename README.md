@@ -41,7 +41,7 @@ QR codes contain the data you enter, without a redirect service managed by Unive
 
 ## Run locally
 
-You need Python 3 installed. There is no frontend build step. From the repository root, start a local server:
+You need Python 3 installed. The site runs as plain files, with no build step to start it. From the repository root, start a local server:
 
 ```sh
 python -m http.server 8080 --bind 127.0.0.1
@@ -57,7 +57,8 @@ The main files are:
 
 - `index.html` and `js/v2-studio.js`: the studio interface and controls.
 - `js/generators/`, `js/core/` and `js/export/`: code generation, rendering and downloads.
-- `js/reader/scanner.js` and `js/ean-onpage.js`: the scanner and the EAN-13 page tool.
+- `js/reader/scanner.js`: the scanner.
+- `js/barcode-onpage.js`: the tool on the EAN-13, UPC-A, ISBN, PDF417 and Data Matrix pages. Those pages load `js/bundles/barcode-onpage.js`, one file built from it and the files it imports. Edit the source files, then run `npm ci --ignore-scripts` once and `node tools/build-bundles.mjs`.
 - `tools/generate-seo-pages.js`: generated tool pages, guides and sitemap.
 
 With the local server running, open <http://127.0.0.1:8080/tests/test-runner.html> for the browser unit tests. Playwright setup and commands are in [tests/e2e/README.md](tests/e2e/README.md). That suite checks rendering, independently decoded outputs, downloads, layout, accessibility and privacy behaviour.

@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.47';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.47';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.48';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.48';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,15 +23,15 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.47';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.47';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.47';
-import { mountScanCheck } from './reader/scan-check.js?v=3.47';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.47';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.47';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.47';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.47';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.47';
+} from './generators/registry.js?v=3.48';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.48';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.48';
+import { mountScanCheck } from './reader/scan-check.js?v=3.48';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.48';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.48';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.48';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.48';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.48';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -40,7 +40,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.47';
+} from './export/label-maker.js?v=3.48';
 
 class V2StudioApp {
   constructor() {

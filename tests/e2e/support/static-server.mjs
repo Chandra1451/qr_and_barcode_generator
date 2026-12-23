@@ -61,6 +61,14 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Production parity: .htaccess 301s the short addresses of the info pages to the .html page, keeping the query.
+  const short = urlPath.match(/^\/(contact|about|terms|privacy-policy)\/?$/);
+  if (short) {
+    res.writeHead(301, { Location: `/${short[1]}.html` + new URL(req.url, 'http://x').search, 'Cache-Control': 'no-store' });
+    res.end();
+    return;
+  }
+
   if (urlPath.endsWith('/')) urlPath += 'index.html';
   const filePath = path.normalize(path.join(SITE_ROOT, urlPath));
   if (!filePath.startsWith(SITE_ROOT)) return send404(res, urlPath);

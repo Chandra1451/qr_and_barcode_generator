@@ -1,7 +1,8 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02): one markup builder and one script for every tool page that has it.
 // Each entry is keyed by the page slug. `prefix` keeps element ids unique and stable (EAN-13 keeps its "ean-" ids).
 // Wording sources: the generators' own input rules; ISBN agency sentence: projects/universalcodemaker/80_growth/sources/isbn-onpage.md.
-export const BARCODE_ONPAGE_VERSION = '1.15';
+// The pages load js/bundles/barcode-onpage.js, built from js/barcode-onpage.js by tools/build-bundles.mjs (UCM-LOAD-02).
+export const BARCODE_ONPAGE_VERSION = '1.16';
 
 // Print note for the number formats (group 1). Text formats (group 3) give their own `printNote`.
 const NUMBER_PRINT_NOTE = 'Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run.';
@@ -89,7 +90,7 @@ export function barcodeOnpageHtml(slug) {
         </div>
         <p id="${p}-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=${c.generator}">open the full studio</a>. The printing guide is below.</p>
       </section>
-      <script type="module" src="../js/barcode-onpage.js?v=${BARCODE_ONPAGE_VERSION}"></script>`;
+      <script type="module" src="../js/bundles/barcode-onpage.js?v=${BARCODE_ONPAGE_VERSION}"></script>`;
 }
 
 export function barcodeOnpageCssLink(slug) {
