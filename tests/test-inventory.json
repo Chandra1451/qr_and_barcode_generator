@@ -6,6 +6,8 @@
    "00-static.spec.mjs › STATIC-B5-01 tool pages use the lighter template: no \"Why use\" block, generic decision sentence or supply chips; one \"Before you print\" section (UCM-IMP-05)",
    "00-static.spec.mjs › STATIC-BUNDLE · combined scripts match their sources › STATIC-BUNDLE-01 the combined file was built from the current source files and not edited by hand",
    "00-static.spec.mjs › STATIC-BUNDLE · combined scripts match their sources › STATIC-BUNDLE-02 the five barcode pages load the combined file once and none of its source files",
+   "00-static.spec.mjs › STATIC-BUNDLE · combined scripts match their sources › STATIC-BUNDLE-03 the homepage combined file was built from the current source files and not edited by hand",
+   "00-static.spec.mjs › STATIC-BUNDLE · combined scripts match their sources › STATIC-BUNDLE-04 the homepage loads its combined file once and none of its source files; no other page loads it",
    "00-static.spec.mjs › STATIC-C128-01 the Code 128 page has its guide, six FAQs in page and structured data, and the two printing sources (UCM-IMP-05 phase 2, page 4)",
    "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-CACHE-01 every JS change since the last studio version bump came with a new ?v=",
    "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-CACHE-02 imported modules cannot go stale independently",
@@ -2025,7 +2027,7 @@
   ]
  },
  "assertions": {
-  "e2e/specs/00-static.spec.mjs": 180,
+  "e2e/specs/00-static.spec.mjs": 183,
   "e2e/specs/01-smoke.spec.mjs": 13,
   "e2e/specs/02-studio-boot.spec.mjs": 5,
   "e2e/specs/03-controls.spec.mjs": 41,
@@ -2193,9 +2195,44 @@
     "file": "../js/bundles/barcode-onpage.js",
     "match": "1001234567890",
     "reason": "The visitor-facing ITF-14 example from js/generators/logistics/itf-14.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02); allowed there for the reason given on its source file."
+   },
+   {
+    "file": "../js/bundles/studio.js",
+    "match": "590123412345",
+    "reason": "The visitor-facing EAN-13 example from js/generators/retail/ean-13.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02 release 2); allowed there for the reason given on its source file."
+   },
+   {
+    "file": "../js/bundles/studio.js",
+    "match": "9780306406157",
+    "reason": "The visitor-facing compact ISBN example from js/generators/retail/isbn.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02 release 2); allowed there for the reason given on its source file."
+   },
+   {
+    "file": "../js/bundles/studio.js",
+    "match": "978-0-306-40615-7",
+    "reason": "The visitor-facing hyphenated ISBN example from js/generators/retail/isbn.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02 release 2); allowed there for the reason given on its source file."
+   },
+   {
+    "file": "../js/bundles/studio.js",
+    "match": "01234567890",
+    "reason": "The visitor-facing UPC-A example from js/generators/retail/upc-a.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02 release 2); allowed there for the reason given on its source file."
+   },
+   {
+    "file": "../js/bundles/studio.js",
+    "match": "1001234567890",
+    "reason": "The visitor-facing ITF-14 example from js/generators/logistics/itf-14.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02 release 2); allowed there for the reason given on its source file."
+   },
+   {
+    "file": "../js/bundles/studio.js",
+    "match": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "reason": "The visitor-facing Bitcoin address example from js/wizards/qr-wizards.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02 release 2); allowed there for the reason given on its source file."
+   },
+   {
+    "file": "../js/bundles/studio.js",
+    "match": "919876543210",
+    "reason": "The visitor-facing phone-number example from js/wizards/qr-wizards.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02 release 2); allowed there for the reason given on its source file."
    }
   ]
  },
  "_about": "Test inventory for test-integrity.mjs (kit core 05, D2). Every change to this file is shown to the owner: removed tests, new skips and allowed hits need a reason.",
- "updated": "2026-12-23"
+ "updated": "2026-12-26"
 }

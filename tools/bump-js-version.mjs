@@ -12,6 +12,7 @@
  *   node tools/bump-js-version.mjs            # increment the current minor (2.7 -> 2.8)
  *
  * Run it in the same commit as any change under js/ (tests/e2e STATIC-CACHE-01 checks this).
+ * Afterwards run tools/build-bundles.mjs: the homepage loads js/bundles/studio.js, built from js/v2-studio.js (UCM-LOAD-02).
  * js/vendor/ is left alone (third-party files loaded by URL, not imported).
  */
 
@@ -21,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX = path.join(ROOT, 'index.html');
-const STUDIO_TAG = /(src="js\/v2-studio\.js)(?:\?v=([\w.-]+))?(")/;
+const STUDIO_TAG = /(src="js\/bundles\/studio\.js)(?:\?v=([\w.-]+))?(")/;
 
 const indexHtml = fs.readFileSync(INDEX, 'utf8');
 const current = indexHtml.match(STUDIO_TAG)?.[2];
@@ -65,4 +66,4 @@ for (const rel of fs.readdirSync(path.join(ROOT, 'js'), { recursive: true }).map
 }
 
 console.log(`JS version ${current ?? '(none)'} -> ${next}: index.html + ${specs} imports in ${files} files.`);
-console.log('Commit these changes together with the JS change they cover.');
+console.log('Next: node tools/build-bundles.mjs, then commit these changes together with the JS change they cover.');

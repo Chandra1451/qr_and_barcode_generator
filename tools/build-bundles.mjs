@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 /**
- * Join js/barcode-onpage.js and every file it imports into js/bundles/barcode-onpage.js (UCM-LOAD-02).
+ * Join an entry script and every file it imports into one file in js/bundles/ (UCM-LOAD-02):
+ *   js/barcode-onpage.js -> js/bundles/barcode-onpage.js (the five barcode pages)
+ *   js/v2-studio.js      -> js/bundles/studio.js         (the homepage)
  *
- * Why: the five barcode pages asked for 24 script files at once, and the host can refuse some of them
- * ("too many requests"). One combined file means 19 fewer requests. The source files stay the only ones
- * anyone edits; the homepage and the other pages keep loading them.
+ * Why: these pages asked for 24 and 29 script files at once, and the host can refuse some of them
+ * ("too many requests"). With one combined file they ask for 5 and 4. The source files stay the only ones
+ * anyone edits; the other pages keep loading them.
  *
  * Usage (from the project root, after npm ci --ignore-scripts):
  *   node tools/build-bundles.mjs
  *
  * Order for every change under js/: edit the source, tools/bump-js-version.mjs, this script, raise
  * BARCODE_ONPAGE_VERSION in tools/barcode-onpage-template.mjs, tools/generate-seo-pages.js, tests.
+ * js/bundles/studio.js has no version of its own: index.html loads it with the shared ?v= that bump-js-version.mjs sets.
  *
  * The folder must sit exactly one level below js/: js/reader/decoder.js finds its library relative to its own
  * address. It is not called "dist" because .gitignore skips that name.
@@ -26,7 +29,10 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BUNDLES = [{ entry: 'js/barcode-onpage.js', out: 'js/bundles/barcode-onpage.js' }];
+const BUNDLES = [
+  { entry: 'js/barcode-onpage.js', out: 'js/bundles/barcode-onpage.js' },
+  { entry: 'js/v2-studio.js', out: 'js/bundles/studio.js' },
+];
 
 const readLf = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 const sha256 = (text) => crypto.createHash('sha256').update(text, 'utf8').digest('hex');

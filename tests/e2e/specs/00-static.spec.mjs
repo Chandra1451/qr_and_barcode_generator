@@ -18,10 +18,10 @@ const allowed = (key) => allowlist.allowed.some((a) => a.key === key);
 test('BUILD-01 served asset stamp matches this checkout or the expected release', async ({ request }) => {
   const response = await request.get(`/index.html?build-stamp-check=${Date.now()}`);
   expect(response.ok(), `index returned ${response.status()}`).toBe(true);
-  const servedMatch = (await response.text()).match(/js\/v2-studio\.js\?v=([\w.-]+)/);
-  const checkoutMatch = readSiteFile('index.html').match(/js\/v2-studio\.js\?v=([\w.-]+)/);
+  const servedMatch = (await response.text()).match(/js\/bundles\/studio\.js\?v=([\w.-]+)/);
+  const checkoutMatch = readSiteFile('index.html').match(/js\/bundles\/studio\.js\?v=([\w.-]+)/);
   const expected = process.env.UCM_EXPECTED_ASSET_VERSION || checkoutMatch?.[1];
-  expect(servedMatch?.[1], 'served index is missing the v2-studio asset stamp').toBeTruthy();
+  expect(servedMatch?.[1], 'served index is missing the studio asset stamp').toBeTruthy();
   expect(servedMatch?.[1], 'the server is serving a different checkout/release').toBe(expected);
 });
 
@@ -557,23 +557,23 @@ test.describe('STATIC-CACHE · returning visitors get matching code', () => {
   const ownVersioned = {};
   for (const p of ALL_PAGES) {
     for (const mm of htmlOf[p].matchAll(/src="(?:\.\.\/|\/)?(js\/[^"?]+\.js)\?v=([^"]+)"/g)) {
-      if (mm[1] === 'js/v2-studio.js' || mm[1].startsWith('js/vendor/')) continue;
+      if (mm[1] === 'js/bundles/studio.js' || mm[1].startsWith('js/vendor/')) continue;
       (ownVersioned[mm[1]] ??= new Set()).add(mm[2]);
     }
   }
 
   test('STATIC-CACHE-01 every JS change since the last studio version bump came with a new ?v=', () => {
     test.skip(!inGit, 'not a git checkout');
-    const m = readSiteFile('index.html').match(/src="js\/v2-studio\.js\?v=([^"]+)"/);
+    const m = readSiteFile('index.html').match(/src="js\/bundles\/studio\.js\?v=([^"]+)"/);
     expect(m, 'studio script tag with ?v= not found').toBeTruthy();
-    const commits = gitCmd(['log', '--format=%H', '-S', `v2-studio.js?v=${m[1]}`, '--', 'index.html']).split('\n').filter(Boolean);
+    const commits = gitCmd(['log', '--format=%H', '-S', `bundles/studio.js?v=${m[1]}`, '--', 'index.html']).split('\n').filter(Boolean);
     // Version not in any commit yet = it was bumped in the working tree alongside the JS change.
     test.skip(!commits.length, `v=${m[1]} is a new, uncommitted bump — commit it together with the JS changes`);
     const bump = commits[commits.length - 1];
     // Deleted files are left out (--diff-filter=d): a file that no longer exists cannot be served stale.
     const changedSince = gitCmd(['diff', '--name-only', '--diff-filter=d', bump, '--', 'js'])
       .split('\n').filter((f) => f && !f.startsWith('js/vendor/') && !ownVersioned[f]);
-    expect(changedSince, `JS changed after v2-studio.js?v=${m[1]} was introduced (${bump.slice(0, 7)}) but the version was not bumped (run: node tools/bump-js-version.mjs)`).toEqual([]);
+    expect(changedSince, `JS changed after bundles/studio.js?v=${m[1]} was introduced (${bump.slice(0, 7)}) but the version was not bumped (run: node tools/bump-js-version.mjs, then node tools/build-bundles.mjs)`).toEqual([]);
   });
 
   // Found 2026-10-13: js/core/header-offset.js (own ?v=1.0) made STATIC-CACHE-01 fail, although it can't go stale
@@ -595,7 +595,7 @@ test.describe('STATIC-CACHE · returning visitors get matching code', () => {
   });
 
   test('STATIC-CACHE-03 every relative import uses the same ?v= as the studio script', () => {
-    const version = readSiteFile('index.html').match(/src="js\/v2-studio\.js\?v=([^"]+)"/)?.[1];
+    const version = readSiteFile('index.html').match(/src="js\/bundles\/studio\.js\?v=([^"]+)"/)?.[1];
     const wrong = [];
     for (const f of fs.readdirSync(path.join(SITE_ROOT, 'js'), { recursive: true }).map(String).filter((x) => x.endsWith('.js') && !x.includes('vendor') && !x.includes('_template'))) {
       const src = fs.readFileSync(path.join(SITE_ROOT, 'js', f), 'utf8');
@@ -629,9 +629,13 @@ test.describe('STATIC-CACHE · returning visitors get matching code', () => {
 
 // UCM-LOAD-02 (2026-12-23): the five barcode pages load one combined file instead of 20, because the host can refuse
 // some requests when a page asks for many files at once. The 20 source files stay the ones that are edited.
+// 2026-12-26: the homepage does the same with js/bundles/studio.js (26 source files).
 test.describe('STATIC-BUNDLE · combined scripts match their sources', () => {
   const ENTRY = 'js/barcode-onpage.js';
   const BUNDLE = 'js/bundles/barcode-onpage.js';
+  const STUDIO_ENTRY = 'js/v2-studio.js';
+  const STUDIO_BUNDLE = 'js/bundles/studio.js';
+  const scriptsOf = (p) => [...htmlOf[p].matchAll(/<script\b[^>]*\bsrc="(?:\.\.\/|\/)?(js\/[^"?]+)/g)].map((m) => m[1]);
   const lf = (file) => readSiteFile(file).replace(/\r\n/g, '\n');
   const sha256 = (text) => crypto.createHash('sha256').update(text, 'utf8').digest('hex');
   /** The entry file and everything it imports, directly or through another file. */
@@ -644,18 +648,29 @@ test.describe('STATIC-BUNDLE · combined scripts match their sources', () => {
     return seen;
   };
 
-  test('STATIC-BUNDLE-01 the combined file was built from the current source files and not edited by hand', () => {
-    const text = lf(BUNDLE);
+  for (const [title, entry, bundle, afterBuild] of [
+    ['STATIC-BUNDLE-01 the combined file was built from the current source files and not edited by hand', ENTRY, BUNDLE, ', then raise BARCODE_ONPAGE_VERSION'],
+    ['STATIC-BUNDLE-03 the homepage combined file was built from the current source files and not edited by hand', STUDIO_ENTRY, STUDIO_BUNDLE, ''],
+  ]) test(title, () => {
+    const text = lf(bundle);
     const stamp = text.match(/^\/\/ COMBINED FILE[^\n]*\n\/\/ entry (\S+)\n((?:\/\/ source \S+ [0-9a-f]{64}\n)+)\/\/ code ([0-9a-f]{64})\n/);
-    expect(stamp, `${BUNDLE} has no stamp (run: node tools/build-bundles.mjs)`).toBeTruthy();
-    expect(stamp[1]).toBe(ENTRY);
+    expect(stamp, `${bundle} has no stamp (run: node tools/build-bundles.mjs)`).toBeTruthy();
+    expect(stamp[1]).toBe(entry);
     const listed = [...stamp[2].matchAll(/^\/\/ source (\S+) (\S+)$/gm)].map((m) => ({ file: m[1], hash: m[2] }));
-    expect(listed.map((s) => s.file), 'the stamp lists exactly the files the entry script uses').toEqual([...sourcesOf(ENTRY)].sort());
+    expect(listed.map((s) => s.file), 'the stamp lists exactly the files the entry script uses').toEqual([...sourcesOf(entry)].sort());
     const changed = listed.filter((s) => sha256(lf(s.file)) !== s.hash).map((s) => s.file);
-    expect(changed, 'source files changed after the combined file was built (run: node tools/build-bundles.mjs, then raise BARCODE_ONPAGE_VERSION)').toEqual([]);
+    expect(changed, `source files changed after ${bundle} was built (run: node tools/build-bundles.mjs${afterBuild})`).toEqual([]);
     const code = text.slice(stamp[0].length);
     expect(sha256(code), 'the combined code was edited by hand; edit the source files and build again').toBe(stamp[3]);
     expect(code.match(/^\s*(?:import|export)\b.*$/m), 'the combined file must not load other modules').toBeNull();
+  });
+
+  test('STATIC-BUNDLE-04 the homepage loads its combined file once and none of its source files; no other page loads it', () => {
+    const sources = [...sourcesOf(STUDIO_ENTRY)];
+    const scripts = scriptsOf('index.html');
+    expect(scripts.filter((s) => s === STUDIO_BUNDLE), 'the homepage loads the combined file once').toHaveLength(1);
+    expect(scripts.filter((s) => sources.includes(s)), 'the homepage also loads source files').toEqual([]);
+    expect(ALL_PAGES.filter((p) => p !== 'index.html' && scriptsOf(p).includes(STUDIO_BUNDLE))).toEqual([]);
   });
 
   test('STATIC-BUNDLE-02 the five barcode pages load the combined file once and none of its source files', () => {
@@ -665,7 +680,7 @@ test.describe('STATIC-BUNDLE · combined scripts match their sources', () => {
       'data-matrix-generator', 'ean-13-barcode-generator', 'isbn-book-barcode-generator', 'pdf417-barcode-generator', 'upc-a-barcode-generator',
     ]);
     for (const p of pages) {
-      const scripts = [...htmlOf[p].matchAll(/<script\b[^>]*\bsrc="(?:\.\.\/|\/)?(js\/[^"?]+)/g)].map((m) => m[1]);
+      const scripts = scriptsOf(p);
       expect(scripts.filter((s) => s === BUNDLE), `${p} loads the combined file once`).toHaveLength(1);
       expect(scripts.filter((s) => sources.includes(s)), `${p} also loads source files`).toEqual([]);
     }

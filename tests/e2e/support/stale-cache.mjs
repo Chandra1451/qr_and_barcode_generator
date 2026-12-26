@@ -6,7 +6,7 @@
 // work") or stops the studio entirely (a missing named export fails the module link).
 //
 // How the simulation works:
-//  - Baseline = the commit that introduced the current `v2-studio.js?v=` in index.html,
+//  - Baseline = the commit that introduced the current `bundles/studio.js?v=` in index.html,
 //    i.e. the oldest code a visitor may hold under the URLs the page requests today.
 //  - For every JS request, if the exact same URL (path + query) was requested by the
 //    baseline site, serve the baseline file (what the browser cache returns).
@@ -31,10 +31,10 @@ export function gitAvailable() {
   }
 }
 
-/** Commit that introduced the current studio script URL (e.g. js/v2-studio.js?v=2.6). */
+/** Commit that introduced the current studio script URL (e.g. js/bundles/studio.js?v=3.48). */
 export function baselineCommit() {
   const html = git(['show', 'HEAD:index.html']);
-  const m = html.match(/src="(js\/v2-studio\.js\?v=[^"]+)"/);
+  const m = html.match(/src="(js\/bundles\/studio\.js\?v=[^"]+)"/);
   if (!m) return null;
   const commits = git(['log', '--format=%H', '-S', m[1], '--', 'index.html']).trim().split('\n').filter(Boolean);
   return { commit: commits[commits.length - 1], studioUrl: m[1] };

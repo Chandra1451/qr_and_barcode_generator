@@ -55,7 +55,7 @@ The frontend uses plain HTML, CSS and JavaScript. Barcode rendering uses bwip-js
 
 The main files are:
 
-- `index.html` and `js/v2-studio.js`: the studio interface and controls.
+- `index.html` and `js/v2-studio.js`: the studio interface and controls. The homepage loads `js/bundles/studio.js`, one file built from `js/v2-studio.js` and the files it imports; see the build step below.
 - `js/generators/`, `js/core/` and `js/export/`: code generation, rendering and downloads.
 - `js/reader/scanner.js`: the scanner.
 - `js/barcode-onpage.js`: the tool on the EAN-13, UPC-A, ISBN, PDF417 and Data Matrix pages. Those pages load `js/bundles/barcode-onpage.js`, one file built from it and the files it imports. Edit the source files, then run `npm ci --ignore-scripts` once and `node tools/build-bundles.mjs`.
