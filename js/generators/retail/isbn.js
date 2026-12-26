@@ -6,7 +6,32 @@
  * compliant with ISO 2108, Amazon KDP, and IngramSpark publishing specifications.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.48';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.49';
+import { calculateMod10 } from '../../core/checksums.js?v=3.49';
+
+/**
+ * Splits what was typed into the ISBN and its optional price add-on, by counting digits: "978 0 306 40615"
+ * also ends in five digits after a space. 12 digits means the last one was left off.
+ * Returns null when the count fits no ISBN.
+ */
+function readIsbn(val) {
+  const text = String(val).trim();
+  const count = text.replace(/\D/g, '').length;
+  const addon = count >= 17 ? /\s+([0-9]{5})$/.exec(text) : null;
+  const typed = addon ? text.slice(0, addon.index) : text;
+  const digits = typed.replace(/\D/g, '');
+  if (digits.length !== 12 && digits.length !== 13) return null;
+  const check = String(calculateMod10(digits.slice(0, 12)));
+  return {
+    typed,
+    digits,
+    check,
+    addon: addon ? addon[1] : '',
+    // bwip-js "isbn" (the "ISBN ..." line) takes only full hyphenation, with or without the last digit.
+    hyphenated: (/^97[89](?:-[0-9]+){3}$/.test(typed) && digits.length === 12)
+      || (/^97[89](?:-[0-9]+){3}-[0-9]$/.test(typed) && digits.length === 13)
+  };
+}
 
 export default {
   id: "isbn",
@@ -24,15 +49,22 @@ export default {
     errorMessage: "Enter a valid 13-digit ISBN starting with 978 or 979 (hyphens allowed, optional 5-digit price addon).",
     defaultPayload: "978-0-306-40615-7",
     autoChecksum: true,
-    // Reject a wrong ISBN-13 check digit instead of encoding it.
-    validate: (val) => {
-      const digits = val.trim().split(/\s+/)[0].replace(/\D/g, '');
-      if (digits.length !== 13) return null;
-      let sum = 0;
-      for (let i = 0; i < 12; i++) sum += Number(digits[i]) * (i % 2 ? 3 : 1);
-      const check = String((10 - (sum % 10)) % 10);
-      return check === digits[12] ? null : `Wrong ISBN check digit: the last digit should be ${check}, not ${digits[12]}.`;
-    }
+    // Reject a wrong length or a wrong ISBN-13 check digit instead of encoding it.
+    validate(val) {
+      const isbn = readIsbn(val);
+      if (!isbn) return this.errorMessage;
+      const last = isbn.digits[12];
+      return !last || last === isbn.check ? null : `Wrong ISBN check digit: the last digit should be ${isbn.check}, not ${last}.`;
+    },
+    /** The ISBN as printed: with the calculated last digit when it was left off. */
+    completeNumber(val) {
+      const isbn = readIsbn(val);
+      if (!isbn || isbn.digits.length === 13) return val;
+      const separators = isbn.typed.match(/[-\s]/g) || [];
+      return `${isbn.typed}${separators.length === 3 ? separators[2] : ''}${isbn.check}${isbn.addon ? ` ${isbn.addon}` : ''}`;
+    },
+    /** Whether the "ISBN ..." line can be printed above the bars (it needs the agency's hyphens). */
+    hasIsbnLine: (val) => Boolean(readIsbn(val)?.hyphenated)
   },
 
   controls: [
@@ -84,14 +116,16 @@ export default {
     if (targets.container) targets.container.style.display = 'none';
 
     // Format text with optional price addon if provided in controls
-    let cleanText = payload.trim();
-    if (options.addon && /^[0-9]{5}$/.test(options.addon.trim()) && !cleanText.includes(' ')) {
-      cleanText += ' ' + options.addon.trim();
-    }
+    const isbn = readIsbn(payload);
+    if (!isbn) throw new Error(this.schema.errorMessage);
+    const fromControl = /^[0-9]{5}$/.test((options.addon || '').trim()) ? options.addon.trim() : '';
+    const addon = isbn.addon || fromControl;
 
-    // bwip-js "isbn" needs the hyphenated form. An un-hyphenated ISBN-13 is the same
+    // bwip-js "isbn" needs the fully hyphenated form. Any other ISBN-13 is the same
     // EAN-13 symbol, so render it as ean13 (the "ISBN ..." header line is omitted).
-    const unHyphenated = /^97[89][0-9]{10}$/.test(cleanText.split(/\s+/)[0]);
+    const unHyphenated = !isbn.hyphenated;
+    const number = unHyphenated ? isbn.digits.slice(0, 12) + isbn.check : isbn.typed;
+    const cleanText = addon ? `${number} ${addon}` : number;
 
     return engineUtils.renderBwip(targets.canvas, {
       bcid: unHyphenated ? "ean13" : "isbn",

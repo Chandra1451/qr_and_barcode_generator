@@ -1,9 +1,9 @@
 // UPI landing tool (easy mode for shopkeepers, UCM-IN-03): reuse the studio's UPI link builder,
 // QR renderer and download helper. Text from the form is only ever written with textContent.
-import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.48';
-import { engine } from './core/engine.js?v=3.48';
-import { downloadBlob } from './export/image-exporter.js?v=3.48';
-import { loadJsPdf } from './core/dynamic-loader.js?v=3.48';
+import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.49';
+import { engine } from './core/engine.js?v=3.49';
+import { downloadBlob } from './export/image-exporter.js?v=3.49';
+import { loadJsPdf } from './core/dynamic-loader.js?v=3.49';
 
 const $ = (id) => document.getElementById(id);
 const vpaInput = $('upi-vpa');
@@ -84,10 +84,10 @@ async function update() {
     ready = { link, ...form };
     status.textContent = `Ready. Customers will see the name "${form.name}"${form.amount ? ` and the amount ₹${form.amount}` : ''}. Check it with your own phone before printing.`;
     setButtons(true);
-  } catch {
+  } catch (err) {
     if (current !== revision) return;
     showHint('Preview unavailable.');
-    status.textContent = 'Could not make the QR code. Check your internet connection and try again, or open the full studio.';
+    status.textContent = err?.tooLong ? err.message : 'Could not make the QR code. Check your internet connection and try again, or open the full studio.';
   } finally {
     if (current === revision) preview.removeAttribute('aria-busy');
   }

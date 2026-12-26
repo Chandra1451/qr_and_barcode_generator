@@ -1377,7 +1377,26 @@
    "33-batch-csv.spec.mjs › CSV-06 Avery PDF from an opened file: one label per filled SKU cell",
    "33-batch-csv.spec.mjs › CSV-07 broken files: unclosed quote names its line and makes nothing; wrong type and over 5 MB are refused",
    "33-batch-csv.spec.mjs › CSV-08 opening and reading a file sends no request at all",
-   "33-batch-csv.spec.mjs › CSV-09 the new controls fit at 320 and 375 px in both themes, with readable text"
+   "33-batch-csv.spec.mjs › CSV-09 the new controls fit at 320 and 375 px in both themes, with readable text",
+   "34-error-messages.spec.mjs › ERR-01 isbn page: \"978 0 306 40615\" gets its last digit calculated, and the code scans",
+   "34-error-messages.spec.mjs › ERR-01 isbn page: \"978-0-306-40615\" gets its last digit calculated, and the code scans",
+   "34-error-messages.spec.mjs › ERR-01 isbn page: \"978030640615 51999\" gets its last digit calculated, and the code scans",
+   "34-error-messages.spec.mjs › ERR-01 isbn page: \"978030640615\" gets its last digit calculated, and the code scans",
+   "34-error-messages.spec.mjs › ERR-02 isbn page: a complete ISBN typed as \"978 0 306 40615 7\" works",
+   "34-error-messages.spec.mjs › ERR-02 isbn page: a complete ISBN typed as \"978-0-306-40615-7 51999\" works",
+   "34-error-messages.spec.mjs › ERR-02 isbn page: a complete ISBN typed as \"978-0306406157\" works",
+   "34-error-messages.spec.mjs › ERR-03 isbn page: a wrong number of digits asks for a 13-digit ISBN",
+   "34-error-messages.spec.mjs › ERR-04 data-matrix page: text that does not fit is called too long at every length",
+   "34-error-messages.spec.mjs › ERR-04 pdf417 page: text that does not fit is called too long at every length",
+   "34-error-messages.spec.mjs › ERR-05 whatsapp page: a message too long for a QR code says so",
+   "34-error-messages.spec.mjs › ERR-06 homepage aztec: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
+   "34-error-messages.spec.mjs › ERR-06 homepage code-128: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
+   "34-error-messages.spec.mjs › ERR-06 homepage code-39: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
+   "34-error-messages.spec.mjs › ERR-06 homepage data-matrix: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
+   "34-error-messages.spec.mjs › ERR-06 homepage pdf417: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
+   "34-error-messages.spec.mjs › ERR-07 homepage QR code: text that does not fit gives the plain message",
+   "34-error-messages.spec.mjs › ERR-08 homepage isbn: 12 digits without hyphens make the barcode",
+   "34-error-messages.spec.mjs › ERR-09 a fixed Data Matrix size: \"larger size\" only when a larger size can help"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1805,7 +1824,26 @@
    "33-batch-csv.spec.mjs › CSV-06 Avery PDF from an opened file: one label per filled SKU cell",
    "33-batch-csv.spec.mjs › CSV-07 broken files: unclosed quote names its line and makes nothing; wrong type and over 5 MB are refused",
    "33-batch-csv.spec.mjs › CSV-08 opening and reading a file sends no request at all",
-   "33-batch-csv.spec.mjs › CSV-09 the new controls fit at 320 and 375 px in both themes, with readable text"
+   "33-batch-csv.spec.mjs › CSV-09 the new controls fit at 320 and 375 px in both themes, with readable text",
+   "34-error-messages.spec.mjs › ERR-01 isbn page: \"978 0 306 40615\" gets its last digit calculated, and the code scans",
+   "34-error-messages.spec.mjs › ERR-01 isbn page: \"978-0-306-40615\" gets its last digit calculated, and the code scans",
+   "34-error-messages.spec.mjs › ERR-01 isbn page: \"978030640615 51999\" gets its last digit calculated, and the code scans",
+   "34-error-messages.spec.mjs › ERR-01 isbn page: \"978030640615\" gets its last digit calculated, and the code scans",
+   "34-error-messages.spec.mjs › ERR-02 isbn page: a complete ISBN typed as \"978 0 306 40615 7\" works",
+   "34-error-messages.spec.mjs › ERR-02 isbn page: a complete ISBN typed as \"978-0-306-40615-7 51999\" works",
+   "34-error-messages.spec.mjs › ERR-02 isbn page: a complete ISBN typed as \"978-0306406157\" works",
+   "34-error-messages.spec.mjs › ERR-03 isbn page: a wrong number of digits asks for a 13-digit ISBN",
+   "34-error-messages.spec.mjs › ERR-04 data-matrix page: text that does not fit is called too long at every length",
+   "34-error-messages.spec.mjs › ERR-04 pdf417 page: text that does not fit is called too long at every length",
+   "34-error-messages.spec.mjs › ERR-05 whatsapp page: a message too long for a QR code says so",
+   "34-error-messages.spec.mjs › ERR-06 homepage aztec: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
+   "34-error-messages.spec.mjs › ERR-06 homepage code-128: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
+   "34-error-messages.spec.mjs › ERR-06 homepage code-39: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
+   "34-error-messages.spec.mjs › ERR-06 homepage data-matrix: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
+   "34-error-messages.spec.mjs › ERR-06 homepage pdf417: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
+   "34-error-messages.spec.mjs › ERR-07 homepage QR code: text that does not fit gives the plain message",
+   "34-error-messages.spec.mjs › ERR-08 homepage isbn: 12 digits without hyphens make the barcode",
+   "34-error-messages.spec.mjs › ERR-09 a fixed Data Matrix size: \"larger size\" only when a larger size can help"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2068,7 +2106,8 @@
   "e2e/specs/31-scan-several.spec.mjs": 57,
   "e2e/specs/32-supplies.spec.mjs": 32,
   "e2e/specs/33-batch-csv.spec.mjs": 55,
-  "unit/csv-reader.test.js": 60
+  "unit/csv-reader.test.js": 60,
+  "e2e/specs/34-error-messages.spec.mjs": 24
  },
  "allowedSkips": [
   {
@@ -2230,6 +2269,21 @@
     "file": "../js/bundles/studio.js",
     "match": "919876543210",
     "reason": "The visitor-facing phone-number example from js/wizards/qr-wizards.js, copied unchanged into the combined file by tools/build-bundles.mjs (UCM-LOAD-02 release 2); allowed there for the reason given on its source file."
+   },
+   {
+    "file": "../js/bundles/barcode-onpage.js",
+    "match": "978-0-306-40615",
+    "reason": "First digits of the example ISBN 978-0-306-40615-7 that the page offers (placeholder and default); the test types it without its last digit. No test-only behaviour."
+   },
+   {
+    "file": "../js/bundles/studio.js",
+    "match": "978-0-306-40615",
+    "reason": "First digits of the example ISBN 978-0-306-40615-7 that the page offers (placeholder and default); the test types it without its last digit. No test-only behaviour."
+   },
+   {
+    "file": "../js/generators/retail/isbn.js",
+    "match": "978-0-306-40615",
+    "reason": "First digits of the example ISBN 978-0-306-40615-7 that the page offers (placeholder and default); the test types it without its last digit. No test-only behaviour."
    }
   ]
  },

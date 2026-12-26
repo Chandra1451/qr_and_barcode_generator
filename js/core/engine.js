@@ -5,7 +5,31 @@
  * Provides a standardized abstraction over bwip-js and qr-code-styling.
  */
 
-import { loadBwip, loadQRCodeStyling } from './dynamic-loader.js?v=3.48';
+import { loadBwip, loadQRCodeStyling } from './dynamic-loader.js?v=3.49';
+
+/**
+ * A code could not be drawn from this text and these settings. The message is written for the visitor;
+ * the library's own error is kept in `cause` (UCM-ERR-01).
+ */
+export class CodeDrawError extends Error {
+  constructor(message, { cause, tooLong = false } = {}) {
+    super(message, { cause });
+    this.name = 'CodeDrawError';
+    this.tooLong = tooLong;
+  }
+}
+
+// How bwip-js 4.11.4 and qr-code-styling say "this text does not fit", e.g. datamatrixTooMuchData,
+// pdf417dataTooLong, aztecNoValidSymbol, pdf417insufficientCapacity, "code length overflow".
+const TOO_LONG = /TooMuchData|TooLong|NoValidSymbol|insufficientCapacity|Maximum length|code length overflow/i;
+
+/** Turns a drawing library's error into a plain one. bwip-js throws Errors, the QR library throws strings. */
+export function plainDrawError(err) {
+  const tooLong = TOO_LONG.test(String(err?.message || err));
+  return new CodeDrawError(tooLong
+    ? 'That is too much text for one code. Shorten it, or split it into several codes.'
+    : 'This code could not be made. Check the text and the settings, then try again.', { cause: err, tooLong });
+}
 
 /**
  * Converts text to a UTF-8 "byte string" for qr-code-styling.
@@ -350,7 +374,7 @@ export class BarcodeEngine {
       setCanvasCssRadius(canvas, cornerRadius);
       return { success: true };
     } catch (err) {
-      throw new Error(`bwip-js rendering error: ${err.message || err}`);
+      throw plainDrawError(err);
     }
   }
 
@@ -372,7 +396,7 @@ export class BarcodeEngine {
     try {
       return { svg: this.bwip.toSVG(config), scale: Number(config.scale) || 3 };
     } catch (err) {
-      throw new Error(`bwip-js SVG generation error: ${err.message || err}`);
+      throw plainDrawError(err);
     }
   }
 
@@ -414,6 +438,15 @@ export class BarcodeEngine {
     return config;
   }
 
+  /** The QR library works out the size here, so text that does not fit fails here. */
+  newQr(config) {
+    try {
+      return new this.QRCodeStyling(config);
+    } catch (err) {
+      throw plainDrawError(err);
+    }
+  }
+
   /**
    * Renders a styled QR Code using qr-code-styling into a container element
    * @param {HTMLElement} container - DOM element to render inside
@@ -431,7 +464,7 @@ export class BarcodeEngine {
       image: stylingOptions.image
     });
     container.innerHTML = '';
-    this.currentQrInstance = new this.QRCodeStyling(options);
+    this.currentQrInstance = this.newQr(options);
     // 300 px code area = the 320 px default size minus the default 10 px margins.
     snapQrToMargin(this.currentQrInstance, qrMargin, 300);
     this.currentQrInstance.append(container);
@@ -458,7 +491,7 @@ export class BarcodeEngine {
       this.QRCodeStyling = await loadQRCodeStyling();
     }
     const { config, margin } = qrStylingConfig(styling, { data, image, scale, type: format === 'svg' ? 'svg' : 'canvas' });
-    const instance = new this.QRCodeStyling(config);
+    const instance = this.newQr(config);
     snapQrToMargin(instance, margin, 300, scale);
     const radius = Math.round((Number(styling.cornerRadius) || 0) * scale);
 

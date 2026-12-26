@@ -1,10 +1,10 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02). Each <section data-bc-onpage data-generator="…"> on a page becomes
 // a small generator that reuses the studio's format rules, check digits, renderer and exporters.
 // Markup: tools/barcode-onpage-template.mjs. Behaviour matches the original EAN-13 tool (spec 18).
-import { getGenerator } from './generators/registry.js?v=3.48';
-import { engine } from './core/engine.js?v=3.48';
-import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.48';
-import { mountScanCheck } from './reader/scan-check.js?v=3.48';
+import { getGenerator } from './generators/registry.js?v=3.49';
+import { engine } from './core/engine.js?v=3.49';
+import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.49';
+import { mountScanCheck } from './reader/scan-check.js?v=3.49';
 
 const options = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: '#000000', backgroundcolor: '#ffffff' });
 
@@ -56,6 +56,7 @@ function setup(section) {
   };
   // The number as it will be printed: with the calculated last digit when one was left off.
   const fullNumber = (payload) => {
+    if (generator.schema.completeNumber) return generator.schema.completeNumber(payload);
     const digits = payload.replace(/\s+/g, '');
     return generator.schema.computeChecksum && /^\d+$/.test(digits) && digits.length === fullLength - 1
       ? generator.schema.computeChecksum(digits)
@@ -112,7 +113,7 @@ function setup(section) {
         canvas.setAttribute('aria-label', `${name} barcode: ${printed}`);
         // ISBN without hyphens: the barcode is fine, but the "ISBN …" line above it needs the agency's hyphens,
         // which cannot be worked out reliably from the digits (owner option 1, 2026-12-01).
-        const isbnNoHyphens = section.dataset.generator === 'isbn' && !payload.split(/\s+/)[0].includes('-');
+        const isbnNoHyphens = section.dataset.generator === 'isbn' && !generator.schema.hasIsbnLine(payload);
         status.textContent = `${isExample ? 'Demonstration only. ' : ''}${printed} — ${calculated ? 'last digit calculated' : 'check digit valid'}. Ready to download.${isbnNoHyphens ? ' To print the "ISBN …" line above the barcode, type the ISBN with the hyphens your ISBN agency gave you.' : ''}`;
       }
       downloads.forEach((button) => { button.disabled = false; });
@@ -120,11 +121,9 @@ function setup(section) {
     } catch (err) {
       if (current !== revision) return;
       clearPreview('Preview unavailable.');
-      // bwip-js reports text that does not fit as NoValidSymbol or a maximum-length error.
-      const tooMuch = /NoValidSymbol|Maximum length|Too much data|too long/i.test(String(err?.message || err));
-      if (tooMuch) input.setAttribute('aria-invalid', 'true');
-      status.textContent = tooMuch
-        ? 'That is too much text for one code. Shorten it, or split it into several codes.'
+      if (err?.tooLong) input.setAttribute('aria-invalid', 'true');
+      status.textContent = err?.tooLong
+        ? err.message
         : 'Could not generate the barcode. Check your connection and try Generate barcode again, or use the full studio below.';
     } finally {
       if (current === revision) {

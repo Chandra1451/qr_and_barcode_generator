@@ -72,7 +72,7 @@ export default {
       });
     } catch (err) {
       // bwip-js reports a symbol that is too small for the data as "datamatrixNoValidSymbol".
-      if (size && /NoValidSymbol|Maximum length/i.test(String(err?.message || err))) {
+      if (size && /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause))) {
         throw new Error(`Too much data for a ${size[1]} × ${size[2]} symbol. Choose a larger size, or Auto.`);
       }
       throw err;

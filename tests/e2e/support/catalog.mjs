@@ -139,7 +139,8 @@ export function expectedScanText(generatorId, payload) {
     case 'itf-14':
       return digits.length === 13 ? digits + gs1CheckDigit(digits) : digits;
     case 'isbn':
-      // ISBN-13 is printed as EAN-13; an optional 5-digit add-on is a separate symbol.
+      // ISBN-13 is printed as EAN-13; an optional 5-digit add-on is a separate symbol. 12 or 17 digits: last one left off.
+      if (digits.length === 12 || digits.length === 17) return digits.slice(0, 12) + gs1CheckDigit(digits.slice(0, 12));
       return digits.slice(0, 13);
     default:
       return String(payload);

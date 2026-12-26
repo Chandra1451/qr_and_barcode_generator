@@ -6,8 +6,8 @@
  * Wording follows 10_brief/verified-brand-and-claims.md: one reader in one browser, never a promise
  * that every phone, printer or scanner will read the code.
  */
-import { calculateMod10 } from '../core/checksums.js?v=3.48';
-import { isDecoderReady, decodeImageData, toImageData } from './decoder.js?v=3.48';
+import { calculateMod10 } from '../core/checksums.js?v=3.49';
+import { isDecoderReady, decodeImageData, toImageData } from './decoder.js?v=3.49';
 
 const MAX_SIDE = 2400;
 const SHOWN_CHARS = 120;
@@ -31,7 +31,10 @@ export function expectedScanText(generatorId, payload) {
     case 'upc-a': return withCheck(11);
     case 'itf-14': return withCheck(13);
     // ISBN-13 is printed as EAN-13; an optional 5-digit add-on is a separate symbol.
-    case 'isbn': return digits.slice(0, 13);
+    // 12 (or 17 with the add-on) means the last digit was left off and calculated.
+    case 'isbn': return digits.length === 12 || digits.length === 17
+      ? digits.slice(0, 12) + calculateMod10(digits.slice(0, 12))
+      : digits.slice(0, 13);
     case 'code-39': return String(payload).toUpperCase(); // the studio draws Code 39 in capitals
     default: return String(payload);
   }

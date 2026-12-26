@@ -2,10 +2,10 @@
 // QR maker that turns its fields into the code's text with the studio's own compile() (js/wizards/qr-wizards.js),
 // so the page and the studio always make the same code. Markup: tools/qr-onpage-template.mjs.
 // What is typed here stays in this browser: the code is made here and the fields are not saved (spec 25 checks both).
-import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.48';
-import { engine } from './core/engine.js?v=3.48';
-import { downloadBlob } from './export/image-exporter.js?v=3.48';
-import { mountScanCheck } from './reader/scan-check.js?v=3.48';
+import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.49';
+import { engine } from './core/engine.js?v=3.49';
+import { downloadBlob } from './export/image-exporter.js?v=3.49';
+import { mountScanCheck } from './reader/scan-check.js?v=3.49';
 
 const STYLE = Object.freeze({
   dotsType: 'square', dotsColor: '#000000', cornerType: 'square', cornerColor: '#000000',
@@ -129,10 +129,10 @@ function setup(section) {
       status.textContent = `${isExample ? 'Demonstration only. ' : ''}Ready to download.`;
       setDownloads(true);
       setCheck(true);
-    } catch {
+    } catch (err) {
       if (current !== revision) return;
       hint('Preview unavailable.');
-      status.textContent = 'Could not make the QR code. Check your connection and try Make QR code again, or open the full studio.';
+      status.textContent = err?.tooLong ? err.message : 'Could not make the QR code. Check your connection and try Make QR code again, or open the full studio.';
     } finally {
       if (current === revision) {
         generateButton.disabled = false;

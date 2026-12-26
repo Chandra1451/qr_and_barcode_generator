@@ -2,31 +2,31 @@
 // entry js/v2-studio.js
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
 // source js/core/dynamic-loader.js 741e2d117846152b526341aa111195507033360f752651aa9d83c6f40456ff51
-// source js/core/engine.js 56ad060717a000b76e000fe1e8ee93b207c7dc9a6902198177b987c53b52bb5c
+// source js/core/engine.js af1ebec90ba53f1b82469f19cde27f1b768e66a65dd9b090905635a9d9c7d410
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/export/batch-exporter.js 6143a1e38c3d11b237edf0ee94543b2236c2f3153ef99632c2ce3eb4170865ac
+// source js/export/batch-exporter.js 70984aa059bbb89da48dae3e5e45c6138ac221f4c4474477b0fc35c90a82a8ca
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 9bcb8bb6b9ce4bccdb5a98e682eb066c47accdf67944ca0df1e5f5218170130c
-// source js/export/label-maker.js f0c3767fc512452906667f2d2bc402ed607739c22a7575cf730688b48749c93f
-// source js/export/pdf-exporter.js 96abe91d14e050c225885d4deccc70ce6bf6a0ba4823a584b87054acafaf610e
+// source js/export/image-exporter.js 590dd4387179ae3580d0f087b7cdcf1962c11016aaddd68648f8d191c51b126e
+// source js/export/label-maker.js 0c60be8b3487a33173855dae4917aa76b7055f40a9ea9942e8a6b29c27a3cba9
+// source js/export/pdf-exporter.js 033c32b8ec98160b3c8950d3e5cf164c5c5740238bc06f6058791ac7de64e2b0
 // source js/generators/2d/aztec.js 1113a19065f5913f6935bfca08a26754b8bd6fcb51b53eaa7c9053143b1591ad
-// source js/generators/2d/data-matrix.js 6c9e96a9e01e60927eec924a2d7938117a396962dd98fed91dadee877f4d238f
+// source js/generators/2d/data-matrix.js dfe38dd9f26a0d626d5753d290924e9ae25cdee3b5ea7dc7a29d7d1306953c7c
 // source js/generators/2d/pdf417.js fb433cdd4f9654657627cb3e0f493043e1b14a1e1ac7c8dd261a547f950b44f7
 // source js/generators/2d/qr-code.js 401ec7bfee691661b009d2eec2adf48594e9f1e9e341226c9575f7f243886712
 // source js/generators/logistics/code-128.js f135b3736013fafdc99727ac39b2429c41441af994c0485f98f0baff18cfec04
 // source js/generators/logistics/code-39.js 6ce6937c2d39a430f3bafb460756814f1437da389c231c20bcbc139ac8bb9fc6
-// source js/generators/logistics/itf-14.js 21dcdbf9ab3abae67af6bf42c1f255a0a1aae7b7a301472613a64821327e2675
-// source js/generators/registry.js cc16acc6e9168710cdd090c6e7098f99c7f7733ed0fadfa109177f2204626d3f
-// source js/generators/retail/ean-13.js 82697e0a267ef00d9d839411b85832428b54b8d8970c7676d28b9f53cd1f751b
-// source js/generators/retail/isbn.js 93478355673cb12615abbf7f1fff2ab5f16d9f5a3e22bf5da2e23fa73e572317
-// source js/generators/retail/upc-a.js f2d620081e199059b9e1a856339bd8db39717ca7a8ad92db279cee55af2933f7
+// source js/generators/logistics/itf-14.js 1a1252c95b01402145ff0f98ae35803cafca5ee4329d61f7e0856895f11d7677
+// source js/generators/registry.js 39b3701144f4db76e5c902f81b56e01d23a9fb85b9132ce653b3655d385cf6c5
+// source js/generators/retail/ean-13.js 3a07532a9fe7286845f530363cd9f65ae9e660442657179f9ba3e2c52e382789
+// source js/generators/retail/isbn.js 1a7815961b6fa7b5e0e32bdd3c51a8dc6a8b2600b22af4d4201861dff1855614
+// source js/generators/retail/upc-a.js e6adaebdffac7c334f5ca2aa7956b26b75821873109e8ae2192ab05001f4004d
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 3427673a02847bd2fe50e2ed7d97047943530b9f1ee01844d3b0c909f5e89c55
-// source js/v2-studio.js 3e65ae3ee4a06bc95b109ad2393c5d44c95e84fdf52544476eb441dbf9069470
+// source js/reader/scan-check.js 85c5fcb73e7bce4ea1065dcbbb2a18404bbb852c0dfe4a428cd6ef46d83d1578
+// source js/v2-studio.js c4a8907c159fa802a866455aba837d355135f8b7ed8fe27a0042da83e47ec04d
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code ffe45ee7a7d2b245ef692ab66a47282fbd4295da9991637f46a6b98656b885a3
+// code 09328d5d491cb329443540111faedde54a50ba678101be8621e768aa616ce37b
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -202,6 +202,18 @@ function prefetchEngines() {
 }
 
 // js/core/engine.js
+var CodeDrawError = class extends Error {
+  constructor(message, { cause, tooLong = false } = {}) {
+    super(message, { cause });
+    this.name = "CodeDrawError";
+    this.tooLong = tooLong;
+  }
+};
+var TOO_LONG = /TooMuchData|TooLong|NoValidSymbol|insufficientCapacity|Maximum length|code length overflow/i;
+function plainDrawError(err) {
+  const tooLong = TOO_LONG.test(String(err?.message || err));
+  return new CodeDrawError(tooLong ? "That is too much text for one code. Shorten it, or split it into several codes." : "This code could not be made. Check the text and the settings, then try again.", { cause: err, tooLong });
+}
 var EAN_UPC_BCIDS = /* @__PURE__ */ new Set(["ean13", "ean8", "upca", "upce", "isbn", "ismn", "issn"]);
 var UNITS_PER_MODULE = { datamatrix: 2, azteccode: 2 };
 var paddingUnits = (bwipOptions) => {
@@ -449,7 +461,7 @@ var BarcodeEngine = class {
       setCanvasCssRadius(canvas, cornerRadius);
       return { success: true };
     } catch (err) {
-      throw new Error(`bwip-js rendering error: ${err.message || err}`);
+      throw plainDrawError(err);
     }
   }
   /**
@@ -469,7 +481,7 @@ var BarcodeEngine = class {
     try {
       return { svg: this.bwip.toSVG(config), scale: Number(config.scale) || 3 };
     } catch (err) {
-      throw new Error(`bwip-js SVG generation error: ${err.message || err}`);
+      throw plainDrawError(err);
     }
   }
   /** bwip-js options for vector output (shared by the SVG and EPS downloads). */
@@ -503,6 +515,14 @@ var BarcodeEngine = class {
     }
     return config;
   }
+  /** The QR library works out the size here, so text that does not fit fails here. */
+  newQr(config) {
+    try {
+      return new this.QRCodeStyling(config);
+    } catch (err) {
+      throw plainDrawError(err);
+    }
+  }
   /**
    * Renders a styled QR Code using qr-code-styling into a container element
    * @param {HTMLElement} container - DOM element to render inside
@@ -519,7 +539,7 @@ var BarcodeEngine = class {
       image: stylingOptions.image
     });
     container.innerHTML = "";
-    this.currentQrInstance = new this.QRCodeStyling(options);
+    this.currentQrInstance = this.newQr(options);
     snapQrToMargin(this.currentQrInstance, qrMargin, 300);
     this.currentQrInstance.append(container);
     container.style.overflow = "visible";
@@ -541,7 +561,7 @@ var BarcodeEngine = class {
       this.QRCodeStyling = await loadQRCodeStyling();
     }
     const { config, margin } = qrStylingConfig(styling, { data, image, scale, type: format === "svg" ? "svg" : "canvas" });
-    const instance = new this.QRCodeStyling(config);
+    const instance = this.newQr(config);
     snapQrToMargin(instance, margin, 300, scale);
     const radius = Math.round((Number(styling.cornerRadius) || 0) * scale);
     if (format === "svg") {
@@ -857,7 +877,7 @@ var data_matrix_default = {
         ...size ? { rows: Number(size[1]), columns: Number(size[2]) } : {}
       });
     } catch (err) {
-      if (size && /NoValidSymbol|Maximum length/i.test(String(err?.message || err))) {
+      if (size && /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause))) {
         throw new Error(`Too much data for a ${size[1]} × ${size[2]} symbol. Choose a larger size, or Auto.`);
       }
       throw err;
@@ -1345,6 +1365,23 @@ var upc_a_default = {
 };
 
 // js/generators/retail/isbn.js
+function readIsbn(val) {
+  const text = String(val).trim();
+  const count = text.replace(/\D/g, "").length;
+  const addon = count >= 17 ? /\s+([0-9]{5})$/.exec(text) : null;
+  const typed = addon ? text.slice(0, addon.index) : text;
+  const digits = typed.replace(/\D/g, "");
+  if (digits.length !== 12 && digits.length !== 13) return null;
+  const check = String(calculateMod10(digits.slice(0, 12)));
+  return {
+    typed,
+    digits,
+    check,
+    addon: addon ? addon[1] : "",
+    // bwip-js "isbn" (the "ISBN ..." line) takes only full hyphenation, with or without the last digit.
+    hyphenated: /^97[89](?:-[0-9]+){3}$/.test(typed) && digits.length === 12 || /^97[89](?:-[0-9]+){3}-[0-9]$/.test(typed) && digits.length === 13
+  };
+}
 var isbn_default = {
   id: "isbn",
   name: "ISBN-13 (Book Publishing)",
@@ -1361,15 +1398,22 @@ var isbn_default = {
     errorMessage: "Enter a valid 13-digit ISBN starting with 978 or 979 (hyphens allowed, optional 5-digit price addon).",
     defaultPayload: "978-0-306-40615-7",
     autoChecksum: true,
-    // Reject a wrong ISBN-13 check digit instead of encoding it.
-    validate: (val) => {
-      const digits = val.trim().split(/\s+/)[0].replace(/\D/g, "");
-      if (digits.length !== 13) return null;
-      let sum = 0;
-      for (let i = 0; i < 12; i++) sum += Number(digits[i]) * (i % 2 ? 3 : 1);
-      const check = String((10 - sum % 10) % 10);
-      return check === digits[12] ? null : `Wrong ISBN check digit: the last digit should be ${check}, not ${digits[12]}.`;
-    }
+    // Reject a wrong length or a wrong ISBN-13 check digit instead of encoding it.
+    validate(val) {
+      const isbn = readIsbn(val);
+      if (!isbn) return this.errorMessage;
+      const last = isbn.digits[12];
+      return !last || last === isbn.check ? null : `Wrong ISBN check digit: the last digit should be ${isbn.check}, not ${last}.`;
+    },
+    /** The ISBN as printed: with the calculated last digit when it was left off. */
+    completeNumber(val) {
+      const isbn = readIsbn(val);
+      if (!isbn || isbn.digits.length === 13) return val;
+      const separators = isbn.typed.match(/[-\s]/g) || [];
+      return `${isbn.typed}${separators.length === 3 ? separators[2] : ""}${isbn.check}${isbn.addon ? ` ${isbn.addon}` : ""}`;
+    },
+    /** Whether the "ISBN ..." line can be printed above the bars (it needs the agency's hyphens). */
+    hasIsbnLine: (val) => Boolean(readIsbn(val)?.hyphenated)
   },
   controls: [
     {
@@ -1419,11 +1463,13 @@ var isbn_default = {
   async render(targets, payload, options, engineUtils) {
     if (targets.canvas) targets.canvas.style.display = "block";
     if (targets.container) targets.container.style.display = "none";
-    let cleanText = payload.trim();
-    if (options.addon && /^[0-9]{5}$/.test(options.addon.trim()) && !cleanText.includes(" ")) {
-      cleanText += " " + options.addon.trim();
-    }
-    const unHyphenated = /^97[89][0-9]{10}$/.test(cleanText.split(/\s+/)[0]);
+    const isbn = readIsbn(payload);
+    if (!isbn) throw new Error(this.schema.errorMessage);
+    const fromControl = /^[0-9]{5}$/.test((options.addon || "").trim()) ? options.addon.trim() : "";
+    const addon = isbn.addon || fromControl;
+    const unHyphenated = !isbn.hyphenated;
+    const number = unHyphenated ? isbn.digits.slice(0, 12) + isbn.check : isbn.typed;
+    const cleanText = addon ? `${number} ${addon}` : number;
     return engineUtils.renderBwip(targets.canvas, {
       bcid: unHyphenated ? "ean13" : "isbn",
       text: cleanText,
@@ -2322,8 +2368,9 @@ function expectedScanText(generatorId, payload) {
     case "itf-14":
       return withCheck(13);
     // ISBN-13 is printed as EAN-13; an optional 5-digit add-on is a separate symbol.
+    // 12 (or 17 with the add-on) means the last digit was left off and calculated.
     case "isbn":
-      return digits.slice(0, 13);
+      return digits.length === 12 || digits.length === 17 ? digits.slice(0, 12) + calculateMod10(digits.slice(0, 12)) : digits.slice(0, 13);
     case "code-39":
       return String(payload).toUpperCase();
     // the studio draws Code 39 in capitals
@@ -4815,6 +4862,10 @@ var V2StudioApp = class {
       }
       this.announce(validation.valid ? `Preview updated: ${this.currentGenerator.name}` : `Check the input: ${validation.error}`);
     } catch (err) {
+      if (validation.valid && err?.name === "CodeDrawError") {
+        this.dom.validationStatus.innerHTML = '<span class="status-invalid">⚠️ This code could not be made.</span>';
+        this.dom.specChecksum.innerHTML = '<span style="color: var(--scanner-laser);">Unverified</span>';
+      }
       this.showError(err.message || "Render failed. Check payload format.");
       this.announce(`Preview not updated: ${err.message || "render failed"}`);
     }
