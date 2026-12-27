@@ -1123,6 +1123,20 @@ h1, h2, h3, h4 {
   }
 }
 
+/* Buttons that wait for the code maker (UCM-FIX-02). The words swap in place, after a moment, so a quick load does not flicker. */
+.btn[data-waiting="true"] { opacity: 0.6; cursor: progress; }
+.btn-words { display: inline-grid; }
+.btn-words > span { grid-area: 1 / 1; }
+/* Takes no room of its own: "Getting ready…" is wider than "Download PNG" and squeezed the icon on phones. */
+.btn-wait { visibility: hidden; width: 0; justify-self: center; display: flex; justify-content: center; white-space: nowrap; }
+/* On phones the icon was squeezed to a dot and pushed the words off centre. */
+@media (max-width: 480px) { .action-row-main .btn > svg { display: none; } }
+.btn[data-waiting="true"] .btn-words > span:first-child { animation: btnWordsHide 0s 0.5s forwards; }
+.btn[data-waiting="true"] .btn-wait { animation: btnWordsShow 0s 0.5s forwards; }
+.inspector-card:has(.preview-loading.is-failed) .btn-words > span { animation: none !important; } /* nothing is getting ready after a failure */
+@keyframes btnWordsHide { to { visibility: hidden; } }
+@keyframes btnWordsShow { to { visibility: visible; } }
+
 /* Small copy of the code under the header while the options are on screen, one column only (UCM-UX-01).
    No height of its own: showing it never moves the page. */
 .options-deck {

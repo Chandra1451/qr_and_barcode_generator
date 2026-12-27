@@ -1,5 +1,5 @@
 // Check digit calculator page tool (UCM-KW-02). Uses the studio's GS1 Mod-10 routine; nothing is sent anywhere.
-import { calculateMod10 } from './core/checksums.js?v=3.54';
+import { calculateMod10 } from './core/checksums.js?v=3.55';
 
 const MAX_LINES = 1000;
 const $ = (id) => document.getElementById(id);
@@ -128,7 +128,7 @@ function downloadCsv() {
   document.body.append(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
 if (els.format && els.number) {

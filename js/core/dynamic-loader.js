@@ -35,6 +35,7 @@ export class EngineLoadError extends Error {
  * Resolves the relative path prefix depending on current page depth
  * @returns {string} Relative path prefix (e.g. './' or '../')
  */
+// Our copies carry ?v= (the library version) because js/vendor/.htaccess lets browsers keep them for a year.
 function getVendorPrefix() {
   if (typeof window !== 'undefined' && window.location && window.location.pathname) {
     const path = window.location.pathname.toLowerCase();
@@ -153,7 +154,7 @@ export async function loadBwip() {
     const prefix = getVendorPrefix();
     // CDN fallbacks pinned to the vendored version (js/vendor/bwip-js-min.js = 4.11.4).
     const sources = [
-      `${prefix}js/vendor/bwip-js-min.js`,
+      `${prefix}js/vendor/bwip-js-min.js?v=4.11.4`,
       'https://cdn.jsdelivr.net/npm/bwip-js@4.11.4/dist/bwip-js-min.js',
       'https://unpkg.com/bwip-js@4.11.4/dist/bwip-js-min.js'
     ];
@@ -177,7 +178,7 @@ export async function loadQRCodeStyling() {
   return memoLoad('qr-code-styling', async () => {
     const prefix = getVendorPrefix();
     const sources = [
-      `${prefix}js/vendor/qr-code-styling.js`,
+      `${prefix}js/vendor/qr-code-styling.js?v=1.9.2`,
       'https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js',
       'https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js'
     ];
@@ -202,7 +203,7 @@ export async function loadJsPdf() {
   return memoLoad('jspdf', async () => {
     const prefix = getVendorPrefix();
     const sources = [
-      `${prefix}js/vendor/jspdf.umd.min.js`,
+      `${prefix}js/vendor/jspdf.umd.min.js?v=4.2.1`,
       'https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js',
       'https://unpkg.com/jspdf@4.2.1/dist/jspdf.umd.min.js'
     ];
@@ -227,7 +228,7 @@ export async function loadJsZip() {
   return memoLoad('jszip', async () => {
     const prefix = getVendorPrefix();
     const sources = [
-      `${prefix}js/vendor/jszip.min.js`,
+      `${prefix}js/vendor/jszip.min.js?v=3.10.1`,
       'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
       'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
     ];

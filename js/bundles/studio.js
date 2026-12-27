@@ -2,34 +2,34 @@
 // entry js/v2-studio.js
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
 // source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
-// source js/core/dynamic-loader.js 741e2d117846152b526341aa111195507033360f752651aa9d83c6f40456ff51
-// source js/core/engine.js b6be9abdcdd1f804241796ef4118090f67f661077ca9ac30b81ad3c777e4fe12
+// source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
+// source js/core/engine.js c9ef8552e0890e3fd41afb157cdfec006a620fafb15d070f19dcc9b22f49ae29
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 2ca252d992c0d70c1d3e9339d4b65c2f338ab65ef1d9c4bda82715791f2355c0
+// source js/core/mini-preview.js 46913f1a7ac77eac2eb1460116b91569bfb87d92bdd901b0fde673c0b138d725
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js 6be8063d0decf3b2e754dc8c3be4eb33d4ddd21ef5d5ff7f272f6719dfeceb9e
-// source js/export/batch-exporter.js 054d9f54704a8843d7184ff3d074d3b14152eee400b254e0e1903b7f70ab0a83
+// source js/export/batch-exporter.js 757114b8ce07aa7426b76275928eb2fcf24f537fcb130dd3546ea6000cfd5663
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js ae63a28b085960df90346bf11d1ce024464a8234a1cc2c6cf825b760627896d9
-// source js/export/label-maker.js 10218eaa72be225f0e23059fdcac2f2c5cabbd2f1c03be63c00a5b5611fa18e6
-// source js/export/pdf-exporter.js 39a53d190fcfb4f33b6699f67efdfa333b88bfe81817457fe0ba754d4da0002c
+// source js/export/image-exporter.js 3acf72bd7e7fb53ccbe86809d3c2553f9a8289b170380098df76b52388f566a7
+// source js/export/label-maker.js 30bf5598c9543a49b0f3eb0093979a8f201a7b482238fc94751cd530572ac922
+// source js/export/pdf-exporter.js 665ab5d7f40629c5acfb7dd95925a23edfaa4571c404371a3551af5785a7e335
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js a54bd6141c0732a6c9cf2c10b2346254f7a2436f89b6c9bd3f466267bde47d89
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 50d8987a2e44f1830f900dec8b60051dc3474ae80146401f9e0a9630743d0d5c
 // source js/generators/logistics/code-39.js d92363cc9331907b5fe51402e1503dbb7fabccd2db5bd6cb64c319ed20ffabcb
-// source js/generators/logistics/itf-14.js e81463d27648f9d444bcf63d183d0042491e7f827a99e65c94a702fa18c3ea9c
-// source js/generators/registry.js a2da641a2f335919cb757455e29ee6b717f23fcbe4aca0fd4b527c182cd1fada
-// source js/generators/retail/ean-13.js b6f618feeaa1618a073f632e6632a1ca0fe72b5f853bbd2f312e54c679fe8275
-// source js/generators/retail/isbn.js 75ba81dc7c23b3a4c40972c738dbb2f0af15d03abf3c3d99595bcf764b55a03d
-// source js/generators/retail/upc-a.js 3724af98f9b15a7bd8949f4559d93cf903ade527b3e54f9546d917b3a9fecc90
+// source js/generators/logistics/itf-14.js f00885785a347d14a0995e8340477c7ccbfa7b72d8253fbddcc804392bee12a3
+// source js/generators/registry.js 4f86ac743d8d3d92e2cc719d0a4f1d41477aabda192e2bae39d1da52b56f3d94
+// source js/generators/retail/ean-13.js bc3514702437202ef808a90a52250388c92ed891eba834ad10d0435bffce6c3e
+// source js/generators/retail/isbn.js 5c5c6287f9a57b90eb8440effbf42463b177b57cc5df7d297bf48f07cf3b0db1
+// source js/generators/retail/upc-a.js 2aa37a94742137d5c0e06ea5576401c98ad9d9de73fb355a2404e7970693a86a
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 0c45dd610a1f236aec8baf2ca61f0ad6dc01df5514513f3eab2b316988d9c4cf
-// source js/v2-studio.js e5aa6fa4f120e02e2e443c7aaf7398c22ee384b7f98da206396af8e43fb39bf5
+// source js/reader/scan-check.js 45c4c49688aced25d7cb532b8dfd740bd7ba8cafa52a872257e9238d4922516e
+// source js/v2-studio.js 6a177e573d13a834b006ef6a9f7090c6b71707507ae8052e98f11278623f8c97
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code f0b6aa0a766be62a5cc06c801481b532cf6d4e9c214192c5ed90c463b580f4ac
+// code 5563cab5f4e32be2265cdf48a32b0796b01a1c204cf12679330c9b9a03a7498f
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -122,7 +122,7 @@ async function loadBwip() {
   return memoLoad("bwip-js", async () => {
     const prefix = getVendorPrefix();
     const sources = [
-      `${prefix}js/vendor/bwip-js-min.js`,
+      `${prefix}js/vendor/bwip-js-min.js?v=4.11.4`,
       "https://cdn.jsdelivr.net/npm/bwip-js@4.11.4/dist/bwip-js-min.js",
       "https://unpkg.com/bwip-js@4.11.4/dist/bwip-js-min.js"
     ];
@@ -140,7 +140,7 @@ async function loadQRCodeStyling() {
   return memoLoad("qr-code-styling", async () => {
     const prefix = getVendorPrefix();
     const sources = [
-      `${prefix}js/vendor/qr-code-styling.js`,
+      `${prefix}js/vendor/qr-code-styling.js?v=1.9.2`,
       "https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js",
       "https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"
     ];
@@ -159,7 +159,7 @@ async function loadJsPdf() {
   return memoLoad("jspdf", async () => {
     const prefix = getVendorPrefix();
     const sources = [
-      `${prefix}js/vendor/jspdf.umd.min.js`,
+      `${prefix}js/vendor/jspdf.umd.min.js?v=4.2.1`,
       "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js",
       "https://unpkg.com/jspdf@4.2.1/dist/jspdf.umd.min.js"
     ];
@@ -178,7 +178,7 @@ async function loadJsZip() {
   return memoLoad("jszip", async () => {
     const prefix = getVendorPrefix();
     const sources = [
-      `${prefix}js/vendor/jszip.min.js`,
+      `${prefix}js/vendor/jszip.min.js?v=3.10.1`,
       "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js",
       "https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"
     ];
@@ -2973,6 +2973,7 @@ function svgToEps(svg, { ptPerUnit = 1, cornerRadius = 0, title = "Barcode" } = 
 function applySvgCornerRadius(svgString, radius) {
   return svgWithRoundedCorners(svgString, radius);
 }
+var KEEP_FILE_MS = 6e4;
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -2981,7 +2982,7 @@ function downloadBlob(blob, filename) {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 2e3);
+  setTimeout(() => URL.revokeObjectURL(url), KEEP_FILE_MS);
 }
 function downloadDataUrl(dataUrl, filename) {
   const a = document.createElement("a");
@@ -4221,7 +4222,7 @@ function exportLabelPng(canvas, filename = "product-label.png") {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 2e3);
+    setTimeout(() => URL.revokeObjectURL(url), 6e4);
   }, "image/png");
 }
 async function exportSingleLabelPdf({
@@ -5381,13 +5382,13 @@ var V2StudioApp = class {
     this.clearEngineTimers();
     this.engineWaitFor = null;
     if (this.dom.previewStage) delete this.dom.previewStage.dataset.engine;
+    this.setActionsWaiting(false);
     const box = this.dom.previewLoading;
     if (!box || box.hidden) return;
     box.hidden = true;
     box.classList.remove("is-failed");
     this.dom.previewLoadingSlow.hidden = true;
     this.dom.btnPreviewRetry.hidden = true;
-    this.setActionsWaiting(false);
   }
   /** Download and copy buttons need a drawn code: disabled while the engine loads or has failed. */
   setActionsWaiting(waiting) {
@@ -5617,12 +5618,12 @@ var V2StudioApp = class {
       this.updateLaserButtonState();
       if (this.laserFxEnabled) {
         this.triggerLaserSweep();
-        this.showToast("Scan line on.");
+        this.showToast("Scan FX on.");
       } else {
         if (this.dom.laserScanBeam) {
           this.dom.laserScanBeam.classList.remove("active", "scanning");
         }
-        this.showToast("Scan line off.");
+        this.showToast("Scan FX off.");
       }
     });
   }
@@ -5630,7 +5631,7 @@ var V2StudioApp = class {
     if (!this.dom.btnToggleLaser) return;
     this.dom.btnToggleLaser.classList.toggle("active", this.laserFxEnabled);
     this.dom.btnToggleLaser.setAttribute("aria-pressed", this.laserFxEnabled ? "true" : "false");
-    this.dom.btnToggleLaser.title = this.laserFxEnabled ? "Scan line animation: on" : "Scan line animation: off";
+    this.dom.btnToggleLaser.title = this.laserFxEnabled ? "Scan FX, the moving red line over the preview: on" : "Scan FX, the moving red line over the preview: off";
     const statusTag = this.dom.btnToggleLaser.querySelector("#laser-status-text") || this.dom.btnToggleLaser.querySelector(".laser-status-tag");
     if (statusTag) {
       statusTag.textContent = this.laserFxEnabled ? "on" : "off";
@@ -6676,8 +6677,12 @@ ${shown2.join("\n")}`, true);
     this.dom.btnCopyInside?.addEventListener("click", () => this.copyWizardInside());
   }
 };
-document.addEventListener("DOMContentLoaded", () => {
+function startStudio() {
+  if (window.v2StudioApp) return;
+  window.ucmStudioStarted?.();
   const app = new V2StudioApp();
   window.v2StudioApp = app;
   app.init();
-});
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startStudio);
+else startStudio();

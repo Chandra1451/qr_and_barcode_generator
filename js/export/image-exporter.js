@@ -8,9 +8,9 @@
  * - Direct 1-click clipboard copy
  */
 
-import { engine, applyCanvasCornerRadius, svgWithRoundedCorners } from '../core/engine.js?v=3.54';
-import { svgToEps } from './eps-exporter.js?v=3.54';
-import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize, epsPtPerUnit } from '../core/print-size.js?v=3.54';
+import { engine, applyCanvasCornerRadius, svgWithRoundedCorners } from '../core/engine.js?v=3.55';
+import { svgToEps } from './eps-exporter.js?v=3.55';
+import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize, epsPtPerUnit } from '../core/print-size.js?v=3.55';
 
 /**
  * Injects a rounded clipPath into an SVG XML string to export lossless rounded corners
@@ -23,6 +23,12 @@ export function applySvgCornerRadius(svgString, radius) {
 }
 
 /**
+ * How long a saved file stays readable. iPhones can fetch it well after the tap (for example after asking about the
+ * download); it used to be removed after 2 s, which left nothing to save (UCM-FIX-02). jsPDF waits 40 s.
+ */
+export const KEEP_FILE_MS = 60000;
+
+/**
  * Initiates browser file download from a Blob
  */
 export function downloadBlob(blob, filename) {
@@ -33,7 +39,7 @@ export function downloadBlob(blob, filename) {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  setTimeout(() => URL.revokeObjectURL(url), KEEP_FILE_MS);
 }
 
 /**

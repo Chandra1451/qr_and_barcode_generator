@@ -13,6 +13,8 @@
    "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-CACHE-02 imported modules cannot go stale independently",
    "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-CACHE-03 every relative import uses the same ?v= as the studio script",
    "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-CACHE-04 each script with its own ?v= is the same on every page and got a new ?v= when it changed",
+   "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-CACHE-05 library copies are asked for with their version, and match it",
+   "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-CACHE-06 only the combined scripts and the library copies may be kept by browsers",
    "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-LOAD-01 CDN fallbacks are pinned to the same versions as the self-hosted copies",
    "00-static.spec.mjs › STATIC-CHANGES-01 the What changed page is dated and newest first",
    "00-static.spec.mjs › STATIC-CLAIM - public copy stays within verified product claims › STATIC-CLAIM-01 published and canonical copy avoids unsafe targeting and absolute promises",
@@ -646,9 +648,9 @@
    "07-buttons.spec.mjs › BTN · recent history › BTN-50 history records codes, restores them on click, and clears",
    "07-buttons.spec.mjs › BTN · recent history › BTN-51 history keeps at most 6 entries and no duplicates",
    "07-buttons.spec.mjs › BTN · recent history › BTN-52 typing does not flood history with every keystroke",
-   "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-40 \"Checkerboard\" switches the checkerboard on and off",
+   "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-40 \"Preview BG\" switches the checkerboard on and off",
    "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-41 turning transparent background OFF also removes the checkerboard it added",
-   "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-42 \"Scan line\" toggles state, label and aria-pressed, and persists",
+   "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-42 \"Scan FX\" toggles state, label and aria-pressed, and persists",
    "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-43 styling accordion opens and closes",
    "07-buttons.spec.mjs › BTN · stage toolbar and panels › BTN-44 barcode palette chips set both colours and mark themselves active",
    "07-buttons.spec.mjs › BTN-80 footer links on the studio all point to pages that exist",
@@ -1431,7 +1433,12 @@
    "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-05 only style settings are stored: no text, no logo, no Wi-Fi password",
    "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-06 damaged or altered storage is ignored",
    "39-plain-words.spec.mjs › WORDS · plain labels › WORDS-01 no old label is left in the studio, on screen or for a screen reader, in any format",
-   "39-plain-words.spec.mjs › WORDS · plain labels › WORDS-02 QR controls are found by their new names"
+   "39-plain-words.spec.mjs › WORDS · plain labels › WORDS-02 QR controls are found by their new names",
+   "40-studio-start.spec.mjs › START-01 a late script: the buttons say they are getting ready, then the download works",
+   "40-studio-start.spec.mjs › START-02 a normal load: every button is on, nothing is left over from the wait",
+   "40-studio-start.spec.mjs › saved files › START-05 a saved file can still be read half a minute after the tap",
+   "40-studio-start.spec.mjs › the script is refused › START-03 refused once: the page tries again by itself and the download works",
+   "40-studio-start.spec.mjs › the script is refused › START-04 refused every time: a plain message and a Reload button that works"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1910,7 +1917,12 @@
    "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-03 QR codes and barcodes each keep their own look",
    "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-04 changing one setting first does not lose the earlier look",
    "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-05 only style settings are stored: no text, no logo, no Wi-Fi password",
-   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-06 damaged or altered storage is ignored"
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-06 damaged or altered storage is ignored",
+   "40-studio-start.spec.mjs › START-01 a late script: the buttons say they are getting ready, then the download works",
+   "40-studio-start.spec.mjs › START-02 a normal load: every button is on, nothing is left over from the wait",
+   "40-studio-start.spec.mjs › saved files › START-05 a saved file can still be read half a minute after the tap",
+   "40-studio-start.spec.mjs › the script is refused › START-03 refused once: the page tries again by itself and the download works",
+   "40-studio-start.spec.mjs › the script is refused › START-04 refused every time: a plain message and a Reload button that works"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2132,7 +2144,7 @@
   ]
  },
  "assertions": {
-  "e2e/specs/00-static.spec.mjs": 183,
+  "e2e/specs/00-static.spec.mjs": 190,
   "e2e/specs/01-smoke.spec.mjs": 13,
   "e2e/specs/02-studio-boot.spec.mjs": 5,
   "e2e/specs/03-controls.spec.mjs": 41,
@@ -2179,7 +2191,8 @@
   "e2e/specs/36-studio-in-view.spec.mjs": 20,
   "e2e/specs/37-mini-preview.spec.mjs": 23,
   "e2e/specs/38-saved-look.spec.mjs": 35,
-  "e2e/specs/39-plain-words.spec.mjs": 3
+  "e2e/specs/39-plain-words.spec.mjs": 3,
+  "e2e/specs/40-studio-start.spec.mjs": 24
  },
  "allowedSkips": [
   {

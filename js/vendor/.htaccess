@@ -1,0 +1,7 @@
+# Library copies: every address carries the library version (js/core/dynamic-loader.js), so browsers may keep them.
+# STATIC-CACHE-05 fails if a file changes under the same version (UCM-FIX-02).
+<IfModule mod_headers.c>
+  <FilesMatch "\.js$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

@@ -113,7 +113,7 @@ test('JavaScript unavailable leaves guidance and an explicit fallback', async ({
 test('Editing during slow library loading cancels obsolete preview; retry succeeds', async ({ page }) => {
   let release;
   const gate = new Promise(resolve => { release = resolve; });
-  await page.route('**/js/vendor/bwip-js-min.js', async route => { await gate; await route.continue(); });
+  await page.route('**/js/vendor/bwip-js-min.js*', async route => { await gate; await route.continue(); });
   await page.goto(url);
   await input(page).fill('590123412345');
   await page.getByRole('button', { name: 'Generate barcode', exact: true }).click();

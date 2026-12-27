@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.54';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.54';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.55';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.55';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,18 +23,18 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.54';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.54';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.54';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.54';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.54';
-import { mountSavedLook } from './core/saved-look.js?v=3.54';
-import { mountScanCheck } from './reader/scan-check.js?v=3.54';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.54';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.54';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.54';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.54';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.54';
+} from './generators/registry.js?v=3.55';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.55';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.55';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.55';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.55';
+import { mountSavedLook } from './core/saved-look.js?v=3.55';
+import { mountScanCheck } from './reader/scan-check.js?v=3.55';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.55';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.55';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.55';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.55';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.55';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -43,7 +43,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.54';
+} from './export/label-maker.js?v=3.55';
 
 class V2StudioApp {
   constructor() {
@@ -1284,13 +1284,13 @@ class V2StudioApp {
     this.clearEngineTimers();
     this.engineWaitFor = null;
     if (this.dom.previewStage) delete this.dom.previewStage.dataset.engine;
+    this.setActionsWaiting(false); // also ends the wait the page starts with (UCM-FIX-02)
     const box = this.dom.previewLoading;
     if (!box || box.hidden) return;
     box.hidden = true;
     box.classList.remove('is-failed');
     this.dom.previewLoadingSlow.hidden = true;
     this.dom.btnPreviewRetry.hidden = true;
-    this.setActionsWaiting(false);
   }
 
   /** Download and copy buttons need a drawn code: disabled while the engine loads or has failed. */
@@ -1547,12 +1547,12 @@ class V2StudioApp {
 
       if (this.laserFxEnabled) {
         this.triggerLaserSweep();
-        this.showToast('Scan line on.');
+        this.showToast('Scan FX on.');
       } else {
         if (this.dom.laserScanBeam) {
           this.dom.laserScanBeam.classList.remove('active', 'scanning');
         }
-        this.showToast('Scan line off.');
+        this.showToast('Scan FX off.');
       }
     });
   }
@@ -1562,8 +1562,8 @@ class V2StudioApp {
     this.dom.btnToggleLaser.classList.toggle('active', this.laserFxEnabled);
     this.dom.btnToggleLaser.setAttribute('aria-pressed', this.laserFxEnabled ? 'true' : 'false');
     this.dom.btnToggleLaser.title = this.laserFxEnabled 
-      ? 'Scan line animation: on' 
-      : 'Scan line animation: off';
+      ? 'Scan FX, the moving red line over the preview: on' 
+      : 'Scan FX, the moving red line over the preview: off';
 
     const statusTag = this.dom.btnToggleLaser.querySelector('#laser-status-text') || this.dom.btnToggleLaser.querySelector('.laser-status-tag');
     if (statusTag) {
@@ -2788,8 +2788,13 @@ class V2StudioApp {
 }
 
 // Instantiate on DOM load
-document.addEventListener('DOMContentLoaded', () => {
+function startStudio() {
+  if (window.v2StudioApp) return;
+  window.ucmStudioStarted?.(); // the notice in index.html for a late or refused script
   const app = new V2StudioApp();
   window.v2StudioApp = app;
   app.init();
-});
+}
+// A retried script (index.html) arrives after DOMContentLoaded, so waiting for that event would never start it.
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startStudio);
+else startStudio();

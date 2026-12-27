@@ -160,7 +160,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.13">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.30">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.31">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.2">
   <script type="module" src="js/core/site-nav.js?v=1.2"></script>
@@ -713,7 +713,6 @@
                 <div class="universal-corner-section" style="margin-top: 1rem; padding-top: 1rem; border-top: 1.5px dashed var(--dot-grid-color);">
                   <div class="control-label-row">
                     <label class="form-label" for="ctrl-cornerRadius" style="font-size: 0.84rem; margin-bottom: 0; display: flex; align-items: center; gap: 0.45rem;">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/></svg>
                       <span>Rounded image corners</span>
                     </label>
                     <input type="text" inputmode="decimal" class="control-value-input" id="val-cornerRadius" value="0px" aria-label="Rounded image corners value" autocomplete="off">
@@ -729,7 +728,7 @@
                     <button type="button" class="corner-preset-btn" data-radius="40">40px (Badge)</button>
                   </div>
                   <p style="font-size: 0.73rem; color: var(--text-muted); margin-top: 0.35rem; line-height: 1.35;">
-                    Applies smooth anti-aliased rounded corners across live preview, PNG, SVG, and Clipboard.
+                    Rounds the corners of the whole image, in the preview and in your downloads.
                   </p>
                 </div>
 
@@ -762,20 +761,20 @@
           <div class="stage-toolbar">
             <span class="stage-toolbar-note">SVG and PNG downloads</span>
             <div class="stage-toolbar-buttons">
-              <button type="button" class="stage-tool-btn active" id="btn-toggle-laser" title="Scan line animation: on" aria-pressed="true">
+              <button type="button" class="stage-tool-btn active" id="btn-toggle-laser" title="Scan FX, the moving red line over the preview: on" aria-pressed="true">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M2 12h20"/>
                 </svg>
-                <span>Scan line</span>
+                <span>Scan FX</span>
                 <span class="scan-line-switch" aria-hidden="true"></span>
                 <span class="laser-status-tag status-on" id="laser-status-text">on</span>
               </button>
-              <button type="button" class="stage-tool-btn" id="btn-toggle-bg" title="Show or hide a checkerboard behind the code">
+              <button type="button" class="stage-tool-btn" id="btn-toggle-bg" title="Preview background: show or hide a checkerboard behind the code">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <rect width="18" height="18" x="3" y="3" rx="2"/>
                   <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
                 </svg>
-                Checkerboard
+                Preview BG
               </button>
             </div>
           </div>
@@ -798,6 +797,7 @@
               <div class="preview-loading-bar" aria-hidden="true"><span></span></div>
               <p class="preview-loading-note" id="preview-loading-slow" hidden>Still loading. This can take a while on a slow connection.</p>
               <button type="button" class="btn btn-ink btn-sm" id="btn-preview-retry" hidden>Try again</button>
+              <button type="button" class="btn btn-ink btn-sm" id="btn-studio-reload" onclick="location.reload()" hidden>Reload page</button>
             </div>
             <!-- Screen-reader announcements for preview changes and errors (visually hidden) -->
             <div id="preview-status" role="status" aria-live="polite" aria-atomic="true" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;"></div>
@@ -805,21 +805,21 @@
 
           <!-- Main downloads, equal weight (UCM-IMP-04): PNG first, SVG beside it. Right under the code and always in view (UCM-UX-01) -->
           <div class="action-row-main">
-            <button type="button" class="btn btn-laser" id="btn-download-png">
+            <button type="button" class="btn btn-laser" id="btn-download-png" disabled data-waiting="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
                   <circle cx="9" cy="9" r="2"/>
                   <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
                 </svg>
-              Download PNG
+              <span class="btn-words"><span>Download PNG</span><span class="btn-wait" aria-hidden="true">Getting ready…</span></span>
             </button>
-            <button type="button" class="btn btn-laser" id="btn-download-svg">
+            <button type="button" class="btn btn-laser" id="btn-download-svg" disabled data-waiting="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
-              Download SVG
+              <span class="btn-words"><span>Download SVG</span><span class="btn-wait" aria-hidden="true">Getting ready…</span></span>
             </button>
           </div>
 
@@ -856,10 +856,10 @@
                   <option value="2" selected>2x</option>
                   <option value="4">4x</option>
                 </select>
-              <button type="button" class="btn btn-ink" id="btn-download-eps" title="EPS vector file for print shops and older design software" aria-label="Download vector EPS" hidden>
+              <button type="button" class="btn btn-ink" id="btn-download-eps" title="EPS vector file for print shops and older design software" data-title-before-wait="EPS vector file for print shops and older design software" aria-label="Download vector EPS" disabled data-waiting="true" hidden>
                 EPS
               </button>
-              <button type="button" class="btn btn-ink" id="btn-copy-clipboard">
+              <button type="button" class="btn btn-ink" id="btn-copy-clipboard" disabled data-waiting="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
                   <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
@@ -872,7 +872,7 @@
             <button type="button" class="btn btn-ink btn-scan-check" id="btn-check-scan" disabled>Check it scans</button>
             <p class="scan-check-output" id="scan-check-output" role="status" aria-live="polite" hidden></p>
 
-            <button type="button" class="btn btn-ink" id="btn-open-pdf-modal" style="width: 100%;">
+            <button type="button" class="btn btn-ink" id="btn-open-pdf-modal" disabled data-waiting="true" style="width: 100%;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
                 <path d="M6 8h12M6 12h12M6 16h8"/>
@@ -880,7 +880,7 @@
               Print Avery PDF Label Sheet
             </button>
 
-            <button type="button" class="btn btn-optic" id="btn-open-label-modal" style="width: 100%;">
+            <button type="button" class="btn btn-optic" id="btn-open-label-modal" disabled data-waiting="true" style="width: 100%;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/>
                 <path d="M7 7h.01"/>
@@ -1605,6 +1605,47 @@
 
   <!-- Application Module Entrypoint -->
   <script src="js/core/header-offset.js?v=1.0"></script>
-  <script type="module" src="js/bundles/studio.js?v=3.54"></script>
+  <script>
+  /* The studio's own script can arrive late or be refused by the host. Without this the page looked ready and its buttons
+     did nothing (UCM-FIX-02). It is written in the page, so it does not depend on another file. */
+  (function () {
+    var tries = 0, timers = [];
+    function el(id) { return document.getElementById(id); }
+    function say(text, failed) {
+      el('preview-loading').hidden = false;
+      el('preview-loading').classList.toggle('is-failed', failed);
+      el('preview-loading-text').textContent = text;
+      el('btn-studio-reload').hidden = !failed;
+      el('preview-status').textContent = text;
+    }
+    timers.push(setTimeout(function () { say('Getting the code studio ready…', false); }, 1000));
+    timers.push(setTimeout(function () { el('preview-loading-slow').hidden = false; el('btn-studio-reload').hidden = false; }, 15000));
+    window.ucmStudioStarted = function () {
+      timers.forEach(clearTimeout);
+      el('preview-loading').hidden = true;
+      el('preview-loading').classList.remove('is-failed');
+      el('preview-loading-slow').hidden = true;
+      el('btn-studio-reload').hidden = true;
+    };
+    window.ucmStudioFailed = function (script) {
+      if (window.v2StudioApp) return;
+      tries += 1;
+      if (tries > 2) {
+        timers.forEach(clearTimeout);
+        el('preview-loading-slow').hidden = true;
+        say(navigator.onLine === false ? 'You appear to be offline. Connect, then reload the page.' : "The code studio didn't load. Check your connection, then reload the page.", true);
+        return;
+      }
+      setTimeout(function () {
+        var again = document.createElement('script');
+        again.type = 'module';
+        again.src = script.src.replace(/&retry=\d+$/, '') + '&retry=' + tries; /* a new address: browsers can remember a failed module */
+        again.onerror = function () { window.ucmStudioFailed(again); };
+        document.body.appendChild(again);
+      }, tries * 1500);
+    };
+  })();
+  </script>
+  <script type="module" src="js/bundles/studio.js?v=3.55" onerror="ucmStudioFailed(this)"></script>
 </body>
 </html>

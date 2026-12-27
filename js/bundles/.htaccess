@@ -1,0 +1,7 @@
+# Combined scripts: the address gets a new ?v= with every change (STATIC-CACHE-01 and 04). One day, not a year: if the CDN
+# picks up an old file under a new address while a release is being copied, the mistake ends by itself (UCM-FIX-02).
+<IfModule mod_headers.c>
+  <FilesMatch "\.js$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>

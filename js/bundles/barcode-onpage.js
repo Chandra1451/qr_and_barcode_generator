@@ -1,26 +1,26 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js 271dac220c62ad43f558e055122362f5c7a1255d24f72927fb83625b63ff09ce
+// source js/barcode-onpage.js dcc72d2dd75d1c872f65ea8d57ec241159bcae457c652cae51ba04ebf76549c1
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
-// source js/core/dynamic-loader.js 741e2d117846152b526341aa111195507033360f752651aa9d83c6f40456ff51
-// source js/core/engine.js b6be9abdcdd1f804241796ef4118090f67f661077ca9ac30b81ad3c777e4fe12
+// source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
+// source js/core/engine.js c9ef8552e0890e3fd41afb157cdfec006a620fafb15d070f19dcc9b22f49ae29
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js ae63a28b085960df90346bf11d1ce024464a8234a1cc2c6cf825b760627896d9
+// source js/export/image-exporter.js 3acf72bd7e7fb53ccbe86809d3c2553f9a8289b170380098df76b52388f566a7
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js a54bd6141c0732a6c9cf2c10b2346254f7a2436f89b6c9bd3f466267bde47d89
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 50d8987a2e44f1830f900dec8b60051dc3474ae80146401f9e0a9630743d0d5c
 // source js/generators/logistics/code-39.js d92363cc9331907b5fe51402e1503dbb7fabccd2db5bd6cb64c319ed20ffabcb
-// source js/generators/logistics/itf-14.js e81463d27648f9d444bcf63d183d0042491e7f827a99e65c94a702fa18c3ea9c
-// source js/generators/registry.js a2da641a2f335919cb757455e29ee6b717f23fcbe4aca0fd4b527c182cd1fada
-// source js/generators/retail/ean-13.js b6f618feeaa1618a073f632e6632a1ca0fe72b5f853bbd2f312e54c679fe8275
-// source js/generators/retail/isbn.js 75ba81dc7c23b3a4c40972c738dbb2f0af15d03abf3c3d99595bcf764b55a03d
-// source js/generators/retail/upc-a.js 3724af98f9b15a7bd8949f4559d93cf903ade527b3e54f9546d917b3a9fecc90
+// source js/generators/logistics/itf-14.js f00885785a347d14a0995e8340477c7ccbfa7b72d8253fbddcc804392bee12a3
+// source js/generators/registry.js 4f86ac743d8d3d92e2cc719d0a4f1d41477aabda192e2bae39d1da52b56f3d94
+// source js/generators/retail/ean-13.js bc3514702437202ef808a90a52250388c92ed891eba834ad10d0435bffce6c3e
+// source js/generators/retail/isbn.js 5c5c6287f9a57b90eb8440effbf42463b177b57cc5df7d297bf48f07cf3b0db1
+// source js/generators/retail/upc-a.js 2aa37a94742137d5c0e06ea5576401c98ad9d9de73fb355a2404e7970693a86a
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 0c45dd610a1f236aec8baf2ca61f0ad6dc01df5514513f3eab2b316988d9c4cf
-// code f828c353805121f7cb6a88132705542c4f409770c30c5d15b9a2ea3733ba35b4
+// source js/reader/scan-check.js 45c4c49688aced25d7cb532b8dfd740bd7ba8cafa52a872257e9238d4922516e
+// code 939266c48a3f2164fbf5d891298977868f8a0c569e7c4dab9231761efa972c50
 // js/generators/2d/qr-code.js
 var qr_code_default = {
   id: "qr-code",
@@ -1191,7 +1191,7 @@ async function loadBwip() {
   return memoLoad("bwip-js", async () => {
     const prefix = getVendorPrefix();
     const sources = [
-      `${prefix}js/vendor/bwip-js-min.js`,
+      `${prefix}js/vendor/bwip-js-min.js?v=4.11.4`,
       "https://cdn.jsdelivr.net/npm/bwip-js@4.11.4/dist/bwip-js-min.js",
       "https://unpkg.com/bwip-js@4.11.4/dist/bwip-js-min.js"
     ];
@@ -1209,7 +1209,7 @@ async function loadQRCodeStyling() {
   return memoLoad("qr-code-styling", async () => {
     const prefix = getVendorPrefix();
     const sources = [
-      `${prefix}js/vendor/qr-code-styling.js`,
+      `${prefix}js/vendor/qr-code-styling.js?v=1.9.2`,
       "https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js",
       "https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"
     ];
@@ -1683,6 +1683,7 @@ var engine = new BarcodeEngine();
 function applySvgCornerRadius(svgString, radius) {
   return svgWithRoundedCorners(svgString, radius);
 }
+var KEEP_FILE_MS = 6e4;
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -1691,7 +1692,7 @@ function downloadBlob(blob, filename) {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 2e3);
+  setTimeout(() => URL.revokeObjectURL(url), KEEP_FILE_MS);
 }
 function downloadDataUrl(dataUrl, filename) {
   const a = document.createElement("a");

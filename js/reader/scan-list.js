@@ -110,7 +110,7 @@ export function createScanList(dom, formatLabel) {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
   });
 
   // Clear asks for a second tap, so one stray tap does not lose a long list.

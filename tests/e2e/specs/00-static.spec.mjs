@@ -620,6 +620,34 @@ test.describe('STATIC-CACHE · returning visitors get matching code', () => {
       `JS is cached without revalidation and ${unversioned.length} imports have no ?v=, e.g. ${unversioned.slice(0, 3).join('; ')}`).toBe(true);
   });
 
+  // UCM-FIX-02: browsers may keep these files, so a changed file under the same address would stay old for visitors.
+  // After replacing a library: new version in js/core/dynamic-loader.js and THIRD_PARTY_NOTICES.txt, new hash here.
+  test('STATIC-CACHE-05 library copies are asked for with their version, and match it', () => {
+    const LIBRARIES = {
+      'bwip-js-min.js?v=4.11.4': '7b0d2d1ca2f1cfcbb20383acc9f22991bd0c0aca6fd5b80828d37922cb0c1cd6',
+      'jspdf.umd.min.js?v=4.2.1': 'e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54',
+      'jszip.min.js?v=3.10.1': 'acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e',
+      'qr-code-styling.js?v=1.9.2': '429de523c7563fc0647e618f5a8ea567d5a16412a13ef5d6a082b4502f5a54f9',
+    };
+    const loader = readSiteFile('js/core/dynamic-loader.js');
+    const asked = [...loader.matchAll(/\$\{prefix\}js\/vendor\/([\w.-]+\.js[^`'"]*)[`'"]/g)].map((m) => m[1]).sort();
+    expect(asked).toEqual(Object.keys(LIBRARIES).sort());
+    for (const [address, hash] of Object.entries(LIBRARIES)) {
+      const text = readSiteFile(`js/vendor/${address.split('?')[0]}`).replace(/\r\n/g, '\n');
+      expect(crypto.createHash('sha256').update(text, 'utf8').digest('hex'), `${address} changed: give it a new version`).toBe(hash);
+      expect(loader, `${address}: the CDN copies use the same version`).toContain(`@${address.split('?v=')[1]}/`);
+    }
+  });
+
+  test('STATIC-CACHE-06 only the combined scripts and the library copies may be kept by browsers', () => {
+    const rule = (f) => readSiteFile(f).match(/<FilesMatch "\\\.(?:\(js\|mjs\)|js)\$">\s*Header set Cache-Control "([^"]+)"/)?.[1];
+    expect(rule('.htaccess')).toBe('no-cache');
+    expect(rule('js/bundles/.htaccess')).toBe('public, max-age=86400');
+    expect(rule('js/vendor/.htaccess')).toBe('public, max-age=31536000, immutable');
+    const others = fs.readdirSync(path.join(SITE_ROOT, 'js'), { recursive: true }).map((f) => String(f).replace(/\\/g, '/')).filter((f) => f.endsWith('.htaccess')).sort();
+    expect(others).toEqual(['bundles/.htaccess', 'vendor/.htaccess']);
+  });
+
   test('STATIC-LOAD-01 CDN fallbacks are pinned to the same versions as the self-hosted copies', () => {
     const src = readSiteFile('js/core/dynamic-loader.js');
     const unpinned = [...src.matchAll(/https:\/\/[^'"]+@latest[^'"]*/g)].map((x) => x[0]);

@@ -4,7 +4,7 @@
  */
 import { test, expect } from '../support/fixtures.mjs';
 
-const OLD = /select code symbology|symbology parameters|payload data|scale \/ resolution|human-readable text|quiet zone padding|quartile|dot geometry|pattern colou?r|eye (frame|pupil|geometry)|gradient (start|end|angle)|brand palettes|corner radius|toggle bg|encoding error|\bcolors?\b|\bcenter(ed)?\b/i;
+const OLD = /select code symbology|symbology parameters|payload data|scale \/ resolution|human-readable text|quiet zone padding|quartile|dot geometry|pattern colou?r|eye (frame|pupil|geometry)|gradient (start|end|angle)|brand palettes|corner radius|toggle bg|checkerboard$|scan line|anti-aliased|encoding error|\bcolors?\b|\bcenter(ed)?\b/i;
 const FORMATS = ['qr-code', 'data-matrix', 'aztec', 'pdf417', 'ean-13', 'upc-a', 'isbn', 'code-128', 'code-39', 'itf-14'];
 
 test.describe('WORDS · plain labels', () => {
