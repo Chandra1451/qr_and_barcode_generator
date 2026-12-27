@@ -1444,7 +1444,14 @@
    "41-label-preview.spec.mjs › RECENTS-01 a Wi-Fi code says why it is not in Recents; web addresses and barcodes do not",
    "41-label-preview.spec.mjs › SHEET-01 \"Preview sheet\" shows the first page at the chosen size, follows changes, and goes back",
    "41-label-preview.spec.mjs › SHEET-02 the preview fits a small phone and the single label is what gets downloaded",
-   "41-label-preview.spec.mjs › SHEET-03 changing the label leaves the preview button alone"
+   "41-label-preview.spec.mjs › SHEET-03 changing the label leaves the preview button alone",
+   "42-scanner-tools.spec.mjs › TOOLS · GS1 and check digits › TOOLS-01 a GS1-128 code is split into named parts, with the date in words",
+   "42-scanner-tools.spec.mjs › TOOLS · GS1 and check digits › TOOLS-02 a 14-digit ITF barcode says when its last digit is wrong, and when it is right",
+   "42-scanner-tools.spec.mjs › TOOLS · GS1 and check digits › TOOLS-03 dates, GS1 check digits and number forms",
+   "42-scanner-tools.spec.mjs › TOOLS · compare › TOOLS-10 \"Compare others with this\" checks the next scans; HTML in the expected code stays text",
+   "42-scanner-tools.spec.mjs › TOOLS · compare › TOOLS-11 Scan several: each row and the CSV say match or no match",
+   "42-scanner-tools.spec.mjs › TOOLS · sound and vibration › TOOLS-20 both start off and a scan is silent; turned on, a scan beeps; the choice is remembered",
+   "42-scanner-tools.spec.mjs › TOOLS · sound and vibration › TOOLS-21 Vibration shows only on devices that can vibrate"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1934,7 +1941,14 @@
    "41-label-preview.spec.mjs › RECENTS-01 a Wi-Fi code says why it is not in Recents; web addresses and barcodes do not",
    "41-label-preview.spec.mjs › SHEET-01 \"Preview sheet\" shows the first page at the chosen size, follows changes, and goes back",
    "41-label-preview.spec.mjs › SHEET-02 the preview fits a small phone and the single label is what gets downloaded",
-   "41-label-preview.spec.mjs › SHEET-03 changing the label leaves the preview button alone"
+   "41-label-preview.spec.mjs › SHEET-03 changing the label leaves the preview button alone",
+   "42-scanner-tools.spec.mjs › TOOLS · GS1 and check digits › TOOLS-01 a GS1-128 code is split into named parts, with the date in words",
+   "42-scanner-tools.spec.mjs › TOOLS · GS1 and check digits › TOOLS-02 a 14-digit ITF barcode says when its last digit is wrong, and when it is right",
+   "42-scanner-tools.spec.mjs › TOOLS · GS1 and check digits › TOOLS-03 dates, GS1 check digits and number forms",
+   "42-scanner-tools.spec.mjs › TOOLS · compare › TOOLS-10 \"Compare others with this\" checks the next scans; HTML in the expected code stays text",
+   "42-scanner-tools.spec.mjs › TOOLS · compare › TOOLS-11 Scan several: each row and the CSV say match or no match",
+   "42-scanner-tools.spec.mjs › TOOLS · sound and vibration › TOOLS-20 both start off and a scan is silent; turned on, a scan beeps; the choice is remembered",
+   "42-scanner-tools.spec.mjs › TOOLS · sound and vibration › TOOLS-21 Vibration shows only on devices that can vibrate"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2205,7 +2219,8 @@
   "e2e/specs/38-saved-look.spec.mjs": 35,
   "e2e/specs/39-plain-words.spec.mjs": 3,
   "e2e/specs/40-studio-start.spec.mjs": 24,
-  "e2e/specs/41-label-preview.spec.mjs": 28
+  "e2e/specs/41-label-preview.spec.mjs": 28,
+  "e2e/specs/42-scanner-tools.spec.mjs": 45
  },
  "allowedSkips": [
   {

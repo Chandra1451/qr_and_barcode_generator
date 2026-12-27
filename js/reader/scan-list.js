@@ -24,10 +24,17 @@ export function localTime(date) {
   return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())} ${p(date.getHours())}:${p(date.getMinutes())}:${p(date.getSeconds())}`;
 }
 
-/** CSV with a header row; rows in the order they were scanned. CRLF line ends, as RFC 4180 and Excel expect. */
+/**
+ * CSV with a header row; rows in the order they were scanned. CRLF line ends, as RFC 4180 and Excel expect.
+ * A match column is added only when some rows were compared with an expected code (r.match is true or false).
+ */
 export function toCsv(rows) {
-  const lines = [['text', 'format', 'time'].map(csvCell).join(',')];
-  for (const r of rows) lines.push([r.text, r.format, localTime(r.at)].map(csvCell).join(','));
+  const compared = rows.some((r) => typeof r.match === 'boolean');
+  const lines = [['text', 'format', 'time', ...(compared ? ['match'] : [])].map(csvCell).join(',')];
+  for (const r of rows) {
+    const match = typeof r.match === 'boolean' ? (r.match ? 'yes' : 'no') : '';
+    lines.push([r.text, r.format, localTime(r.at), ...(compared ? [match] : [])].map(csvCell).join(','));
+  }
   return `${lines.join('\r\n')}\r\n`;
 }
 
@@ -78,7 +85,15 @@ export function createScanList(dom, formatLabel) {
     const format = document.createElement('span');
     format.className = 'scan-list-format';
     format.textContent = row.format;
-    li.append(text, format);
+    li.append(text);
+    if (typeof row.match === 'boolean') {
+      const match = document.createElement('span');
+      match.className = 'scan-list-match';
+      match.dataset.match = String(row.match);
+      match.textContent = row.match ? 'Match' : 'No match';
+      li.append(match);
+    }
+    li.append(format);
     return li;
   };
 
@@ -133,7 +148,7 @@ export function createScanList(dom, formatLabel) {
       let added = 0;
       for (const r of results) {
         if (rows.length >= MAX_ROWS) break;
-        const row = { text: r.text, format: formatLabel(r.format), at: new Date() };
+        const row = { text: r.text, format: formatLabel(r.format), at: new Date(), match: r.match };
         rows.push(row);
         dom.items.prepend(rowElement(row));
         added += 1;

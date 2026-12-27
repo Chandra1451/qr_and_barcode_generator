@@ -3,33 +3,33 @@
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
 // source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 70b934a08584d98fede68813fb2537f18703698c7d9740f23de1d2a588c226fe
+// source js/core/engine.js d3925144e08d91145e5c9cc9372f7cb403065bc74fadf1fe6a0feeb9d3e155e8
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 5963460da0502b15903bc9c9e5065ecffa0678cff87e39177cc20494f59c3172
+// source js/core/mini-preview.js 649adbe1861ca9c98eed2adaf9521c7c5893292bad245904c2369500f35f9ad0
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js 6be8063d0decf3b2e754dc8c3be4eb33d4ddd21ef5d5ff7f272f6719dfeceb9e
-// source js/export/batch-exporter.js 5827d11abbb060b5843f513ab99b73178df1876a322e1d870fc65ce93fddf50a
+// source js/export/batch-exporter.js b2bf21a37a4d860493a9659ea1c63f3666fbde13ea5a50d644b35514765a9e1d
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 86b582fa0982dec279c725b3ed80d214debc0a7ab37149cb63727fa96c434a0c
-// source js/export/label-maker.js c2c4ff43162974f63cae763c42de5030f1d249466a2ebdb850c5018689c4251f
-// source js/export/pdf-exporter.js 1c43df1793c72d0703ee0844641ff055fe56625f98f11071cf60b0cf354a690d
+// source js/export/image-exporter.js 96c859a5cf6c6c62a572f16c8acb5a656b55b2bc45af5ac2826f07c332418b1d
+// source js/export/label-maker.js 2e0aa6653a5ae2b89d686b1055ea4cbce536fed444a3822a4dedadfd60a78bf0
+// source js/export/pdf-exporter.js 052a5d9b9bf2f14a62c9ab1bb6340bddea4a7c71f5bade30adc38ceb54c90f88
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js a54bd6141c0732a6c9cf2c10b2346254f7a2436f89b6c9bd3f466267bde47d89
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 50d8987a2e44f1830f900dec8b60051dc3474ae80146401f9e0a9630743d0d5c
 // source js/generators/logistics/code-39.js d92363cc9331907b5fe51402e1503dbb7fabccd2db5bd6cb64c319ed20ffabcb
-// source js/generators/logistics/itf-14.js 8315a1312ee0b497d769c9e65f53e8804d6b769663dce734d4ccdd2219ac6111
-// source js/generators/registry.js ac3686c0e87ec7661f89df1665c71060b8ed1b422cf9efb0fedeb1303dc48144
-// source js/generators/retail/ean-13.js 9a33071664a937c41699ce75906912828d36e25fdeca2cb125d76e2215f120e9
-// source js/generators/retail/isbn.js aec0401b2b31ef76594a06ca0a2fc4da66e3b4e1ad6665b9e2b7b1fb618b9721
-// source js/generators/retail/upc-a.js fa97197985b50591f8cdc7570f0ec969a9f25d4f7e32a306dccbdc7480c1b347
+// source js/generators/logistics/itf-14.js d6382bbadbdb4c61aad30c96049dd1471a869ed9cd8b324112d7e95af92b9aa1
+// source js/generators/registry.js 0fe2c1818e512d3d60c78ba3905b836f9ffb271595e7dadd2f5980c14636acf5
+// source js/generators/retail/ean-13.js 48d7072cdaaffa5e22749d55eeaba5098bafd73451566a00fe5ea6e205e6c3c7
+// source js/generators/retail/isbn.js 249ae4d150d9a0a8114a110a5708f39f7acabca3b227235847892bf9752bab44
+// source js/generators/retail/upc-a.js 1924ea1b45d065f8f6f55cfea54c3e79cd4c31984c0ffe36ef0b6e2b0d990ce8
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 2eaef48873c43a2a57a6fb91ec8ba274fa5d1ba2cb42547974ede21bf2adfba1
-// source js/v2-studio.js 9c9844d16e515ebd2f45ce8d61cf6381d8b2243319c41278a91e9f886b8547f4
+// source js/reader/scan-check.js bbce893095462ddb8e801b87e1fcdf1759096cfe27d23b5f4b28225bbe1c4d28
+// source js/v2-studio.js dfc8681f0ff7525af81977925a54c67122f7ef14a9183d75c574e050d6e4eaca
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code 22271b3db604d6d89001d72ba19772380cf8b05136c15b180d42754c1f26ad92
+// code fa6c45573edb03c53f635c55dec1fef6a90c64ec80cdb0d96e9d0ca353724b97
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -6200,7 +6200,8 @@ var V2StudioApp = class {
     label.hidden = on;
     sheet.parentElement.classList.toggle("is-sheet", on);
     const buttonText = on ? "Show one label" : "Preview sheet";
-    if (button.textContent !== buttonText) button.textContent = buttonText;
+    const words = button.querySelector("span");
+    if (words.textContent !== buttonText) words.textContent = buttonText;
     if (!on) return;
     const { template, stretched } = renderLabelSheetPreview(sheet, label, this.labelSheetTemplateId());
     const text = `First page: ${template.perSheet} labels on ${template.format === "a4" ? "A4" : "US Letter"}. The grey lines show the label edges and don't print.` + (stretched ? ` This label size has no sheet of its own, so it is stretched to fit ${template.name}.` : "");

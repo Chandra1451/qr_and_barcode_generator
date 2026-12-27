@@ -44,7 +44,7 @@
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.13">
   <link rel="stylesheet" href="css/v2-pages.css?v=3.13">
-  <link rel="stylesheet" href="css/v2-scanner.css?v=1.4">
+  <link rel="stylesheet" href="css/v2-scanner.css?v=1.5">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -319,6 +319,17 @@
         </div>
       </div>
 
+      <!-- Compare with an expected code (UCM-SCAN-02): kept in memory only -->
+      <details class="scan-compare" id="scan-compare">
+        <summary>Compare with an expected code</summary>
+        <label for="scan-expected">Expected code</label>
+        <div class="scan-compare-row">
+          <input type="text" id="scan-expected" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="scan-expected-help">
+          <button type="button" class="btn btn-ink btn-sm" id="scan-expected-clear" disabled>Clear</button>
+        </div>
+        <p id="scan-expected-help">Type the code, then scan. Each scan says whether it matches. Capital and small letters count as different.</p>
+      </details>
+
       <div class="scan-camera-box" id="scan-camera-box" hidden>
         <div class="scan-viewfinder">
           <video id="scan-video" playsinline muted aria-label="Camera preview"></video>
@@ -331,6 +342,8 @@
           <button type="button" class="btn btn-ink btn-sm" id="scan-zoom-in" aria-label="Zoom in" hidden>+</button>
           <button type="button" class="btn btn-ink btn-sm" id="scan-switch" hidden>Switch camera</button>
           <button type="button" class="btn btn-ink btn-sm scan-several" id="scan-several" aria-pressed="false">Scan several</button>
+          <button type="button" class="btn btn-ink btn-sm scan-toggle" id="scan-sound" hidden>Sound: off</button>
+          <button type="button" class="btn btn-ink btn-sm scan-toggle" id="scan-vibration" hidden>Vibration: off</button>
           <button type="button" class="btn btn-ink btn-sm" id="scan-camera-stop">Stop camera</button>
         </div>
       </div>
@@ -382,6 +395,18 @@
         with the text, format and time of each scan. Spreadsheet apps such as Excel and Google Sheets open CSV files.</p>
       <p>The list is kept only while this page is open and is not uploaded. For codes that are already together in one
         photo or screenshot, upload the picture instead: every code in it is listed.</p>
+    </section>
+
+    <!-- Tools for work (UCM-SCAN-02) -->
+    <section class="doc-section">
+      <h2>Check codes against an expected value</h2>
+      <p>Open <em>Compare with an expected code</em> and type the code you are looking for, or scan it and press
+        <em>Compare others with this</em>. Each later scan then says whether it matches. With <em>Scan several</em>, the
+        answer is also in the list and in the CSV file.</p>
+      <p>GS1 codes, such as GS1-128 and GS1 Data Matrix, are split into named parts: for example the product number, batch
+        and expiry date. For ITF-14 barcodes and GS1 product numbers, the scanner also says whether the check digit is right.</p>
+      <p>In the camera view you can turn on a sound for each scan and, on phones whose browser supports it, a vibration.
+        Both are off until you turn them on.</p>
     </section>
 
     <section class="doc-section">
@@ -658,7 +683,7 @@
   <script src="js/core/header-offset.js?v=1.0"></script>
 
   <!-- Scanner (loads the local ZXing reader on demand) -->
-  <script type="module" src="js/reader/scanner.js?v=1.23"></script>
+  <script type="module" src="js/reader/scanner.js?v=1.24"></script>
 </body>
 
 </html>

@@ -2767,6 +2767,8 @@ h1, h2, h3, h4 {
   object-fit: contain;
 }
 
+/* Solid and only as wide as its words: full width and plain, it read as a heading (owner, 2026-12-27). */
+#btn-preview-sheet { align-self: flex-start; min-height: 44px; }
 .label-sticker-card.is-sheet { max-width: 340px; }
 #label-sheet-canvas { display: block; width: 100%; height: auto; }
 #label-sheet-canvas[hidden], #label-preview-canvas[hidden] { display: none; }

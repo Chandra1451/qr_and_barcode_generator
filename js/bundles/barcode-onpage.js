@@ -1,25 +1,25 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js f8992c1e1c2ae99e1f37199eae92bffc2ca20e070f463670b633cb61b305b3df
+// source js/barcode-onpage.js 699551692979e11741bea096bf8922c6822e0bea1e8bdb98b5d2a0d0019e0647
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 70b934a08584d98fede68813fb2537f18703698c7d9740f23de1d2a588c226fe
+// source js/core/engine.js d3925144e08d91145e5c9cc9372f7cb403065bc74fadf1fe6a0feeb9d3e155e8
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 86b582fa0982dec279c725b3ed80d214debc0a7ab37149cb63727fa96c434a0c
+// source js/export/image-exporter.js 96c859a5cf6c6c62a572f16c8acb5a656b55b2bc45af5ac2826f07c332418b1d
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js a54bd6141c0732a6c9cf2c10b2346254f7a2436f89b6c9bd3f466267bde47d89
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 50d8987a2e44f1830f900dec8b60051dc3474ae80146401f9e0a9630743d0d5c
 // source js/generators/logistics/code-39.js d92363cc9331907b5fe51402e1503dbb7fabccd2db5bd6cb64c319ed20ffabcb
-// source js/generators/logistics/itf-14.js 8315a1312ee0b497d769c9e65f53e8804d6b769663dce734d4ccdd2219ac6111
-// source js/generators/registry.js ac3686c0e87ec7661f89df1665c71060b8ed1b422cf9efb0fedeb1303dc48144
-// source js/generators/retail/ean-13.js 9a33071664a937c41699ce75906912828d36e25fdeca2cb125d76e2215f120e9
-// source js/generators/retail/isbn.js aec0401b2b31ef76594a06ca0a2fc4da66e3b4e1ad6665b9e2b7b1fb618b9721
-// source js/generators/retail/upc-a.js fa97197985b50591f8cdc7570f0ec969a9f25d4f7e32a306dccbdc7480c1b347
+// source js/generators/logistics/itf-14.js d6382bbadbdb4c61aad30c96049dd1471a869ed9cd8b324112d7e95af92b9aa1
+// source js/generators/registry.js 0fe2c1818e512d3d60c78ba3905b836f9ffb271595e7dadd2f5980c14636acf5
+// source js/generators/retail/ean-13.js 48d7072cdaaffa5e22749d55eeaba5098bafd73451566a00fe5ea6e205e6c3c7
+// source js/generators/retail/isbn.js 249ae4d150d9a0a8114a110a5708f39f7acabca3b227235847892bf9752bab44
+// source js/generators/retail/upc-a.js 1924ea1b45d065f8f6f55cfea54c3e79cd4c31984c0ffe36ef0b6e2b0d990ce8
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 2eaef48873c43a2a57a6fb91ec8ba274fa5d1ba2cb42547974ede21bf2adfba1
+// source js/reader/scan-check.js bbce893095462ddb8e801b87e1fcdf1759096cfe27d23b5f4b28225bbe1c4d28
 // code 939266c48a3f2164fbf5d891298977868f8a0c569e7c4dab9231761efa972c50
 // js/generators/2d/qr-code.js
 var qr_code_default = {

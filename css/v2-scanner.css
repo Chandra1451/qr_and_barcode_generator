@@ -316,6 +316,94 @@
   border-color: var(--sensor-green-text);
   color: var(--sensor-green-text);
 }
+
+/* Tools for work (UCM-SCAN-02): sound and vibration buttons, compare, GS1 parts. */
+.scan-camera-tools .scan-toggle.is-on {
+  background: var(--sensor-green-tint);
+  border-color: var(--sensor-green-text);
+  color: var(--sensor-green-text);
+}
+.scan-compare {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+}
+.scan-compare summary {
+  display: inline-block;
+  padding: 0.7rem 0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.scan-compare label {
+  display: block;
+  margin: 0.25rem 0 0.35rem;
+  font-weight: 700;
+}
+.scan-compare-row {
+  display: flex;
+  gap: 0.6rem;
+  max-width: 560px;
+}
+.scan-compare-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+}
+.scan-compare-row .btn { min-height: 44px; }
+.scan-compare-row .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.scan-compare p {
+  margin: 0.45rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.scan-match {
+  margin: 0 0 0.65rem;
+  padding: 0.55rem 0.75rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  color: var(--sensor-green-text);
+  border: 2px solid currentColor;
+  border-radius: var(--radius-sm);
+}
+.scan-match[hidden] { display: none; }
+.scan-match[data-match="false"],
+.scan-list-match[data-match="false"],
+.scan-result-check.is-wrong,
+.scan-gs1-check.is-wrong { color: var(--laser-text); }
+.scan-result-check { margin-bottom: 0.85rem; }
+.scan-gs1 {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+}
+.scan-gs1 dt { font-weight: 700; color: var(--text-secondary); }
+.scan-gs1 dd {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.scan-gs1-raw { margin-left: 0.6rem; color: var(--text-secondary); }
+.scan-gs1-check {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--sensor-green-text);
+}
+.scan-list-match {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--sensor-green-text);
+}
 .scan-list {
   margin-top: 1.25rem;
   border-top: var(--border-ink);

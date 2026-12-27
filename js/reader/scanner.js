@@ -15,9 +15,10 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
-import { validateMod10 } from '../core/checksums.js?v=3.56';
-import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.56';
-import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.56';
+import { validateMod10 } from '../core/checksums.js?v=3.57';
+import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.57';
+import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.57';
+import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.57';
 
 export { normaliseFormat };
 
@@ -216,7 +217,10 @@ class ScannerPage {
       status: root.querySelector('#scan-status'),
       results: root.querySelector('#scan-results'),
       preview: root.querySelector('#scan-preview'),
-      several: root.querySelector('#scan-several')
+      several: root.querySelector('#scan-several'),
+      compare: root.querySelector('#scan-compare'),
+      expected: root.querySelector('#scan-expected'),
+      expectedClear: root.querySelector('#scan-expected-clear')
     };
     this.stream = null;
     this.cameraTimer = null;
@@ -232,6 +236,8 @@ class ScannerPage {
     this.modeChanges = 0;
     this.flashTimer = null;
     this.repeat = createRepeatFilter();
+    // UCM-SCAN-02: sound and vibration (off until chosen) and comparing with an expected code (never stored).
+    this.feedback = createFeedback({ sound: root.querySelector('#scan-sound'), vibration: root.querySelector('#scan-vibration') });
     this.list = createScanList({
       box: root.querySelector('#scan-list'),
       count: root.querySelector('#scan-list-count'),
@@ -283,6 +289,8 @@ class ScannerPage {
     this.dom.zoomIn.addEventListener('click', () => this.stepZoom(1));
     this.dom.switchCam.addEventListener('click', () => this.switchCamera());
     this.dom.several.addEventListener('click', () => this.toggleSeveral());
+    this.dom.expected.addEventListener('input', () => this.expectedChanged());
+    this.dom.expectedClear.addEventListener('click', () => { this.setExpected(''); this.dom.expected.focus(); });
 
     // Never leave the camera running in the background.
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.stopCamera(); });
@@ -292,6 +300,28 @@ class ScannerPage {
     const warm = () => loadDecoder().catch(() => {});
     if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 });
     else setTimeout(warm, 1500);
+  }
+
+  /** The expected code, or '' when nothing is compared. */
+  expected() {
+    return this.dom.expected.value.trim();
+  }
+
+  setExpected(text) {
+    this.dom.expected.value = text;
+    this.expectedChanged();
+  }
+
+  expectedChanged() {
+    this.dom.expectedClear.disabled = !this.dom.expected.value;
+    // Results already on the page are compared again; codes already in the list keep the answer they got.
+    this.dom.results.querySelectorAll('.scan-result').forEach((card) => card.showMatch?.());
+  }
+
+  /** true or false against the expected code, or null when nothing is compared. */
+  match(result) {
+    const expected = this.expected();
+    return expected ? matchesExpected(result, expected) : null;
   }
 
   setStatus(message, kind = 'info') {
@@ -365,6 +395,7 @@ class ScannerPage {
 
   async startCamera(deviceId = this.deviceId) {
     if (this.stream) return;
+    this.feedback.ready();
     this.clearResults();
     this.showPreview(null);
     this.setStatus('Asking for camera permission…', 'busy');
@@ -574,16 +605,20 @@ class ScannerPage {
       this.setStatus(`The list is full (${MAX_ROWS} codes). Download or clear it to scan more.`, 'error');
       return;
     }
-    const added = this.list.add(fresh);
+    const checked = fresh.map((r) => ({ ...r, format: r.format, text: r.text, match: this.match(r) }));
+    const added = this.list.add(checked);
+    const wrong = checked.slice(0, added).filter((r) => r.match === false).length;
     this.root.classList.add('is-camera-hit');
     clearTimeout(this.flashTimer);
     this.flashTimer = setTimeout(() => {
       this.flashTimer = null;
       this.root.classList.remove('is-camera-hit');
     }, CAMERA_SEVERAL_FLASH_MS);
-    try { navigator.vibrate?.(60); } catch { /* not supported */ }
+    this.feedback.hit(wrong ? 'mismatch' : 'ok');
     const total = this.list.size();
-    this.setStatus(`${added === 1 ? 'Code added' : `${added} codes added`} (${total} scanned).`, 'ok');
+    const verdict = !this.expected() ? '' : wrong ? (added === 1 ? ' It does not match the expected code.' : ` ${wrong} did not match the expected code.`)
+      : (added === 1 ? ' It matches the expected code.' : ' They match the expected code.');
+    this.setStatus(`${added === 1 ? 'Code added' : `${added} codes added`} (${total} scanned).${verdict}`, wrong ? 'error' : 'ok');
   }
 
   /** A code was read: hold the picture still with a green frame, then show the result. */
@@ -593,7 +628,7 @@ class ScannerPage {
     this.dom.video.pause();
     this.root.classList.add('is-camera-hit');
     this.setStatus(results.length === 1 ? 'Code found.' : `${results.length} codes found.`, 'ok');
-    try { navigator.vibrate?.(60); } catch { /* not supported */ }
+    this.feedback.hit(results.some((r) => this.match(r) === false) ? 'mismatch' : 'ok');
     this.hitTimer = setTimeout(() => {
       this.hitTimer = null;
       this.stopCamera();
@@ -673,6 +708,17 @@ class ScannerPage {
     body.tabIndex = 0;
     card.appendChild(body);
 
+    // Compared with the expected code: the answer comes first, in words.
+    const matchLine = el('p', 'scan-match');
+    card.insertBefore(matchLine, body);
+    card.showMatch = () => {
+      const match = this.match(result);
+      matchLine.hidden = match === null;
+      matchLine.dataset.match = String(match);
+      matchLine.textContent = match === null ? '' : match ? 'Matches the expected code' : `Does not match. Expected: ${this.expected()}`;
+    };
+    card.showMatch();
+
     // EAN, UPC-A, ISBN, ITF-14: say that the last digit checks out, and where to check other numbers.
     const check = correctCheckDigit(result.format, text);
     if (check !== null) {
@@ -681,6 +727,36 @@ class ScannerPage {
       link.href = 'pages/check-digit-calculator.html';
       p.appendChild(link);
       card.appendChild(p);
+    }
+
+    // A 14-digit ITF barcode reads whatever its last digit is, so say when that digit is wrong.
+    const itf = check === null ? itf14Check(result.format, text) : null;
+    if (itf) {
+      const p = el('p', `scan-result-check${itf.ok ? '' : ' is-wrong'}`, itf.ok
+        ? `Check digit ${itf.found} is correct (GS1 method). `
+        : `Check digit is wrong: as an ITF-14 number, the last digit should be ${itf.expected}, not ${itf.found}. `);
+      const link = el('a', '', 'Check another number');
+      link.href = 'pages/check-digit-calculator.html';
+      p.appendChild(link);
+      card.appendChild(p);
+    }
+
+    // GS1 codes: each part with its name, dates and weights in words, and check digits.
+    const parts = gs1Parts(result);
+    if (parts.length) {
+      const dl = el('dl', 'scan-gs1');
+      dl.setAttribute('aria-label', 'What this GS1 code contains');
+      for (const part of parts) {
+        dl.appendChild(el('dt', '', `${part.name} (${part.ai})`));
+        const dd = el('dd', '', part.meaning || part.value);
+        if (part.meaning) dd.appendChild(el('span', 'scan-gs1-raw', part.value));
+        if (part.check) {
+          dd.appendChild(el('span', `scan-gs1-check${part.check.ok ? '' : ' is-wrong'}`, part.check.ok
+            ? 'Check digit is correct' : `Check digit is wrong: should be ${part.check.expected}, not ${part.check.found}`));
+        }
+        dl.appendChild(dd);
+      }
+      card.appendChild(dl);
     }
 
     // UPI payment requests: show the fields in words. Plain text only; nothing becomes a link.
@@ -714,6 +790,14 @@ class ScannerPage {
       setTimeout(() => { copyBtn.textContent = 'Copy text'; }, 2000);
     });
     actions.appendChild(copyBtn);
+
+    const useBtn = el('button', 'btn btn-ink btn-sm', 'Compare others with this');
+    useBtn.type = 'button';
+    useBtn.addEventListener('click', () => {
+      this.dom.compare.open = true;
+      this.setExpected(text);
+    });
+    actions.appendChild(useBtn);
 
     const url = safeHttpUrl(text);
     if (url) {

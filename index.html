@@ -160,7 +160,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.13">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.32">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.33">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.2">
   <script type="module" src="js/core/site-nav.js?v=1.2"></script>
@@ -1358,7 +1358,7 @@
             <div class="form-group">
               <label class="form-label" for="label-field-title">Product / Item Title</label>
               <input type="text" class="tactile-input" id="label-field-title" value="Organic Dark Roast Coffee" placeholder="e.g. Wireless Noise-Cancelling Headphones" aria-describedby="label-name-warning">
-              <p class="label-name-warning" id="label-name-warning" role="status" hidden>No product name yet. Amazon lists it as part of the label. You can still download or print without it.</p>
+              <p class="label-name-warning" id="label-name-warning" role="status" hidden>Amazon asks for the product name on this label. Add it here, or leave it blank to print without it.</p>
             </div>
 
             <!-- Price & Currency Row -->
@@ -1412,7 +1412,7 @@
               <span class="label-dpi-badge">300 DPI</span>
             </div>
 
-            <button type="button" class="btn btn-ink btn-sm" id="btn-preview-sheet">Preview sheet</button>
+            <button type="button" class="btn btn-laser btn-sm" id="btn-preview-sheet"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 9h16M4 15h16M12 2v20"/></svg><span>Preview sheet</span></button>
             <div class="label-sticker-stage">
               <div class="label-sticker-card" id="label-sticker-card">
                 <canvas id="label-preview-canvas"></canvas>
@@ -1652,6 +1652,6 @@
     };
   })();
   </script>
-  <script type="module" src="js/bundles/studio.js?v=3.56" onerror="ucmStudioFailed(this)"></script>
+  <script type="module" src="js/bundles/studio.js?v=3.57" onerror="ucmStudioFailed(this)"></script>
 </body>
 </html>

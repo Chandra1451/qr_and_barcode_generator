@@ -22,7 +22,7 @@ test('NAME-01 Amazon label without a product name: a warning, a blank line, and 
   await openLabels(page);
   await expect(page.locator('#label-field-title')).toHaveValue('');
   await expect(warning(page)).toBeVisible();
-  await expect(warning(page)).toContainText('You can still download or print');
+  await expect(warning(page)).toContainText('leave it blank to print without it');
   const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#btn-export-label-png').click()]);
   expect(download.suggestedFilename()).toMatch(/\.png$/);
   await expect(page.locator('#toast-container')).toContainText('The product name is blank.');
@@ -89,11 +89,11 @@ test('SHEET-03 changing the label leaves the preview button alone', async ({ pag
   await openLabels(page);
   const button = page.locator('#btn-preview-sheet');
   await button.click();
-  await button.evaluate((b) => { window.wasText = b.firstChild; });
+  await button.evaluate((b) => { window.wasText = b.querySelector('span').firstChild; });
   await page.locator('#label-field-title').fill('Steel bottle 1 L');
   await page.locator('#label-field-title').blur();
   await expect.poll(() => page.evaluate(() => window.drawn.includes('Steel bottle 1 L'))).toBe(true);
-  expect(await button.evaluate((b) => b.firstChild === window.wasText)).toBe(true);
+  expect(await button.evaluate((b) => b.querySelector('span').firstChild === window.wasText)).toBe(true);
 });
 
 test('SHEET-02 the preview fits a small phone and the single label is what gets downloaded', async ({ page }) => {

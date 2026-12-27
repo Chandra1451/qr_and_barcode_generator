@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.56';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.56';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.57';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.57';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,18 +23,18 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.56';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.56';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.56';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.56';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.56';
-import { mountSavedLook } from './core/saved-look.js?v=3.56';
-import { mountScanCheck } from './reader/scan-check.js?v=3.56';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.56';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.56';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.56';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.56';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.56';
+} from './generators/registry.js?v=3.57';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.57';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.57';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.57';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.57';
+import { mountSavedLook } from './core/saved-look.js?v=3.57';
+import { mountScanCheck } from './reader/scan-check.js?v=3.57';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.57';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.57';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.57';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.57';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.57';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -44,7 +44,7 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.56';
+} from './export/label-maker.js?v=3.57';
 
 class V2StudioApp {
   constructor() {
@@ -2217,7 +2217,8 @@ class V2StudioApp {
     sheet.parentElement.classList.toggle('is-sheet', on);
     // Only when it changes: leaving a field redraws the label mid-press, and Safari drops a press whose text was replaced.
     const buttonText = on ? 'Show one label' : 'Preview sheet';
-    if (button.textContent !== buttonText) button.textContent = buttonText;
+    const words = button.querySelector('span');
+    if (words.textContent !== buttonText) words.textContent = buttonText;
     if (!on) return;
     const { template, stretched } = renderLabelSheetPreview(sheet, label, this.labelSheetTemplateId());
     const text = `First page: ${template.perSheet} labels on ${template.format === 'a4' ? 'A4' : 'US Letter'}. The grey lines show the label edges and don't print.`
