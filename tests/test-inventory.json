@@ -1456,7 +1456,9 @@
    "43-scanner-camera.spec.mjs › CAM · camera list on computers (UCM-SCAN-04) › CAM-21 a camera that does not open: the one before returns, in the list too",
    "43-scanner-camera.spec.mjs › CAM · camera list on computers (UCM-SCAN-04) › CAM-22 plugging a camera in or out while scanning updates the list",
    "43-scanner-camera.spec.mjs › CAM · one code counts once (UCM-SCAN-04) › CAM-30 a code that stays in the picture is new only once, however long the page froze",
-   "43-scanner-camera.spec.mjs › CAM · picture size (UCM-SCAN-03) › CAM-10 when the picture turns upright the video is laid out again and keeps playing",
+   "43-scanner-camera.spec.mjs › CAM · picture size (UCM-SCAN-03, UCM-SCAN-05) › CAM-10 when the picture turns upright the video is laid out again and keeps playing",
+   "43-scanner-camera.spec.mjs › CAM · picture size (UCM-SCAN-03, UCM-SCAN-05) › CAM-11 every start and every switch uses a new, muted, playing video; the old one lets go of the camera",
+   "43-scanner-camera.spec.mjs › CAM · picture size (UCM-SCAN-03, UCM-SCAN-05) › CAM-12 on touch devices the box has the same size before and after the picture arrives",
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-01 on a phone with several lenses it changes between back and front only",
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-02 a front camera that is still closing is tried again",
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-03 a front camera that never opens: the back camera returns and the page says so",
@@ -1962,7 +1964,9 @@
    "43-scanner-camera.spec.mjs › CAM · camera list on computers (UCM-SCAN-04) › CAM-21 a camera that does not open: the one before returns, in the list too",
    "43-scanner-camera.spec.mjs › CAM · camera list on computers (UCM-SCAN-04) › CAM-22 plugging a camera in or out while scanning updates the list",
    "43-scanner-camera.spec.mjs › CAM · one code counts once (UCM-SCAN-04) › CAM-30 a code that stays in the picture is new only once, however long the page froze",
-   "43-scanner-camera.spec.mjs › CAM · picture size (UCM-SCAN-03) › CAM-10 when the picture turns upright the video is laid out again and keeps playing",
+   "43-scanner-camera.spec.mjs › CAM · picture size (UCM-SCAN-03, UCM-SCAN-05) › CAM-10 when the picture turns upright the video is laid out again and keeps playing",
+   "43-scanner-camera.spec.mjs › CAM · picture size (UCM-SCAN-03, UCM-SCAN-05) › CAM-11 every start and every switch uses a new, muted, playing video; the old one lets go of the camera",
+   "43-scanner-camera.spec.mjs › CAM · picture size (UCM-SCAN-03, UCM-SCAN-05) › CAM-12 on touch devices the box has the same size before and after the picture arrives",
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-01 on a phone with several lenses it changes between back and front only",
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-02 a front camera that is still closing is tried again",
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-03 a front camera that never opens: the back camera returns and the page says so",
@@ -2239,7 +2243,7 @@
   "e2e/specs/40-studio-start.spec.mjs": 24,
   "e2e/specs/41-label-preview.spec.mjs": 28,
   "e2e/specs/42-scanner-tools.spec.mjs": 45,
-  "e2e/specs/43-scanner-camera.spec.mjs": 28
+  "e2e/specs/43-scanner-camera.spec.mjs": 33
  },
  "allowedSkips": [
   {

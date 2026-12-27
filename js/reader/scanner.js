@@ -15,10 +15,10 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
-import { validateMod10 } from '../core/checksums.js?v=3.58';
-import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.58';
-import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.58';
-import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.58';
+import { validateMod10 } from '../core/checksums.js?v=3.59';
+import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.59';
+import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.59';
+import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.59';
 
 export { normaliseFormat };
 
@@ -297,7 +297,6 @@ class ScannerPage {
     this.dom.switchCam.addEventListener('click', () => this.switchCamera());
     this.dom.cameraList.addEventListener('change', () => this.chooseCamera(this.dom.cameraList.value));
     navigator.mediaDevices.addEventListener?.('devicechange', () => { if (this.stream) this.offerCameras(); });
-    this.dom.video.addEventListener('resize', () => this.redrawVideo());
     this.dom.several.addEventListener('click', () => this.toggleSeveral());
     this.dom.expected.addEventListener('input', () => this.expectedChanged());
     this.dom.expectedClear.addEventListener('click', () => { this.setExpected(''); this.dom.expected.focus(); });
@@ -445,7 +444,8 @@ class ScannerPage {
       return false;
     }
     this.opening = false;
-    const { video, cameraBox, cameraBtn } = this.dom;
+    const { cameraBox, cameraBtn } = this.dom;
+    const video = this.freshVideo();
     video.srcObject = this.stream;
     cameraBox.hidden = false;
     cameraBtn.hidden = true;
@@ -476,6 +476,19 @@ class ScannerPage {
     clearTimeout(this.redrawTimer);
     this.redrawTimer = setTimeout(() => this.redrawVideo(), 500);
     return true;
+  }
+
+  /**
+   * A new video element for every start. In Chrome and Firefox on an iPhone the first start was always right, but
+   * one that used the same element again could show a small picture in a black box (owner's test, 2026-12-28).
+   */
+  freshVideo() {
+    const video = this.dom.video.cloneNode(false);
+    video.muted = true; // the copied attribute alone does not mute it in every browser
+    video.addEventListener('resize', () => this.redrawVideo());
+    this.dom.video.replaceWith(video);
+    this.dom.video = video;
+    return video;
   }
 
   /**

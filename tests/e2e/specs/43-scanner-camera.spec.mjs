@@ -137,7 +137,52 @@ test.describe('CAM · one code counts once (UCM-SCAN-04)', () => {
   });
 });
 
-test.describe('CAM · picture size (UCM-SCAN-03)', () => {
+test.describe('CAM · picture size (UCM-SCAN-03, UCM-SCAN-05)', () => {
+  test('CAM-11 every start and every switch uses a new, muted, playing video; the old one lets go of the camera', async ({ page }) => {
+    await cameras(page, PHONE);
+    const look = () => page.evaluate(() => {
+      const v = document.getElementById('scan-video');
+      const old = window.__old;
+      window.__old = v;
+      return { fresh: v !== old, oldFree: !old || old.srcObject === null, one: document.querySelectorAll('#scan-camera-box video').length, muted: v.muted, inline: v.playsInline };
+    });
+    const good = { fresh: true, oldFree: true, one: 1, muted: true, inline: true };
+    const playing = () => expect.poll(() => page.evaluate(() => { const v = document.getElementById('scan-video'); return !v.paused && v.videoWidth > 0; })).toBe(true);
+    await playing();
+    expect(await look()).toEqual(good);
+    expect(await press(page, 2)).toBe('back front');
+    await playing();
+    expect(await look()).toEqual(good);
+    await page.locator('#scan-camera-stop').click();
+    await page.locator('#scan-camera-btn').click();
+    await expect.poll(() => opened(page)).toBe('back front front');
+    await playing();
+    expect(await look()).toEqual(good);
+  });
+
+  test('CAM-12 on touch devices the box has the same size before and after the picture arrives', async ({ page }) => {
+    await page.goto(SCANNER);
+    const got = await page.evaluate(async () => {
+      const video = document.getElementById('scan-video');
+      document.getElementById('scan-camera-box').hidden = false;
+      const size = () => `${video.clientWidth}x${video.clientHeight}`;
+      const before = size();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1280;
+      canvas.height = 720;
+      const ctx = canvas.getContext('2d');
+      const timer = setInterval(() => ctx.fillRect(0, 0, 1280, 720), 60);
+      video.srcObject = canvas.captureStream(15);
+      await video.play();
+      const after = size();
+      clearInterval(timer);
+      return { touch: matchMedia('(hover: none) and (pointer: coarse)').matches, before, after, tall: video.clientHeight > video.clientWidth };
+    });
+    const { touch, before, after, tall } = got;
+    // A computer's box follows the shape of its webcam, as before.
+    expect({ steady: !touch || before === after, tall }).toEqual({ steady: true, tall: touch });
+  });
+
   test('CAM-10 when the picture turns upright the video is laid out again and keeps playing', async ({ page }) => {
     await cameras(page, PHONE);
     await page.waitForTimeout(800); // past the one redraw that follows every start

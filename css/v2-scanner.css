@@ -113,6 +113,15 @@
   object-fit: cover;
 }
 
+/* Phones and tablets: the box has its final size before the picture arrives. It used to start as a low, wide box
+   and grow, which iPhone browsers did not always follow (UCM-SCAN-05). */
+@media (hover: none) and (pointer: coarse) {
+  .scan-camera-box video { aspect-ratio: 16 / 9; }
+}
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  .scan-camera-box video { aspect-ratio: 9 / 16; }
+}
+
 .scan-aim {
   position: absolute;
   left: 10%;

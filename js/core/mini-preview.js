@@ -5,7 +5,7 @@
  * The bar takes no room in the page (see .mini-preview in css/v2-studio.css), so showing it never
  * moves the controls. Pressing it goes back to the full preview.
  */
-import { engine, setCanvasCssRadius } from './engine.js?v=3.58';
+import { engine, setCanvasCssRadius } from './engine.js?v=3.59';
 
 const HEIGHT = 64;
 const MAX_WIDTH = 170;

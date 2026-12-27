@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.58';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.58';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.59';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.59';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,18 +23,18 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.58';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.58';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.58';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.58';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.58';
-import { mountSavedLook } from './core/saved-look.js?v=3.58';
-import { mountScanCheck } from './reader/scan-check.js?v=3.58';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.58';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.58';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.58';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.58';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.58';
+} from './generators/registry.js?v=3.59';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.59';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.59';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.59';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.59';
+import { mountSavedLook } from './core/saved-look.js?v=3.59';
+import { mountScanCheck } from './reader/scan-check.js?v=3.59';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.59';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.59';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.59';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.59';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.59';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -44,7 +44,7 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.58';
+} from './export/label-maker.js?v=3.59';
 
 class V2StudioApp {
   constructor() {
