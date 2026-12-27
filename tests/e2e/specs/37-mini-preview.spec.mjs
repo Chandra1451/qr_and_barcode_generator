@@ -103,7 +103,7 @@ test.describe('VIEW · phone', () => {
   }
 
   test('VIEW-16 the two buttons above the preview fit on one row and are 44 px high', async ({ studio, page }) => {
-    for (const width of [320, 412]) {
+    for (const width of [320, 340, 360, 412]) {
       await page.setViewportSize({ width, height: 760 });
       await studio.open('?symbology=qr-code');
       const laser = await box(page, '#btn-toggle-laser');
@@ -111,7 +111,7 @@ test.describe('VIEW · phone', () => {
       const panel = await box(page, '.inspector-card');
       expect(Math.abs(laser.top - bg.top), `${width} px: same row`).toBeLessThanOrEqual(1);
       expect(Math.min(laser.height, bg.height)).toBeGreaterThanOrEqual(44);
-      expect(bg.right).toBeLessThanOrEqual(panel.right - 8);
+      expect(bg.right, `${width} px: inside the toolbar's margin`).toBeLessThanOrEqual(panel.right - 12);
     }
   });
 });

@@ -2350,6 +2350,13 @@ h1, h2, h3, h4 {
   }
 }
 
+/* The narrowest phones: both buttons still end inside the toolbar's own margin. */
+@media (max-width: 350px) {
+  .stage-toolbar { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .stage-toolbar-buttons { gap: 0.4rem; }
+  .stage-toolbar-buttons .stage-tool-btn { gap: 0.3rem; padding-left: 0.35rem; padding-right: 0.35rem; }
+}
+
 
 /* --- Tactile Logo Dropzone & Preview --- */
 .v2-logo-dropzone {
