@@ -1889,7 +1889,8 @@
    "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 430 px",
    "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 480 px",
    "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 520 px",
-   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 600 px"
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 600 px",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-16 the two buttons above the preview fit on one row and are 44 px high"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2156,7 +2157,7 @@
   "e2e/specs/34-error-messages.spec.mjs": 24,
   "e2e/specs/35-exact-controls.spec.mjs": 35,
   "e2e/specs/36-studio-in-view.spec.mjs": 20,
-  "e2e/specs/37-mini-preview.spec.mjs": 20
+  "e2e/specs/37-mini-preview.spec.mjs": 23
  },
  "allowedSkips": [
   {

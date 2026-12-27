@@ -750,13 +750,14 @@
 
           <!-- Stage Toolbar -->
           <div class="stage-toolbar">
-            <span>SVG and PNG downloads</span>
-            <div style="display: flex; gap: 0.4rem;">
+            <span class="stage-toolbar-note">SVG and PNG downloads</span>
+            <div class="stage-toolbar-buttons">
               <button type="button" class="stage-tool-btn active" id="btn-toggle-laser" title="Scan line animation: on" aria-pressed="true">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M2 12h20"/>
                 </svg>
                 <span>Scan line</span>
+                <span class="scan-line-switch" aria-hidden="true"></span>
                 <span class="laser-status-tag status-on" id="laser-status-text">on</span>
               </button>
               <button type="button" class="stage-tool-btn" id="btn-toggle-bg" title="Toggle Transparent Checkerboard Background">

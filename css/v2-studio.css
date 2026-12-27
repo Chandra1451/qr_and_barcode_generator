@@ -2247,54 +2247,68 @@ h1, h2, h3, h4 {
   box-shadow: 2px 2px 0 var(--scanner-laser);
 }
 
-/* Scan line: same look as the neighbouring button; on/off is plain text (UCM-REVIEW-03). */
+.stage-toolbar-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Scan line: a small switch, drawn like the switches in the options, shows on and off. */
 #btn-toggle-laser.active {
   border-color: var(--border);
   box-shadow: none;
 }
 
-#btn-toggle-laser:not(.active) {
-  opacity: 0.8;
-  background: var(--surface-alt);
-  border-color: var(--border-subtle);
-  color: var(--text-secondary);
+.scan-line-switch {
+  position: relative;
+  flex: none;
+  width: 26px;
+  height: 14px;
+  margin-left: 0.15rem;
+  border: 1.5px solid currentColor;
+  border-radius: 7px;
+  background: var(--surface);
 }
 
-#btn-toggle-laser:not(.active):hover {
-  opacity: 1;
-  border-color: var(--ink-black);
-  box-shadow: 2px 2px 0 var(--ink-black);
-  color: var(--text-primary);
+.scan-line-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.18s ease;
 }
 
-/* Laser Status Pill Badge */
+#btn-toggle-laser.active .scan-line-switch {
+  background: var(--sensor-green);
+}
+
+#btn-toggle-laser.active .scan-line-switch::before {
+  background: #ffffff;
+  transform: translateX(12px);
+}
+
+/* The words "on" and "off", for screen readers */
 .laser-status-tag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  padding: 0.12rem 0.4rem;
-  border-radius: var(--radius-tag);
-  min-width: 1.85rem;
-  text-align: center;
-  transition: all 0.18s ease;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.laser-status-tag.status-on {
-  background: none;
-  color: var(--text-secondary);
-  box-shadow: none;
-}
-
-.laser-status-tag.status-off {
-  background: none;
-  color: var(--text-muted);
-  border: none;
-  box-shadow: none;
+/* Phones: the note says what the buttons below already say, and it wrapped onto two lines. */
+@media (max-width: 600px) {
+  .stage-toolbar-note { display: none; }
+  .stage-toolbar-buttons { flex: 1; }
+  .stage-toolbar-buttons .stage-tool-btn {
+    flex: 1;
+    justify-content: center;
+    min-height: 44px;
+  }
 }
 
 
