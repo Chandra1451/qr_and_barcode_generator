@@ -3,6 +3,7 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-27', items: [
+    'The studio can bring back the colours and style you used last time, with the "Use my last look" button. "Start again" returns everything to the starting look and keeps what you typed. The <a href="privacy-policy.html">privacy policy</a> says what is remembered on your device.',
     'On phones, a small preview stays on screen while you change colours and settings in the <a href="index.html">studio</a>. On laptops, the download buttons are always in view.',
     'Ready-made colour sets for QR codes: black, navy, dark green and dark red.',
     'Studio sliders have minus and plus buttons, and you can type the exact value. Colours can be pasted as a code, such as #1e3a8a or rgb(30, 58, 138).',

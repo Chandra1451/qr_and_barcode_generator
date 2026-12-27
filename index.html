@@ -160,7 +160,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.13">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.29">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.30">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.2">
   <script type="module" src="js/core/site-nav.js?v=1.2"></script>
@@ -418,6 +418,16 @@
           </div>
 
           <div class="tactile-body">
+            <!-- Look settings only: typed text stays, and a saved look is never applied by itself (js/core/saved-look.js) -->
+            <div class="look-row">
+              <button type="button" class="btn btn-ink btn-sm" id="btn-use-last-look" hidden>Use my last look</button>
+              <button type="button" class="btn btn-ink btn-sm" id="btn-start-again">Start again</button>
+              <p class="look-note" id="look-note" role="status" hidden>
+                <span id="look-note-text"></span>
+                <button type="button" class="look-undo" id="btn-undo-look">Undo</button>
+              </p>
+            </div>
+
             <!-- Dynamic Controls Deck (Height, Text, Error Correction) -->
             <div id="dynamic-controls-deck" style="margin-top: 1.25rem; display: none;">
               <div class="form-label" style="margin-bottom: 0.75rem;">
@@ -1595,6 +1605,6 @@
 
   <!-- Application Module Entrypoint -->
   <script src="js/core/header-offset.js?v=1.0"></script>
-  <script type="module" src="js/bundles/studio.js?v=3.52"></script>
+  <script type="module" src="js/bundles/studio.js?v=3.53"></script>
 </body>
 </html>

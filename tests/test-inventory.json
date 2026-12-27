@@ -1420,7 +1420,16 @@
    "36-studio-in-view.spec.mjs › VIEW · laptop › VIEW-01 whole code and both downloads are on screen at 1536x730",
    "36-studio-in-view.spec.mjs › VIEW · laptop › VIEW-01 whole code and both downloads are on screen at 1536x864",
    "36-studio-in-view.spec.mjs › VIEW · laptop › VIEW-01 whole code and both downloads are on screen at 1920x960",
-   "36-studio-in-view.spec.mjs › VIEW · laptop › VIEW-02 the small preview never shows on two columns"
+   "36-studio-in-view.spec.mjs › VIEW · laptop › VIEW-02 the small preview never shows on two columns",
+   "38-saved-look.spec.mjs › KEEP · start again › KEEP-10 QR: look, logo and error correction return to the start, the text stays, and Undo brings all back",
+   "38-saved-look.spec.mjs › KEEP · start again › KEEP-11 barcode: sizes return to the start too, and the number stays",
+   "38-saved-look.spec.mjs › KEEP · start again › KEEP-12 after Start again the look just left can be brought back, also on the next visit",
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-01 first visit: nothing to offer, and nothing is stored until the look changes",
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-02 a QR look comes back by button, not by itself, and draws the same code",
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-03 QR codes and barcodes each keep their own look",
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-04 changing one setting first does not lose the earlier look",
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-05 only style settings are stored: no text, no logo, no Wi-Fi password",
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-06 damaged or altered storage is ignored"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1890,7 +1899,16 @@
    "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 480 px",
    "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 520 px",
    "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 600 px",
-   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-16 the two buttons above the preview fit on one row and are 44 px high"
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-16 the two buttons above the preview fit on one row and are 44 px high",
+   "38-saved-look.spec.mjs › KEEP · start again › KEEP-10 QR: look, logo and error correction return to the start, the text stays, and Undo brings all back",
+   "38-saved-look.spec.mjs › KEEP · start again › KEEP-11 barcode: sizes return to the start too, and the number stays",
+   "38-saved-look.spec.mjs › KEEP · start again › KEEP-12 after Start again the look just left can be brought back, also on the next visit",
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-01 first visit: nothing to offer, and nothing is stored until the look changes",
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-02 a QR look comes back by button, not by itself, and draws the same code",
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-03 QR codes and barcodes each keep their own look",
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-04 changing one setting first does not lose the earlier look",
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-05 only style settings are stored: no text, no logo, no Wi-Fi password",
+   "38-saved-look.spec.mjs › KEEP · use my last look › KEEP-06 damaged or altered storage is ignored"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2157,7 +2175,8 @@
   "e2e/specs/34-error-messages.spec.mjs": 24,
   "e2e/specs/35-exact-controls.spec.mjs": 35,
   "e2e/specs/36-studio-in-view.spec.mjs": 20,
-  "e2e/specs/37-mini-preview.spec.mjs": 23
+  "e2e/specs/37-mini-preview.spec.mjs": 23,
+  "e2e/specs/38-saved-look.spec.mjs": 35
  },
  "allowedSkips": [
   {

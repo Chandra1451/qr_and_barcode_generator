@@ -3,32 +3,33 @@
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
 // source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
 // source js/core/dynamic-loader.js 741e2d117846152b526341aa111195507033360f752651aa9d83c6f40456ff51
-// source js/core/engine.js f5bd99b77fd00c9646a4de4c41adaffd3f7969e0b43194ffb5570269426022a0
+// source js/core/engine.js 17ddbdf18b06b4a1c4feceaf9bc88bdaeb5881666f0b68de13038c0490ab7bfc
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 7b3fd80d15f4b182057d6fe476277e41255ba4b06fbd0739498c33b89bab7cd6
+// source js/core/mini-preview.js a666e93488554afb4b2efa0a561ba796648016de32f52d9fc142f2e05f3d5805
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/export/batch-exporter.js a776594f5ee920e52988f8e9d0f3899caad61f98f1568ef3ae0953939ccf42e9
+// source js/core/saved-look.js 6be8063d0decf3b2e754dc8c3be4eb33d4ddd21ef5d5ff7f272f6719dfeceb9e
+// source js/export/batch-exporter.js 5a425b087e57dbd07ef678bffb10dee5f4ec3d2e8ce7a50f84a6ec9123ebefe1
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 1e7d23a3832a688caaf7364a4e44de6f5c259feb85dfa88ef18ce471647da401
-// source js/export/label-maker.js 78f9eb00968e45d4f6a1fb2a6717510747f5a3bbf6864d3269dc87e7b72f5ba3
-// source js/export/pdf-exporter.js d80fd67b5b46a749901a48d5efe3da92ec64580d964aea8b30d259f9077220e0
+// source js/export/image-exporter.js 692aee04229e202c902c3136d5144f7473e717ad6bb060a4ef4afcfcf9c9ca77
+// source js/export/label-maker.js 5c4368792ae13888018a0476022c68b88bbc0d344902bb68acac89f494d004e1
+// source js/export/pdf-exporter.js b9763c79dd4c6f6140d797df3d0c456b1314e5fde2c081485dda16191cb576a0
 // source js/generators/2d/aztec.js 1113a19065f5913f6935bfca08a26754b8bd6fcb51b53eaa7c9053143b1591ad
 // source js/generators/2d/data-matrix.js dfe38dd9f26a0d626d5753d290924e9ae25cdee3b5ea7dc7a29d7d1306953c7c
 // source js/generators/2d/pdf417.js fb433cdd4f9654657627cb3e0f493043e1b14a1e1ac7c8dd261a547f950b44f7
 // source js/generators/2d/qr-code.js 401ec7bfee691661b009d2eec2adf48594e9f1e9e341226c9575f7f243886712
 // source js/generators/logistics/code-128.js f135b3736013fafdc99727ac39b2429c41441af994c0485f98f0baff18cfec04
 // source js/generators/logistics/code-39.js 6ce6937c2d39a430f3bafb460756814f1437da389c231c20bcbc139ac8bb9fc6
-// source js/generators/logistics/itf-14.js 3b97100d2a6dc3e599c10ac2f9e4a7823d16593f4422577f2f897cf52f1df544
-// source js/generators/registry.js 3d143782e993d69a7be02110ed6309c6ca8b7dd7ce7f797062704e3932172884
-// source js/generators/retail/ean-13.js 0151db411af86526735eaa9a13f5b1bb4718ef4f793f5144c49db8138c8fcdfe
-// source js/generators/retail/isbn.js db11b09221867a4763c246c7539fdb4fc39945692f84436f6cf806ab72424acd
-// source js/generators/retail/upc-a.js 7e0e7c7d155616da52fa64443bd51a62a7031cfa425218eece1ed7c560f415fa
+// source js/generators/logistics/itf-14.js 5196c3974da5c799b7cafc0bfd6c2d0c485ab4860f0a0ad94859ca6e70cf5f36
+// source js/generators/registry.js bbc82f6996cea1094ee0b38c7db3e9b77f994dba621eaad307408229a1462909
+// source js/generators/retail/ean-13.js 1dee767e05a9590881aaa0a59da2565decf41a8c0f86f08c8b8cad586d144eb3
+// source js/generators/retail/isbn.js 0b300b5de1f62aa33827270f4ea31ef534751171feedef562b689e8553b7f553
+// source js/generators/retail/upc-a.js cc58b3420a8f3b27a91e67088e6e24cc680dd922313718d7211dfab0289da9a7
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 70a4644488cd9047cf72e9bc77282532b2ee12c29a71148c6855441a3d6a9e80
-// source js/v2-studio.js 32ec1331e59a972b2e1d27e416442707a2b4b6a847cfb2d3f440ac7564e53176
+// source js/reader/scan-check.js 20e7b6fed37a2a7e8243275e2822b42e99689b221bb46045d1fd32e91fede15d
+// source js/v2-studio.js 35d37141282d2f0d67e6d7afa27ef0bc49e3bd0e9560e01ed754cb7378c34f00
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code d9fcb0d199ea587082870952cf2e4ee5bbc5adeb6168d8c1a4755c85c45614cb
+// code ea3d3678f391de3ef0cd4c697492ce267d71abc59937d20d54788cb2ba3aab43
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -2482,6 +2483,153 @@ function mountMiniPreview({ stage, deck }) {
   };
 }
 
+// js/core/saved-look.js
+var KEY = "ucm_last_look";
+var SHARED = ["cornerRadius"];
+var LOOKS = {
+  qr: [
+    "dotsType",
+    "dotsColor",
+    "backgroundColor",
+    "qrPadding",
+    "transparentBg",
+    "gradientEnabled",
+    "gradientColor1",
+    "gradientColor2",
+    "gradientRotation",
+    "cornerType",
+    "cornerColor",
+    "cornerDotType",
+    "cornerDotColor",
+    ...SHARED
+  ],
+  barcode: ["barcodeColor", "barcodeBgColor", "barcodeTransparentBg", ...SHARED]
+};
+var controlOf2 = (id) => document.getElementById(`ctrl-${id}`);
+var valueOf = (el) => el.type === "checkbox" ? el.checked : el.value;
+var startValueOf = (el) => {
+  if (el.type === "checkbox") return el.defaultChecked;
+  if (el.tagName === "SELECT") return ([...el.options].find((o) => o.defaultSelected) || el.options[0]).value;
+  return el.defaultValue;
+};
+var lookOf = (kind, read) => Object.fromEntries(LOOKS[kind].map((id) => [id, controlOf2(id)]).filter(([, el]) => el).map(([id, el]) => [id, read(el)]));
+var same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function isUsable(el, value) {
+  if (el.type === "checkbox") return typeof value === "boolean";
+  if (typeof value !== "string") return false;
+  if (el.tagName === "SELECT") return [...el.options].some((o) => o.value === value);
+  if (el.type === "color") return /^#[0-9a-f]{6}$/i.test(value);
+  return value !== "" && Number(value) >= Number(el.min) && Number(value) <= Number(el.max);
+}
+function setLook(look) {
+  for (const [id, value] of Object.entries(look)) {
+    const el = controlOf2(id);
+    if (!el || valueOf(el) === value) continue;
+    if (el.type === "checkbox") el.checked = value;
+    else el.value = value;
+    el.dispatchEvent(new Event(el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input", { bubbles: true }));
+  }
+}
+function readStored() {
+  const looks = {};
+  try {
+    const stored = JSON.parse(localStorage.getItem(KEY)) || {};
+    for (const kind of Object.keys(LOOKS)) {
+      const start = lookOf(kind, startValueOf);
+      const kept = Object.entries(stored[kind] || {}).filter(([id, value]) => LOOKS[kind].includes(id) && controlOf2(id) && isUsable(controlOf2(id), value));
+      const look = { ...start, ...Object.fromEntries(kept) };
+      if (!same(look, start)) looks[kind] = look;
+    }
+  } catch {
+  }
+  return looks;
+}
+function mountSavedLook({ kind, takeRest, putRest, resetRest }) {
+  const useBtn = document.getElementById("btn-use-last-look");
+  const startBtn = document.getElementById("btn-start-again");
+  const note = document.getElementById("look-note");
+  const noteText = document.getElementById("look-note-text");
+  const undoBtn = document.getElementById("btn-undo-look");
+  const deck = startBtn?.closest(".options-deck");
+  if (!useBtn || !deck || !note || !noteText || !undoBtn) return { refresh() {
+  } };
+  const offered = readStored();
+  let before = null;
+  let busy = false;
+  let timer = 0;
+  let changedKind = "";
+  const refresh = () => {
+    const look = offered[kind()];
+    useBtn.hidden = !look || same(look, lookOf(kind(), valueOf));
+  };
+  const closeNote = () => {
+    note.hidden = true;
+    before = null;
+  };
+  const save = (changed) => {
+    timer = 0;
+    const look = lookOf(changed, valueOf);
+    if (same(look, lookOf(changed, startValueOf))) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...readStored(), [changed]: look }));
+    } catch {
+    }
+  };
+  const change = (message, action) => {
+    const now = { kind: kind(), look: lookOf(kind(), valueOf), rest: takeRest() };
+    busy = true;
+    action(now);
+    busy = false;
+    before = now;
+    noteText.textContent = message;
+    note.hidden = false;
+    refresh();
+  };
+  useBtn.addEventListener("click", () => {
+    change("Your last look is back.", () => setLook(offered[kind()]));
+    startBtn.focus({ preventScroll: true });
+  });
+  startBtn.addEventListener("click", () => {
+    change("Back to the starting look. What you typed is still there.", (now) => {
+      const start = lookOf(now.kind, startValueOf);
+      if (!same(now.look, start)) offered[now.kind] = now.look;
+      setLook(start);
+      resetRest();
+    });
+  });
+  undoBtn.addEventListener("click", () => {
+    if (!before) return;
+    busy = true;
+    setLook(before.look);
+    putRest(before.rest);
+    busy = false;
+    closeNote();
+    refresh();
+    startBtn.focus({ preventScroll: true });
+  });
+  const onChange = (e) => {
+    if (busy || !e.target.id?.startsWith("ctrl-")) return;
+    closeNote();
+    refresh();
+    clearTimeout(timer);
+    changedKind = kind();
+    timer = setTimeout(save, 600, changedKind);
+  };
+  deck.addEventListener("input", onChange);
+  deck.addEventListener("change", onChange);
+  window.addEventListener("pagehide", () => {
+    if (!timer) return;
+    clearTimeout(timer);
+    save(changedKind);
+  });
+  return {
+    refresh() {
+      closeNote();
+      refresh();
+    }
+  };
+}
+
 // js/reader/decoder.js
 var VENDOR_URL = new URL("../vendor/zxing-wasm-3.1.4/", import.meta.url);
 var READER_OPTIONS = Object.freeze({
@@ -2614,8 +2762,8 @@ async function checkScan(source, generatorId, payload) {
   const results = await decodeImageData(toImageData(source, width, height, MAX_SIDE));
   if (!results.length) return { status: "unreadable", text: "" };
   const expected = normaliseRead(generatorId, expectedScanText(generatorId, payload));
-  const same = results.find((r) => readMatches(generatorId, normaliseRead(generatorId, r.text), expected));
-  return same ? { status: "match", text: same.text } : { status: "different", text: results[0].text };
+  const same2 = results.find((r) => readMatches(generatorId, normaliseRead(generatorId, r.text), expected));
+  return same2 ? { status: "match", text: same2.text } : { status: "different", text: results[0].text };
 }
 var shown = (text) => text.length > SHOWN_CHARS ? `${text.slice(0, SHOWN_CHARS)}…` : text;
 function mountScanCheck({ button, output, getSubject }) {
@@ -4250,6 +4398,7 @@ var V2StudioApp = class {
     this.bindCornerRadiusEvents();
     this.bindLaserFxEvents();
     this.bindLogoStudioEvents();
+    this.bindSavedLook();
     this.bindBatchModalEvents();
     this.bindPdfModalEvents();
     this.bindScanCheck();
@@ -4645,6 +4794,7 @@ var V2StudioApp = class {
         this.dom.dynamicControlsDeck.style.display = "none";
       }
     }
+    this.savedLook?.refresh();
     this.scheduleRender();
   }
   /**
@@ -5017,7 +5167,7 @@ var V2StudioApp = class {
     if (this.dom.logoPreviewBox) this.dom.logoPreviewBox.style.display = "flex";
     if (this.dom.logoThumbImg) this.dom.logoThumbImg.src = url;
   }
-  clearLogo() {
+  clearLogo({ quiet = false } = {}) {
     this.activeLogoDataUrl = "";
     this.activeLogoPresetId = "none";
     if (this.dom.logoFileInput) this.dom.logoFileInput.value = "";
@@ -5029,7 +5179,7 @@ var V2StudioApp = class {
     });
     this.syncEccControlLock();
     this.scheduleRender();
-    this.showToast("Center logo cleared.");
+    if (!quiet) this.showToast("Center logo cleared.");
   }
   syncEccControlLock() {
     if (!this.dom.ctrlErrorCorrectionLevel) return;
@@ -5348,6 +5498,53 @@ var V2StudioApp = class {
     grid?.querySelectorAll("button").forEach((btn) => {
       btn.classList.toggle("active", btn === chosen);
       btn.setAttribute("aria-pressed", String(btn === chosen));
+    });
+  }
+  /* --- "Use my last look" and "Start again" (UCM-UX-01) --- */
+  bindSavedLook() {
+    const setLogo = (url, presetId) => {
+      this.activeLogoDataUrl = url;
+      this.activeLogoPresetId = presetId;
+      if (url) this.showLogoPreview(url);
+      else this.clearLogo({ quiet: true });
+      this.dom.presetIconsGrid?.querySelectorAll(".preset-icon-chip").forEach((c) => c.classList.toggle("active", c.dataset.presetId === presetId));
+    };
+    const setErrorCorrection = (level) => {
+      this.qrOptions.errorCorrectionLevel = level;
+      if (this.dom.ctrlErrorCorrectionLevel) this.dom.ctrlErrorCorrectionLevel.value = level;
+      this.syncEccControlLock();
+    };
+    const isQR = () => this.currentGenerator?.id === "qr-code";
+    this.savedLook = mountSavedLook({
+      kind: () => isQR() ? "qr" : "barcode",
+      takeRest: () => ({
+        options: { ...this.currentOptions },
+        logo: this.activeLogoDataUrl,
+        logoPreset: this.activeLogoPresetId,
+        errorCorrection: this.qrOptions.errorCorrectionLevel
+      }),
+      putRest: (rest) => {
+        if (isQR()) {
+          setLogo(rest.logo, rest.logoPreset);
+          setErrorCorrection(rest.errorCorrection);
+        } else {
+          this.currentOptions = { ...rest.options };
+          this.renderDynamicControls(this.currentGenerator);
+        }
+        this.scheduleRender();
+      },
+      resetRest: () => {
+        if (isQR()) {
+          setLogo("", "none");
+          setErrorCorrection("M");
+        } else {
+          (this.currentGenerator.controls || []).filter((c) => c.type !== "text").forEach((c) => {
+            this.currentOptions[c.id] = c.default;
+          });
+          this.renderDynamicControls(this.currentGenerator);
+        }
+        this.scheduleRender();
+      }
     });
   }
   /* --- QR colour sets (UCM-UX-01) --- */

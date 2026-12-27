@@ -1084,6 +1084,45 @@ h1, h2, h3, h4 {
   }
 }
 
+/* "Use my last look" and "Start again" above the options (UCM-UX-01) */
+.look-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.look-row .btn[hidden],
+.look-note[hidden] {
+  display: none;
+}
+
+.look-note {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.look-undo {
+  padding: 0.35rem 0.5rem;
+  background: none;
+  border: 0;
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .look-row .btn,
+  .look-undo {
+    min-height: 44px;
+  }
+}
+
 /* Small copy of the code under the header while the options are on screen, one column only (UCM-UX-01).
    No height of its own: showing it never moves the page. */
 .options-deck {

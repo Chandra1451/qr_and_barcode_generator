@@ -15,9 +15,9 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
-import { validateMod10 } from '../core/checksums.js?v=3.52';
-import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.52';
-import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.52';
+import { validateMod10 } from '../core/checksums.js?v=3.53';
+import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.53';
+import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.53';
 
 export { normaliseFormat };
 

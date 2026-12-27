@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.52';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.52';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.53';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.53';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,17 +23,18 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.52';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.52';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.52';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.52';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.52';
-import { mountScanCheck } from './reader/scan-check.js?v=3.52';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.52';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.52';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.52';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.52';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.52';
+} from './generators/registry.js?v=3.53';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.53';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.53';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.53';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.53';
+import { mountSavedLook } from './core/saved-look.js?v=3.53';
+import { mountScanCheck } from './reader/scan-check.js?v=3.53';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.53';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.53';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.53';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.53';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.53';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -42,7 +43,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.52';
+} from './export/label-maker.js?v=3.53';
 
 class V2StudioApp {
   constructor() {
@@ -128,6 +129,7 @@ class V2StudioApp {
     this.bindCornerRadiusEvents();
     this.bindLaserFxEvents();
     this.bindLogoStudioEvents();
+    this.bindSavedLook();
     this.bindBatchModalEvents();
     this.bindPdfModalEvents();
     this.bindScanCheck();
@@ -592,6 +594,7 @@ class V2StudioApp {
       }
     }
 
+    this.savedLook?.refresh();
     this.scheduleRender();
   }
 
@@ -1019,7 +1022,7 @@ class V2StudioApp {
     if (this.dom.logoThumbImg) this.dom.logoThumbImg.src = url;
   }
 
-  clearLogo() {
+  clearLogo({ quiet = false } = {}) {
     this.activeLogoDataUrl = '';
     this.activeLogoPresetId = 'none';
     if (this.dom.logoFileInput) this.dom.logoFileInput.value = '';
@@ -1031,7 +1034,7 @@ class V2StudioApp {
     });
     this.syncEccControlLock();
     this.scheduleRender();
-    this.showToast('Center logo cleared.');
+    if (!quiet) this.showToast('Center logo cleared.');
   }
 
   syncEccControlLock() {
@@ -1411,6 +1414,53 @@ class V2StudioApp {
     grid?.querySelectorAll('button').forEach((btn) => {
       btn.classList.toggle('active', btn === chosen);
       btn.setAttribute('aria-pressed', String(btn === chosen));
+    });
+  }
+
+  /* --- "Use my last look" and "Start again" (UCM-UX-01) --- */
+  bindSavedLook() {
+    const setLogo = (url, presetId) => {
+      this.activeLogoDataUrl = url;
+      this.activeLogoPresetId = presetId;
+      if (url) this.showLogoPreview(url);
+      else this.clearLogo({ quiet: true });
+      this.dom.presetIconsGrid?.querySelectorAll('.preset-icon-chip').forEach((c) => c.classList.toggle('active', c.dataset.presetId === presetId));
+    };
+    const setErrorCorrection = (level) => {
+      this.qrOptions.errorCorrectionLevel = level;
+      if (this.dom.ctrlErrorCorrectionLevel) this.dom.ctrlErrorCorrectionLevel.value = level;
+      this.syncEccControlLock(); // a logo keeps it on High
+    };
+    const isQR = () => this.currentGenerator?.id === 'qr-code';
+
+    this.savedLook = mountSavedLook({
+      kind: () => (isQR() ? 'qr' : 'barcode'),
+      takeRest: () => ({
+        options: { ...this.currentOptions },
+        logo: this.activeLogoDataUrl,
+        logoPreset: this.activeLogoPresetId,
+        errorCorrection: this.qrOptions.errorCorrectionLevel,
+      }),
+      putRest: (rest) => {
+        if (isQR()) {
+          setLogo(rest.logo, rest.logoPreset);
+          setErrorCorrection(rest.errorCorrection);
+        } else {
+          this.currentOptions = { ...rest.options };
+          this.renderDynamicControls(this.currentGenerator);
+        }
+        this.scheduleRender();
+      },
+      resetRest: () => {
+        if (isQR()) {
+          setLogo('', 'none');
+          setErrorCorrection('M');
+        } else {
+          (this.currentGenerator.controls || []).filter((c) => c.type !== 'text').forEach((c) => { this.currentOptions[c.id] = c.default; });
+          this.renderDynamicControls(this.currentGenerator);
+        }
+        this.scheduleRender();
+      },
     });
   }
 
