@@ -159,8 +159,8 @@
   </script>
 
   <!-- V2 Stylesheets -->
-  <link rel="stylesheet" href="css/v2-theme.css?v=3.12">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.28">
+  <link rel="stylesheet" href="css/v2-theme.css?v=3.13">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.29">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.2">
   <script type="module" src="js/core/site-nav.js?v=1.2"></script>
@@ -403,6 +403,16 @@
 
         <!-- DECK 1b: Options (on one column the preview sits between the two cards; UCM-IMP-03) -->
         <section class="tactile-card options-deck" aria-labelledby="options-deck-title">
+          <!-- One column only: a small copy of the code while the options are on screen (js/core/mini-preview.js) -->
+          <div class="mini-preview" id="mini-preview" hidden>
+            <button type="button" class="mini-preview-btn" id="mini-preview-btn">
+              <canvas id="mini-preview-canvas" width="64" height="64" aria-hidden="true"></canvas>
+              <span class="mini-preview-words">
+                <strong id="mini-preview-text">Preview</strong>
+                <span>Show full preview</span>
+              </span>
+            </button>
+          </div>
           <div class="tactile-header">
             <span class="tactile-title" id="options-deck-title">Options</span>
           </div>
@@ -470,6 +480,29 @@
                       <input type="color" class="color-input-box" id="ctrl-backgroundColor" value="#ffffff">
                       <input type="text" class="control-value-input control-color-code" id="val-backgroundColor" value="#ffffff" aria-label="Background colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
                     </div>
+                  </div>
+                </div>
+
+                <!-- Colour presets: pattern, both eye colours and background in one press (UCM-UX-01) -->
+                <div style="margin-top: 0.25rem;">
+                  <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;">Or choose a ready-made colour set:</span>
+                  <div class="barcode-preset-grid" id="qr-preset-grid">
+                    <button type="button" class="qr-preset-chip" data-code="#0f1117" data-back="#ffffff" aria-pressed="false">
+                      <span class="preset-swatch" style="background: #0f1117;"></span>
+                      <span>Black</span>
+                    </button>
+                    <button type="button" class="qr-preset-chip" data-code="#003366" data-back="#f0f7ff" aria-pressed="false">
+                      <span class="preset-swatch" style="background: #003366;"></span>
+                      <span>Navy</span>
+                    </button>
+                    <button type="button" class="qr-preset-chip" data-code="#14532d" data-back="#f0fdf4" aria-pressed="false">
+                      <span class="preset-swatch" style="background: #14532d;"></span>
+                      <span>Dark green</span>
+                    </button>
+                    <button type="button" class="qr-preset-chip" data-code="#991b1b" data-back="#fef2f2" aria-pressed="false">
+                      <span class="preset-swatch" style="background: #991b1b;"></span>
+                      <span>Dark red</span>
+                    </button>
                   </div>
                 </div>
 
@@ -737,7 +770,7 @@
           </div>
 
           <!-- Preview Stage -->
-          <div class="preview-stage" id="preview-stage">
+          <div class="preview-stage" id="preview-stage" tabindex="-1">
             <div class="preview-grid-texture"></div>
             <div class="laser-scan-beam" id="laser-scan-beam"></div>
             
@@ -757,6 +790,26 @@
             </div>
             <!-- Screen-reader announcements for preview changes and errors (visually hidden) -->
             <div id="preview-status" role="status" aria-live="polite" aria-atomic="true" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;"></div>
+          </div>
+
+          <!-- Main downloads, equal weight (UCM-IMP-04): PNG first, SVG beside it. Right under the code and always in view (UCM-UX-01) -->
+          <div class="action-row-main">
+            <button type="button" class="btn btn-laser" id="btn-download-png">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                  <circle cx="9" cy="9" r="2"/>
+                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                </svg>
+              Download PNG
+            </button>
+            <button type="button" class="btn btn-laser" id="btn-download-svg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download SVG
+            </button>
           </div>
 
           <!-- Sensor Readout Panel -->
@@ -785,26 +838,6 @@
 
           <!-- Action Dock -->
           <div class="action-dock">
-            <!-- Main downloads, equal weight (UCM-IMP-04): PNG first, SVG beside it -->
-            <div class="action-row-main">
-              <button type="button" class="btn btn-laser" id="btn-download-png">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
-                    <circle cx="9" cy="9" r="2"/>
-                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
-                  </svg>
-                Download PNG
-              </button>
-              <button type="button" class="btn btn-laser" id="btn-download-svg">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
-                Download SVG
-              </button>
-            </div>
-
             <div class="action-row-extra">
               <label class="png-size-label" for="scale-factor-select">PNG size</label>
               <select class="symbology-select-box" id="scale-factor-select">
@@ -1543,7 +1576,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator.</p>
+        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator. <a class="footer-updated" href="changes.html">Last updated 27 December 2026</a></p>
         <ul class="v2-footer-legal-links">
           <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="privacy-policy.html">Privacy Policy</a></li>
@@ -1561,6 +1594,6 @@
 
   <!-- Application Module Entrypoint -->
   <script src="js/core/header-offset.js?v=1.0"></script>
-  <script type="module" src="js/bundles/studio.js?v=3.51"></script>
+  <script type="module" src="js/bundles/studio.js?v=3.52"></script>
 </body>
 </html>

@@ -3,31 +3,32 @@
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
 // source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
 // source js/core/dynamic-loader.js 741e2d117846152b526341aa111195507033360f752651aa9d83c6f40456ff51
-// source js/core/engine.js f3d798557a8b699947d015ef84953e2155ef8bc7797a322ff77fe379fdb2c802
+// source js/core/engine.js f5bd99b77fd00c9646a4de4c41adaffd3f7969e0b43194ffb5570269426022a0
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
+// source js/core/mini-preview.js 7b3fd80d15f4b182057d6fe476277e41255ba4b06fbd0739498c33b89bab7cd6
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/export/batch-exporter.js d901af4f0a04fa05af3719ca118932a8cb993f5d9ac5f8844fedde6e66c64f0e
+// source js/export/batch-exporter.js a776594f5ee920e52988f8e9d0f3899caad61f98f1568ef3ae0953939ccf42e9
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js bb51f49d4bfc1695d9236c53381c18d9c3ecf77434f14d6f2a3d2a6a93f1beeb
-// source js/export/label-maker.js 5be98b9f3d10f9bf2a0ca34a046c7c44af13146139d7951ff8e99642e5e17323
-// source js/export/pdf-exporter.js 8664f4f99cca1087a42694f0050067d8e8294bc8518445f1159bf4d948e16175
+// source js/export/image-exporter.js 1e7d23a3832a688caaf7364a4e44de6f5c259feb85dfa88ef18ce471647da401
+// source js/export/label-maker.js 78f9eb00968e45d4f6a1fb2a6717510747f5a3bbf6864d3269dc87e7b72f5ba3
+// source js/export/pdf-exporter.js d80fd67b5b46a749901a48d5efe3da92ec64580d964aea8b30d259f9077220e0
 // source js/generators/2d/aztec.js 1113a19065f5913f6935bfca08a26754b8bd6fcb51b53eaa7c9053143b1591ad
 // source js/generators/2d/data-matrix.js dfe38dd9f26a0d626d5753d290924e9ae25cdee3b5ea7dc7a29d7d1306953c7c
 // source js/generators/2d/pdf417.js fb433cdd4f9654657627cb3e0f493043e1b14a1e1ac7c8dd261a547f950b44f7
 // source js/generators/2d/qr-code.js 401ec7bfee691661b009d2eec2adf48594e9f1e9e341226c9575f7f243886712
 // source js/generators/logistics/code-128.js f135b3736013fafdc99727ac39b2429c41441af994c0485f98f0baff18cfec04
 // source js/generators/logistics/code-39.js 6ce6937c2d39a430f3bafb460756814f1437da389c231c20bcbc139ac8bb9fc6
-// source js/generators/logistics/itf-14.js 2b8173329471cd1fa48229f2a3ce1e651f3e6666924ef54b9dca8d2c62ef2806
-// source js/generators/registry.js aa4282c9a0d32b57e41c36c0b933d9af6692372bd5a13077908ca69d33c142d7
-// source js/generators/retail/ean-13.js 5ff82af5f889fa75bc3d1893d82d8042a623370586610e35627252160ee907ea
-// source js/generators/retail/isbn.js 28b027bd3ee6f30cf3c027b9237b19bd2dac40fd957137b44a2ea6f7da243aaa
-// source js/generators/retail/upc-a.js 64377cf7ff54068db84a6bc61f9db42b9cd83b59a0ff5b7cd43adf840694ec5a
+// source js/generators/logistics/itf-14.js 3b97100d2a6dc3e599c10ac2f9e4a7823d16593f4422577f2f897cf52f1df544
+// source js/generators/registry.js 3d143782e993d69a7be02110ed6309c6ca8b7dd7ce7f797062704e3932172884
+// source js/generators/retail/ean-13.js 0151db411af86526735eaa9a13f5b1bb4718ef4f793f5144c49db8138c8fcdfe
+// source js/generators/retail/isbn.js db11b09221867a4763c246c7539fdb4fc39945692f84436f6cf806ab72424acd
+// source js/generators/retail/upc-a.js 7e0e7c7d155616da52fa64443bd51a62a7031cfa425218eece1ed7c560f415fa
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 3cc8d474c8e8d8ea4f8db5b348cee38cbf67c8345ffecdd8329b57e374aa7f71
-// source js/v2-studio.js 0362ddce5920df675501697e424a3d9c3208079fd3b2e01e99cc752926ceb8c2
+// source js/reader/scan-check.js 70a4644488cd9047cf72e9bc77282532b2ee12c29a71148c6855441a3d6a9e80
+// source js/v2-studio.js 32ec1331e59a972b2e1d27e416442707a2b4b6a847cfb2d3f440ac7564e53176
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code d74325e7afa6d06a35c6a4c9e62e5bb3706afe1cb3737cf00e60bc633366d1ef
+// code d9fcb0d199ea587082870952cf2e4ee5bbc5adeb6168d8c1a4755c85c45614cb
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -530,6 +531,11 @@ var BarcodeEngine = class {
    * @param {object} stylingOptions - Configuration for QRCodeStyling
    * @returns {Promise<object>} The active QRCodeStyling instance
    */
+  /** The QR library fills its canvas a moment after it is on the page. Resolves when that is done; at once for any other canvas. */
+  async qrDrawn(canvas) {
+    if (!canvas || this.currentQrInstance?._domCanvas !== canvas) return;
+    await this.currentQrInstance._canvasDrawingPromise;
+  }
   async renderQRCode(container, stylingOptions) {
     if (!this.QRCodeStyling) {
       this.QRCodeStyling = await loadQRCodeStyling();
@@ -2399,6 +2405,83 @@ function bindControlInputs(root = document) {
   });
 }
 
+// js/core/mini-preview.js
+var HEIGHT = 64;
+var MAX_WIDTH = 170;
+function mountMiniPreview({ stage, deck }) {
+  const bar = document.getElementById("mini-preview");
+  const button = document.getElementById("mini-preview-btn");
+  const canvas = document.getElementById("mini-preview-canvas");
+  const text = document.getElementById("mini-preview-text");
+  if (!bar || !button || !canvas || !text || !stage || !deck) return { draw() {
+  }, setProblem() {
+  } };
+  const oneColumn = window.matchMedia("(max-width: 1080px)");
+  const deckTitle = deck.querySelector(".tactile-header") || deck;
+  let source = null;
+  let radius = 0;
+  let label = "";
+  let queued = false;
+  let latest = 0;
+  const paint = () => {
+    if (!source?.width || !source.height || bar.hidden) return;
+    const scale = Math.min(HEIGHT / source.height, MAX_WIDTH / source.width);
+    const width = Math.max(1, Math.round(source.width * scale));
+    const height = Math.max(1, Math.round(source.height * scale));
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+    setCanvasCssRadius(canvas, radius * (canvas.width / source.width));
+  };
+  const place = () => {
+    queued = false;
+    const top = parseFloat(getComputedStyle(bar).top) || 0;
+    const show = oneColumn.matches && stage.getBoundingClientRect().bottom < top && deckTitle.getBoundingClientRect().bottom < top && deck.getBoundingClientRect().bottom > top + 2 * HEIGHT;
+    if (show === !bar.hidden) return;
+    bar.hidden = !show;
+    if (show) paint();
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(place);
+  };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  oneColumn.addEventListener("change", queue);
+  button.addEventListener("click", () => {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    stage.focus({ preventScroll: true });
+    stage.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+  });
+  return {
+    /** Copy the drawing that the main preview now shows. */
+    async draw(from, name, cornerRadius) {
+      const turn = ++latest;
+      await engine.qrDrawn(from);
+      if (turn !== latest) return;
+      source = from;
+      radius = cornerRadius;
+      label = name;
+      text.textContent = label;
+      bar.classList.remove("mini-preview-stale");
+      paint();
+      queue();
+    },
+    /** The last good code is still drawn: fade it here too, and say so. */
+    setProblem() {
+      latest++;
+      text.textContent = "Check what you typed";
+      bar.classList.add("mini-preview-stale");
+    }
+  };
+}
+
 // js/reader/decoder.js
 var VENDOR_URL = new URL("../vendor/zxing-wasm-3.1.4/", import.meta.url);
 var READER_OPTIONS = Object.freeze({
@@ -4163,6 +4246,7 @@ var V2StudioApp = class {
     this.renderHistoryChips();
     this.bindEvents();
     this.bindBarcodeStylingEvents();
+    this.bindQrPresetEvents();
     this.bindCornerRadiusEvents();
     this.bindLaserFxEvents();
     this.bindLogoStudioEvents();
@@ -5053,6 +5137,7 @@ var V2StudioApp = class {
         this.setScanCheckReady(true);
       }
       this.applyControlHints(payload, options);
+      this.miniPreview?.draw(isQR ? this.dom.qrStyledContainer.querySelector("canvas") : this.dom.previewCanvas, this.currentGenerator.name, this.cornerRadius);
       this.triggerLaserSweep();
       this.updateScanabilityMeter(isQR);
       const restorable = !isQR || this.activeWizardId === "url";
@@ -5202,6 +5287,7 @@ var V2StudioApp = class {
     this.dom.previewErrorText.textContent = msg;
     this.dom.previewErrorBox.style.display = "block";
     this.dom.previewStage?.classList.add("preview-stale");
+    this.miniPreview?.setProblem();
   }
   hideError() {
     this.dom.previewErrorBox.style.display = "none";
@@ -5210,18 +5296,22 @@ var V2StudioApp = class {
   /* --- Barcode Styling Suite & Presets --- */
   bindBarcodeStylingEvents() {
     bindControlInputs();
+    this.miniPreview = mountMiniPreview({ stage: this.dom.previewStage, deck: document.querySelector(".options-deck") });
     this.dom.ctrlBarcodeColor?.addEventListener("input", (e) => {
       this.barcodeOptions.barColor = e.target.value;
       showControlValue("barcodeColor", e.target.value);
+      this.markPreset(this.dom.barcodePresetGrid, null);
       this.scheduleRender();
     });
     this.dom.ctrlBarcodeBgColor?.addEventListener("input", (e) => {
       this.barcodeOptions.bgColor = e.target.value;
       showControlValue("barcodeBgColor", e.target.value);
+      this.markPreset(this.dom.barcodePresetGrid, null);
       this.scheduleRender();
     });
     this.dom.ctrlBarcodeTransparentBg?.addEventListener("change", (e) => {
       this.barcodeOptions.transparentBg = e.target.checked;
+      this.markPreset(this.dom.barcodePresetGrid, null);
       if (e.target.checked) {
         this.dom.previewStage?.classList.add("checkerboard-active");
       } else {
@@ -5248,10 +5338,37 @@ var V2StudioApp = class {
           if (this.dom.ctrlBarcodeBgColor) this.dom.ctrlBarcodeBgColor.value = bg;
           showControlValue("barcodeBgColor", bg);
         }
-        this.dom.barcodePresetGrid.querySelectorAll(".barcode-preset-chip").forEach((b) => b.classList.remove("active"));
-        e.currentTarget.classList.add("active");
+        this.markPreset(this.dom.barcodePresetGrid, e.currentTarget);
         this.scheduleRender();
-        this.showToast(`Applied ${e.currentTarget.textContent.trim()} barcode palette.`);
+      });
+    });
+  }
+  /** Mark the colour set in use; null when the visitor has moved away from it. */
+  markPreset(grid, chosen) {
+    grid?.querySelectorAll("button").forEach((btn) => {
+      btn.classList.toggle("active", btn === chosen);
+      btn.setAttribute("aria-pressed", String(btn === chosen));
+    });
+  }
+  /* --- QR colour sets (UCM-UX-01) --- */
+  bindQrPresetEvents() {
+    const grid = document.getElementById("qr-preset-grid");
+    if (!grid) return;
+    const colours = [this.dom.ctrlDotsColor, this.dom.ctrlCornerColor, this.dom.ctrlCornerDotColor, this.dom.ctrlBackgroundColor];
+    const switches = [this.dom.ctrlGradientEnabled, this.dom.ctrlTransparentBg];
+    colours.forEach((el) => el?.addEventListener("input", () => this.markPreset(grid, null)));
+    switches.forEach((el) => el?.addEventListener("change", () => this.markPreset(grid, null)));
+    grid.querySelectorAll(".qr-preset-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        colours.forEach((el) => {
+          el.value = el === this.dom.ctrlBackgroundColor ? btn.dataset.back : btn.dataset.code;
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+        });
+        switches.filter((el) => el.checked).forEach((el) => {
+          el.checked = false;
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        this.markPreset(grid, btn);
       });
     });
   }

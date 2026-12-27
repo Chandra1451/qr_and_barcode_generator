@@ -371,3 +371,9 @@
 html {
   scroll-padding-top: calc(var(--header-h, 5.25rem) + 1rem);
 }
+
+/* "Last updated" in the footer, linked to What changed (tools/changes-data.mjs) */
+.footer-updated {
+  color: inherit;
+  text-decoration: underline;
+}

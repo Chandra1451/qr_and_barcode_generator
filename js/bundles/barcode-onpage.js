@@ -1,26 +1,26 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js 1038a7e2a93caf4ce7cded212d8928bf55c69dd802e26eddadff4de17f7a7c92
+// source js/barcode-onpage.js ede91c93b487e3e2e0f31e0afa8f8df20bb84ea0d7371189e99f5c44111cd551
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
 // source js/core/dynamic-loader.js 741e2d117846152b526341aa111195507033360f752651aa9d83c6f40456ff51
-// source js/core/engine.js f3d798557a8b699947d015ef84953e2155ef8bc7797a322ff77fe379fdb2c802
+// source js/core/engine.js f5bd99b77fd00c9646a4de4c41adaffd3f7969e0b43194ffb5570269426022a0
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js bb51f49d4bfc1695d9236c53381c18d9c3ecf77434f14d6f2a3d2a6a93f1beeb
+// source js/export/image-exporter.js 1e7d23a3832a688caaf7364a4e44de6f5c259feb85dfa88ef18ce471647da401
 // source js/generators/2d/aztec.js 1113a19065f5913f6935bfca08a26754b8bd6fcb51b53eaa7c9053143b1591ad
 // source js/generators/2d/data-matrix.js dfe38dd9f26a0d626d5753d290924e9ae25cdee3b5ea7dc7a29d7d1306953c7c
 // source js/generators/2d/pdf417.js fb433cdd4f9654657627cb3e0f493043e1b14a1e1ac7c8dd261a547f950b44f7
 // source js/generators/2d/qr-code.js 401ec7bfee691661b009d2eec2adf48594e9f1e9e341226c9575f7f243886712
 // source js/generators/logistics/code-128.js f135b3736013fafdc99727ac39b2429c41441af994c0485f98f0baff18cfec04
 // source js/generators/logistics/code-39.js 6ce6937c2d39a430f3bafb460756814f1437da389c231c20bcbc139ac8bb9fc6
-// source js/generators/logistics/itf-14.js 2b8173329471cd1fa48229f2a3ce1e651f3e6666924ef54b9dca8d2c62ef2806
-// source js/generators/registry.js aa4282c9a0d32b57e41c36c0b933d9af6692372bd5a13077908ca69d33c142d7
-// source js/generators/retail/ean-13.js 5ff82af5f889fa75bc3d1893d82d8042a623370586610e35627252160ee907ea
-// source js/generators/retail/isbn.js 28b027bd3ee6f30cf3c027b9237b19bd2dac40fd957137b44a2ea6f7da243aaa
-// source js/generators/retail/upc-a.js 64377cf7ff54068db84a6bc61f9db42b9cd83b59a0ff5b7cd43adf840694ec5a
+// source js/generators/logistics/itf-14.js 3b97100d2a6dc3e599c10ac2f9e4a7823d16593f4422577f2f897cf52f1df544
+// source js/generators/registry.js 3d143782e993d69a7be02110ed6309c6ca8b7dd7ce7f797062704e3932172884
+// source js/generators/retail/ean-13.js 0151db411af86526735eaa9a13f5b1bb4718ef4f793f5144c49db8138c8fcdfe
+// source js/generators/retail/isbn.js db11b09221867a4763c246c7539fdb4fc39945692f84436f6cf806ab72424acd
+// source js/generators/retail/upc-a.js 7e0e7c7d155616da52fa64443bd51a62a7031cfa425218eece1ed7c560f415fa
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 3cc8d474c8e8d8ea4f8db5b348cee38cbf67c8345ffecdd8329b57e374aa7f71
-// code e6cda60e982cf903378bcc239786970be1dde8a3adedaceeaab709986cab1565
+// source js/reader/scan-check.js 70a4644488cd9047cf72e9bc77282532b2ee12c29a71148c6855441a3d6a9e80
+// code f465854a7ca02dd94379b266fd42d76442f869a720531a9c9e67d9173268b6d8
 // js/generators/2d/qr-code.js
 var qr_code_default = {
   id: "qr-code",
@@ -1549,6 +1549,11 @@ var BarcodeEngine = class {
    * @param {object} stylingOptions - Configuration for QRCodeStyling
    * @returns {Promise<object>} The active QRCodeStyling instance
    */
+  /** The QR library fills its canvas a moment after it is on the page. Resolves when that is done; at once for any other canvas. */
+  async qrDrawn(canvas) {
+    if (!canvas || this.currentQrInstance?._domCanvas !== canvas) return;
+    await this.currentQrInstance._canvasDrawingPromise;
+  }
   async renderQRCode(container, stylingOptions) {
     if (!this.QRCodeStyling) {
       this.QRCodeStyling = await loadQRCodeStyling();

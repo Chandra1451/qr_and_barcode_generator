@@ -5,7 +5,7 @@
  * Provides a standardized abstraction over bwip-js and qr-code-styling.
  */
 
-import { loadBwip, loadQRCodeStyling } from './dynamic-loader.js?v=3.51';
+import { loadBwip, loadQRCodeStyling } from './dynamic-loader.js?v=3.52';
 
 /**
  * A code could not be drawn from this text and these settings. The message is written for the visitor;
@@ -453,6 +453,12 @@ export class BarcodeEngine {
    * @param {object} stylingOptions - Configuration for QRCodeStyling
    * @returns {Promise<object>} The active QRCodeStyling instance
    */
+  /** The QR library fills its canvas a moment after it is on the page. Resolves when that is done; at once for any other canvas. */
+  async qrDrawn(canvas) {
+    if (!canvas || this.currentQrInstance?._domCanvas !== canvas) return;
+    await this.currentQrInstance._canvasDrawingPromise;
+  }
+
   async renderQRCode(container, stylingOptions) {
     if (!this.QRCodeStyling) {
       this.QRCodeStyling = await loadQRCodeStyling();

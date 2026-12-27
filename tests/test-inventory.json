@@ -1409,7 +1409,18 @@
    "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-03 minus and plus move one step and stop at the ends",
    "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-04 bar height: buttons move 1 mm, typing keeps 0.05 mm, the GS1 warning follows",
    "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-05 PDF417 columns: a typed number leaves Auto, \"auto\" returns to it",
-   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-06 QR sliders: padding, gradient angle and corner radius keep the typed number"
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-06 QR sliders: padding, gradient angle and corner radius keep the typed number",
+   "36-studio-in-view.spec.mjs › LOOK · colour sets › LOOK-01 each QR colour set gives the same picture as picking its colours",
+   "36-studio-in-view.spec.mjs › LOOK · colour sets › LOOK-02 a QR colour set turns off gradient and transparent background",
+   "36-studio-in-view.spec.mjs › LOOK · colour sets › LOOK-03 a barcode set loses its mark when another colour is chosen",
+   "36-studio-in-view.spec.mjs › UPDATED-01 every footer shows the date of the newest What changed entry",
+   "36-studio-in-view.spec.mjs › VIEW · laptop › VIEW-01 whole code and both downloads are on screen at 1093x520",
+   "36-studio-in-view.spec.mjs › VIEW · laptop › VIEW-01 whole code and both downloads are on screen at 1280x585",
+   "36-studio-in-view.spec.mjs › VIEW · laptop › VIEW-01 whole code and both downloads are on screen at 1366x650",
+   "36-studio-in-view.spec.mjs › VIEW · laptop › VIEW-01 whole code and both downloads are on screen at 1536x730",
+   "36-studio-in-view.spec.mjs › VIEW · laptop › VIEW-01 whole code and both downloads are on screen at 1536x864",
+   "36-studio-in-view.spec.mjs › VIEW · laptop › VIEW-01 whole code and both downloads are on screen at 1920x960",
+   "36-studio-in-view.spec.mjs › VIEW · laptop › VIEW-02 the small preview never shows on two columns"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1865,7 +1876,12 @@
    "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-03 minus and plus move one step and stop at the ends",
    "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-04 bar height: buttons move 1 mm, typing keeps 0.05 mm, the GS1 warning follows",
    "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-05 PDF417 columns: a typed number leaves Auto, \"auto\" returns to it",
-   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-06 QR sliders: padding, gradient angle and corner radius keep the typed number"
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-06 QR sliders: padding, gradient angle and corner radius keep the typed number",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-10 the small preview stays under the header and moves nothing",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-11 the small preview shows the new colour",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-12 a code that cannot be drawn is marked in the small preview",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-13 pressing the small preview goes back to the full one",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-14 QR type buttons and colour sets are 44 px high"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2130,7 +2146,9 @@
   "e2e/specs/33-batch-csv.spec.mjs": 55,
   "unit/csv-reader.test.js": 60,
   "e2e/specs/34-error-messages.spec.mjs": 24,
-  "e2e/specs/35-exact-controls.spec.mjs": 35
+  "e2e/specs/35-exact-controls.spec.mjs": 35,
+  "e2e/specs/36-studio-in-view.spec.mjs": 20,
+  "e2e/specs/37-mini-preview.spec.mjs": 16
  },
  "allowedSkips": [
   {
@@ -2180,6 +2198,18 @@
    "code": "test.skip(!gitAvailable(), 'not a git checkout');",
    "count": 1,
    "reason": "The stale-cache history check is intentionally inapplicable when the suite is copied outside a Git checkout."
+  },
+  {
+   "file": "e2e/specs/36-studio-in-view.spec.mjs",
+   "code": "test.beforeEach(({}, info) => { test.skip(isPhone(info), 'two-column layout'); });",
+   "count": 1,
+   "reason": "NEEDS REASON"
+  },
+  {
+   "file": "e2e/specs/36-studio-in-view.spec.mjs",
+   "code": "test.beforeEach(({}, info) => { test.skip(!isPhone(info), 'one-column layout'); });",
+   "count": 1,
+   "reason": "NEEDS REASON"
   }
  ],
  "productScan": {

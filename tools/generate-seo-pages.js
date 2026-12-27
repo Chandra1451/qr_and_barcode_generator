@@ -25,14 +25,15 @@ import { syncRootPagesSiteNav } from './sync-site-nav.mjs';
 import { PAGE_SUPPLIES, GUIDE_SECTIONS, STORE, DISCLOSURE, SUPPLIES, supplyLinkHtml, joinAnd } from '../js/core/supplies-data.js';
 const SUPPLY_STORE_NAME = STORE.name;
 const supplyLinksFor = (ids) => joinAnd(ids.map(supplyLinkHtml));
-import { syncChangesPage } from './sync-changes.mjs';
+import { syncChangesPage, syncFooterDate } from './sync-changes.mjs';
+import { footerUpdatedHtml } from './changes-data.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const SITE_URL = 'https://universalcodemaker.com';
 // Cache-busting version for shared CSS (served with a 1-year immutable cache).
 // Keep in sync with the ?v= used on the root pages; bump whenever the CSS changes.
-const ASSET_VERSION = '3.12';
+const ASSET_VERSION = '3.13';
 const PAGES_DIR = path.join(__dirname, '..', 'pages');
 
 if (!fs.existsSync(PAGES_DIR)) {
@@ -4763,7 +4764,7 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator.</p>
+        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator.${footerUpdatedHtml('../changes.html')}</p>
         <ul class="v2-footer-legal-links">
           <li><a href="../terms.html">Terms of Service</a></li>
           <li><a href="../privacy-policy.html">Privacy Policy</a></li>
@@ -5158,6 +5159,8 @@ ARTICLES.forEach(article => {
 const navSynced = syncRootPagesSiteNav(path.join(__dirname, '..'));
 // "What changed" entries from tools/changes-data.mjs (UCM-HS-01).
 if (syncChangesPage(path.join(__dirname, '..'))) console.log('What changed page updated');
+const datesSynced = syncFooterDate(path.join(__dirname, '..'));
+if (datesSynced) console.log(`Footer date updated on ${datesSynced} root page(s)`);
 if (navSynced) console.log(`Site menu updated on ${navSynced} root page(s)`);
 
 // Generate sitemap.xml
@@ -5167,7 +5170,7 @@ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).for
 
 // <lastmod> = the date the page's content really last changed: today if it has uncommitted
 // content edits, otherwise the newest commit that changed its content. Changes that only bump
-// a cache-busting ?v= or a script's address don't count (visitors see the same page). Stamping
+// a cache-busting ?v=, a script's address or the footer's "Last updated" date don't count (visitors see the same page). Stamping
 // every URL with today's date on each run teaches Google to ignore our lastmod values.
 const SITE_ROOT = path.join(__dirname, '..');
 const GIT_OPTS = { cwd: SITE_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 };
@@ -5175,7 +5178,8 @@ const GIT_OPTS = { cwd: SITE_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', '
 function isContentChange(diff) {
   const changed = (sign) => diff.split('\n')
     .filter(l => l.startsWith(sign) && !l.startsWith(sign.repeat(3)))
-    .map(l => l.slice(1).replace(/\?v=[0-9.]+/g, '?v=').replace(/(<script\b[^>]*\bsrc=")[^"]*"/g, '$1"').trim())
+    .map(l => l.slice(1).replace(/\?v=[0-9.]+/g, '?v=').replace(/(<script\b[^>]*\bsrc=")[^"]*"/g, '$1"')
+      .replace(/ <a class="footer-updated"[^>]*>[^<]*<\/a>/, '').trim())
     .sort()
     .join('\n');
   return changed('-') !== changed('+');

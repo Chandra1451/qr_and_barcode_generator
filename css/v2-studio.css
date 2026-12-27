@@ -1057,6 +1057,101 @@ h1, h2, h3, h4 {
   border-bottom: var(--border-ink);
 }
 
+/* PNG and SVG right under the code. On two columns they also stay at the bottom of the panel while it scrolls,
+   and the code gets lower on short screens, so both fit (UCM-UX-01). 14rem: panel margins, title, toolbar, this row. */
+.inspector-card > .action-row-main {
+  padding: 0.85rem 1.25rem;
+  background: var(--surface);
+  border-bottom: var(--border-ink);
+}
+
+@media (min-width: 1081px) {
+  .inspector-card > .action-row-main {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+  }
+
+  .preview-stage {
+    height: clamp(180px, calc(100vh - var(--header-h, 5.25rem) - 14.5rem), 420px);
+    padding: min(2rem, 3vh);
+  }
+
+  #preview-canvas,
+  #qr-styled-container canvas,
+  #qr-styled-container svg {
+    max-height: min(320px, calc(100vh - var(--header-h, 5.25rem) - 14.5rem - 6vh)) !important;
+  }
+}
+
+/* Small copy of the code under the header while the options are on screen, one column only (UCM-UX-01).
+   No height of its own: showing it never moves the page. */
+.options-deck {
+  overflow: clip; /* .tactile-card's hidden would stop anything inside from staying in view */
+}
+
+.mini-preview {
+  position: sticky;
+  top: var(--header-h, 5.25rem);
+  z-index: 30;
+  height: 0;
+}
+
+.mini-preview[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.mini-preview-btn {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 80px;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border: 0;
+  border-bottom: var(--border-ink);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mini-preview-btn canvas {
+  flex: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.mini-preview-words {
+  display: grid;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+
+.mini-preview-words span {
+  color: var(--text-secondary);
+  text-decoration: underline;
+}
+
+.mini-preview-stale canvas {
+  opacity: 0.2;
+  filter: grayscale(1);
+}
+
+.mini-preview-btn:focus-visible {
+  outline: 3px solid var(--scanner-laser);
+  outline-offset: -4px;
+}
+
+@media (max-width: 1080px) {
+  /* Keep a control that gets focus clear of the bar. */
+  .options-deck :is(input, select, button) {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
 @media (max-width: 600px) {
   .preview-stage { height: 340px; padding: 1.25rem; }
   #preview-canvas,
@@ -2686,7 +2781,8 @@ h1, h2, h3, h4 {
   margin-top: 0.65rem;
 }
 
-.barcode-preset-chip {
+.barcode-preset-chip,
+.qr-preset-chip {
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -2702,9 +2798,24 @@ h1, h2, h3, h4 {
   transition: var(--transition-tactile);
 }
 
-.barcode-preset-chip:hover {
+.barcode-preset-chip:hover,
+.qr-preset-chip:hover {
   border-color: var(--scanner-laser);
   transform: translate(-1px, -1px);
+}
+
+.barcode-preset-chip.active,
+.qr-preset-chip.active {
+  border-color: var(--ink-black);
+  box-shadow: inset 0 0 0 1px var(--ink-black);
+}
+
+@media (pointer: coarse) {
+  .wiz-tab-btn,
+  .barcode-preset-chip,
+  .qr-preset-chip {
+    min-height: 44px;
+  }
 }
 
 .preset-swatch {
@@ -2714,6 +2825,10 @@ h1, h2, h3, h4 {
   border: 1px solid rgba(0,0,0,0.15);
   display: inline-block;
   flex-shrink: 0;
+}
+
+[data-theme="dark"] .preset-swatch {
+  border-color: rgba(255, 255, 255, 0.35); /* the black swatch disappears on the dark card otherwise */
 }
 
 /* Image Corner Radius Preset Buttons */

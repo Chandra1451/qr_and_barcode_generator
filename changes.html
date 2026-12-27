@@ -35,8 +35,8 @@
   <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- V2 Stylesheets -->
-  <link rel="stylesheet" href="css/v2-theme.css?v=3.12">
-  <link rel="stylesheet" href="css/v2-pages.css?v=3.12">
+  <link rel="stylesheet" href="css/v2-theme.css?v=3.13">
+  <link rel="stylesheet" href="css/v2-pages.css?v=3.13">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -162,6 +162,29 @@
       </p>
     </div>
       <!-- changes:list -->
+      <section class="doc-section changes-entry">
+        <h2><time datetime="2026-12-27">27 December 2026</time></h2>
+        <ul>
+          <li>On phones, a small preview stays on screen while you change colours and settings in the <a href="index.html">studio</a>. On laptops, the download buttons are always in view.</li>
+          <li>Ready-made colour sets for QR codes: black, navy, dark green and dark red.</li>
+          <li>Studio sliders have minus and plus buttons, and you can type the exact value. Colours can be pasted as a code, such as #1e3a8a or rgb(30, 58, 138).</li>
+          <li>A PDF sheet of 35 labels, each with its own code, is ready in about 2 seconds on our test laptop. It took 9 seconds for barcodes and 18 for QR codes.</li>
+          <li>Fix: an <a href="pages/isbn-book-barcode-generator.html">ISBN</a> typed without its last digit, or with spaces, now makes a barcode. It used to show a wrong error message.</li>
+          <li>Fix: text that is too long for a code now gets a plain message. Before, some tools showed a technical error or told you to check your connection.</li>
+        </ul>
+      </section>
+      <section class="doc-section changes-entry">
+        <h2><time datetime="2026-12-26">26 December 2026</time></h2>
+        <ul>
+          <li>The homepage loads with 13 requests instead of 38.</li>
+        </ul>
+      </section>
+      <section class="doc-section changes-entry">
+        <h2><time datetime="2026-12-23">23 December 2026</time></h2>
+        <ul>
+          <li>Five barcode pages load with 15 requests instead of 34, after a visitor was refused some files on the Data Matrix page.</li>
+        </ul>
+      </section>
       <section class="doc-section changes-entry">
         <h2><time datetime="2026-12-16">16 December 2026</time></h2>
         <ul>
@@ -422,7 +445,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator.</p>
+        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator. <a class="footer-updated" href="changes.html">Last updated 27 December 2026</a></p>
         <ul class="v2-footer-legal-links">
           <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="privacy-policy.html">Privacy Policy</a></li>

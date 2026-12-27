@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.51';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.51';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.52';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.52';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,16 +23,17 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.51';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.51';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.51';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.51';
-import { mountScanCheck } from './reader/scan-check.js?v=3.51';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.51';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.51';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.51';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.51';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.51';
+} from './generators/registry.js?v=3.52';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.52';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.52';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.52';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.52';
+import { mountScanCheck } from './reader/scan-check.js?v=3.52';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.52';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.52';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.52';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.52';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.52';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -41,7 +42,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.51';
+} from './export/label-maker.js?v=3.52';
 
 class V2StudioApp {
   constructor() {
@@ -123,6 +124,7 @@ class V2StudioApp {
     this.renderHistoryChips();
     this.bindEvents();
     this.bindBarcodeStylingEvents();
+    this.bindQrPresetEvents();
     this.bindCornerRadiusEvents();
     this.bindLaserFxEvents();
     this.bindLogoStudioEvents();
@@ -1165,6 +1167,7 @@ class V2StudioApp {
         this.setScanCheckReady(true);
       }
       this.applyControlHints(payload, options);
+      this.miniPreview?.draw(isQR ? this.dom.qrStyledContainer.querySelector('canvas') : this.dom.previewCanvas, this.currentGenerator.name, this.cornerRadius);
 
       // Trigger Laser Sweep Animation
       this.triggerLaserSweep();
@@ -1336,6 +1339,7 @@ class V2StudioApp {
     this.dom.previewErrorBox.style.display = 'block';
     // The last good code is still drawn; mark it stale so it never looks like the current input.
     this.dom.previewStage?.classList.add('preview-stale');
+    this.miniPreview?.setProblem();
   }
 
   hideError() {
@@ -1346,20 +1350,24 @@ class V2StudioApp {
   /* --- Barcode Styling Suite & Presets --- */
   bindBarcodeStylingEvents() {
     bindControlInputs();
+    this.miniPreview = mountMiniPreview({ stage: this.dom.previewStage, deck: document.querySelector('.options-deck') });
     this.dom.ctrlBarcodeColor?.addEventListener('input', (e) => {
       this.barcodeOptions.barColor = e.target.value;
       showControlValue('barcodeColor', e.target.value);
+      this.markPreset(this.dom.barcodePresetGrid, null);
       this.scheduleRender();
     });
 
     this.dom.ctrlBarcodeBgColor?.addEventListener('input', (e) => {
       this.barcodeOptions.bgColor = e.target.value;
       showControlValue('barcodeBgColor', e.target.value);
+      this.markPreset(this.dom.barcodePresetGrid, null);
       this.scheduleRender();
     });
 
     this.dom.ctrlBarcodeTransparentBg?.addEventListener('change', (e) => {
       this.barcodeOptions.transparentBg = e.target.checked;
+      this.markPreset(this.dom.barcodePresetGrid, null);
       if (e.target.checked) {
         this.dom.previewStage?.classList.add('checkerboard-active');
       } else {
@@ -1391,11 +1399,42 @@ class V2StudioApp {
           showControlValue('barcodeBgColor', bg);
         }
 
-        this.dom.barcodePresetGrid.querySelectorAll('.barcode-preset-chip').forEach(b => b.classList.remove('active'));
-        e.currentTarget.classList.add('active');
+        this.markPreset(this.dom.barcodePresetGrid, e.currentTarget);
 
         this.scheduleRender();
-        this.showToast(`Applied ${e.currentTarget.textContent.trim()} barcode palette.`);
+      });
+    });
+  }
+
+  /** Mark the colour set in use; null when the visitor has moved away from it. */
+  markPreset(grid, chosen) {
+    grid?.querySelectorAll('button').forEach((btn) => {
+      btn.classList.toggle('active', btn === chosen);
+      btn.setAttribute('aria-pressed', String(btn === chosen));
+    });
+  }
+
+  /* --- QR colour sets (UCM-UX-01) --- */
+  bindQrPresetEvents() {
+    const grid = document.getElementById('qr-preset-grid');
+    if (!grid) return;
+    const colours = [this.dom.ctrlDotsColor, this.dom.ctrlCornerColor, this.dom.ctrlCornerDotColor, this.dom.ctrlBackgroundColor];
+    const switches = [this.dom.ctrlGradientEnabled, this.dom.ctrlTransparentBg];
+    colours.forEach((el) => el?.addEventListener('input', () => this.markPreset(grid, null)));
+    switches.forEach((el) => el?.addEventListener('change', () => this.markPreset(grid, null)));
+
+    grid.querySelectorAll('.qr-preset-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // Move the real controls, so their own handlers change the settings.
+        colours.forEach((el) => {
+          el.value = el === this.dom.ctrlBackgroundColor ? btn.dataset.back : btn.dataset.code;
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        switches.filter((el) => el.checked).forEach((el) => {
+          el.checked = false;
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        this.markPreset(grid, btn);
       });
     });
   }

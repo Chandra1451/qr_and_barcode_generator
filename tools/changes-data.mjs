@@ -2,6 +2,16 @@
 // Add an entry at each release that visitors would notice, and list corrections too. Source: 70_delivery/releases.md.
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
+  { date: '2026-12-27', items: [
+    'On phones, a small preview stays on screen while you change colours and settings in the <a href="index.html">studio</a>. On laptops, the download buttons are always in view.',
+    'Ready-made colour sets for QR codes: black, navy, dark green and dark red.',
+    'Studio sliders have minus and plus buttons, and you can type the exact value. Colours can be pasted as a code, such as #1e3a8a or rgb(30, 58, 138).',
+    'A PDF sheet of 35 labels, each with its own code, is ready in about 2 seconds on our test laptop. It took 9 seconds for barcodes and 18 for QR codes.',
+    'Fix: an <a href="pages/isbn-book-barcode-generator.html">ISBN</a> typed without its last digit, or with spaces, now makes a barcode. It used to show a wrong error message.',
+    'Fix: text that is too long for a code now gets a plain message. Before, some tools showed a technical error or told you to check your connection.',
+  ] },
+  { date: '2026-12-26', items: ['The homepage loads with 13 requests instead of 38.'] },
+  { date: '2026-12-23', items: ['Five barcode pages load with 15 requests instead of 34, after a visitor was refused some files on the Data Matrix page.'] },
   { date: '2026-12-16', items: [
     'The <a href="pages/bulk-barcode-generator-excel.html">bulk tool</a> can open a CSV file, such as a Shopify product export, and lets you choose which column to use. Empty cells are skipped and counted.',
     'New guide: <a href="pages/barcode-printing-supplies.html">What to print and scan barcodes with</a>, on label sheets, thermal label sizes and scanners, with Amazon\'s FNSKU label rules. Barcode pages now have a short Printing these? box after Before you print, in place of the line at the bottom; its Amazon links say they go to the US store.',
@@ -102,4 +112,9 @@ export function changesListHtml() {
           <li>${i}</li>`).join('')}
         </ul>
       </section>`).join('');
+}
+
+/** The footer date on every page: the newest entry above, so it moves only when visitors get a change. */
+export function footerUpdatedHtml(changesHref) {
+  return ` <a class="footer-updated" href="${changesHref}">Last updated ${longDate(CHANGES[0].date)}</a>`;
 }
