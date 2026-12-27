@@ -2,31 +2,31 @@
 // entry js/v2-studio.js
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
 // source js/core/dynamic-loader.js 741e2d117846152b526341aa111195507033360f752651aa9d83c6f40456ff51
-// source js/core/engine.js af1ebec90ba53f1b82469f19cde27f1b768e66a65dd9b090905635a9d9c7d410
+// source js/core/engine.js 317bc0e2c0eaa54023e35ceb4182b47e99c9c9f27319301e414bc7c3d325d618
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/export/batch-exporter.js 70984aa059bbb89da48dae3e5e45c6138ac221f4c4474477b0fc35c90a82a8ca
+// source js/export/batch-exporter.js cf7db12d488ebb8e9f56c226f5edd66d143a5186403605d391e0ffa90c6282dd
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 590dd4387179ae3580d0f087b7cdcf1962c11016aaddd68648f8d191c51b126e
-// source js/export/label-maker.js 0c60be8b3487a33173855dae4917aa76b7055f40a9ea9942e8a6b29c27a3cba9
-// source js/export/pdf-exporter.js 033c32b8ec98160b3c8950d3e5cf164c5c5740238bc06f6058791ac7de64e2b0
+// source js/export/image-exporter.js e923fde943c6da0935cf6bd923d19be3c63ed34b63fc454902a8a0947748c0ec
+// source js/export/label-maker.js d947bff35b01f9ce865e640e798464f4a15c2640e264cd77a4409ea37ffd6291
+// source js/export/pdf-exporter.js 96eecbc8e49acc0fac5eabd6f8c1428f5730e028f9ff17a6f88bbdbc829704fe
 // source js/generators/2d/aztec.js 1113a19065f5913f6935bfca08a26754b8bd6fcb51b53eaa7c9053143b1591ad
 // source js/generators/2d/data-matrix.js dfe38dd9f26a0d626d5753d290924e9ae25cdee3b5ea7dc7a29d7d1306953c7c
 // source js/generators/2d/pdf417.js fb433cdd4f9654657627cb3e0f493043e1b14a1e1ac7c8dd261a547f950b44f7
 // source js/generators/2d/qr-code.js 401ec7bfee691661b009d2eec2adf48594e9f1e9e341226c9575f7f243886712
 // source js/generators/logistics/code-128.js f135b3736013fafdc99727ac39b2429c41441af994c0485f98f0baff18cfec04
 // source js/generators/logistics/code-39.js 6ce6937c2d39a430f3bafb460756814f1437da389c231c20bcbc139ac8bb9fc6
-// source js/generators/logistics/itf-14.js 1a1252c95b01402145ff0f98ae35803cafca5ee4329d61f7e0856895f11d7677
-// source js/generators/registry.js 39b3701144f4db76e5c902f81b56e01d23a9fb85b9132ce653b3655d385cf6c5
-// source js/generators/retail/ean-13.js 3a07532a9fe7286845f530363cd9f65ae9e660442657179f9ba3e2c52e382789
-// source js/generators/retail/isbn.js 1a7815961b6fa7b5e0e32bdd3c51a8dc6a8b2600b22af4d4201861dff1855614
-// source js/generators/retail/upc-a.js e6adaebdffac7c334f5ca2aa7956b26b75821873109e8ae2192ab05001f4004d
+// source js/generators/logistics/itf-14.js 059989037d4a3f333e6c2f038772c62805ab7c28dc3c64c2d5ddff06855c884d
+// source js/generators/registry.js 5c1ab0b041544aa01bfafe1ff70da22cdecbcb6dac076658ea7d223bb645aca5
+// source js/generators/retail/ean-13.js 2672e9e8122893782302784e92c420c165626d2ad8b120aad74b14fa2c08d015
+// source js/generators/retail/isbn.js 944c651974b4e649e205711f3c9f98777996e1dea8a7e528f67d3b16b0be2f6f
+// source js/generators/retail/upc-a.js 15e53dde37d488ae959ff40f2e36c3c4977873e8caa9327cde0646f26ce7521b
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 85c5fcb73e7bce4ea1065dcbbb2a18404bbb852c0dfe4a428cd6ef46d83d1578
-// source js/v2-studio.js c4a8907c159fa802a866455aba837d355135f8b7ed8fe27a0042da83e47ec04d
+// source js/reader/scan-check.js f8c56dfb2dcdbb7e207e33a34f7214a5d8bfb3f8dc94c883e9bafd987439b71b
+// source js/v2-studio.js 21a49d826d8ca8c5d7e64d9b6ea87e2a3d83a0f0b53c4d649554376492065e5d
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code 09328d5d491cb329443540111faedde54a50ba678101be8621e768aa616ce37b
+// code 6682af49eaf5ae8b250640500e9a6079c9857eac784fc0751729b6a6b2d30df5
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -2921,12 +2921,85 @@ async function getCodeImageDataUrl(generator, payload, options, logoDataUrl = ""
       reader.readAsDataURL(blob);
     });
   }
+  return (await drawBarcode(generator, payload, options)).toDataURL("image/png");
+}
+async function drawBarcode(generator, payload, options) {
   const canvas = document.createElement("canvas");
   const printScale = (Number(options.scale) || 3) * 2;
   await engine.render(generator, payload, { ...options, scale: printScale }, { canvas });
-  return canvas.toDataURL("image/png");
+  return canvas;
 }
-function placeCodeInCell(doc, pos, imgDataUrl, aspect, caption = "") {
+async function canvasFromDataUrl(dataUrl) {
+  const img = new Image();
+  img.src = dataUrl;
+  await img.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = img.width;
+  canvas.height = img.height;
+  canvas.getContext("2d", { willReadFrequently: true }).drawImage(img, 0, 0);
+  return canvas;
+}
+async function deflate(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+function packRows(samples, rowBytes, height) {
+  const out = new Uint8Array((rowBytes + 1) * height);
+  let o = 0;
+  let i = 0;
+  for (let y = 0; y < height; y++) {
+    out[o++] = 2;
+    const end = i + rowBytes;
+    if (y === 0) while (i < end) out[o++] = samples[i++];
+    else for (; i < end; i++) out[o++] = samples[i] - samples[i - rowBytes];
+  }
+  return deflate(out);
+}
+var preparedPictures = /* @__PURE__ */ new WeakMap();
+function addPictureHook(jsPDF) {
+  jsPDF.API.processUCMPICTURE ||= function(bytes, index, alias) {
+    const pic = preparedPictures.get(bytes);
+    const toText = this.__addimage__.arrayBufferToBinaryString;
+    return {
+      alias,
+      index,
+      data: toText(bytes),
+      width: pic.width,
+      height: pic.height,
+      colorSpace: pic.colors === 1 ? "DeviceGray" : "DeviceRGB",
+      bitsPerComponent: 8,
+      filter: "FlateDecode",
+      predictor: 15,
+      decodeParameters: `/Predictor 15 /Colors ${pic.colors} /BitsPerComponent 8 /Columns ${pic.width}`,
+      ...pic.alpha ? { sMask: toText(pic.alpha) } : {}
+    };
+  };
+}
+async function preparePdfPicture(canvas) {
+  const { width, height } = canvas;
+  const px = canvas.getContext("2d").getImageData(0, 0, width, height).data;
+  let grey = true;
+  let opaque = true;
+  for (let i = 0; i < px.length && (grey || opaque); i += 4) {
+    if (px[i] !== px[i + 1] || px[i] !== px[i + 2]) grey = false;
+    if (px[i + 3] !== 255) opaque = false;
+  }
+  const colors = grey ? 1 : 3;
+  const samples = new Uint8Array(width * height * colors);
+  const alpha = opaque ? null : new Uint8Array(width * height);
+  for (let i = 0, o = 0, a = 0; i < px.length; i += 4) {
+    samples[o++] = px[i];
+    if (!grey) {
+      samples[o++] = px[i + 1];
+      samples[o++] = px[i + 2];
+    }
+    if (alpha) alpha[a++] = px[i + 3];
+  }
+  const data = await packRows(samples, width * colors, height);
+  preparedPictures.set(data, { width, height, colors, alpha: alpha && await packRows(alpha, width, height) });
+  return { data, format: "UCMPICTURE", aspect: width / height };
+}
+function placeCodeInCell(doc, pos, image, aspect, caption = "", format = "PNG", alias = void 0) {
   const pad = 2;
   const captionH = caption ? 3.4 : 0;
   const cellW = pos.width - pad * 2;
@@ -2935,7 +3008,7 @@ function placeCodeInCell(doc, pos, imgDataUrl, aspect, caption = "") {
   const drawH = drawW / aspect;
   const drawX = pos.x + pad + (cellW - drawW) / 2;
   const drawY = pos.y + pad + (cellH - drawH) / 2;
-  doc.addImage(imgDataUrl, "PNG", drawX, drawY, drawW, drawH);
+  doc.addImage(image, format, drawX, drawY, drawW, drawH, alias);
   if (caption) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7);
@@ -2959,21 +3032,34 @@ async function generatePdfSheetFromList({
   const tpl = AVERY_TEMPLATES[templateId];
   if (!tpl || !tpl.perSheet || tpl.perSheet < 2) throw new Error("Choose an Avery label sheet template.");
   const jsPDF = await loadJsPdf();
+  const canPrepare = typeof CompressionStream === "function";
+  if (canPrepare) addPictureHook(jsPDF);
   const doc = new jsPDF({ compress: true, orientation: "portrait", unit: tpl.unit, format: tpl.format });
   const { positions } = calculateLabelPositions(templateId, tpl.perSheet);
   const isSquare = ["qr-code", "data-matrix", "aztec"].includes(generator.id);
   const latinOnly = /^[\x20-\x7E\xA0-\xFF]*$/;
+  const pictures = /* @__PURE__ */ new Map();
   let captionsSkipped = 0;
   for (let i = 0; i < items.length; i++) {
     if (i > 0 && i % tpl.perSheet === 0) doc.addPage();
-    const img = await getCodeImageDataUrl(generator, items[i], options, logoDataUrl);
-    const aspect = isSquare ? 1 : await imageAspect(img);
+    let picture = pictures.get(items[i]);
+    if (!picture) {
+      const dataUrl = canPrepare && generator.id !== "qr-code" ? "" : await getCodeImageDataUrl(generator, items[i], options, logoDataUrl);
+      if (canPrepare) {
+        const canvas = dataUrl ? await canvasFromDataUrl(dataUrl) : await drawBarcode(generator, items[i], options);
+        picture = { ...await preparePdfPicture(canvas), alias: `code-${pictures.size}` };
+      } else {
+        picture = { data: dataUrl, format: "PNG", aspect: await imageAspect(dataUrl) };
+      }
+      pictures.set(items[i], picture);
+    }
+    const aspect = isSquare ? 1 : picture.aspect;
     let caption = "";
     if (showCaption) {
       if (latinOnly.test(items[i])) caption = items[i];
       else captionsSkipped++;
     }
-    placeCodeInCell(doc, positions[i % tpl.perSheet], img, aspect, caption);
+    placeCodeInCell(doc, positions[i % tpl.perSheet], picture.data, aspect, caption, picture.format, picture.alias);
     if (onProgress) onProgress({ current: i + 1, total: items.length, percent: Math.round((i + 1) / items.length * 100) });
     if (i % 4 === 0) await new Promise((r) => setTimeout(r, 0));
   }

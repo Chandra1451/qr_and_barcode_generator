@@ -663,6 +663,10 @@
    "08-exports.spec.mjs › EXP-AVL · Avery sheet with a different code per label (batch) › EXP-47 invalid lines stop the sheet and are listed by line number (ZIP too)",
    "08-exports.spec.mjs › EXP-AVL · Avery sheet with a different code per label (batch) › EXP-48 more than 200 lines: the counter and the result say how many were left out",
    "08-exports.spec.mjs › EXP-AVL · Avery sheet with a different code per label (batch) › EXP-49 QR values on an Avery sheet: each label scans to its own link",
+   "08-exports.spec.mjs › EXP-AVL · Avery sheet with a different code per label (batch) › EXP-57 QR with gradient and rounded corners: the sheet holds the same pixels with and without the browser's own compression",
+   "08-exports.spec.mjs › EXP-AVL · Avery sheet with a different code per label (batch) › EXP-57 barcode on a transparent background: the sheet holds the same pixels with and without the browser's own compression",
+   "08-exports.spec.mjs › EXP-AVL · Avery sheet with a different code per label (batch) › EXP-57 coloured barcode with rounded corners: the sheet holds the same pixels with and without the browser's own compression",
+   "08-exports.spec.mjs › EXP-AVL · Avery sheet with a different code per label (batch) › EXP-57 plain barcode: the sheet holds the same pixels with and without the browser's own compression",
    "08-exports.spec.mjs › EXP-CLIP · clipboard › EXP-20 \"Copy\" puts a scannable PNG on the clipboard",
    "08-exports.spec.mjs › EXP-CONN · connections from the feature map (each test also checks the opposite case) › EXP-33 PDF sheet barcodes get the studio's rounded corners (and square ones at 0px)",
    "08-exports.spec.mjs › EXP-CONN · connections from the feature map (each test also checks the opposite case) › EXP-44 batch SVG QR codes get the rounded corners, and still scan",
@@ -2073,7 +2077,7 @@
   "e2e/specs/05-decode.spec.mjs": 39,
   "e2e/specs/06-qr-controls.spec.mjs": 38,
   "e2e/specs/07-buttons.spec.mjs": 100,
-  "e2e/specs/08-exports.spec.mjs": 172,
+  "e2e/specs/08-exports.spec.mjs": 179,
   "e2e/specs/09-deep-links.spec.mjs": 22,
   "e2e/specs/10-consistency.spec.mjs": 13,
   "e2e/specs/11-security.spec.mjs": 8,
@@ -2288,5 +2292,5 @@
   ]
  },
  "_about": "Test inventory for test-integrity.mjs (kit core 05, D2). Every change to this file is shown to the owner: removed tests, new skips and allowed hits need a reason.",
- "updated": "2026-12-26"
+ "updated": "2026-12-27"
 }

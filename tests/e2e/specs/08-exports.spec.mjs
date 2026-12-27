@@ -4,9 +4,10 @@
 import { test, expect } from '../support/fixtures.mjs';
 import JSZip from 'jszip';
 import zlib from 'node:zlib';
+import { PNG } from 'pngjs';
 import { decodeFirst } from '../support/decode.mjs';
 import { GENERATORS, BARCODE_GENERATORS, expectedScanText, normaliseScan } from '../support/catalog.mjs';
-import { isPng, readPng, colorStats, hexToRgb, colorDistance, alphaAt, svgSize, pdfInfo, relDiff, pngDpi } from '../support/images.mjs';
+import { isPng, readPng, colorStats, hexToRgb, colorDistance, alphaAt, svgSize, pdfInfo, pdfImages, relDiff, pngDpi } from '../support/images.mjs';
 
 /** Rasterise SVG text in the browser (white background, extra quiet zone) → PNG buffer. */
 async function rasterizeSvg(page, svgText, targetWidth = 1200) {
@@ -426,6 +427,9 @@ function pdfPageText(buf) {
   return out.join('\n');
 }
 
+/** Lossless but barely compressed: pngjs is slow at its default settings, and these files are only scanned. */
+const QUICK_PNG = { deflateLevel: 1, filterType: 0 };
+
 test.describe('EXP-AVL · Avery sheet with a different code per label (batch)', () => {
   /** Opens the batch window with a pasted list and the Avery PDF format. */
   async function averyBatch(page, lines, { caption = true, template = 'avery-5160' } = {}) {
@@ -436,26 +440,9 @@ test.describe('EXP-AVL · Avery sheet with a different code per label (batch)', 
     await page.locator('#batch-avery-template').selectOption(template);
     await page.locator('#batch-avery-caption').evaluate((e, v) => { e.checked = v; }, caption);
   }
-  /** Records the label images and caption texts jsPDF draws in the next PDF. */
-  async function hookJsPdf(page) {
-    await page.evaluate(() => {
-      window.__pdfImages = [];
-      window.__pdfTexts = [];
-      const api = window.jspdf.jsPDF.API;
-      if (api.__ucmListHook) return;
-      const addImage = api.addImage;
-      api.addImage = function (img, ...rest) { window.__pdfImages.push(typeof img === 'string' ? img : ''); return addImage.call(this, img, ...rest); };
-      api.__ucmListHook = true;
-    });
-  }
-
   test('EXP-46 35 Code 128 values → 2 pages, each label scans to its own value, captions printed', async ({ studio, page }) => {
     await studio.open('?symbology=code-128');
     const values = Array.from({ length: 35 }, (_, i) => `ASSET-${String(i + 1).padStart(4, '0')}`);
-    // First run loads jsPDF; the second is the one we inspect.
-    await averyBatch(page, values.slice(0, 2));
-    await studio.download(page.locator('#btn-generate-batch'));
-    await hookJsPdf(page);
     await averyBatch(page, values);
     const file = await studio.download(page.locator('#btn-generate-batch'));
     // The message shows for 3.2 s after the download starts: check it before the slow decoding below.
@@ -464,10 +451,10 @@ test.describe('EXP-AVL · Avery sheet with a different code per label (batch)', 
     const info = pdfInfo(file.buffer);
     expect(info.isPdf && info.hasEof).toBe(true);
     expect(info.pageCount, 'Avery 5160 holds 30, so 35 values need 2 pages').toBe(2);
-    const images = await page.evaluate(() => window.__pdfImages.filter((s) => s.startsWith('data:image/png')));
+    const images = pdfImages(file.buffer); // from the finished PDF
     expect(images.length).toBe(35);
     for (let i = 0; i < images.length; i++) {
-      const text = await decodeFirst(Buffer.from(images[i].split(',')[1], 'base64'));
+      const text = await decodeFirst(PNG.sync.write(images[i], QUICK_PNG));
       expect(text, `label ${i + 1} should scan to its own value`).toBe(values[i]);
     }
     // Captions are PDF text: every value is drawn as "(VALUE) Tj" in the (compressed) page streams.
@@ -520,17 +507,63 @@ test.describe('EXP-AVL · Avery sheet with a different code per label (batch)', 
   test('EXP-49 QR values on an Avery sheet: each label scans to its own link', async ({ studio, page }) => {
     await studio.open();
     const values = ['https://qa.example.com/a', 'https://qa.example.com/b', 'https://qa.example.com/c'];
-    await averyBatch(page, values.slice(0, 1));
-    await studio.download(page.locator('#btn-generate-batch'));
-    await hookJsPdf(page);
     await averyBatch(page, values, { template: 'avery-5163' });
-    await studio.download(page.locator('#btn-generate-batch'));
-    const images = await page.evaluate(() => window.__pdfImages.filter((s) => s.startsWith('data:image/png')));
+    const file = await studio.download(page.locator('#btn-generate-batch'));
+    const images = pdfImages(file.buffer); // from the finished PDF
     expect(images.length).toBe(3);
     for (let i = 0; i < images.length; i++) {
-      expect(await decodeFirst(Buffer.from(images[i].split(',')[1], 'base64'))).toBe(values[i]);
+      expect(await decodeFirst(PNG.sync.write(images[i], QUICK_PNG))).toBe(values[i]);
     }
   });
+
+  // The sheet hands jsPDF ready-made pictures (UCM-LABEL-01). Without CompressionStream it gives it the PNG, as
+  // it did before, so both routes must put the same pixels in the PDF.
+  const LOOKS = [
+    { name: 'plain barcode', query: '?symbology=code-128', values: ['ASSET-1', 'ASSET-2', 'ASSET-1'], transparent: false },
+    { name: 'coloured barcode with rounded corners', query: '?symbology=code-128', values: ['ASSET-1', 'ASSET-2'], chip: '#991b1b', corners: true, transparent: true },
+    { name: 'barcode on a transparent background', query: '?symbology=data-matrix', values: ['ASSET-1', 'ASSET-2'], controls: { barcodeTransparentBg: true }, transparent: true },
+    { name: 'QR with gradient and rounded corners', query: '', values: ['https://qa.example.com/a', 'https://qa.example.com/b'], controls: { gradientEnabled: true, gradientColor1: '#dc2626', gradientColor2: '#2563eb', backgroundColor: '#fef9c3' }, corners: true, transparent: true },
+  ];
+  for (const look of LOOKS) {
+    test(`EXP-57 ${look.name}: the sheet holds the same pixels with and without the browser's own compression`, async ({ studio, page }) => {
+      await studio.open(look.query);
+      for (const [name, value] of Object.entries(look.controls || {})) await studio.setControl(name, value);
+      if (look.chip) await page.locator(`.barcode-preset-chip[data-bar="${look.chip}"]`).click();
+      if (look.corners) await page.locator('.corner-preset-btn[data-radius="18"]').click();
+      await studio.waitForStableRender();
+
+      const sheet = async () => {
+        await averyBatch(page, look.values);
+        const file = await studio.download(page.locator('#btn-generate-batch'));
+        return { images: pdfImages(file.buffer), placed: (pdfPageText(file.buffer).match(/\/I\d+ Do/g) || []).length };
+      };
+      const fast = await sheet();
+      await page.evaluate(() => { delete window.CompressionStream; });
+      expect(await page.evaluate(() => typeof CompressionStream)).toBe('undefined');
+      const slow = await sheet();
+
+      const different = new Set(look.values).size;
+      for (const [route, result] of Object.entries({ fast, slow })) {
+        expect(result.images.length, `${route}: each different value is stored once`).toBe(different);
+        expect(result.placed, `${route}: every label is drawn`).toBe(look.values.length);
+      }
+      for (let i = 0; i < different; i++) {
+        const [a, b] = [fast.images[i], slow.images[i]];
+        expect([a.width, a.height]).toEqual([b.width, b.height]);
+        let worst = 0;
+        let clear = 0;
+        for (let p = 0; p < a.data.length; p += 4) {
+          worst = Math.max(worst, Math.abs(a.data[p + 3] - b.data[p + 3]));
+          if (a.data[p + 3] < 255) clear++;
+          // The colour of a see-through pixel is rounded by the browser: compare what is visible of it.
+          for (let k = 0; k < 3; k++) worst = Math.max(worst, Math.abs(a.data[p + k] - b.data[p + k]) * a.data[p + 3] / 255);
+        }
+        expect(worst, `picture ${i + 1}: largest difference`).toBeLessThanOrEqual(look.transparent ? 1 : 0);
+        expect(clear > 0, 'see-through pixels').toBe(look.transparent);
+        expect(await decodeFirst(await padOnWhite(page, PNG.sync.write(a, QUICK_PNG)))).toBe([...new Set(look.values)][i]);
+      }
+    });
+  }
 });
 
 test.describe('EXP-CLIP · clipboard', () => {

@@ -6,8 +6,8 @@
  * directly in client-side browser memory using jsPDF.
  */
 
-import { loadJsPdf } from '../core/dynamic-loader.js?v=3.49';
-import { engine } from '../core/engine.js?v=3.49';
+import { loadJsPdf } from '../core/dynamic-loader.js?v=3.50';
+import { engine } from '../core/engine.js?v=3.50';
 
 export const AVERY_TEMPLATES = {
   'avery-5160': {
@@ -202,19 +202,121 @@ async function getCodeImageDataUrl(generator, payload, options, logoDataUrl = ''
     });
   }
 
-  // Same generator render path as the preview (format, checksum, colours, padding),
-  // at 2x the preview scale for print sharpness.
+  return (await drawBarcode(generator, payload, options)).toDataURL('image/png');
+}
+
+/**
+ * Draws a barcode for print: same generator render path as the preview (format, checksum, colours,
+ * padding), at 2x the preview scale for sharpness.
+ */
+async function drawBarcode(generator, payload, options) {
   const canvas = document.createElement('canvas');
   const printScale = (Number(options.scale) || 3) * 2;
   await engine.render(generator, payload, { ...options, scale: printScale }, { canvas });
-  return canvas.toDataURL('image/png');
+  return canvas;
+}
+
+/** Loads a PNG data URL onto a canvas. */
+async function canvasFromDataUrl(dataUrl) {
+  const img = new Image();
+  img.src = dataUrl;
+  await img.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = img.width;
+  canvas.height = img.height;
+  canvas.getContext('2d', { willReadFrequently: true }).drawImage(img, 0, 0);
+  return canvas;
+}
+
+/** Compresses bytes with the browser's own zlib, the format a PDF calls FlateDecode. */
+async function deflate(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+/**
+ * Packs rows of samples for a PDF image. Each row is stored as its difference from the row above
+ * (PNG filter 2, "Up"): bars repeat from row to row, so this keeps the file small.
+ */
+function packRows(samples, rowBytes, height) {
+  const out = new Uint8Array((rowBytes + 1) * height);
+  let o = 0;
+  let i = 0;
+  for (let y = 0; y < height; y++) {
+    out[o++] = 2;
+    const end = i + rowBytes;
+    if (y === 0) while (i < end) out[o++] = samples[i++];
+    else for (; i < end; i++) out[o++] = samples[i] - samples[i - rowBytes];
+  }
+  return deflate(out);
+}
+
+/** Pictures made by preparePdfPicture(), found again by the bytes handed to jsPDF. */
+const preparedPictures = new WeakMap();
+
+/**
+ * Teaches jsPDF the prepared pictures through its plugin hook: addImage(data, 'UCMPICTURE', ...) calls
+ * processUCMPICTURE. Must run before the document is made, because each document copies the hooks it knows.
+ */
+function addPictureHook(jsPDF) {
+  jsPDF.API.processUCMPICTURE ||= function (bytes, index, alias) {
+    const pic = preparedPictures.get(bytes);
+    const toText = this.__addimage__.arrayBufferToBinaryString;
+    return {
+      alias,
+      index,
+      data: toText(bytes),
+      width: pic.width,
+      height: pic.height,
+      colorSpace: pic.colors === 1 ? 'DeviceGray' : 'DeviceRGB',
+      bitsPerComponent: 8,
+      filter: 'FlateDecode',
+      predictor: 15,
+      decodeParameters: `/Predictor 15 /Colors ${pic.colors} /BitsPerComponent 8 /Columns ${pic.width}`,
+      ...(pic.alpha ? { sMask: toText(pic.alpha) } : {})
+    };
+  };
+}
+
+/**
+ * Turns a drawn code into a picture jsPDF can copy straight into the PDF, pixel for pixel.
+ * Given a PNG, jsPDF unpacks and compresses it again in JavaScript, which was most of the wait
+ * for a sheet of different codes (UCM-LABEL-01).
+ */
+async function preparePdfPicture(canvas) {
+  const { width, height } = canvas;
+  const px = canvas.getContext('2d').getImageData(0, 0, width, height).data;
+
+  let grey = true;
+  let opaque = true;
+  for (let i = 0; i < px.length && (grey || opaque); i += 4) {
+    if (px[i] !== px[i + 1] || px[i] !== px[i + 2]) grey = false;
+    if (px[i + 3] !== 255) opaque = false;
+  }
+
+  const colors = grey ? 1 : 3;
+  const samples = new Uint8Array(width * height * colors);
+  const alpha = opaque ? null : new Uint8Array(width * height);
+  for (let i = 0, o = 0, a = 0; i < px.length; i += 4) {
+    samples[o++] = px[i];
+    if (!grey) {
+      samples[o++] = px[i + 1];
+      samples[o++] = px[i + 2];
+    }
+    if (alpha) alpha[a++] = px[i + 3];
+  }
+
+  const data = await packRows(samples, width * colors, height);
+  preparedPictures.set(data, { width, height, colors, alpha: alpha && await packRows(alpha, width, height) });
+  return { data, format: 'UCMPICTURE', aspect: width / height };
 }
 
 /**
  * Draws one code centred in an Avery cell (2 mm inner padding), with an optional one-line
  * caption underneath. Shared by the repeated sheet and the one-code-per-label sheet.
+ * `alias` names a picture so jsPDF stores it once however often it is drawn.
  */
-function placeCodeInCell(doc, pos, imgDataUrl, aspect, caption = '') {
+function placeCodeInCell(doc, pos, image, aspect, caption = '', format = 'PNG', alias = undefined) {
   const pad = 2.0;
   const captionH = caption ? 3.4 : 0; // 7 pt text + a little air
   const cellW = pos.width - (pad * 2);
@@ -224,7 +326,7 @@ function placeCodeInCell(doc, pos, imgDataUrl, aspect, caption = '') {
   const drawH = drawW / aspect;
   const drawX = pos.x + pad + ((cellW - drawW) / 2);
   const drawY = pos.y + pad + ((cellH - drawH) / 2);
-  doc.addImage(imgDataUrl, 'PNG', drawX, drawY, drawW, drawH);
+  doc.addImage(image, format, drawX, drawY, drawW, drawH, alias);
 
   if (caption) {
     doc.setFont('helvetica', 'normal');
@@ -258,22 +360,35 @@ export async function generatePdfSheetFromList({
   if (!tpl || !tpl.perSheet || tpl.perSheet < 2) throw new Error('Choose an Avery label sheet template.');
 
   const jsPDF = await loadJsPdf();
+  const canPrepare = typeof CompressionStream === 'function'; // older browsers: jsPDF reads the PNG itself
+  if (canPrepare) addPictureHook(jsPDF);
   const doc = new jsPDF({ compress: true, orientation: 'portrait', unit: tpl.unit, format: tpl.format });
   const { positions } = calculateLabelPositions(templateId, tpl.perSheet);
   const isSquare = ['qr-code', 'data-matrix', 'aztec'].includes(generator.id);
   const latinOnly = /^[\x20-\x7E\xA0-\xFF]*$/;
+  const pictures = new Map(); // a value listed twice is stored once
   let captionsSkipped = 0;
 
   for (let i = 0; i < items.length; i++) {
     if (i > 0 && i % tpl.perSheet === 0) doc.addPage();
-    const img = await getCodeImageDataUrl(generator, items[i], options, logoDataUrl);
-    const aspect = isSquare ? 1 : await imageAspect(img);
+    let picture = pictures.get(items[i]);
+    if (!picture) {
+      const dataUrl = canPrepare && generator.id !== 'qr-code' ? '' : await getCodeImageDataUrl(generator, items[i], options, logoDataUrl);
+      if (canPrepare) {
+        const canvas = dataUrl ? await canvasFromDataUrl(dataUrl) : await drawBarcode(generator, items[i], options);
+        picture = { ...await preparePdfPicture(canvas), alias: `code-${pictures.size}` };
+      } else {
+        picture = { data: dataUrl, format: 'PNG', aspect: await imageAspect(dataUrl) };
+      }
+      pictures.set(items[i], picture);
+    }
+    const aspect = isSquare ? 1 : picture.aspect;
     let caption = '';
     if (showCaption) {
       if (latinOnly.test(items[i])) caption = items[i];
       else captionsSkipped++;
     }
-    placeCodeInCell(doc, positions[i % tpl.perSheet], img, aspect, caption);
+    placeCodeInCell(doc, positions[i % tpl.perSheet], picture.data, aspect, caption, picture.format, picture.alias);
     if (onProgress) onProgress({ current: i + 1, total: items.length, percent: Math.round(((i + 1) / items.length) * 100) });
     if (i % 4 === 0) await new Promise((r) => setTimeout(r, 0)); // keep the page responsive
   }
