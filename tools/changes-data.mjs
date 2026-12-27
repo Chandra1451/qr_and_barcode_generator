@@ -3,6 +3,7 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-27', items: [
+    'Label maker: "Preview sheet" shows the first page of the label sheet before you download it. An Amazon label without a product name now gets a warning, and the line stays blank.',
     'Download buttons wait until the code is ready. If part of the studio does not load, it tries again by itself, then offers to reload the page. Before, the buttons could do nothing on a slow connection.',
     'Simpler words in the studio. For example, "Dot Geometry Style" is now "Dot shape" and "Quiet Zone Padding" is now "Space around the code". The settings themselves work as before.',
     'The studio can bring back the colours and style you used last time, with the "Use my last look" button. "Start again" returns everything to the starting look and keeps what you typed. The <a href="privacy-policy.html">privacy policy</a> says what is remembered on your device.',

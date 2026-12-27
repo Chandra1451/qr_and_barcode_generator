@@ -6,9 +6,9 @@
  * at 300 DPI for thermal label printers, and lays them out on multi-label sheets.
  */
 
-import { loadJsPdf } from '../core/dynamic-loader.js?v=3.55';
-import { AVERY_TEMPLATES, calculateLabelPositions } from './pdf-exporter.js?v=3.55';
-import { pngBlobWithDpi } from '../core/print-size.js?v=3.55';
+import { loadJsPdf } from '../core/dynamic-loader.js?v=3.56';
+import { AVERY_TEMPLATES, calculateLabelPositions } from './pdf-exporter.js?v=3.56';
+import { pngBlobWithDpi } from '../core/print-size.js?v=3.56';
 
 export const LABEL_PRESETS = {
   'retail-225-125': {
@@ -540,9 +540,9 @@ export function renderLabelToCanvas(canvas, {
 
     // 1. Product name, at most 2 lines (our choice, to leave room for the barcode)
     ctx.font = '600 20px "Space Grotesk", -apple-system, sans-serif';
-    // Amazon requires the product name: an empty field shows a prompt rather than a believable placeholder.
-    const labelTitle = title.trim() || 'PRODUCT NAME';
-    const titleLines = wrapText(ctx, labelTitle, fbaW);
+    // An empty name stays blank, with room to write it in: placeholder words could end up on a printed label.
+    // The page warns that Amazon asks for the name (v2-studio.js; owner's choice 2026-12-27: warn, don't stop).
+    const titleLines = title.trim() ? wrapText(ctx, title.trim(), fbaW) : [''];
     const maxTitleLines = Math.min(titleLines.length, 2);
     for (let i = 0; i < maxTitleLines; i++) {
       ctx.fillText(titleLines[i], fbaX, currentY);
@@ -621,6 +621,31 @@ export async function exportSingleLabelPdf({
   const outName = filename || `label-${preset.id}-${Date.now()}.pdf`;
   doc.save(outName);
   return { success: true, filename: outName };
+}
+
+/**
+ * Draws the first page of the label sheet PDF on a canvas: same template and positions as exportLabelSheetPdf.
+ * The grey label edges are only in this preview.
+ * @returns {{ template: object, stretched: boolean }} stretched: the label's shape differs from the sheet's labels
+ */
+export function renderLabelSheetPreview(sheetCanvas, labelCanvas, templateId = 'avery-5160') {
+  const PX_PER_MM = 4;
+  const { template, positions } = calculateLabelPositions(templateId, Infinity);
+  sheetCanvas.width = Math.round(template.pageWidth * PX_PER_MM);
+  sheetCanvas.height = Math.round(template.pageHeight * PX_PER_MM);
+  const ctx = sheetCanvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, sheetCanvas.width, sheetCanvas.height);
+  ctx.imageSmoothingQuality = 'high';
+  ctx.strokeStyle = '#c3c9d4';
+  ctx.lineWidth = 1;
+  for (const p of positions) {
+    const box = [p.x, p.y, p.width, p.height].map((mm) => mm * PX_PER_MM);
+    ctx.drawImage(labelCanvas, ...box);
+    ctx.strokeRect(...box);
+  }
+  const shape = (labelCanvas.width / labelCanvas.height) / (template.labelWidth / template.labelHeight);
+  return { template, stretched: Math.abs(shape - 1) > 0.03 };
 }
 
 /**

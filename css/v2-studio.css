@@ -2767,6 +2767,14 @@ h1, h2, h3, h4 {
   object-fit: contain;
 }
 
+.label-sticker-card.is-sheet { max-width: 340px; }
+#label-sheet-canvas { display: block; width: 100%; height: auto; }
+#label-sheet-canvas[hidden], #label-preview-canvas[hidden] { display: none; }
+.label-sheet-note, .recents-note { margin: 0; font-size: 0.8rem; line-height: 1.4; color: var(--text-muted); }
+.recents-note { margin-bottom: 1rem; }
+.recents-note[hidden], .label-name-warning[hidden] { display: none; }
+.label-name-warning { margin: 0.4rem 0 0; font-size: 0.82rem; line-height: 1.4; font-weight: 600; color: var(--laser-text); }
+
 .label-hint-box {
   font-size: 0.76rem;
   color: var(--text-muted);

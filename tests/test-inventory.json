@@ -1438,7 +1438,13 @@
    "40-studio-start.spec.mjs › START-02 a normal load: every button is on, nothing is left over from the wait",
    "40-studio-start.spec.mjs › saved files › START-05 a saved file can still be read half a minute after the tap",
    "40-studio-start.spec.mjs › the script is refused › START-03 refused once: the page tries again by itself and the download works",
-   "40-studio-start.spec.mjs › the script is refused › START-04 refused every time: a plain message and a Reload button that works"
+   "40-studio-start.spec.mjs › the script is refused › START-04 refused every time: a plain message and a Reload button that works",
+   "41-label-preview.spec.mjs › NAME-01 Amazon label without a product name: a warning, a blank line, and the download still works",
+   "41-label-preview.spec.mjs › NAME-02 the other layouts do not ask for a product name",
+   "41-label-preview.spec.mjs › RECENTS-01 a Wi-Fi code says why it is not in Recents; web addresses and barcodes do not",
+   "41-label-preview.spec.mjs › SHEET-01 \"Preview sheet\" shows the first page at the chosen size, follows changes, and goes back",
+   "41-label-preview.spec.mjs › SHEET-02 the preview fits a small phone and the single label is what gets downloaded",
+   "41-label-preview.spec.mjs › SHEET-03 changing the label leaves the preview button alone"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1922,7 +1928,13 @@
    "40-studio-start.spec.mjs › START-02 a normal load: every button is on, nothing is left over from the wait",
    "40-studio-start.spec.mjs › saved files › START-05 a saved file can still be read half a minute after the tap",
    "40-studio-start.spec.mjs › the script is refused › START-03 refused once: the page tries again by itself and the download works",
-   "40-studio-start.spec.mjs › the script is refused › START-04 refused every time: a plain message and a Reload button that works"
+   "40-studio-start.spec.mjs › the script is refused › START-04 refused every time: a plain message and a Reload button that works",
+   "41-label-preview.spec.mjs › NAME-01 Amazon label without a product name: a warning, a blank line, and the download still works",
+   "41-label-preview.spec.mjs › NAME-02 the other layouts do not ask for a product name",
+   "41-label-preview.spec.mjs › RECENTS-01 a Wi-Fi code says why it is not in Recents; web addresses and barcodes do not",
+   "41-label-preview.spec.mjs › SHEET-01 \"Preview sheet\" shows the first page at the chosen size, follows changes, and goes back",
+   "41-label-preview.spec.mjs › SHEET-02 the preview fits a small phone and the single label is what gets downloaded",
+   "41-label-preview.spec.mjs › SHEET-03 changing the label leaves the preview button alone"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2192,7 +2204,8 @@
   "e2e/specs/37-mini-preview.spec.mjs": 23,
   "e2e/specs/38-saved-look.spec.mjs": 35,
   "e2e/specs/39-plain-words.spec.mjs": 3,
-  "e2e/specs/40-studio-start.spec.mjs": 24
+  "e2e/specs/40-studio-start.spec.mjs": 24,
+  "e2e/specs/41-label-preview.spec.mjs": 28
  },
  "allowedSkips": [
   {

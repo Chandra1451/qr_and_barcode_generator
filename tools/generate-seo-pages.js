@@ -537,6 +537,10 @@ const SEO_PAGES = [
         a: "Choose the WPA/WPA2/WPA3 setting. Phones join WPA2 and mixed WPA2/WPA3 networks this way; a few WPA3-only setups may not accept it. Test the code with a couple of phones before printing."
       },
       {
+        q: "My phone reads the code but doesn't connect. What can I try?",
+        a: "On some Android phones, a scanner app can read the code but can't join the network for you. Open the phone's Wi-Fi settings and use the QR scanner there, or type the password by hand. If typing it fails too, check the network name and password."
+      },
+      {
         q: "Does the generator keep my password?",
         a: "No. The code is built in your browser, and the generator does not upload your network name or password."
       }

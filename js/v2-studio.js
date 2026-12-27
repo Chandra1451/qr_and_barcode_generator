@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.55';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.55';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.56';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.56';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,18 +23,18 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.55';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.55';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.55';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.55';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.55';
-import { mountSavedLook } from './core/saved-look.js?v=3.55';
-import { mountScanCheck } from './reader/scan-check.js?v=3.55';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.55';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.55';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.55';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.55';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.55';
+} from './generators/registry.js?v=3.56';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.56';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.56';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.56';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.56';
+import { mountSavedLook } from './core/saved-look.js?v=3.56';
+import { mountScanCheck } from './reader/scan-check.js?v=3.56';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.56';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.56';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.56';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.56';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.56';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -42,8 +42,9 @@ import {
   exportLabelPng,
   exportSingleLabelPdf,
   exportLabelSheetPdf,
+  renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.55';
+} from './export/label-maker.js?v=3.56';
 
 class V2StudioApp {
   constructor() {
@@ -362,6 +363,11 @@ class V2StudioApp {
       btnExportLabelPdf: document.getElementById('btn-export-label-pdf'),
       btnExportLabelSheet: document.getElementById('btn-export-label-sheet'),
       btnExportLabelPng: document.getElementById('btn-export-label-png'),
+      labelNameWarning: document.getElementById('label-name-warning'),
+      labelSheetCanvas: document.getElementById('label-sheet-canvas'),
+      labelSheetNote: document.getElementById('label-sheet-note'),
+      btnPreviewSheet: document.getElementById('btn-preview-sheet'),
+      recentsNote: document.getElementById('recents-note'),
 
       // Tactical Accents & History
       accentDots: document.querySelectorAll('.accent-dot'),
@@ -1182,6 +1188,7 @@ class V2StudioApp {
       // are kept: barcodes and URL QR codes. Other QR wizards (Wi-Fi passwords, contacts,
       // payments) are never written to localStorage.
       const restorable = !isQR || this.activeWizardId === 'url';
+      if (this.dom.recentsNote) this.dom.recentsNote.hidden = restorable;
       if (validation.valid && payload && restorable) {
         this.scheduleHistorySave(this.currentGenerator, payload);
       }
@@ -2039,13 +2046,18 @@ class V2StudioApp {
       this.dom.payloadInput.dispatchEvent(new Event('input', { bubbles: true }));
     }, { capture: true });
 
+    this.dom.btnPreviewSheet?.addEventListener('click', () => {
+      this.labelState.sheetView = !this.labelState.sheetView;
+      this.syncLabelSheetView();
+    });
+
     // Export: Browser Thermal Print
     this.dom.btnPrintThermal?.addEventListener('click', () => {
       printThermalRoll({
         canvas: this.dom.labelPreviewCanvas,
         presetId: this.labelState.presetId
       });
-      this.showToast('Thermal print dialog opened!');
+      this.showToast(this.labelSavedText('Thermal print dialog opened!'));
     });
 
     // Export: Single Vector PDF
@@ -2055,7 +2067,7 @@ class V2StudioApp {
           canvas: this.dom.labelPreviewCanvas,
           presetId: this.labelState.presetId
         });
-        this.showToast('Single Vector PDF generated!');
+        this.showToast(this.labelSavedText('Single Vector PDF generated!'));
       } catch (err) {
         this.showToast(loadFailureMessage(err) || `PDF generation failed: ${err.message}`, true);
       }
@@ -2065,7 +2077,7 @@ class V2StudioApp {
     this.dom.btnExportLabelPng?.addEventListener('click', () => {
       try {
         exportLabelPng(this.dom.labelPreviewCanvas, `label-${this.labelState.presetId}-${Date.now()}.png`);
-        this.showToast('300 DPI PNG sticker exported!');
+        this.showToast(this.labelSavedText('300 DPI PNG sticker exported!'));
       } catch (err) {
         this.showToast(loadFailureMessage(err) || `PNG export failed: ${err.message}`, true);
       }
@@ -2074,14 +2086,13 @@ class V2StudioApp {
     // Export: Label Sheet PDF (one design repeated across the preset's sheet)
     this.dom.btnExportLabelSheet?.addEventListener('click', () => this.runBusy(this.dom.btnExportLabelSheet, 'Preparing PDF…', async () => {
       try {
-        const preset = LABEL_PRESETS[this.labelState.presetId];
-        const templateId = preset?.averyTemplateId || 'avery-5160';
+        const templateId = this.labelSheetTemplateId();
         const res = await exportLabelSheetPdf({
           canvas: this.dom.labelPreviewCanvas,
           templateId,
           quantity: AVERY_TEMPLATES[templateId]?.perSheet || 30
         });
-        this.showToast(`Sheet PDF ready: ${res.count} labels. Print at Actual size / 100%.`);
+        this.showToast(this.labelSavedText(`Sheet PDF ready: ${res.count} labels. Print at Actual size / 100%.`));
       } catch (err) {
         this.showToast(loadFailureMessage(err) || `Avery sheet failed: ${err.message}`, true);
       }
@@ -2178,6 +2189,40 @@ class V2StudioApp {
       codeText: isFba ? codeText : '',
       isSquare2D
     });
+    if (this.dom.labelNameWarning) this.dom.labelNameWarning.hidden = !this.labelNameMissing();
+    this.syncLabelSheetView();
+  }
+
+  /** The sheet the current label size prints on; sizes without a sheet of their own use Avery 5160. */
+  labelSheetTemplateId() {
+    return LABEL_PRESETS[this.labelState.presetId]?.averyTemplateId || 'avery-5160';
+  }
+
+  labelNameMissing() {
+    return this.labelState.layoutId === 'amazon-fba' && !(this.dom.labelFieldTitle?.value || '').trim();
+  }
+
+  /** The message after a label is saved or printed: also says when the Amazon label has no product name. */
+  labelSavedText(text) {
+    return this.labelNameMissing() ? `${text} The product name is blank.` : text;
+  }
+
+  /** One label, or the first page of the sheet ("Preview sheet"). Redrawn with every change to the label. */
+  syncLabelSheetView() {
+    const { labelSheetCanvas: sheet, labelPreviewCanvas: label, labelSheetNote: note, btnPreviewSheet: button } = this.dom;
+    if (!sheet || !label || !note || !button) return;
+    const on = Boolean(this.labelState.sheetView);
+    sheet.hidden = note.hidden = !on;
+    label.hidden = on;
+    sheet.parentElement.classList.toggle('is-sheet', on);
+    // Only when it changes: leaving a field redraws the label mid-press, and Safari drops a press whose text was replaced.
+    const buttonText = on ? 'Show one label' : 'Preview sheet';
+    if (button.textContent !== buttonText) button.textContent = buttonText;
+    if (!on) return;
+    const { template, stretched } = renderLabelSheetPreview(sheet, label, this.labelSheetTemplateId());
+    const text = `First page: ${template.perSheet} labels on ${template.format === 'a4' ? 'A4' : 'US Letter'}. The grey lines show the label edges and don't print.`
+      + (stretched ? ` This label size has no sheet of its own, so it is stretched to fit ${template.name}.` : '');
+    if (note.textContent !== text) note.textContent = text;
   }
 
   /** Field captions for the Amazon layout (product name, FNSKU, condition) vs the general ones. */
@@ -2185,7 +2230,7 @@ class V2StudioApp {
     if (!this.labelFieldDefaults) {
       const caption = (el) => (el ? document.querySelector(`label[for="${el.id}"]`) : null);
       this.labelFieldDefaults = [
-        [this.dom.labelFieldTitle, 'Product name', 'Product name (Amazon requires it)'],
+        [this.dom.labelFieldTitle, 'Product name', 'e.g. Steel bottle, 1 litre'],
         [this.dom.labelFieldSku, 'FNSKU (also sets the barcode)', 'e.g. X00…'],
         [this.dom.labelFieldFootnote, 'Condition', 'e.g. New']
       ].filter(([el]) => el).map(([el, fbaCaption, fbaPlaceholder]) => ({

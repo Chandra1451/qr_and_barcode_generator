@@ -3,33 +3,33 @@
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
 // source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js c9ef8552e0890e3fd41afb157cdfec006a620fafb15d070f19dcc9b22f49ae29
+// source js/core/engine.js 70b934a08584d98fede68813fb2537f18703698c7d9740f23de1d2a588c226fe
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 46913f1a7ac77eac2eb1460116b91569bfb87d92bdd901b0fde673c0b138d725
+// source js/core/mini-preview.js 5963460da0502b15903bc9c9e5065ecffa0678cff87e39177cc20494f59c3172
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js 6be8063d0decf3b2e754dc8c3be4eb33d4ddd21ef5d5ff7f272f6719dfeceb9e
-// source js/export/batch-exporter.js 757114b8ce07aa7426b76275928eb2fcf24f537fcb130dd3546ea6000cfd5663
+// source js/export/batch-exporter.js 5827d11abbb060b5843f513ab99b73178df1876a322e1d870fc65ce93fddf50a
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 3acf72bd7e7fb53ccbe86809d3c2553f9a8289b170380098df76b52388f566a7
-// source js/export/label-maker.js 30bf5598c9543a49b0f3eb0093979a8f201a7b482238fc94751cd530572ac922
-// source js/export/pdf-exporter.js 665ab5d7f40629c5acfb7dd95925a23edfaa4571c404371a3551af5785a7e335
+// source js/export/image-exporter.js 86b582fa0982dec279c725b3ed80d214debc0a7ab37149cb63727fa96c434a0c
+// source js/export/label-maker.js c2c4ff43162974f63cae763c42de5030f1d249466a2ebdb850c5018689c4251f
+// source js/export/pdf-exporter.js 1c43df1793c72d0703ee0844641ff055fe56625f98f11071cf60b0cf354a690d
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js a54bd6141c0732a6c9cf2c10b2346254f7a2436f89b6c9bd3f466267bde47d89
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 50d8987a2e44f1830f900dec8b60051dc3474ae80146401f9e0a9630743d0d5c
 // source js/generators/logistics/code-39.js d92363cc9331907b5fe51402e1503dbb7fabccd2db5bd6cb64c319ed20ffabcb
-// source js/generators/logistics/itf-14.js f00885785a347d14a0995e8340477c7ccbfa7b72d8253fbddcc804392bee12a3
-// source js/generators/registry.js 4f86ac743d8d3d92e2cc719d0a4f1d41477aabda192e2bae39d1da52b56f3d94
-// source js/generators/retail/ean-13.js bc3514702437202ef808a90a52250388c92ed891eba834ad10d0435bffce6c3e
-// source js/generators/retail/isbn.js 5c5c6287f9a57b90eb8440effbf42463b177b57cc5df7d297bf48f07cf3b0db1
-// source js/generators/retail/upc-a.js 2aa37a94742137d5c0e06ea5576401c98ad9d9de73fb355a2404e7970693a86a
+// source js/generators/logistics/itf-14.js 8315a1312ee0b497d769c9e65f53e8804d6b769663dce734d4ccdd2219ac6111
+// source js/generators/registry.js ac3686c0e87ec7661f89df1665c71060b8ed1b422cf9efb0fedeb1303dc48144
+// source js/generators/retail/ean-13.js 9a33071664a937c41699ce75906912828d36e25fdeca2cb125d76e2215f120e9
+// source js/generators/retail/isbn.js aec0401b2b31ef76594a06ca0a2fc4da66e3b4e1ad6665b9e2b7b1fb618b9721
+// source js/generators/retail/upc-a.js fa97197985b50591f8cdc7570f0ec969a9f25d4f7e32a306dccbdc7480c1b347
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 45c4c49688aced25d7cb532b8dfd740bd7ba8cafa52a872257e9238d4922516e
-// source js/v2-studio.js 6a177e573d13a834b006ef6a9f7090c6b71707507ae8052e98f11278623f8c97
+// source js/reader/scan-check.js 2eaef48873c43a2a57a6fb91ec8ba274fa5d1ba2cb42547974ede21bf2adfba1
+// source js/v2-studio.js 9c9844d16e515ebd2f45ce8d61cf6381d8b2243319c41278a91e9f886b8547f4
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code 5563cab5f4e32be2265cdf48a32b0796b01a1c204cf12679330c9b9a03a7498f
+// code 22271b3db604d6d89001d72ba19772380cf8b05136c15b180d42754c1f26ad92
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -4184,8 +4184,7 @@ function renderLabelToCanvas(canvas, {
     const fbaH = canvasH - fbaY * 2;
     let currentY = fbaY;
     ctx.font = '600 20px "Space Grotesk", -apple-system, sans-serif';
-    const labelTitle = title.trim() || "PRODUCT NAME";
-    const titleLines = wrapText(ctx, labelTitle, fbaW);
+    const titleLines = title.trim() ? wrapText(ctx, title.trim(), fbaW) : [""];
     const maxTitleLines = Math.min(titleLines.length, 2);
     for (let i = 0; i < maxTitleLines; i++) {
       ctx.fillText(titleLines[i], fbaX, currentY);
@@ -4245,6 +4244,25 @@ async function exportSingleLabelPdf({
   const outName = filename || `label-${preset.id}-${Date.now()}.pdf`;
   doc.save(outName);
   return { success: true, filename: outName };
+}
+function renderLabelSheetPreview(sheetCanvas, labelCanvas, templateId = "avery-5160") {
+  const PX_PER_MM = 4;
+  const { template, positions } = calculateLabelPositions(templateId, Infinity);
+  sheetCanvas.width = Math.round(template.pageWidth * PX_PER_MM);
+  sheetCanvas.height = Math.round(template.pageHeight * PX_PER_MM);
+  const ctx = sheetCanvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, sheetCanvas.width, sheetCanvas.height);
+  ctx.imageSmoothingQuality = "high";
+  ctx.strokeStyle = "#c3c9d4";
+  ctx.lineWidth = 1;
+  for (const p of positions) {
+    const box = [p.x, p.y, p.width, p.height].map((mm) => mm * PX_PER_MM);
+    ctx.drawImage(labelCanvas, ...box);
+    ctx.strokeRect(...box);
+  }
+  const shape = labelCanvas.width / labelCanvas.height / (template.labelWidth / template.labelHeight);
+  return { template, stretched: Math.abs(shape - 1) > 0.03 };
 }
 async function exportLabelSheetPdf({
   canvas,
@@ -4603,6 +4621,11 @@ var V2StudioApp = class {
       btnExportLabelPdf: document.getElementById("btn-export-label-pdf"),
       btnExportLabelSheet: document.getElementById("btn-export-label-sheet"),
       btnExportLabelPng: document.getElementById("btn-export-label-png"),
+      labelNameWarning: document.getElementById("label-name-warning"),
+      labelSheetCanvas: document.getElementById("label-sheet-canvas"),
+      labelSheetNote: document.getElementById("label-sheet-note"),
+      btnPreviewSheet: document.getElementById("btn-preview-sheet"),
+      recentsNote: document.getElementById("recents-note"),
       // Tactical Accents & History
       accentDots: document.querySelectorAll(".accent-dot"),
       recentHistoryContainer: document.getElementById("recent-history-container"),
@@ -5292,6 +5315,7 @@ var V2StudioApp = class {
       this.triggerLaserSweep();
       this.updateScanabilityMeter(isQR);
       const restorable = !isQR || this.activeWizardId === "url";
+      if (this.dom.recentsNote) this.dom.recentsNote.hidden = restorable;
       if (validation.valid && payload && restorable) {
         this.scheduleHistorySave(this.currentGenerator, payload);
       }
@@ -6038,12 +6062,16 @@ var V2StudioApp = class {
       this.dom.payloadInput.value = value;
       this.dom.payloadInput.dispatchEvent(new Event("input", { bubbles: true }));
     }, { capture: true });
+    this.dom.btnPreviewSheet?.addEventListener("click", () => {
+      this.labelState.sheetView = !this.labelState.sheetView;
+      this.syncLabelSheetView();
+    });
     this.dom.btnPrintThermal?.addEventListener("click", () => {
       printThermalRoll({
         canvas: this.dom.labelPreviewCanvas,
         presetId: this.labelState.presetId
       });
-      this.showToast("Thermal print dialog opened!");
+      this.showToast(this.labelSavedText("Thermal print dialog opened!"));
     });
     this.dom.btnExportLabelPdf?.addEventListener("click", () => this.runBusy(this.dom.btnExportLabelPdf, "Preparing PDF…", async () => {
       try {
@@ -6051,7 +6079,7 @@ var V2StudioApp = class {
           canvas: this.dom.labelPreviewCanvas,
           presetId: this.labelState.presetId
         });
-        this.showToast("Single Vector PDF generated!");
+        this.showToast(this.labelSavedText("Single Vector PDF generated!"));
       } catch (err) {
         this.showToast(loadFailureMessage(err) || `PDF generation failed: ${err.message}`, true);
       }
@@ -6059,21 +6087,20 @@ var V2StudioApp = class {
     this.dom.btnExportLabelPng?.addEventListener("click", () => {
       try {
         exportLabelPng(this.dom.labelPreviewCanvas, `label-${this.labelState.presetId}-${Date.now()}.png`);
-        this.showToast("300 DPI PNG sticker exported!");
+        this.showToast(this.labelSavedText("300 DPI PNG sticker exported!"));
       } catch (err) {
         this.showToast(loadFailureMessage(err) || `PNG export failed: ${err.message}`, true);
       }
     });
     this.dom.btnExportLabelSheet?.addEventListener("click", () => this.runBusy(this.dom.btnExportLabelSheet, "Preparing PDF…", async () => {
       try {
-        const preset = LABEL_PRESETS[this.labelState.presetId];
-        const templateId = preset?.averyTemplateId || "avery-5160";
+        const templateId = this.labelSheetTemplateId();
         const res = await exportLabelSheetPdf({
           canvas: this.dom.labelPreviewCanvas,
           templateId,
           quantity: AVERY_TEMPLATES[templateId]?.perSheet || 30
         });
-        this.showToast(`Sheet PDF ready: ${res.count} labels. Print at Actual size / 100%.`);
+        this.showToast(this.labelSavedText(`Sheet PDF ready: ${res.count} labels. Print at Actual size / 100%.`));
       } catch (err) {
         this.showToast(loadFailureMessage(err) || `Avery sheet failed: ${err.message}`, true);
       }
@@ -6150,13 +6177,41 @@ var V2StudioApp = class {
       codeText: isFba ? codeText : "",
       isSquare2D
     });
+    if (this.dom.labelNameWarning) this.dom.labelNameWarning.hidden = !this.labelNameMissing();
+    this.syncLabelSheetView();
+  }
+  /** The sheet the current label size prints on; sizes without a sheet of their own use Avery 5160. */
+  labelSheetTemplateId() {
+    return LABEL_PRESETS[this.labelState.presetId]?.averyTemplateId || "avery-5160";
+  }
+  labelNameMissing() {
+    return this.labelState.layoutId === "amazon-fba" && !(this.dom.labelFieldTitle?.value || "").trim();
+  }
+  /** The message after a label is saved or printed: also says when the Amazon label has no product name. */
+  labelSavedText(text) {
+    return this.labelNameMissing() ? `${text} The product name is blank.` : text;
+  }
+  /** One label, or the first page of the sheet ("Preview sheet"). Redrawn with every change to the label. */
+  syncLabelSheetView() {
+    const { labelSheetCanvas: sheet, labelPreviewCanvas: label, labelSheetNote: note, btnPreviewSheet: button } = this.dom;
+    if (!sheet || !label || !note || !button) return;
+    const on = Boolean(this.labelState.sheetView);
+    sheet.hidden = note.hidden = !on;
+    label.hidden = on;
+    sheet.parentElement.classList.toggle("is-sheet", on);
+    const buttonText = on ? "Show one label" : "Preview sheet";
+    if (button.textContent !== buttonText) button.textContent = buttonText;
+    if (!on) return;
+    const { template, stretched } = renderLabelSheetPreview(sheet, label, this.labelSheetTemplateId());
+    const text = `First page: ${template.perSheet} labels on ${template.format === "a4" ? "A4" : "US Letter"}. The grey lines show the label edges and don't print.` + (stretched ? ` This label size has no sheet of its own, so it is stretched to fit ${template.name}.` : "");
+    if (note.textContent !== text) note.textContent = text;
   }
   /** Field captions for the Amazon layout (product name, FNSKU, condition) vs the general ones. */
   syncLabelFieldsForLayout(isFba, payload) {
     if (!this.labelFieldDefaults) {
       const caption = (el) => el ? document.querySelector(`label[for="${el.id}"]`) : null;
       this.labelFieldDefaults = [
-        [this.dom.labelFieldTitle, "Product name", "Product name (Amazon requires it)"],
+        [this.dom.labelFieldTitle, "Product name", "e.g. Steel bottle, 1 litre"],
         [this.dom.labelFieldSku, "FNSKU (also sets the barcode)", "e.g. X00…"],
         [this.dom.labelFieldFootnote, "Condition", "e.g. New"]
       ].filter(([el]) => el).map(([el, fbaCaption, fbaPlaceholder]) => ({
