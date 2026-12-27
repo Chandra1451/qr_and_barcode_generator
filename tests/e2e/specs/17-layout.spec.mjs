@@ -23,6 +23,8 @@ async function measure(page) {
     for (const el of document.querySelectorAll('body *')) {
       if (el === header || header?.contains(el) || getComputedStyle(el).position !== 'sticky') continue;
       if (el.offsetParent === null) continue;
+      // Pinned to the bottom of a scrolling box (the studio's download row): it has no top to slide under the bar.
+      if (getComputedStyle(el).top === 'auto' && getComputedStyle(el).bottom !== 'auto') continue;
       sticky.push({ el: `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`, top: parseFloat(getComputedStyle(el).top) });
     }
 
@@ -60,6 +62,14 @@ for (const p of ALL_PAGES) {
           if (el === header || header?.contains(el) || el.offsetParent === null) continue;
           const cs = getComputedStyle(el);
           if (cs.position !== 'sticky') continue;
+          if (cs.top === 'auto' && cs.bottom !== 'auto') {
+            // Pinned to the bottom: it ends where its scrolling box ends, so that box must keep it on the screen.
+            let scroller = el.parentElement;
+            while (scroller && !/auto|scroll/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+            const pinned = scroller ? parseFloat(getComputedStyle(scroller).top) + scroller.offsetHeight : innerHeight;
+            out.push({ el: `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`, bottomWhenPinned: Math.round(pinned - parseFloat(cs.bottom)), screen: innerHeight });
+            continue;
+          }
           out.push({ el: `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]}`, bottomWhenPinned: Math.round(parseFloat(cs.top) + el.offsetHeight), screen: innerHeight });
         }
         return out;
