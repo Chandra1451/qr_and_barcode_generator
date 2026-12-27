@@ -298,7 +298,7 @@ test.describe('BTN · stage toolbar and panels', () => {
       await expect(page.locator('.barcode-preset-chip.active')).toHaveCount(1);
       await expect(studio.control('barcodeColor')).toHaveValue(bar);
       await expect(studio.control('barcodeBgColor')).toHaveValue(bg);
-      await expect(page.locator('#val-barcodeColor')).toHaveText(bar);
+      await expect(page.locator('#val-barcodeColor')).toHaveValue(bar);
     }
   });
 });

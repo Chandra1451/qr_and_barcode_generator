@@ -1,32 +1,33 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/v2-studio.js
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
+// source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
 // source js/core/dynamic-loader.js 741e2d117846152b526341aa111195507033360f752651aa9d83c6f40456ff51
-// source js/core/engine.js 317bc0e2c0eaa54023e35ceb4182b47e99c9c9f27319301e414bc7c3d325d618
+// source js/core/engine.js f3d798557a8b699947d015ef84953e2155ef8bc7797a322ff77fe379fdb2c802
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/export/batch-exporter.js cf7db12d488ebb8e9f56c226f5edd66d143a5186403605d391e0ffa90c6282dd
+// source js/export/batch-exporter.js d901af4f0a04fa05af3719ca118932a8cb993f5d9ac5f8844fedde6e66c64f0e
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js e923fde943c6da0935cf6bd923d19be3c63ed34b63fc454902a8a0947748c0ec
-// source js/export/label-maker.js d947bff35b01f9ce865e640e798464f4a15c2640e264cd77a4409ea37ffd6291
-// source js/export/pdf-exporter.js 96eecbc8e49acc0fac5eabd6f8c1428f5730e028f9ff17a6f88bbdbc829704fe
+// source js/export/image-exporter.js bb51f49d4bfc1695d9236c53381c18d9c3ecf77434f14d6f2a3d2a6a93f1beeb
+// source js/export/label-maker.js 5be98b9f3d10f9bf2a0ca34a046c7c44af13146139d7951ff8e99642e5e17323
+// source js/export/pdf-exporter.js 8664f4f99cca1087a42694f0050067d8e8294bc8518445f1159bf4d948e16175
 // source js/generators/2d/aztec.js 1113a19065f5913f6935bfca08a26754b8bd6fcb51b53eaa7c9053143b1591ad
 // source js/generators/2d/data-matrix.js dfe38dd9f26a0d626d5753d290924e9ae25cdee3b5ea7dc7a29d7d1306953c7c
 // source js/generators/2d/pdf417.js fb433cdd4f9654657627cb3e0f493043e1b14a1e1ac7c8dd261a547f950b44f7
 // source js/generators/2d/qr-code.js 401ec7bfee691661b009d2eec2adf48594e9f1e9e341226c9575f7f243886712
 // source js/generators/logistics/code-128.js f135b3736013fafdc99727ac39b2429c41441af994c0485f98f0baff18cfec04
 // source js/generators/logistics/code-39.js 6ce6937c2d39a430f3bafb460756814f1437da389c231c20bcbc139ac8bb9fc6
-// source js/generators/logistics/itf-14.js 059989037d4a3f333e6c2f038772c62805ab7c28dc3c64c2d5ddff06855c884d
-// source js/generators/registry.js 5c1ab0b041544aa01bfafe1ff70da22cdecbcb6dac076658ea7d223bb645aca5
-// source js/generators/retail/ean-13.js 2672e9e8122893782302784e92c420c165626d2ad8b120aad74b14fa2c08d015
-// source js/generators/retail/isbn.js 944c651974b4e649e205711f3c9f98777996e1dea8a7e528f67d3b16b0be2f6f
-// source js/generators/retail/upc-a.js 15e53dde37d488ae959ff40f2e36c3c4977873e8caa9327cde0646f26ce7521b
+// source js/generators/logistics/itf-14.js 2b8173329471cd1fa48229f2a3ce1e651f3e6666924ef54b9dca8d2c62ef2806
+// source js/generators/registry.js aa4282c9a0d32b57e41c36c0b933d9af6692372bd5a13077908ca69d33c142d7
+// source js/generators/retail/ean-13.js 5ff82af5f889fa75bc3d1893d82d8042a623370586610e35627252160ee907ea
+// source js/generators/retail/isbn.js 28b027bd3ee6f30cf3c027b9237b19bd2dac40fd957137b44a2ea6f7da243aaa
+// source js/generators/retail/upc-a.js 64377cf7ff54068db84a6bc61f9db42b9cd83b59a0ff5b7cd43adf840694ec5a
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js f8c56dfb2dcdbb7e207e33a34f7214a5d8bfb3f8dc94c883e9bafd987439b71b
-// source js/v2-studio.js 21a49d826d8ca8c5d7e64d9b6ea87e2a3d83a0f0b53c4d649554376492065e5d
+// source js/reader/scan-check.js 3cc8d474c8e8d8ea4f8db5b348cee38cbf67c8345ffecdd8329b57e374aa7f71
+// source js/v2-studio.js 0362ddce5920df675501697e424a3d9c3208079fd3b2e01e99cc752926ceb8c2
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code 6682af49eaf5ae8b250640500e9a6079c9857eac784fc0751729b6a6b2d30df5
+// code d74325e7afa6d06a35c6a4c9e62e5bb3706afe1cb3737cf00e60bc633366d1ef
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -2264,6 +2265,140 @@ var LOGO_PRESETS = [
   }
 ];
 
+// js/core/control-inputs.js
+var COLOR_HELP = "That is not a colour code. Try #1e3a8a or rgb(30, 58, 138).";
+function parseColorCode(text) {
+  let code = String(text ?? "").trim().replace(/;$/, "");
+  if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(code)) code = `#${code}`;
+  else if (/^\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}$/.test(code)) code = `rgb(${code})`;
+  if (/^#[0-9a-f]{6}$/i.test(code)) return code.toLowerCase();
+  if (!code || /var\(|currentcolor/i.test(code) || !CSS.supports("color", code)) return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  ctx.fillStyle = "rgba(0, 0, 0, 0)";
+  ctx.fillStyle = code;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+  if (a !== 255) return null;
+  return `#${[r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
+}
+function showControlValue(id, text) {
+  const box = document.getElementById(`val-${id}`);
+  if (!box) return;
+  box.dataset.shown = text;
+  if (!("typing" in box.dataset)) {
+    box.value = text;
+    setColorError(box, "");
+  }
+  syncStepButtons();
+}
+function syncStepButtons(root = document) {
+  for (const btn of root.querySelectorAll("[data-step-for]")) {
+    const slider = document.getElementById(`ctrl-${btn.dataset.stepFor}`);
+    if (!slider) continue;
+    btn.onclick = () => {
+      if (btn.getAttribute("aria-disabled") !== "true") stepSlider(slider, Number(btn.dataset.dir));
+    };
+    const atEnd = Number(btn.dataset.dir) < 0 ? Number(slider.value) <= Number(slider.min) : Number(slider.value) >= Number(slider.max);
+    btn.setAttribute("aria-disabled", String(atEnd));
+  }
+}
+function sliderRow(id, label, sliderHtml) {
+  const button = (dir, word, path) => `<button type="button" class="slider-step-btn" data-step-for="${id}" data-dir="${dir}" aria-label="${word} ${label}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg></button>`;
+  return `<div class="slider-step-row">${button(-1, "Decrease", "M2 7h10")}${sliderHtml}${button(1, "Increase", "M2 7h10M7 2v10")}</div>`;
+}
+function setColorError(box, message) {
+  const row = box.closest(".color-picker-row");
+  if (!row) return;
+  let note = document.getElementById(`err-${box.id}`);
+  if (!note) {
+    if (!message) return;
+    note = document.createElement("p");
+    note.id = `err-${box.id}`;
+    note.className = "control-warning";
+    note.setAttribute("role", "status");
+    row.after(note);
+    box.setAttribute("aria-describedby", note.id);
+  }
+  note.textContent = message;
+  note.hidden = !message;
+  box.toggleAttribute("aria-invalid", Boolean(message));
+  if (message) box.setAttribute("aria-invalid", "true");
+}
+var controlOf = (box) => document.getElementById(box.id.replace(/^val-/, "ctrl-"));
+function apply(control, value) {
+  control.value = value;
+  control.dispatchEvent(new Event("input", { bubbles: true }));
+}
+function stepSlider(slider, dir) {
+  const step = Number(slider.dataset.nudge) || Math.max(Number(slider.step) || 1, 1);
+  const next = Number((Number(slider.value) + dir * step).toFixed(2));
+  apply(slider, Math.min(Math.max(next, Number(slider.min)), Number(slider.max)));
+}
+function restore(box) {
+  delete box.dataset.typing;
+  box.value = box.dataset.shown ?? box.defaultValue;
+  setColorError(box, "");
+}
+function commit(box) {
+  if (!("typing" in box.dataset)) return;
+  const control = controlOf(box);
+  const text = box.value.trim();
+  if (control.type === "color") {
+    const code = parseColorCode(text);
+    if (!code && text) {
+      delete box.dataset.typing;
+      setColorError(box, COLOR_HELP);
+      return;
+    }
+    restore(box);
+    if (code) apply(control, code);
+    return;
+  }
+  const auto = document.querySelector(`[data-auto-for="${control.dataset.id}"]`);
+  const number = text.replace(",", ".").match(/-?\d+(\.\d+)?/);
+  restore(box);
+  if (auto && /^auto\b/i.test(text)) auto.click();
+  else if (number) apply(control, number[0]);
+}
+function bindControlInputs(root = document) {
+  syncStepButtons(root);
+  const isBox = (el) => el.classList?.contains("control-value-input");
+  root.addEventListener("focusin", (e) => {
+    if (isBox(e.target)) e.target.select();
+  });
+  root.addEventListener("input", (e) => {
+    const box = e.target;
+    if (!isBox(box)) return;
+    box.dataset.typing = "";
+    setColorError(box, "");
+    const control = controlOf(box);
+    if (control.type === "color" && /^(#?[0-9a-f]{6}|(rgb|hsl)\(.+\))$/i.test(box.value.trim())) {
+      const code = parseColorCode(box.value);
+      if (code) apply(control, code);
+    }
+  });
+  root.addEventListener("focusout", (e) => {
+    if (isBox(e.target)) commit(e.target);
+  });
+  root.addEventListener("keydown", (e) => {
+    const box = e.target;
+    if (!isBox(box)) return;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      commit(box);
+      if (!box.hasAttribute("aria-invalid")) box.select();
+    } else if (e.key === "Escape" && "typing" in box.dataset) {
+      restore(box);
+    } else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && controlOf(box).type === "range") {
+      e.preventDefault();
+      commit(box);
+      stepSlider(controlOf(box), e.key === "ArrowUp" ? 1 : -1);
+    }
+  });
+}
+
 // js/reader/decoder.js
 var VENDOR_URL = new URL("../vendor/zxing-wasm-3.1.4/", import.meta.url);
 var READER_OPTIONS = Object.freeze({
@@ -4118,21 +4253,15 @@ var V2StudioApp = class {
       ctrlErrorCorrectionLevel: document.getElementById("ctrl-errorCorrectionLevel"),
       ctrlDotsType: document.getElementById("ctrl-dotsType"),
       ctrlDotsColor: document.getElementById("ctrl-dotsColor"),
-      valDotsColor: document.getElementById("val-dotsColor"),
       ctrlBackgroundColor: document.getElementById("ctrl-backgroundColor"),
-      valBackgroundColor: document.getElementById("val-backgroundColor"),
       ctrlQrPadding: document.getElementById("ctrl-qrPadding"),
-      valQrPadding: document.getElementById("val-qrPadding"),
       ctrlTransparentBg: document.getElementById("ctrl-transparentBg"),
       // Gradient Suite
       ctrlGradientEnabled: document.getElementById("ctrl-gradientEnabled"),
       gradientControlsPanel: document.getElementById("gradient-controls-panel"),
       ctrlGradientColor1: document.getElementById("ctrl-gradientColor1"),
-      valGradientColor1: document.getElementById("val-gradientColor1"),
       ctrlGradientColor2: document.getElementById("ctrl-gradientColor2"),
-      valGradientColor2: document.getElementById("val-gradientColor2"),
       ctrlGradientRotation: document.getElementById("ctrl-gradientRotation"),
-      valGradientRotation: document.getElementById("val-gradientRotation"),
       // Eye Corner Styling
       ctrlCornerType: document.getElementById("ctrl-cornerType"),
       ctrlCornerColor: document.getElementById("ctrl-cornerColor"),
@@ -4250,14 +4379,11 @@ var V2StudioApp = class {
       qrStylingPanel: document.getElementById("qr-styling-panel"),
       barcodeStylingPanel: document.getElementById("barcode-styling-panel"),
       ctrlBarcodeColor: document.getElementById("ctrl-barcodeColor"),
-      valBarcodeColor: document.getElementById("val-barcodeColor"),
       ctrlBarcodeBgColor: document.getElementById("ctrl-barcodeBgColor"),
-      valBarcodeBgColor: document.getElementById("val-barcodeBgColor"),
       ctrlBarcodeTransparentBg: document.getElementById("ctrl-barcodeTransparentBg"),
       barcodePresetGrid: document.getElementById("barcode-preset-grid"),
       // Universal Image Geometry Controls (Corner Radius)
       ctrlCornerRadius: document.getElementById("ctrl-cornerRadius"),
-      valCornerRadius: document.getElementById("val-cornerRadius"),
       cornerPresetRow: document.getElementById("corner-preset-row"),
       // Laser FX & Scanability Specs
       btnToggleLaser: document.getElementById("btn-toggle-laser"),
@@ -4481,21 +4607,10 @@ var V2StudioApp = class {
               <label class="form-label" for="ctrl-${ctrl.id}">${ctrl.label}</label>
               <span class="control-label-tools">
                 ${hasAuto ? `<button type="button" class="control-auto-btn" data-auto-for="${ctrl.id}" ${isAuto ? "hidden" : ""}>Auto</button>` : ""}
-                <span class="control-value-badge" id="val-${ctrl.id}">${isAuto ? "Auto" : `${val}${unit}`}</span>
+                <input type="text" inputmode="${hasAuto ? "text" : "decimal"}" class="control-value-input" id="val-${ctrl.id}" value="${isAuto ? "Auto" : `${val}${unit}`}" aria-label="${ctrl.label} value" autocomplete="off">
               </span>
             </div>
-            <input 
-              type="range" 
-              class="tactile-slider dynamic-ctrl" 
-              id="ctrl-${ctrl.id}" 
-              data-id="${ctrl.id}" 
-              data-type="slider"
-              data-unit="${unit}"
-              min="${ctrl.min}" 
-              max="${ctrl.max}" 
-              value="${val}"
-              step="${ctrl.step || 1}"
-            >
+            ${sliderRow(ctrl.id, ctrl.label.toLowerCase(), `<input type="range" class="tactile-slider dynamic-ctrl" id="ctrl-${ctrl.id}" data-id="${ctrl.id}" data-type="slider" data-unit="${unit}" min="${ctrl.min}" max="${ctrl.max}" value="${val}" step="${ctrl.step || 1}">`)}
             ${ctrl.warnBelow ? `<p class="control-warning" id="warn-${ctrl.id}" role="status" ${Number(val) < ctrl.warnBelow.value ? "" : "hidden"}>${ctrl.warnBelow.text}</p>` : ""}
           </div>
         `;
@@ -4543,13 +4658,14 @@ var V2StudioApp = class {
             <label class="form-label" for="ctrl-${ctrl.id}">${ctrl.label}</label>
             <div class="color-picker-row">
               <input type="color" class="color-input-box dynamic-ctrl" id="ctrl-${ctrl.id}" data-id="${ctrl.id}" data-type="color" value="${val}">
-              <span class="mono-eyebrow" id="val-${ctrl.id}">${val}</span>
+              <input type="text" class="control-value-input control-color-code" id="val-${ctrl.id}" value="${val}" aria-label="${ctrl.label} code" autocomplete="off" spellcheck="false">
             </div>
           </div>
         `;
       }
       return "";
     }).join("");
+    syncStepButtons(this.dom.dynamicControlsGrid);
     this.dom.dynamicControlsGrid.querySelectorAll(".dynamic-ctrl").forEach((el) => {
       const id = el.dataset.id;
       const type = el.dataset.type;
@@ -4557,8 +4673,7 @@ var V2StudioApp = class {
         if (type === "slider") {
           const numVal = Number(el.value);
           this.currentOptions[id] = numVal;
-          const badge = document.getElementById(`val-${id}`);
-          if (badge) badge.textContent = el.value + (el.dataset.unit || "");
+          showControlValue(id, el.value + (el.dataset.unit || ""));
           const warning = document.getElementById(`warn-${id}`);
           const limit = generator.controls.find((c) => c.id === id)?.warnBelow;
           if (warning && limit) warning.hidden = !(numVal < limit.value);
@@ -4571,8 +4686,7 @@ var V2StudioApp = class {
           this.currentOptions[id] = el.value;
         } else if (type === "color") {
           this.currentOptions[id] = el.value;
-          const badge = document.getElementById(`val-${id}`);
-          if (badge) badge.textContent = el.value;
+          showControlValue(id, el.value);
         }
         this.scheduleRender();
       };
@@ -4608,8 +4722,7 @@ var V2StudioApp = class {
       const isAuto = ctrl.autoValue !== void 0 && this.currentOptions[id] === ctrl.autoValue;
       const shown2 = isAuto ? hint.autoValue : Math.min(Math.max(Number(this.currentOptions[id]), hint.min), hint.max);
       slider.value = shown2;
-      const badge = document.getElementById(`val-${id}`);
-      if (badge) badge.textContent = isAuto ? `Auto · ${hint.autoValue}` : `${shown2}${ctrl.unit || ""}`;
+      showControlValue(id, isAuto ? `Auto · ${hint.autoValue}` : `${shown2}${ctrl.unit || ""}`);
       const autoBtn = this.dom.dynamicControlsGrid.querySelector(`[data-auto-for="${id}"]`);
       if (autoBtn) autoBtn.hidden = isAuto;
     }
@@ -5096,14 +5209,15 @@ var V2StudioApp = class {
   }
   /* --- Barcode Styling Suite & Presets --- */
   bindBarcodeStylingEvents() {
+    bindControlInputs();
     this.dom.ctrlBarcodeColor?.addEventListener("input", (e) => {
       this.barcodeOptions.barColor = e.target.value;
-      if (this.dom.valBarcodeColor) this.dom.valBarcodeColor.textContent = e.target.value;
+      showControlValue("barcodeColor", e.target.value);
       this.scheduleRender();
     });
     this.dom.ctrlBarcodeBgColor?.addEventListener("input", (e) => {
       this.barcodeOptions.bgColor = e.target.value;
-      if (this.dom.valBarcodeBgColor) this.dom.valBarcodeBgColor.textContent = e.target.value;
+      showControlValue("barcodeBgColor", e.target.value);
       this.scheduleRender();
     });
     this.dom.ctrlBarcodeTransparentBg?.addEventListener("change", (e) => {
@@ -5122,7 +5236,7 @@ var V2StudioApp = class {
         if (!bar || !bg) return;
         this.barcodeOptions.barColor = bar;
         if (this.dom.ctrlBarcodeColor) this.dom.ctrlBarcodeColor.value = bar;
-        if (this.dom.valBarcodeColor) this.dom.valBarcodeColor.textContent = bar;
+        showControlValue("barcodeColor", bar);
         if (bg === "transparent") {
           this.barcodeOptions.transparentBg = true;
           if (this.dom.ctrlBarcodeTransparentBg) this.dom.ctrlBarcodeTransparentBg.checked = true;
@@ -5132,7 +5246,7 @@ var V2StudioApp = class {
           this.barcodeOptions.bgColor = bg;
           if (this.dom.ctrlBarcodeTransparentBg) this.dom.ctrlBarcodeTransparentBg.checked = false;
           if (this.dom.ctrlBarcodeBgColor) this.dom.ctrlBarcodeBgColor.value = bg;
-          if (this.dom.valBarcodeBgColor) this.dom.valBarcodeBgColor.textContent = bg;
+          showControlValue("barcodeBgColor", bg);
         }
         this.dom.barcodePresetGrid.querySelectorAll(".barcode-preset-chip").forEach((b) => b.classList.remove("active"));
         e.currentTarget.classList.add("active");
@@ -5143,27 +5257,12 @@ var V2StudioApp = class {
   }
   /* --- Universal Image Corner Radius Controls & Presets --- */
   bindCornerRadiusEvents() {
-    const updateRadiusBadge = (val) => {
-      if (!this.dom.valCornerRadius) return;
-      const num = parseInt(val, 10) || 0;
-      if (num === 0) {
-        this.dom.valCornerRadius.textContent = "0px (Sharp)";
-      } else if (num <= 10) {
-        this.dom.valCornerRadius.textContent = `${num}px (Subtle)`;
-      } else if (num <= 20) {
-        this.dom.valCornerRadius.textContent = `${num}px (Smooth)`;
-      } else if (num <= 32) {
-        this.dom.valCornerRadius.textContent = `${num}px (Curved)`;
-      } else {
-        this.dom.valCornerRadius.textContent = `${num}px (Badge)`;
-      }
-    };
     const setCornerRadius = (radius, syncSlider = true) => {
       this.cornerRadius = parseInt(radius, 10) || 0;
       if (syncSlider && this.dom.ctrlCornerRadius) {
         this.dom.ctrlCornerRadius.value = this.cornerRadius;
       }
-      updateRadiusBadge(this.cornerRadius);
+      showControlValue("cornerRadius", `${this.cornerRadius}px`);
       this.dom.cornerPresetRow?.querySelectorAll(".corner-preset-btn").forEach((btn) => {
         const btnR = parseInt(btn.dataset.radius, 10);
         btn.classList.toggle("active", btnR === this.cornerRadius);
@@ -6189,17 +6288,17 @@ ${shown2.join("\n")}`, true);
     });
     this.dom.ctrlDotsColor?.addEventListener("input", (e) => {
       this.qrOptions.dotsColor = e.target.value;
-      if (this.dom.valDotsColor) this.dom.valDotsColor.textContent = e.target.value;
+      showControlValue("dotsColor", e.target.value);
       this.scheduleRender();
     });
     this.dom.ctrlBackgroundColor?.addEventListener("input", (e) => {
       this.qrOptions.backgroundColor = e.target.value;
-      if (this.dom.valBackgroundColor) this.dom.valBackgroundColor.textContent = e.target.value;
+      showControlValue("backgroundColor", e.target.value);
       this.scheduleRender();
     });
     this.dom.ctrlQrPadding?.addEventListener("input", (e) => {
       this.qrOptions.padding = Number(e.target.value);
-      if (this.dom.valQrPadding) this.dom.valQrPadding.textContent = `${e.target.value}px`;
+      showControlValue("qrPadding", `${e.target.value}px`);
       this.scheduleRender();
     });
     this.dom.ctrlTransparentBg?.addEventListener("change", (e) => {
@@ -6220,17 +6319,17 @@ ${shown2.join("\n")}`, true);
     });
     this.dom.ctrlGradientColor1?.addEventListener("input", (e) => {
       this.qrOptions.gradientColor1 = e.target.value;
-      if (this.dom.valGradientColor1) this.dom.valGradientColor1.textContent = e.target.value;
+      showControlValue("gradientColor1", e.target.value);
       this.scheduleRender();
     });
     this.dom.ctrlGradientColor2?.addEventListener("input", (e) => {
       this.qrOptions.gradientColor2 = e.target.value;
-      if (this.dom.valGradientColor2) this.dom.valGradientColor2.textContent = e.target.value;
+      showControlValue("gradientColor2", e.target.value);
       this.scheduleRender();
     });
     this.dom.ctrlGradientRotation?.addEventListener("input", (e) => {
       this.qrOptions.gradientRotation = Number(e.target.value);
-      if (this.dom.valGradientRotation) this.dom.valGradientRotation.textContent = `${e.target.value}°`;
+      showControlValue("gradientRotation", `${e.target.value}°`);
       this.scheduleRender();
     });
     this.dom.ctrlCornerType?.addEventListener("change", (e) => {
@@ -6239,6 +6338,7 @@ ${shown2.join("\n")}`, true);
     });
     this.dom.ctrlCornerColor?.addEventListener("input", (e) => {
       this.qrOptions.cornerColor = e.target.value;
+      showControlValue("cornerColor", e.target.value);
       this.scheduleRender();
     });
     this.dom.ctrlCornerDotType?.addEventListener("change", (e) => {
@@ -6247,6 +6347,7 @@ ${shown2.join("\n")}`, true);
     });
     this.dom.ctrlCornerDotColor?.addEventListener("input", (e) => {
       this.qrOptions.cornerDotColor = e.target.value;
+      showControlValue("cornerDotColor", e.target.value);
       this.scheduleRender();
     });
     this.dom.btnPreviewRetry?.addEventListener("click", () => {

@@ -1400,7 +1400,16 @@
    "34-error-messages.spec.mjs › ERR-06 homepage pdf417: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
    "34-error-messages.spec.mjs › ERR-07 homepage QR code: text that does not fit gives the plain message",
    "34-error-messages.spec.mjs › ERR-08 homepage isbn: 12 digits without hyphens make the barcode",
-   "34-error-messages.spec.mjs › ERR-09 a fixed Data Matrix size: \"larger size\" only when a larger size can help"
+   "34-error-messages.spec.mjs › ERR-09 a fixed Data Matrix size: \"larger size\" only when a larger size can help",
+   "35-exact-controls.spec.mjs › EXACT · colour codes › EXACT-07 every way of writing a colour sets the picker",
+   "35-exact-controls.spec.mjs › EXACT · colour codes › EXACT-08 a wrong or see-through code keeps the last colour and says so",
+   "35-exact-controls.spec.mjs › EXACT · colour codes › EXACT-09 all eight pickers and their boxes follow each other, and the code changes",
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-01 a typed padding draws the same code as the slider",
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-02 out-of-range, empty, wrong and cancelled values",
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-03 minus and plus move one step and stop at the ends",
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-04 bar height: buttons move 1 mm, typing keeps 0.05 mm, the GS1 warning follows",
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-05 PDF417 columns: a typed number leaves Auto, \"auto\" returns to it",
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-06 QR sliders: padding, gradient angle and corner radius keep the typed number"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1847,7 +1856,16 @@
    "34-error-messages.spec.mjs › ERR-06 homepage pdf417: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
    "34-error-messages.spec.mjs › ERR-07 homepage QR code: text that does not fit gives the plain message",
    "34-error-messages.spec.mjs › ERR-08 homepage isbn: 12 digits without hyphens make the barcode",
-   "34-error-messages.spec.mjs › ERR-09 a fixed Data Matrix size: \"larger size\" only when a larger size can help"
+   "34-error-messages.spec.mjs › ERR-09 a fixed Data Matrix size: \"larger size\" only when a larger size can help",
+   "35-exact-controls.spec.mjs › EXACT · colour codes › EXACT-07 every way of writing a colour sets the picker",
+   "35-exact-controls.spec.mjs › EXACT · colour codes › EXACT-08 a wrong or see-through code keeps the last colour and says so",
+   "35-exact-controls.spec.mjs › EXACT · colour codes › EXACT-09 all eight pickers and their boxes follow each other, and the code changes",
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-01 a typed padding draws the same code as the slider",
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-02 out-of-range, empty, wrong and cancelled values",
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-03 minus and plus move one step and stop at the ends",
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-04 bar height: buttons move 1 mm, typing keeps 0.05 mm, the GS1 warning follows",
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-05 PDF417 columns: a typed number leaves Auto, \"auto\" returns to it",
+   "35-exact-controls.spec.mjs › EXACT · slider values › EXACT-06 QR sliders: padding, gradient angle and corner radius keep the typed number"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2111,7 +2129,8 @@
   "e2e/specs/32-supplies.spec.mjs": 32,
   "e2e/specs/33-batch-csv.spec.mjs": 55,
   "unit/csv-reader.test.js": 60,
-  "e2e/specs/34-error-messages.spec.mjs": 24
+  "e2e/specs/34-error-messages.spec.mjs": 24,
+  "e2e/specs/35-exact-controls.spec.mjs": 35
  },
  "allowedSkips": [
   {

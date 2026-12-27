@@ -319,7 +319,7 @@ export class Studio {
   }
 
   async badgeText(id) {
-    return (await this.page.locator(`#val-${id}`).textContent())?.trim();
+    return (await this.page.locator(`#val-${id}`).inputValue()).trim();
   }
 
   // -------------------------------------------------------------------------

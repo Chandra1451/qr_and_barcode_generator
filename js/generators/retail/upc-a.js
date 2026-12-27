@@ -5,8 +5,8 @@
  * Powered by bwip-js (bcid: upca). Standard retail barcode in North America (USA & Canada).
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.50';
-import { computeUpcA } from '../../core/checksums.js?v=3.50';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.51';
+import { computeUpcA } from '../../core/checksums.js?v=3.51';
 
 export default {
   id: "upc-a",

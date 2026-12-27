@@ -1721,6 +1721,7 @@ h1, h2, h3, h4 {
 
 .control-label-row {
   display: flex;
+  gap: 0.6rem;
   justify-content: space-between;
   align-items: center;
 }
@@ -1745,6 +1746,104 @@ h1, h2, h3, h4 {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+}
+
+/* The value beside a slider or colour picker, as a box to type or paste in (js/core/control-inputs.js) */
+.control-value-input {
+  flex: none;
+  width: 7.5ch;
+  box-sizing: border-box;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  background: var(--surface);
+  border: 1.5px solid var(--ink-black);
+  padding: 0.2rem 0.35rem;
+  border-radius: 4px;
+  color: var(--text-primary);
+}
+
+.control-label-tools .control-value-input {
+  width: 11ch;
+}
+
+.control-value-input.control-color-code {
+  flex: 0 1 auto;
+  min-width: 0;
+  width: 100%;
+  max-width: 13rem;
+  height: 40px;
+  padding: 0 0.6rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.control-value-input:hover {
+  background: var(--surface-alt);
+}
+
+.control-value-input[aria-invalid] {
+  border-color: var(--scanner-laser);
+}
+
+.slider-step-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.form-group > .slider-step-row {
+  margin-top: 0.35rem;
+}
+
+.slider-step-row .tactile-slider {
+  flex: 1;
+  min-width: 0;
+}
+
+.slider-step-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1.5px solid var(--ink-black);
+  border-radius: 4px;
+  color: var(--text-primary);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.slider-step-btn:hover {
+  background: var(--surface-alt);
+}
+
+.slider-step-btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.control-value-input:focus-visible,
+.slider-step-btn:focus-visible,
+.tactile-slider:focus-visible {
+  outline: 3px solid var(--scanner-laser);
+  outline-offset: 2px;
+}
+
+/* Fingers: bigger buttons, and 16px text so iPhones do not zoom in on the box */
+@media (pointer: coarse) {
+  .control-value-input {
+    font-size: 16px;
+    min-height: 36px;
+  }
+
+  .slider-step-btn {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 /* "Auto" reset beside a slider's value (e.g. PDF417 Data Columns) */

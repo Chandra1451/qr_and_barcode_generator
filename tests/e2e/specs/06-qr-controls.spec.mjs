@@ -37,7 +37,7 @@ test.describe('QRC · styling controls change the preview', () => {
       for (const v of c.values) {
         await studio.setControl(c.id, v);
         previous = await studio.waitForChange(previous, { what: `${c.id} → ${v}` });
-        if (c.badge) expect(await studio.page.locator(`#val-${c.id}`).textContent()).toContain(c.badge(v));
+        if (c.badge) expect(await studio.badgeText(c.id)).toContain(c.badge(v));
       }
       const last = c.values[c.values.length - 1];
       const ref = await referenceFingerprint(context, { controls: { [c.id]: last } });
@@ -100,7 +100,7 @@ test.describe('QRC · styling controls change the preview', () => {
       await studio.setControl(id, v);
       before = await studio.waitForChange(before, { what: `${id} → ${v}` });
     }
-    await expect(page.locator('#val-gradientRotation')).toContainText('135');
+    await expect(page.locator('#val-gradientRotation')).toHaveValue('135°');
     await studio.setControl('gradientEnabled', false);
     await expect(panel).toBeHidden();
     await studio.waitForChange(before, { what: 'gradient off' });
@@ -136,7 +136,7 @@ test.describe('QRC · styling controls change the preview', () => {
         const px = getComputedStyle(c).borderTopLeftRadius.endsWith('%') ? (css / 100) * shown : css;
         return Math.abs(px - Number(rad) * (shown / c.width)) < 0.75;
       }, r), `radius ${r}: on-screen curve matches the image`).toBe(true);
-      await expect(page.locator('#val-cornerRadius')).toContainText(`${r}px`);
+      await expect(page.locator('#val-cornerRadius')).toHaveValue(`${r}px`);
     }
   });
 });

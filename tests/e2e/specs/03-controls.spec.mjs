@@ -200,7 +200,7 @@ test.describe('CTRL · barcode styling panel (all non-QR generators)', () => {
       await studio.page.locator('.corner-preset-btn[data-radius="18"]').click();
       const rounded = await studio.waitForChange(sharp, { what: `${g.id}: corner radius 18` });
       expect(rounded.transparentRatio, `${g.id}: rounded corners should cut transparent corners`).toBeGreaterThan(0);
-      expect(await studio.page.locator('#val-cornerRadius').textContent()).toContain('18px');
+      expect(await studio.badgeText('cornerRadius')).toContain('18px');
     }
   });
 });
@@ -217,7 +217,7 @@ test.describe('CTRL-GS1 · bar height warnings', () => {
       const warning = page.locator('#warn-height');
       if (id !== 'itf-14') {
         await expect(slider).toHaveValue(String(minimum));
-        await expect(page.locator('#val-height')).toHaveText(`${minimum}mm`);
+        await expect(page.locator('#val-height')).toHaveValue(`${minimum}mm`);
       }
       await expect(warning).toBeHidden();
       await slider.fill(String(low));
