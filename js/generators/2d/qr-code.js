@@ -26,25 +26,25 @@ export default {
     {
       id: "errorCorrectionLevel",
       type: "select",
-      label: "Error Correction Level",
+      label: "Damage protection (error correction)",
       options: [
         { label: "Low (7% recovery)", value: "L" },
         { label: "Medium (15% recovery)", value: "M" },
-        { label: "Quartile (25% recovery)", value: "Q" },
-        { label: "High (30% recovery - Recommended with logo)", value: "H" }
+        { label: "Medium high (25% recovery)", value: "Q" },
+        { label: "High (30% recovery, best with a logo)", value: "H" }
       ],
       default: "M"
     },
     {
       id: "dotsType",
       type: "select",
-      label: "Dot Geometry Style",
+      label: "Dot shape",
       options: [
-        { label: "Rounded Smooth", value: "rounded" },
-        { label: "Circular Dots", value: "dots" },
-        { label: "Classy Modern", value: "classy" },
-        { label: "Classy Rounded", value: "classy-rounded" },
-        { label: "Standard Square", value: "square" },
+        { label: "Rounded", value: "rounded" },
+        { label: "Dots", value: "dots" },
+        { label: "Classy", value: "classy" },
+        { label: "Classy rounded", value: "classy-rounded" },
+        { label: "Square", value: "square" },
         { label: "Extra Rounded", value: "extra-rounded" }
       ],
       default: "rounded"
@@ -52,31 +52,31 @@ export default {
     {
       id: "dotsColor",
       type: "color",
-      label: "Pattern Color (Solid)",
+      label: "Code colour",
       default: "#0f172a"
     },
     {
       id: "gradientEnabled",
       type: "toggle",
-      label: "Use Two-Color Gradient",
+      label: "Blend two colours",
       default: false
     },
     {
       id: "gradientColor1",
       type: "color",
-      label: "Gradient Color 1",
+      label: "First colour",
       default: "#06b6d4"
     },
     {
       id: "gradientColor2",
       type: "color",
-      label: "Gradient Color 2",
+      label: "Second colour",
       default: "#3b82f6"
     },
     {
       id: "gradientRotation",
       type: "slider",
-      label: "Gradient Angle",
+      label: "Blend angle",
       min: 0,
       max: 360,
       default: 45,
@@ -85,7 +85,7 @@ export default {
     {
       id: "cornerType",
       type: "select",
-      label: "Corner Eye Frame",
+      label: "Outer shape",
       options: [
         { label: "Extra Rounded", value: "extra-rounded" },
         { label: "Smooth Square", value: "square" },
@@ -96,13 +96,13 @@ export default {
     {
       id: "cornerColor",
       type: "color",
-      label: "Eye Frame Color",
+      label: "Outer colour",
       default: "#0f172a"
     },
     {
       id: "cornerDotType",
       type: "select",
-      label: "Corner Eye Pupil",
+      label: "Inner shape",
       options: [
         { label: "Circular Dot", value: "dot" },
         { label: "Square Dot", value: "square" }
@@ -112,19 +112,19 @@ export default {
     {
       id: "cornerDotColor",
       type: "color",
-      label: "Eye Pupil Color",
+      label: "Inner colour",
       default: "#06b6d4"
     },
     {
       id: "backgroundColor",
       type: "color",
-      label: "Background Color",
+      label: "Background colour",
       default: "#ffffff"
     },
     {
       id: "padding",
       type: "slider",
-      label: "Quiet Zone Padding",
+      label: "Space around the code",
       min: 0,
       max: 40,
       default: 10,

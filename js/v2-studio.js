@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.53';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.53';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.54';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.54';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,18 +23,18 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.53';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.53';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.53';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.53';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.53';
-import { mountSavedLook } from './core/saved-look.js?v=3.53';
-import { mountScanCheck } from './reader/scan-check.js?v=3.53';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.53';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.53';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.53';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.53';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.53';
+} from './generators/registry.js?v=3.54';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.54';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.54';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.54';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.54';
+import { mountSavedLook } from './core/saved-look.js?v=3.54';
+import { mountScanCheck } from './reader/scan-check.js?v=3.54';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.54';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.54';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.54';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.54';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.54';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -43,7 +43,7 @@ import {
   exportSingleLabelPdf,
   exportLabelSheetPdf,
   printThermalRoll
-} from './export/label-maker.js?v=3.53';
+} from './export/label-maker.js?v=3.54';
 
 class V2StudioApp {
   constructor() {
@@ -941,7 +941,7 @@ class V2StudioApp {
       this.showLogoPreview(preset.dataUrl);
       this.syncEccControlLock();
       this.scheduleRender();
-      this.showToast(`Applied ${preset.name} brand icon. Auto-locked to ECC Level H (30%).`);
+      this.showToast(`${preset.name} icon added. Damage protection is set to High (30%).`);
     } else {
       this.clearLogo();
     }
@@ -1011,7 +1011,7 @@ class V2StudioApp {
       this.showLogoPreview(this.activeLogoDataUrl);
       this.syncEccControlLock();
       this.scheduleRender();
-      this.showToast('Center logo attached! Error correction locked to Level H (30%).');
+      this.showToast('Logo added. Damage protection is set to High (30%).');
     };
     reader.readAsDataURL(file);
   }
@@ -1034,7 +1034,7 @@ class V2StudioApp {
     });
     this.syncEccControlLock();
     this.scheduleRender();
-    if (!quiet) this.showToast('Center logo cleared.');
+    if (!quiet) this.showToast('Logo removed.');
   }
 
   syncEccControlLock() {
@@ -1042,7 +1042,7 @@ class V2StudioApp {
     if (this.activeLogoDataUrl && this.currentGenerator?.id === 'qr-code') {
       this.dom.ctrlErrorCorrectionLevel.value = 'H';
       this.dom.ctrlErrorCorrectionLevel.disabled = true;
-      this.dom.ctrlErrorCorrectionLevel.title = 'Locked to High (30% recovery) while a center logo is active.';
+      this.dom.ctrlErrorCorrectionLevel.title = 'Stays on High (30% recovery) while there is a logo in the middle.';
       this.qrOptions.errorCorrectionLevel = 'H';
     } else {
       this.dom.ctrlErrorCorrectionLevel.disabled = false;

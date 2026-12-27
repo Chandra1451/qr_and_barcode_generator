@@ -3950,7 +3950,7 @@ const ARTICLES = [
               </tr>
               <tr>
                 <th scope="row">Printed digit placement</th>
-                <td>First digit left of bars, check digit right of bars; 10 digits centered below</td>
+                <td>First digit left of bars, check digit right of bars; 10 digits centred below</td>
                 <td>First digit floating outside left quiet zone; remaining 12 digits split below</td>
               </tr>
               <tr>

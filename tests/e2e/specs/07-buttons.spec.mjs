@@ -248,7 +248,7 @@ test.describe('BTN · checksum helper', () => {
 });
 
 test.describe('BTN · stage toolbar and panels', () => {
-  test('BTN-40 "Toggle BG" switches the checkerboard on and off', async ({ studio, page }) => {
+  test('BTN-40 "Checkerboard" switches the checkerboard on and off', async ({ studio, page }) => {
     await studio.open();
     const stage = page.locator('#preview-stage');
     const had = await stage.evaluate((e) => e.classList.contains('checkerboard-active'));

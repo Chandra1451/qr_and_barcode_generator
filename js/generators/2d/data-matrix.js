@@ -28,7 +28,7 @@ export default {
       // symbol that fits. Rectangles are left out until the label layout handles them (UCM-DM-01).
       id: "symbolSize",
       type: "select",
-      label: "Symbol Size",
+      label: "Squares per side",
       options: [
         { label: "Auto (smallest that fits)", value: "auto" },
         ...[10, 12, 14, 16, 18, 20, 22, 24, 26, 32, 36, 40, 44, 48, 52, 64, 72, 80, 88, 96, 104, 120, 132, 144]
@@ -39,7 +39,7 @@ export default {
     {
       id: "scale",
       type: "slider",
-      label: "Scale / Resolution",
+      label: "Size",
       min: 2,
       max: 8,
       default: 4
@@ -47,7 +47,7 @@ export default {
     {
       id: "padding",
       type: "slider",
-      label: "Quiet Zone Padding",
+      label: "Space around the code",
       min: 0,
       max: 40,
       // 5 modules: the same margin the earlier half-module padding drew at 10 (UCM-DM-02).
@@ -73,7 +73,7 @@ export default {
     } catch (err) {
       // bwip-js reports a symbol that is too small for the data as "datamatrixNoValidSymbol".
       if (size && /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause))) {
-        throw new Error(`Too much data for a ${size[1]} × ${size[2]} symbol. Choose a larger size, or Auto.`);
+        throw new Error(`Too much data for a ${size[1]} × ${size[2]} symbol. Choose more squares per side, or Auto.`);
       }
       throw err;
     }

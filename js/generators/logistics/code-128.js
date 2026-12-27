@@ -26,7 +26,7 @@ export default {
     {
       id: "includetext",
       type: "toggle",
-      label: "Show Human-Readable Text",
+      label: "Show the text under the bars",
       default: true
     },
     {
@@ -41,7 +41,7 @@ export default {
     {
       id: "scale",
       type: "slider",
-      label: "Scale / Resolution",
+      label: "Size",
       min: 1,
       max: 5,
       default: 3
@@ -49,7 +49,7 @@ export default {
     {
       id: "padding",
       type: "slider",
-      label: "Quiet Zone Padding",
+      label: "Space around the code",
       min: 0,
       max: 40,
       default: 10,

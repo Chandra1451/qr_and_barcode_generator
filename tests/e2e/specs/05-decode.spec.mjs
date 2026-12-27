@@ -343,7 +343,7 @@ test.describe('DEC-DM · Data Matrix symbol size', () => {
     await studio.open('?symbology=data-matrix');
     await studio.setControl('symbolSize', '10x10');
     await expect(studio.errorBox).toBeVisible();
-    await expect(studio.errorText).toHaveText('Too much data for a 10 × 10 symbol. Choose a larger size, or Auto.');
+    await expect(studio.errorText).toHaveText('Too much data for a 10 × 10 symbol. Choose more squares per side, or Auto.');
     await studio.setControl('symbolSize', 'auto');
     await studio.waitForStableRender();
     await studio.expectNoRenderError();

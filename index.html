@@ -307,7 +307,7 @@
             <a href="pages/avery-5160-barcode-generator.html" class="v2-quick-btn" data-symbology="code-128" data-action="avery-5160" title="Print barcodes on a 30-label Avery 5160 sheet">
               <svg class="preset-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 9h16M4 15h16M12 3v18"/></svg><span>Avery 5160 sheet</span>
             </a>
-            <a href="pages/plain-text-qr-code-generator.html" class="v2-quick-btn" data-symbology="qr-code" data-wizard="url" title="Generate Custom Styled QR Code with Logo &amp; Colors">
+            <a href="pages/plain-text-qr-code-generator.html" class="v2-quick-btn" data-symbology="qr-code" data-wizard="url" title="Generate Custom Styled QR Code with Logo &amp; Colours">
               <svg class="preset-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span>Styled QR</span>
             </a>
             <a href="pages/wifi-qr-code-generator.html" class="v2-quick-btn" data-symbology="qr-code" data-wizard="wifi" title="Generate Wi-Fi Password Connect QR Code">
@@ -347,7 +347,7 @@
             <!-- Symbology Select Box -->
             <div class="form-group">
               <label class="form-label" for="symbology-select">
-                <span>Select Code Symbology</span>
+                <span>Choose a code type</span>
                 <span class="mono-eyebrow" style="font-size: 0.72rem;">10 formats, 13 QR types</span>
               </label>
               <select class="symbology-select-box" id="symbology-select"></select>
@@ -383,7 +383,7 @@
             <div id="standard-payload-group" style="display: none;">
               <div class="form-group">
                 <div class="form-label">
-                  <label for="payload-input">Barcode Payload Data</label>
+                  <label for="payload-input">Barcode number or text</label>
                   <button type="button" class="btn btn-ink btn-sm" id="auto-checksum-btn" style="display: none;">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     Auto Mod-10 Digit
@@ -431,7 +431,7 @@
             <!-- Dynamic Controls Deck (Height, Text, Error Correction) -->
             <div id="dynamic-controls-deck" style="margin-top: 1.25rem; display: none;">
               <div class="form-label" style="margin-bottom: 0.75rem;">
-                <span>Symbology Parameters</span>
+                <span>Barcode size and text</span>
               </div>
               <div class="dynamic-controls-grid" id="dynamic-controls-grid"></div>
             </div>
@@ -452,23 +452,23 @@
                 <!-- Row 1: Error Correction & Dot Geometry -->
                 <div class="style-grid-2">
                   <div class="form-group">
-                    <label class="form-label" for="ctrl-errorCorrectionLevel" style="font-size: 0.82rem;">Error Correction Level</label>
+                    <label class="form-label" for="ctrl-errorCorrectionLevel" style="font-size: 0.82rem;">Damage protection (error correction)</label>
                     <select class="symbology-select-box" id="ctrl-errorCorrectionLevel" style="padding: 0.5rem; font-size: 0.88rem;">
                       <option value="L">Low (7% recovery)</option>
                       <option value="M" selected>Medium (15% recovery)</option>
-                      <option value="Q">Quartile (25% recovery)</option>
-                      <option value="H">High (30% recovery - Recommended with logo)</option>
+                      <option value="Q">Medium high (25% recovery)</option>
+                      <option value="H">High (30% recovery, best with a logo)</option>
                     </select>
                   </div>
 
                   <div class="form-group">
-                    <label class="form-label" for="ctrl-dotsType" style="font-size: 0.82rem;">Dot Geometry Style</label>
+                    <label class="form-label" for="ctrl-dotsType" style="font-size: 0.82rem;">Dot shape</label>
                     <select class="symbology-select-box" id="ctrl-dotsType" style="padding: 0.5rem; font-size: 0.88rem;">
-                      <option value="rounded" selected>Rounded Smooth</option>
-                      <option value="dots">Circular Dots</option>
-                      <option value="classy">Classy Modern</option>
-                      <option value="classy-rounded">Classy Rounded</option>
-                      <option value="square">Standard Square</option>
+                      <option value="rounded" selected>Rounded</option>
+                      <option value="dots">Dots</option>
+                      <option value="classy">Classy</option>
+                      <option value="classy-rounded">Classy rounded</option>
+                      <option value="square">Square</option>
                       <option value="extra-rounded">Extra Rounded</option>
                     </select>
                   </div>
@@ -477,15 +477,15 @@
                 <!-- Row 2: Pattern Color & Background Color -->
                 <div class="style-grid-2" style="margin-top: 0.75rem;">
                   <div class="form-group">
-                    <label class="form-label" for="ctrl-dotsColor" style="font-size: 0.82rem;">Pattern Color (Solid)</label>
+                    <label class="form-label" for="ctrl-dotsColor" style="font-size: 0.82rem;">Code colour</label>
                     <div class="color-picker-row">
                       <input type="color" class="color-input-box" id="ctrl-dotsColor" value="#0f1117">
-                      <input type="text" class="control-value-input control-color-code" id="val-dotsColor" value="#0f1117" aria-label="Pattern colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
+                      <input type="text" class="control-value-input control-color-code" id="val-dotsColor" value="#0f1117" aria-label="Code colour, typed value" autocomplete="off" autocapitalize="off" spellcheck="false">
                     </div>
                   </div>
 
                   <div class="form-group">
-                    <label class="form-label" for="ctrl-backgroundColor" style="font-size: 0.82rem;">Background Color</label>
+                    <label class="form-label" for="ctrl-backgroundColor" style="font-size: 0.82rem;">Background colour</label>
                     <div class="color-picker-row">
                       <input type="color" class="color-input-box" id="ctrl-backgroundColor" value="#ffffff">
                       <input type="text" class="control-value-input control-color-code" id="val-backgroundColor" value="#ffffff" aria-label="Background colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -519,11 +519,11 @@
                 <!-- Row 3: Quiet Zone Margin & Transparent Background Toggle -->
                 <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--dot-grid-color);">
                   <div class="control-label-row">
-                    <label class="form-label" for="ctrl-qrPadding" style="font-size: 0.82rem; margin-bottom: 0;">Quiet Zone Padding</label>
-                    <input type="text" inputmode="decimal" class="control-value-input" id="val-qrPadding" value="10px" aria-label="Quiet zone padding value" autocomplete="off">
+                    <label class="form-label" for="ctrl-qrPadding" style="font-size: 0.82rem; margin-bottom: 0;">Space around the code</label>
+                    <input type="text" inputmode="decimal" class="control-value-input" id="val-qrPadding" value="10px" aria-label="Space around the code value" autocomplete="off">
                   </div>
                   <div style="margin-top: 0.35rem;">
-                    <div class="slider-step-row"><button type="button" class="slider-step-btn" data-step-for="qrPadding" data-dir="-1" aria-label="Decrease quiet zone padding"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10"/></svg></button><input type="range" class="tactile-slider" id="ctrl-qrPadding" min="0" max="40" value="10" step="1"><button type="button" class="slider-step-btn" data-step-for="qrPadding" data-dir="1" aria-label="Increase quiet zone padding"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div>
+                    <div class="slider-step-row"><button type="button" class="slider-step-btn" data-step-for="qrPadding" data-dir="-1" aria-label="Decrease space around the code"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10"/></svg></button><input type="range" class="tactile-slider" id="ctrl-qrPadding" min="0" max="40" value="10" step="1"><button type="button" class="slider-step-btn" data-step-for="qrPadding" data-dir="1" aria-label="Increase space around the code"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div>
                   </div>
                 </div>
 
@@ -538,7 +538,7 @@
                 <!-- Row 4: Two-Color Linear Gradient Suite -->
                 <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--dot-grid-color);">
                   <div class="control-row toggle-row" style="margin-bottom: 0.5rem;">
-                    <label class="form-label" for="ctrl-gradientEnabled" style="font-size: 0.82rem; margin-bottom: 0;">Use Two-Color Gradient</label>
+                    <label class="form-label" for="ctrl-gradientEnabled" style="font-size: 0.82rem; margin-bottom: 0;">Blend two colours</label>
                     <label class="tactile-toggle-switch">
                       <input type="checkbox" id="ctrl-gradientEnabled">
                       <span class="tactile-toggle-slider"></span>
@@ -548,60 +548,60 @@
                   <div id="gradient-controls-panel" style="display: none; margin-top: 0.65rem;">
                     <div class="style-grid-2">
                       <div class="form-group">
-                        <label class="form-label" for="ctrl-gradientColor1" style="font-size: 0.82rem;">Gradient Start</label>
+                        <label class="form-label" for="ctrl-gradientColor1" style="font-size: 0.82rem;">First colour</label>
                         <div class="color-picker-row">
                           <input type="color" class="color-input-box" id="ctrl-gradientColor1" value="#0f1117">
-                          <input type="text" class="control-value-input control-color-code" id="val-gradientColor1" value="#0f1117" aria-label="Gradient start colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
+                          <input type="text" class="control-value-input control-color-code" id="val-gradientColor1" value="#0f1117" aria-label="First colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
                         </div>
                       </div>
 
                       <div class="form-group">
-                        <label class="form-label" for="ctrl-gradientColor2" style="font-size: 0.82rem;">Gradient End</label>
+                        <label class="form-label" for="ctrl-gradientColor2" style="font-size: 0.82rem;">Second colour</label>
                         <div class="color-picker-row">
                           <input type="color" class="color-input-box" id="ctrl-gradientColor2" value="#1e3a8a">
-                          <input type="text" class="control-value-input control-color-code" id="val-gradientColor2" value="#1e3a8a" aria-label="Gradient end colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
+                          <input type="text" class="control-value-input control-color-code" id="val-gradientColor2" value="#1e3a8a" aria-label="Second colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
                         </div>
                       </div>
                     </div>
 
                     <div class="form-group" style="margin-top: 0.65rem;">
                       <div class="control-label-row">
-                        <label class="form-label" for="ctrl-gradientRotation" style="font-size: 0.82rem;">Gradient Angle</label>
-                        <input type="text" inputmode="decimal" class="control-value-input" id="val-gradientRotation" value="45°" aria-label="Gradient angle value" autocomplete="off">
+                        <label class="form-label" for="ctrl-gradientRotation" style="font-size: 0.82rem;">Blend angle</label>
+                        <input type="text" inputmode="decimal" class="control-value-input" id="val-gradientRotation" value="45°" aria-label="Blend angle value" autocomplete="off">
                       </div>
-                      <div class="slider-step-row"><button type="button" class="slider-step-btn" data-step-for="gradientRotation" data-dir="-1" aria-label="Decrease gradient angle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10"/></svg></button><input type="range" class="tactile-slider" id="ctrl-gradientRotation" min="0" max="360" value="45" step="1" data-nudge="5"><button type="button" class="slider-step-btn" data-step-for="gradientRotation" data-dir="1" aria-label="Increase gradient angle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div>
+                      <div class="slider-step-row"><button type="button" class="slider-step-btn" data-step-for="gradientRotation" data-dir="-1" aria-label="Decrease blend angle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10"/></svg></button><input type="range" class="tactile-slider" id="ctrl-gradientRotation" min="0" max="360" value="45" step="1" data-nudge="5"><button type="button" class="slider-step-btn" data-step-for="gradientRotation" data-dir="1" aria-label="Increase blend angle"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div>
                     </div>
                   </div>
                 </div>
 
                 <!-- Row 5: Corner Eyes Styling -->
                 <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--dot-grid-color);">
-                  <div class="form-label" style="font-size: 0.82rem; margin-bottom: 0.5rem;">Corner Eye Geometry &amp; Colors</div>
+                  <div class="form-label" style="font-size: 0.82rem; margin-bottom: 0.5rem;">Corner squares</div>
                   <div class="style-grid-2">
                     <div class="form-group">
-                      <label class="form-label" for="ctrl-cornerType" style="font-size: 0.78rem;">Eye Frame</label>
+                      <label class="form-label" for="ctrl-cornerType" style="font-size: 0.78rem;">Outer shape</label>
                       <select class="symbology-select-box" id="ctrl-cornerType" style="padding: 0.45rem; font-size: 0.85rem;">
                         <option value="extra-rounded" selected>Extra Rounded</option>
                         <option value="square">Smooth Square</option>
                         <option value="dot">Circular Dot</option>
                       </select>
-                      <label class="form-label" for="ctrl-cornerColor" style="font-size: 0.78rem; margin-top: 0.6rem;">Frame Color</label>
+                      <label class="form-label" for="ctrl-cornerColor" style="font-size: 0.78rem; margin-top: 0.6rem;">Outer colour</label>
                       <div class="color-picker-row">
                         <input type="color" class="color-input-box" id="ctrl-cornerColor" value="#0f1117">
-                        <input type="text" class="control-value-input control-color-code" id="val-cornerColor" value="#0f1117" aria-label="Eye frame colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
+                        <input type="text" class="control-value-input control-color-code" id="val-cornerColor" value="#0f1117" aria-label="Outer colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
                       </div>
                     </div>
 
                     <div class="form-group">
-                      <label class="form-label" for="ctrl-cornerDotType" style="font-size: 0.78rem;">Eye Pupil</label>
+                      <label class="form-label" for="ctrl-cornerDotType" style="font-size: 0.78rem;">Inner shape</label>
                       <select class="symbology-select-box" id="ctrl-cornerDotType" style="padding: 0.45rem; font-size: 0.85rem;">
                         <option value="dot" selected>Circular Dot</option>
                         <option value="square">Square Dot</option>
                       </select>
-                      <label class="form-label" for="ctrl-cornerDotColor" style="font-size: 0.78rem; margin-top: 0.6rem;">Pupil Color</label>
+                      <label class="form-label" for="ctrl-cornerDotColor" style="font-size: 0.78rem; margin-top: 0.6rem;">Inner colour</label>
                       <div class="color-picker-row">
                         <input type="color" class="color-input-box" id="ctrl-cornerDotColor" value="#0f1117">
-                        <input type="text" class="control-value-input control-color-code" id="val-cornerDotColor" value="#0f1117" aria-label="Eye pupil colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
+                        <input type="text" class="control-value-input control-color-code" id="val-cornerDotColor" value="#0f1117" aria-label="Inner colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
                       </div>
                     </div>
                   </div>
@@ -610,8 +610,8 @@
                 <!-- Row 6: Center Logo Studio -->
                 <div style="margin-top: 1rem; border-top: 1.5px dashed var(--dot-grid-color); padding-top: 1rem;">
                   <div class="control-label-row">
-                    <label class="form-label" style="font-size: 0.85rem; margin-bottom: 0;">Center Logo &amp; Brand Icon</label>
-                    <span class="mono-eyebrow" style="font-size: 0.7rem; color: var(--sensor-green-text);">Auto-locks error correction to 30%</span>
+                    <label class="form-label" style="font-size: 0.85rem; margin-bottom: 0;">Logo in the middle</label>
+                    <span class="mono-eyebrow" style="font-size: 0.7rem; color: var(--sensor-green-text);">Sets damage protection to High</span>
                   </div>
 
                   <!-- Tactile Logo Dropzone -->
@@ -658,14 +658,14 @@
                 <div id="barcode-styling-panel" style="display: none;">
                   <div class="style-grid-2">
                     <div class="form-group">
-                      <label class="form-label" for="ctrl-barcodeColor" style="font-size: 0.82rem;">Bar / Code Color</label>
+                      <label class="form-label" for="ctrl-barcodeColor" style="font-size: 0.82rem;">Code colour</label>
                       <div class="color-picker-row">
                         <input type="color" class="color-input-box" id="ctrl-barcodeColor" value="#0f1117">
-                        <input type="text" class="control-value-input control-color-code" id="val-barcodeColor" value="#0f1117" aria-label="Bar colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
+                        <input type="text" class="control-value-input control-color-code" id="val-barcodeColor" value="#0f1117" aria-label="Code colour, typed value" autocomplete="off" autocapitalize="off" spellcheck="false">
                       </div>
                     </div>
                     <div class="form-group">
-                      <label class="form-label" for="ctrl-barcodeBgColor" style="font-size: 0.82rem;">Background Color</label>
+                      <label class="form-label" for="ctrl-barcodeBgColor" style="font-size: 0.82rem;">Background colour</label>
                       <div class="color-picker-row">
                         <input type="color" class="color-input-box" id="ctrl-barcodeBgColor" value="#ffffff">
                         <input type="text" class="control-value-input control-color-code" id="val-barcodeBgColor" value="#ffffff" aria-label="Background colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -683,7 +683,7 @@
 
                   <!-- Quick Brand Palettes -->
                   <div style="margin-top: 1rem;">
-                    <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Quick Brand Palettes:</span>
+                    <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;">Or choose a ready-made colour set:</span>
                     <div class="barcode-preset-grid" id="barcode-preset-grid">
                       <button type="button" class="barcode-preset-chip" data-bar="#0f1117" data-bg="#ffffff" data-transparent="false">
                         <span class="preset-swatch" style="background: #0f1117;"></span>
@@ -714,12 +714,12 @@
                   <div class="control-label-row">
                     <label class="form-label" for="ctrl-cornerRadius" style="font-size: 0.84rem; margin-bottom: 0; display: flex; align-items: center; gap: 0.45rem;">
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/></svg>
-                      <span>Image Corner Radius</span>
+                      <span>Rounded image corners</span>
                     </label>
-                    <input type="text" inputmode="decimal" class="control-value-input" id="val-cornerRadius" value="0px" aria-label="Image corner radius value" autocomplete="off">
+                    <input type="text" inputmode="decimal" class="control-value-input" id="val-cornerRadius" value="0px" aria-label="Rounded image corners value" autocomplete="off">
                   </div>
                   <div style="margin-top: 0.45rem;">
-                    <div class="slider-step-row"><button type="button" class="slider-step-btn" data-step-for="cornerRadius" data-dir="-1" aria-label="Decrease image corner radius"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10"/></svg></button><input type="range" class="tactile-slider" id="ctrl-cornerRadius" min="0" max="48" value="0" step="1" data-nudge="2"><button type="button" class="slider-step-btn" data-step-for="cornerRadius" data-dir="1" aria-label="Increase image corner radius"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div>
+                    <div class="slider-step-row"><button type="button" class="slider-step-btn" data-step-for="cornerRadius" data-dir="-1" aria-label="Decrease rounded image corners"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10"/></svg></button><input type="range" class="tactile-slider" id="ctrl-cornerRadius" min="0" max="48" value="0" step="1" data-nudge="2"><button type="button" class="slider-step-btn" data-step-for="cornerRadius" data-dir="1" aria-label="Increase rounded image corners"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div>
                   </div>
                   <div class="corner-preset-row" id="corner-preset-row">
                     <button type="button" class="corner-preset-btn active" data-radius="0">0px (Sharp)</button>
@@ -770,12 +770,12 @@
                 <span class="scan-line-switch" aria-hidden="true"></span>
                 <span class="laser-status-tag status-on" id="laser-status-text">on</span>
               </button>
-              <button type="button" class="stage-tool-btn" id="btn-toggle-bg" title="Toggle Transparent Checkerboard Background">
+              <button type="button" class="stage-tool-btn" id="btn-toggle-bg" title="Show or hide a checkerboard behind the code">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <rect width="18" height="18" x="3" y="3" rx="2"/>
                   <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
                 </svg>
-                Toggle BG
+                Checkerboard
               </button>
             </div>
           </div>
@@ -790,7 +790,7 @@
 
             <div class="preview-error-box" id="preview-error-box">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              <span id="preview-error-text">Encoding Error</span>
+              <span id="preview-error-text">This code can&rsquo;t be made yet</span>
             </div>
             <!-- Engine loading status (UCM-LOAD-01): only while the engine for this code is loading or has failed -->
             <div class="preview-loading" id="preview-loading" hidden>
@@ -1064,7 +1064,7 @@
             <option value="avery-5160">Avery® 5160 / 8160 Compatible — 30 Labels / Sheet (Letter, 1" × 2.625")</option>
             <option value="avery-5163">Avery® 5163 / 8163 Compatible — 10 Labels / Sheet (Letter, 2" × 4")</option>
             <option value="avery-l7160">Avery® L7160 / J8160 Compatible — 21 Labels / Sheet (A4 Standard)</option>
-            <option value="single-center">Single Centered Display Sign — Full Page (A4 / Letter Poster)</option>
+            <option value="single-center">Single Centred Display Sign — Full Page (A4 / Letter Poster)</option>
           </select>
         </div>
 
@@ -1605,6 +1605,6 @@
 
   <!-- Application Module Entrypoint -->
   <script src="js/core/header-offset.js?v=1.0"></script>
-  <script type="module" src="js/bundles/studio.js?v=3.53"></script>
+  <script type="module" src="js/bundles/studio.js?v=3.54"></script>
 </body>
 </html>

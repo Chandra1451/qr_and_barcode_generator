@@ -26,7 +26,7 @@ export default {
     {
       id: "scale",
       type: "slider",
-      label: "Scale / Resolution",
+      label: "Size",
       min: 2,
       max: 8,
       default: 4
@@ -34,7 +34,7 @@ export default {
     {
       id: "padding",
       type: "slider",
-      label: "Quiet Zone Padding",
+      label: "Space around the code",
       min: 0,
       max: 40,
       // 5 modules: the same margin the earlier half-module padding drew at 10 (UCM-DM-02).
