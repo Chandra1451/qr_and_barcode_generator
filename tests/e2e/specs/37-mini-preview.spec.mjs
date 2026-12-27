@@ -26,7 +26,8 @@ test.describe('VIEW · phone', () => {
     await expect(page.locator('#mini-preview-btn')).toBeVisible();
     const bar = await box(page, '#mini-preview-btn');
     const header = await box(page, 'header');
-    expect(Math.abs(bar.top - header.bottom)).toBeLessThanOrEqual(2);
+    expect(bar.top, 'no gap between header and small preview').toBeLessThanOrEqual(header.bottom);
+    expect(bar.top).toBeGreaterThanOrEqual(header.bottom - 4);
     const moved = await page.evaluate(() => {
       const bar = document.getElementById('mini-preview');
       const measure = () => [document.documentElement.scrollHeight, document.querySelector('#ctrl-cornerRadius').getBoundingClientRect().top];
@@ -86,4 +87,18 @@ test.describe('VIEW · phone', () => {
       expect(Math.min(...heights), sel).toBeGreaterThanOrEqual(44);
     }
   });
+
+  for (const width of [320, 360, 390, 412, 430, 480, 520, 600]) {
+    test(`VIEW-15 both download buttons are whole inside the panel at ${width} px`, async ({ studio, page }) => {
+      await page.setViewportSize({ width, height: 760 });
+      await studio.open('?symbology=qr-code');
+      const panel = await box(page, '.inspector-card');
+      for (const id of ['#btn-download-png', '#btn-download-svg']) {
+        const b = await page.locator(id).evaluate((e) => ({ right: e.getBoundingClientRect().right, left: e.getBoundingClientRect().left, cut: e.scrollWidth - e.clientWidth }));
+        expect(b.left, id).toBeGreaterThanOrEqual(panel.left);
+        expect(b.right, id).toBeLessThanOrEqual(panel.right - 8);
+        expect(b.cut, `${id}: words cut off`).toBeLessThanOrEqual(0);
+      }
+    });
+  }
 });

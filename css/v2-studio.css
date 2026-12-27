@@ -1104,7 +1104,7 @@ h1, h2, h3, h4 {
 
 .mini-preview-btn {
   position: absolute;
-  inset: 0 0 auto;
+  inset: -3px 0 auto; /* tucked under the header's edge, so no page text shows between them */
   display: flex;
   align-items: center;
   gap: 0.9rem;
@@ -1390,6 +1390,14 @@ h1, h2, h3, h4 {
 .scan-check-output[data-kind="error"] { border-left-color: var(--scanner-laser); }
 .scan-check-output .scan-check-main { display: block; font-weight: 600; }
 .scan-check-output .scan-check-note { display: block; margin-top: 0.2rem; color: var(--text-secondary); }
+
+@media (max-width: 500px) {
+  .inspector-card > .action-row-main .btn {
+    min-width: 0;
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+}
 
 @media (max-width: 420px) {
   .action-dock .btn {

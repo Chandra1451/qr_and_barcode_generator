@@ -1881,7 +1881,15 @@
    "37-mini-preview.spec.mjs › VIEW · phone › VIEW-11 the small preview shows the new colour",
    "37-mini-preview.spec.mjs › VIEW · phone › VIEW-12 a code that cannot be drawn is marked in the small preview",
    "37-mini-preview.spec.mjs › VIEW · phone › VIEW-13 pressing the small preview goes back to the full one",
-   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-14 QR type buttons and colour sets are 44 px high"
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-14 QR type buttons and colour sets are 44 px high",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 320 px",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 360 px",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 390 px",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 412 px",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 430 px",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 480 px",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 520 px",
+   "37-mini-preview.spec.mjs › VIEW · phone › VIEW-15 both download buttons are whole inside the panel at 600 px"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2148,7 +2156,7 @@
   "e2e/specs/34-error-messages.spec.mjs": 24,
   "e2e/specs/35-exact-controls.spec.mjs": 35,
   "e2e/specs/36-studio-in-view.spec.mjs": 20,
-  "e2e/specs/37-mini-preview.spec.mjs": 16
+  "e2e/specs/37-mini-preview.spec.mjs": 20
  },
  "allowedSkips": [
   {
