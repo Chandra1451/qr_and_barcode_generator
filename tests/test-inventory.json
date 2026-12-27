@@ -1451,7 +1451,16 @@
    "42-scanner-tools.spec.mjs › TOOLS · compare › TOOLS-10 \"Compare others with this\" checks the next scans; HTML in the expected code stays text",
    "42-scanner-tools.spec.mjs › TOOLS · compare › TOOLS-11 Scan several: each row and the CSV say match or no match",
    "42-scanner-tools.spec.mjs › TOOLS · sound and vibration › TOOLS-20 both start off and a scan is silent; turned on, a scan beeps; the choice is remembered",
-   "42-scanner-tools.spec.mjs › TOOLS · sound and vibration › TOOLS-21 Vibration shows only on devices that can vibrate"
+   "42-scanner-tools.spec.mjs › TOOLS · sound and vibration › TOOLS-21 Vibration shows only on devices that can vibrate",
+   "43-scanner-camera.spec.mjs › CAM · camera list on computers (UCM-SCAN-04) › CAM-20 the list shows the camera names; choosing one opens it, and it is used again next time",
+   "43-scanner-camera.spec.mjs › CAM · camera list on computers (UCM-SCAN-04) › CAM-21 a camera that does not open: the one before returns, in the list too",
+   "43-scanner-camera.spec.mjs › CAM · camera list on computers (UCM-SCAN-04) › CAM-22 plugging a camera in or out while scanning updates the list",
+   "43-scanner-camera.spec.mjs › CAM · one code counts once (UCM-SCAN-04) › CAM-30 a code that stays in the picture is new only once, however long the page froze",
+   "43-scanner-camera.spec.mjs › CAM · picture size (UCM-SCAN-03) › CAM-10 when the picture turns upright the video is laid out again and keeps playing",
+   "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-01 on a phone with several lenses it changes between back and front only",
+   "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-02 a front camera that is still closing is tried again",
+   "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-03 a front camera that never opens: the back camera returns and the page says so",
+   "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-04 phones get the button and no list; one camera gets neither"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1948,7 +1957,16 @@
    "42-scanner-tools.spec.mjs › TOOLS · compare › TOOLS-10 \"Compare others with this\" checks the next scans; HTML in the expected code stays text",
    "42-scanner-tools.spec.mjs › TOOLS · compare › TOOLS-11 Scan several: each row and the CSV say match or no match",
    "42-scanner-tools.spec.mjs › TOOLS · sound and vibration › TOOLS-20 both start off and a scan is silent; turned on, a scan beeps; the choice is remembered",
-   "42-scanner-tools.spec.mjs › TOOLS · sound and vibration › TOOLS-21 Vibration shows only on devices that can vibrate"
+   "42-scanner-tools.spec.mjs › TOOLS · sound and vibration › TOOLS-21 Vibration shows only on devices that can vibrate",
+   "43-scanner-camera.spec.mjs › CAM · camera list on computers (UCM-SCAN-04) › CAM-20 the list shows the camera names; choosing one opens it, and it is used again next time",
+   "43-scanner-camera.spec.mjs › CAM · camera list on computers (UCM-SCAN-04) › CAM-21 a camera that does not open: the one before returns, in the list too",
+   "43-scanner-camera.spec.mjs › CAM · camera list on computers (UCM-SCAN-04) › CAM-22 plugging a camera in or out while scanning updates the list",
+   "43-scanner-camera.spec.mjs › CAM · one code counts once (UCM-SCAN-04) › CAM-30 a code that stays in the picture is new only once, however long the page froze",
+   "43-scanner-camera.spec.mjs › CAM · picture size (UCM-SCAN-03) › CAM-10 when the picture turns upright the video is laid out again and keeps playing",
+   "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-01 on a phone with several lenses it changes between back and front only",
+   "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-02 a front camera that is still closing is tried again",
+   "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-03 a front camera that never opens: the back camera returns and the page says so",
+   "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-04 phones get the button and no list; one camera gets neither"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2220,7 +2238,8 @@
   "e2e/specs/39-plain-words.spec.mjs": 3,
   "e2e/specs/40-studio-start.spec.mjs": 24,
   "e2e/specs/41-label-preview.spec.mjs": 28,
-  "e2e/specs/42-scanner-tools.spec.mjs": 45
+  "e2e/specs/42-scanner-tools.spec.mjs": 45,
+  "e2e/specs/43-scanner-camera.spec.mjs": 28
  },
  "allowedSkips": [
   {

@@ -15,10 +15,10 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
-import { validateMod10 } from '../core/checksums.js?v=3.57';
-import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.57';
-import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.57';
-import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.57';
+import { validateMod10 } from '../core/checksums.js?v=3.58';
+import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.58';
+import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.58';
+import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.58';
 
 export { normaliseFormat };
 
@@ -214,6 +214,8 @@ class ScannerPage {
       zoomOut: root.querySelector('#scan-zoom-out'),
       zoomIn: root.querySelector('#scan-zoom-in'),
       switchCam: root.querySelector('#scan-switch'),
+      cameraPick: root.querySelector('#scan-camera-pick'),
+      cameraList: root.querySelector('#scan-camera-list'),
       status: root.querySelector('#scan-status'),
       results: root.querySelector('#scan-results'),
       preview: root.querySelector('#scan-preview'),
@@ -227,7 +229,12 @@ class ScannerPage {
     this.previewUrl = null;
     this.frameNo = 0;
     this.hitTimer = null;
-    this.deviceId = null; // the camera in use, so "Scan another" reopens the same one
+    // The camera in use, so "Scan another" reopens the same one. Phones say which way a camera faces and are
+    // asked by direction: the browser then picks its normal back camera, not one single lens. Others go by id.
+    this.facing = 'environment';
+    this.deviceId = null;
+    this.opening = false;
+    this.redrawTimer = null;
     this.torchOn = false;
     this.zoom = null; // { min, max, inc, value } when the camera supports zoom
     // Scan several (UCM-IDEAS-02 Release C): off by default; codes go to a list kept in memory only.
@@ -288,6 +295,9 @@ class ScannerPage {
     this.dom.zoomOut.addEventListener('click', () => this.stepZoom(-1));
     this.dom.zoomIn.addEventListener('click', () => this.stepZoom(1));
     this.dom.switchCam.addEventListener('click', () => this.switchCamera());
+    this.dom.cameraList.addEventListener('change', () => this.chooseCamera(this.dom.cameraList.value));
+    navigator.mediaDevices.addEventListener?.('devicechange', () => { if (this.stream) this.offerCameras(); });
+    this.dom.video.addEventListener('resize', () => this.redrawVideo());
     this.dom.several.addEventListener('click', () => this.toggleSeveral());
     this.dom.expected.addEventListener('input', () => this.expectedChanged());
     this.dom.expectedClear.addEventListener('click', () => { this.setExpected(''); this.dom.expected.focus(); });
@@ -393,31 +403,48 @@ class ScannerPage {
     }
   }
 
-  async startCamera(deviceId = this.deviceId) {
-    if (this.stream) return;
+  /** Opens the camera named by this.deviceId, or else the one facing this.facing. */
+  async openCamera() {
+    const size = { width: { ideal: 1280 }, height: { ideal: 720 } };
+    const which = this.deviceId ? { deviceId: { exact: this.deviceId } } : { facingMode: { ideal: this.facing } };
+    const open = () => navigator.mediaDevices.getUserMedia({ audio: false, video: { ...which, ...size } });
+    try {
+      return await open();
+    } catch (err) {
+      if (err?.name !== 'NotReadableError') throw err;
+      // Some phones need a moment to let go of the camera that was just closed.
+      await new Promise((r) => setTimeout(r, 300));
+      return open();
+    }
+  }
+
+  /** Returns true when the camera is running. quiet: leave the message about a failure to the caller. */
+  async startCamera({ quiet = false } = {}) {
+    if (this.stream || this.opening) return false;
+    this.opening = true;
     this.feedback.ready();
     this.clearResults();
     this.showPreview(null);
     this.setStatus('Asking for camera permission…', 'busy');
-    const size = { width: { ideal: 1280 }, height: { ideal: 720 } };
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({
-        audio: false,
-        video: deviceId ? { deviceId: { exact: deviceId }, ...size } : { facingMode: { ideal: 'environment' }, ...size }
-      });
+      this.stream = await this.openCamera();
     } catch (err) {
+      this.opening = false;
       this.stream = null;
       const denied = err && (err.name === 'NotAllowedError' || err.name === 'SecurityError');
-      if (deviceId && !denied) {
+      if (quiet) return false;
+      if ((this.deviceId || this.facing !== 'environment') && !denied) {
         // The remembered camera is gone (unplugged, or a different device); fall back to the back camera.
         this.deviceId = null;
-        return this.startCamera(null);
+        this.facing = 'environment';
+        return this.startCamera();
       }
       this.setStatus(denied
         ? 'Camera access was blocked. Allow the camera in your browser settings, or upload a photo instead.'
         : 'No camera could be started on this device. You can upload a photo instead.', 'error');
-      return;
+      return false;
     }
+    this.opening = false;
     const { video, cameraBox, cameraBtn } = this.dom;
     video.srcObject = this.stream;
     cameraBox.hidden = false;
@@ -446,16 +473,38 @@ class ScannerPage {
     this.frameNo = 0;
     this.setupCameraControls();
     this.scheduleFrame();
+    clearTimeout(this.redrawTimer);
+    this.redrawTimer = setTimeout(() => this.redrawVideo(), 500);
+    return true;
+  }
+
+  /**
+   * An iPhone can start the camera sideways and then turn it upright without resizing the picture, which left it
+   * small in the middle of a black box (owner's screenshot, 2026-12-27). Laying the video out again resizes it.
+   */
+  redrawVideo() {
+    const { video } = this.dom;
+    if (!this.stream || this.hitTimer) return;
+    video.style.display = 'none';
+    void video.offsetHeight;
+    video.style.display = '';
+    if (video.paused) video.play().catch(() => {});
   }
 
   /** Light, zoom and camera switch appear only when this camera and browser support them: no dead buttons. */
   async setupCameraControls() {
-    const { torch, zoomOut, zoomIn, switchCam } = this.dom;
-    const stream = this.stream;
-    const track = stream?.getVideoTracks()[0];
+    const { torch, zoomOut, zoomIn } = this.dom;
+    const track = this.stream?.getVideoTracks()[0];
     if (!track) return;
     const settings = typeof track.getSettings === 'function' ? track.getSettings() : {};
-    if (settings.deviceId) this.deviceId = settings.deviceId;
+    // A laptop can also say its camera faces the user, so only touch devices are asked by direction.
+    const touch = Boolean(window.matchMedia?.('(pointer: coarse)').matches);
+    if (touch && (settings.facingMode === 'environment' || settings.facingMode === 'user')) {
+      this.facing = settings.facingMode;
+      this.deviceId = null;
+    } else if (settings.deviceId) {
+      this.deviceId = settings.deviceId;
+    }
     const caps = typeof track.getCapabilities === 'function' ? (track.getCapabilities() || {}) : {};
 
     this.torchOn = false;
@@ -480,13 +529,27 @@ class ScannerPage {
       track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
     }
 
-    // Camera names are only listed after permission is given, so ask now.
+    await this.offerCameras();
+  }
+
+  /** With two or more cameras: phones get "Switch camera", computers a list of names. Names need permission first. */
+  async offerCameras() {
+    const { switchCam, cameraPick, cameraList } = this.dom;
+    const stream = this.stream;
+    let cams = [];
     try {
-      const cams = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
-      if (this.stream === stream) switchCam.hidden = cams.length < 2;
-    } catch {
-      switchCam.hidden = true;
-    }
+      cams = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
+    } catch { /* no list: neither control shows */ }
+    if (this.stream !== stream) return;
+    const several = cams.length > 1;
+    switchCam.hidden = !several || Boolean(this.deviceId);
+    cameraPick.hidden = !several || !this.deviceId;
+    cameraList.replaceChildren(...cams.map((d, i) => {
+      // Chrome adds the USB number to the name, as in "USB Camera (046d:0825)".
+      const name = d.label.replace(/\s*\([0-9a-f]{4}:[0-9a-f]{4}\)$/i, '').trim();
+      return new Option(name || `Camera ${i + 1}`, d.deviceId);
+    }));
+    cameraList.value = this.deviceId ?? '';
   }
 
   async toggleTorch() {
@@ -525,17 +588,34 @@ class ScannerPage {
     }
   }
 
-  async switchCamera() {
-    let cams = [];
-    try {
-      cams = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
-    } catch { /* keep the current camera */ }
-    if (cams.length < 2) return;
-    const i = cams.findIndex((d) => d.deviceId === this.deviceId);
-    const next = cams[(i + 1) % cams.length].deviceId;
+  /** Phones: back or front. */
+  switchCamera() {
+    return this.changeCamera({ facing: this.facing === 'user' ? 'environment' : 'user', deviceId: null });
+  }
+
+  /** Computers: the camera picked from the list. */
+  async chooseCamera(deviceId) {
+    await this.changeCamera({ facing: this.facing, deviceId });
+    if (!this.dom.cameraPick.hidden) this.dom.cameraList.focus(); // the view was closed and opened again
+  }
+
+  /** Opens another camera. If it does not open, goes back to the one in use and says so. */
+  async changeCamera(next) {
+    if (!this.stream || this.opening) return;
+    const before = { facing: this.facing, deviceId: this.deviceId };
     this.stopCamera();
-    this.deviceId = next;
-    await this.startCamera(next);
+    Object.assign(this, next);
+    if (await this.startCamera({ quiet: true })) {
+      await this.offerCameras();
+      const now = this.stream?.getVideoTracks()[0]?.getSettings?.() || {};
+      if (next.deviceId || !now.facingMode || now.facingMode === next.facing) return;
+      // Asked for the other side and got the same camera again.
+    } else {
+      Object.assign(this, before);
+      if (!await this.startCamera()) return;
+      await this.offerCameras();
+    }
+    this.setStatus('The other camera could not be opened, so this one is still in use.', 'error');
   }
 
   scheduleFrame(delay = CAMERA_INTERVAL_MS) {
@@ -566,10 +646,10 @@ class ScannerPage {
         const results = await decodeImageData(data, { ...READER_OPTIONS, maxNumberOfSymbols: 4 });
         if (!this.stream) return;
         // Scan several was switched while this frame was being read: drop it; the next frame uses the new mode.
-        if (results.length && mode === this.modeChanges) {
+        if (mode === this.modeChanges) {
           if (this.several) {
-            this.addSeveral(results);
-          } else {
+            this.addSeveral(results); // also when empty: that is how a code is known to have left the picture
+          } else if (results.length) {
             this.showHit(results);
             return;
           }
@@ -643,12 +723,14 @@ class ScannerPage {
     this.hitTimer = null;
     clearTimeout(this.flashTimer);
     this.flashTimer = null;
+    clearTimeout(this.redrawTimer);
+    this.redrawTimer = null;
     this.root.classList.remove('is-camera-on', 'is-camera-hit');
     if (this.stream) {
       this.stream.getTracks().forEach((t) => t.stop());
       this.stream = null;
     }
-    const { video, cameraBox, cameraBtn, torch, zoomOut, zoomIn, switchCam } = this.dom;
+    const { video, cameraBox, cameraBtn, torch, zoomOut, zoomIn, switchCam, cameraPick } = this.dom;
     video.srcObject = null;
     cameraBox.hidden = true;
     cameraBtn.hidden = false;
@@ -656,6 +738,7 @@ class ScannerPage {
     zoomOut.hidden = true;
     zoomIn.hidden = true;
     switchCam.hidden = true;
+    cameraPick.hidden = true;
     this.torchOn = false;
     this.zoom = null;
   }

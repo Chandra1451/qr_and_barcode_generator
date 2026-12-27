@@ -321,7 +321,8 @@ test.describe('SCAN · camera reads through the aiming frame (UCM-SCAN-01)', () 
     await page.goto(SCANNER);
     await page.locator('#scan-camera-btn').click();
     await expect(page.locator('#scan-torch')).toBeVisible();
-    await expect(page.locator('#scan-switch')).toBeVisible();
+    // Phones that name the side get the button, everything else the camera list (UCM-SCAN-04).
+    await expect(page.locator('#scan-camera-pick')).toBeVisible();
     await expect(page.locator('#scan-zoom-out')).toBeDisabled();
     await page.locator('#scan-zoom-in').click();
     await expect(page.locator('#scan-zoom-out')).toBeEnabled();

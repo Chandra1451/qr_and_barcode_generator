@@ -317,6 +317,29 @@
   color: var(--sensor-green-text);
 }
 
+/* Camera list on computers with two or more cameras (UCM-SCAN-04). */
+.scan-camera-pick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 560px;
+  margin: 0 auto 0.75rem;
+}
+.scan-camera-pick[hidden] { display: none; }
+.scan-camera-pick label { font-weight: 700; }
+.scan-camera-pick select {
+  min-width: 0;
+  max-width: 24rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+}
+
 /* Tools for work (UCM-SCAN-02): sound and vibration buttons, compare, GS1 parts. */
 .scan-camera-tools .scan-toggle.is-on {
   background: var(--sensor-green-tint);

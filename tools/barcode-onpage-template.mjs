@@ -2,7 +2,7 @@
 // Each entry is keyed by the page slug. `prefix` keeps element ids unique and stable (EAN-13 keeps its "ean-" ids).
 // Wording sources: the generators' own input rules; ISBN agency sentence: projects/universalcodemaker/80_growth/sources/isbn-onpage.md.
 // The pages load js/bundles/barcode-onpage.js, built from js/barcode-onpage.js by tools/build-bundles.mjs (UCM-LOAD-02).
-export const BARCODE_ONPAGE_VERSION = '1.25';
+export const BARCODE_ONPAGE_VERSION = '1.26';
 
 // Print note for the number formats (group 1). Text formats (group 3) give their own `printNote`.
 const NUMBER_PRINT_NOTE = 'Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run.';

@@ -2,6 +2,10 @@
 // Add an entry at each release that visitors would notice, and list corrections too. Source: 70_delivery/releases.md.
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
+  { date: '2026-12-28', items: [
+    'Scanner: "Switch camera" changes between the back and front camera on phones, and says so if the other one cannot be opened. On computers with two or more cameras you can pick one by name.',
+    'Scan several counts a code held in view once, even if the page freezes for a moment.',
+  ] },
   { date: '2026-12-27', items: [
     'Scanner: compare each scan with a code you expect, see GS1 codes split into parts such as batch and expiry date, and turn on a sound or vibration for each scan. Both start switched off.',
     'Label maker: "Preview sheet" shows the first page of the label sheet before you download it. An Amazon label without a product name now gets a warning, and the line stays blank.',

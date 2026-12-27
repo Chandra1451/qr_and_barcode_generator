@@ -39,21 +39,24 @@ export function toCsv(rows) {
 }
 
 /**
- * Decides which codes in a camera frame are new. A code is new unless it was seen within REPEAT_MS
- * and no other code was added since. Returns the new results.
+ * Decides which codes in a camera frame are new. A code is new unless it is still in the picture, or left it
+ * less than REPEAT_MS ago with no other code added since. Every frame must come through here, empty ones too:
+ * time counts from the first frame without the code, so a frozen page does not count one code twice.
  */
 export function createRepeatFilter(repeatMs = REPEAT_MS) {
-  let recent = new Map(); // key -> last time seen
+  let recent = new Map(); // key -> null while in the picture, else the time of the first frame without it
   const key = (r) => `${r.format}\u0000${r.text}`;
   return {
     fresh(results, now) {
+      const shown = new Set(results.map(key));
+      for (const [k, left] of recent) if (left === null && !shown.has(k)) recent.set(k, now);
       const added = results.filter((r) => {
-        const seen = recent.get(key(r));
-        return seen === undefined || now - seen > repeatMs;
+        const left = recent.get(key(r));
+        return left === undefined || (left !== null && now - left > repeatMs);
       });
       // A different code was read: earlier codes may be added again.
       if (added.length) recent = new Map();
-      for (const r of results) recent.set(key(r), now);
+      for (const k of shown) recent.set(k, null);
       return added;
     },
     reset() { recent = new Map(); }
