@@ -21,12 +21,12 @@ defaults:
 
 jobs:
   part:
-    name: part ${{ matrix.part }} of 6
+    name: part ${{ matrix.part }} of 12
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     env:
       CI: 'true'
     steps:
@@ -45,7 +45,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
 
       - name: Run static, desktop and phone suites (part ${{ matrix.part }})
-        run: npm run test:ci -- --shard=${{ matrix.part }}/6 --reporter=list,blob
+        run: npm run test:ci -- --shard=${{ matrix.part }}/12 --reporter=list,blob
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
@@ -78,15 +78,18 @@ jobs:
         run: npm run test:integrity
 
       - name: Test lint
+        if: ${{ !cancelled() }}
         run: npm run test:lint
 
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - if: ${{ !cancelled() }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: tests/e2e/parts
           pattern: part-*
           merge-multiple: true
 
       - name: Join the parts
+        if: ${{ !cancelled() }}
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: reports/results.json
           PLAYWRIGHT_HTML_OUTPUT_DIR: reports/html
@@ -94,9 +97,12 @@ jobs:
         run: npx playwright merge-reports --reporter=json,html ./parts
 
       - name: Machine-written summary
+        if: ${{ !cancelled() }}
         run: |
-          npm run test:summary | tee summary.txt
+          verdict=0
+          npm run test:summary | tee summary.txt || verdict=1
           cat summary.txt >> "$GITHUB_STEP_SUMMARY"
+          exit $verdict
 
       - name: Fail if any part failed or is missing
         if: ${{ !cancelled() }}
@@ -104,7 +110,7 @@ jobs:
           PARTS: ${{ needs.part.result }}
         run: |
           echo "parts: $PARTS, reports: $(ls parts/*.zip | wc -l)"
-          test "$PARTS" = success && test "$(ls parts/*.zip | wc -l)" = 6
+          test "$PARTS" = success && test "$(ls parts/*.zip | wc -l)" = 12
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
