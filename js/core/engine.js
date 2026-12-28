@@ -333,39 +333,8 @@ export class BarcodeEngine {
       this.bwip = await loadBwip();
     }
 
-    const is2DCode = ['datamatrix', 'azteccode', 'qrcode', 'pdf417', 'micropdf417', 'maxicode', 'dotcode', 'hanxin', 'gridmatrix'].includes(bwipOptions.bcid);
-    const isTransparent = bwipOptions.transparentBg === true || bwipOptions.backgroundcolor === 'transparent';
+    const config = this.bwipConfig(bwipOptions);
     const cornerRadius = Number(bwipOptions.cornerRadius) || 0;
-    const requestedPad = paddingUnits(bwipOptions);
-    // bwip-js padding is in points (× scale px); the corner rule is in pixels.
-    const minSafePad = Math.ceil(cornerSafeInset(cornerRadius) / (Number(bwipOptions.scale) || 3));
-    const finalPad = Math.max(requestedPad, minSafePad);
-
-    // Default configuration overrides
-    const config = {
-      scale: 3,
-      includetext: true,
-      ...(!EAN_UPC_BCIDS.has(bwipOptions.bcid) && { textxalign: 'center', textsize: 13 }),
-      ...(!is2DCode && { height: 35 }),
-      ...bwipOptions,
-      paddingwidth: finalPad,
-      paddingheight: finalPad
-    };
-
-    // Clean up color options for bwip-js
-    if (isTransparent) {
-      delete config.backgroundcolor;
-    } else if (!config.backgroundcolor) {
-      config.backgroundcolor = 'FFFFFF';
-    } else {
-      config.backgroundcolor = String(config.backgroundcolor).replace('#', '');
-    }
-
-    if (config.barcolor) {
-      config.barcolor = String(config.barcolor).replace('#', '');
-    } else {
-      config.barcolor = '000000';
-    }
 
     // bwipjs.toCanvas takes either canvas id or the canvas element directly
     try {
@@ -392,7 +361,7 @@ export class BarcodeEngine {
     if (!this.bwip) {
       this.bwip = await loadBwip();
     }
-    const config = this.bwipVectorConfig(bwipOptions);
+    const config = this.bwipConfig(bwipOptions);
     try {
       return { svg: this.bwip.toSVG(config), scale: Number(config.scale) || 3 };
     } catch (err) {
@@ -400,8 +369,8 @@ export class BarcodeEngine {
     }
   }
 
-  /** bwip-js options for vector output (shared by the SVG and EPS downloads). */
-  bwipVectorConfig(bwipOptions) {
+  /** bwip-js options for every barcode drawing: preview, PNG, SVG and EPS. */
+  bwipConfig(bwipOptions) {
     const is2DCode = ['datamatrix', 'azteccode', 'qrcode', 'pdf417', 'micropdf417', 'maxicode', 'dotcode', 'hanxin', 'gridmatrix'].includes(bwipOptions.bcid);
     const isTransparent = bwipOptions.transparentBg === true || bwipOptions.backgroundcolor === 'transparent';
 

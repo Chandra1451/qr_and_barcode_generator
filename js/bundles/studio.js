@@ -3,7 +3,7 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js f630f0e0e3032d848b7eb02f6dbe829fadda09581ef8d332cb5a1b403c6359fa
+// source js/core/engine.js 48d4be0dacde36fcdbb86d2882715914269c5bd7bbf89c5724c49a79889f7324
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
 // source js/core/mini-preview.js fad2ab0f024eb245576424ec4629358d5437739ccf65293e2b034edd68307a60
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
@@ -29,7 +29,7 @@
 // source js/reader/scan-check.js 7feea250df9fb6ad83dfa8577a15160ec9fc87a905ba4bf0111dc11f7b8b5421
 // source js/v2-studio.js 9da57c561f6798e4caaccf27f292e6ba21a07d8a0831f4433653c8a6cdf5b9c2
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code c6f35e45d63db64fffef0cb4284f510729c8938a2081dd775c2ee449c18ba259
+// code 0ac180ad9fc9e13e48f4668a892e02027f0e820d2c34881ab07d655f3ed31cdd
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -431,33 +431,8 @@ var BarcodeEngine = class {
     if (!this.bwip) {
       this.bwip = await loadBwip();
     }
-    const is2DCode = ["datamatrix", "azteccode", "qrcode", "pdf417", "micropdf417", "maxicode", "dotcode", "hanxin", "gridmatrix"].includes(bwipOptions.bcid);
-    const isTransparent = bwipOptions.transparentBg === true || bwipOptions.backgroundcolor === "transparent";
+    const config = this.bwipConfig(bwipOptions);
     const cornerRadius = Number(bwipOptions.cornerRadius) || 0;
-    const requestedPad = paddingUnits(bwipOptions);
-    const minSafePad = Math.ceil(cornerSafeInset(cornerRadius) / (Number(bwipOptions.scale) || 3));
-    const finalPad = Math.max(requestedPad, minSafePad);
-    const config = {
-      scale: 3,
-      includetext: true,
-      ...!EAN_UPC_BCIDS.has(bwipOptions.bcid) && { textxalign: "center", textsize: 13 },
-      ...!is2DCode && { height: 35 },
-      ...bwipOptions,
-      paddingwidth: finalPad,
-      paddingheight: finalPad
-    };
-    if (isTransparent) {
-      delete config.backgroundcolor;
-    } else if (!config.backgroundcolor) {
-      config.backgroundcolor = "FFFFFF";
-    } else {
-      config.backgroundcolor = String(config.backgroundcolor).replace("#", "");
-    }
-    if (config.barcolor) {
-      config.barcolor = String(config.barcolor).replace("#", "");
-    } else {
-      config.barcolor = "000000";
-    }
     try {
       this.bwip.toCanvas(canvas, config);
       if (cornerRadius > 0) applyCanvasCornerRadius(canvas, cornerRadius);
@@ -480,15 +455,15 @@ var BarcodeEngine = class {
     if (!this.bwip) {
       this.bwip = await loadBwip();
     }
-    const config = this.bwipVectorConfig(bwipOptions);
+    const config = this.bwipConfig(bwipOptions);
     try {
       return { svg: this.bwip.toSVG(config), scale: Number(config.scale) || 3 };
     } catch (err) {
       throw plainDrawError(err);
     }
   }
-  /** bwip-js options for vector output (shared by the SVG and EPS downloads). */
-  bwipVectorConfig(bwipOptions) {
+  /** bwip-js options for every barcode drawing: preview, PNG, SVG and EPS. */
+  bwipConfig(bwipOptions) {
     const is2DCode = ["datamatrix", "azteccode", "qrcode", "pdf417", "micropdf417", "maxicode", "dotcode", "hanxin", "gridmatrix"].includes(bwipOptions.bcid);
     const isTransparent = bwipOptions.transparentBg === true || bwipOptions.backgroundcolor === "transparent";
     const cornerRadius = Number(bwipOptions.cornerRadius) || 0;
