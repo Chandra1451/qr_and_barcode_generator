@@ -99,29 +99,3 @@ export function computeItf14(itfInput) {
   }
   throw new Error('ITF-14 requires exactly 13 or 14 digits');
 }
-
-/**
- * Luhn Algorithm (Mod-10) for Credit Cards and IMEI
- * Multiplies alternating digits by 2, subtracts 9 if > 9.
- * 
- * @param {string} digits - Numeric string
- * @returns {number} Calculated Luhn check digit
- */
-export function calculateLuhn(digits) {
-  if (typeof digits !== 'string' || !/^\d+$/.test(digits)) {
-    throw new Error('Input must be a numeric string');
-  }
-
-  let sum = 0;
-  for (let i = digits.length - 1, doubleIt = true; i >= 0; i--, doubleIt = !doubleIt) {
-    let d = parseInt(digits[i], 10);
-    if (doubleIt) {
-      d *= 2;
-      if (d > 9) d -= 9;
-    }
-    sum += d;
-  }
-
-  const remainder = sum % 10;
-  return remainder === 0 ? 0 : 10 - remainder;
-}

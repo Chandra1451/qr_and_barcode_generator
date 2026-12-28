@@ -6,8 +6,8 @@
  * compliant with ISO 2108, Amazon KDP, and IngramSpark publishing specifications.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.61';
-import { calculateMod10 } from '../../core/checksums.js?v=3.61';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.62';
+import { calculateMod10 } from '../../core/checksums.js?v=3.62';
 
 /**
  * Splits what was typed into the ISBN and its optional price add-on, by counting digits: "978 0 306 40615"

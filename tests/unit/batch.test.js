@@ -6,7 +6,7 @@
  * and dynamic JSZip loading.
  */
 
-import { generateSequenceList, parseCsvOrLines, parseCsvOrLinesDetailed, findInvalidBatchItems, BATCH_LIMIT, sanitizeZipFilename } from '../../js/export/batch-exporter.js';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, BATCH_LIMIT, sanitizeZipFilename } from '../../js/export/batch-exporter.js';
 import { getGenerator } from '../../js/generators/registry.js';
 import { loadJsZip } from '../../js/core/dynamic-loader.js';
 
@@ -35,7 +35,7 @@ export async function runBatchTests(assert) {
     
     SKU-8821
   `;
-  const parsed = parseCsvOrLines(rawInput);
+  const parsed = parseCsvOrLinesDetailed(rawInput).entries.map((e) => e.value);
   assert.equal(parsed.length, 4, 'Ignores empty lines and parses 4 items');
   assert.equal(parsed[0], 'https://github.com', 'Parses plain URL');
   assert.equal(parsed[1], 'https://google.com', 'With no column chosen, column 1 of a comma-separated line is used (UCM-BATCH-02 keeps this default)');
@@ -69,7 +69,6 @@ export async function runBatchTests(assert) {
   const many = parseCsvOrLinesDetailed(Array.from({ length: BATCH_LIMIT + 5 }, (_, i) => `V${i}`).join('\n'));
   assert.equal(many.entries.length, BATCH_LIMIT, `Keeps the first ${BATCH_LIMIT} values`);
   assert.equal(many.leftOut, 5, 'Counts the values left out instead of dropping them silently');
-  assert.equal(parseCsvOrLines('X\nY').length, 2, 'parseCsvOrLines still returns plain values');
 
   // Test 8: Every value is checked with the format's own rules before anything is made
   const ean = getGenerator('ean-13');

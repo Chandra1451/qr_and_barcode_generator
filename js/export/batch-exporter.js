@@ -7,11 +7,11 @@
  * Zero server communication, zero data leakage.
  */
 
-import { engine } from '../core/engine.js?v=3.61';
-import { loadJsZip } from '../core/dynamic-loader.js?v=3.61';
-import { downloadBlob, applySvgCornerRadius } from './image-exporter.js?v=3.61';
-import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize } from '../core/print-size.js?v=3.61';
-import { parseDelimited, pickColumn } from './csv-reader.js?v=3.61';
+import { engine } from '../core/engine.js?v=3.62';
+import { loadJsZip } from '../core/dynamic-loader.js?v=3.62';
+import { downloadBlob, applySvgCornerRadius } from './image-exporter.js?v=3.62';
+import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize } from '../core/print-size.js?v=3.62';
+import { parseDelimited, pickColumn } from './csv-reader.js?v=3.62';
 
 /**
  * Generates an array of sequenced alphanumeric string payloads
@@ -43,11 +43,6 @@ export function generateSequenceList({
   return items;
 }
 
-/**
- * Parses multi-line or CSV text into an array of clean string payloads
- * @param {string} rawText
- * @returns {string[]}
- */
 /** Most values one batch (ZIP or Avery sheet) takes, for browser stability (~7 sheets of Avery 5160). */
 export const BATCH_LIMIT = 200;
 
@@ -65,15 +60,6 @@ export function parseCsvOrLinesDetailed(rawText, limit = BATCH_LIMIT, { hasHeade
   const { rows, error } = parseDelimited(rawText);
   if (error) return { entries: [], leftOut: 0, emptyCells: 0, multiCells: 0, error };
   return { ...pickColumn(rows, { column, hasHeader, limit }), error: null };
-}
-
-/**
- * Parses multi-line or CSV text into an array of clean string payloads (first BATCH_LIMIT values).
- * @param {string} rawText
- * @returns {string[]}
- */
-export function parseCsvOrLines(rawText) {
-  return parseCsvOrLinesDetailed(rawText).entries.map((e) => e.value);
 }
 
 /**

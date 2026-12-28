@@ -1,6 +1,6 @@
 /**
  * Checksum Algorithm Unit Tests
- * Verifies GS1 Mod-10, EAN-13, UPC-A, ITF-14, and Luhn algorithms against international test vectors.
+ * Verifies GS1 Mod-10, EAN-13, UPC-A and ITF-14 algorithms against international test vectors.
  */
 
 import {
@@ -8,8 +8,7 @@ import {
   validateMod10,
   computeEan13,
   computeUpcA,
-  computeItf14,
-  calculateLuhn
+  computeItf14
 } from '../../js/core/checksums.js';
 
 export async function runChecksumTests(assert) {
@@ -35,8 +34,4 @@ export async function runChecksumTests(assert) {
   assert.equal(computeEan13('5901234123459'), '5901234123457', 'Corrects 13th digit on 13-digit EAN');
   assert.equal(computeUpcA('01234567890'), '012345678905', 'Appends 12th digit to 11-digit UPC');
   assert.equal(computeItf14('1001234567890'), '10012345678902', 'Appends 14th digit to 13-digit ITF-14');
-
-  // Test 4: Luhn algorithm test vectors
-  assert.equal(calculateLuhn('7992739871'), 3, 'Luhn check digit for 7992739871 is 3');
-  assert.equal(calculateLuhn('4992739871'), 6, 'Luhn check digit for 4992739871 is 6');
 }

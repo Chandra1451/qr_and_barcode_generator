@@ -8,8 +8,6 @@ export const AMAZON_TAG = 'universal0d96-20';
 /** The store every link opens. When an Amazon.in tag exists, add a second store here, each labelled. */
 export const STORE = { host: 'www.amazon.com', name: 'Amazon.com (US store)' };
 
-export const GUIDE_PATH = 'pages/barcode-printing-supplies.html';
-
 /** id -> link text and Amazon search words. Search words are checked by hand in a browser (see the source note). */
 export const SUPPLIES = {
   'avery-5160': { text: 'Avery 5160 labels (1 × 2⅝ in, 30 per sheet)', search: 'avery 5160 labels' },
