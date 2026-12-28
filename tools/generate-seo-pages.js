@@ -373,12 +373,12 @@ const SEO_PAGES = [
     queryParam: 'symbology=data-matrix',
     category: '2D Matrix',
     metaTitle: 'Free Data Matrix ECC 200 Generator: Parts Marking & SVG',
-    metaDescription: 'Free Data Matrix (ECC 200) generator for parts, labels and internal tracking. Size fits your data, or pick a fixed square up to 144 × 144. SVG, PNG or EPS.',
+    metaDescription: 'Free Data Matrix (ECC 200) generator for parts, labels and internal tracking. Size fits your data, or pick a square or rectangular size. SVG, PNG or EPS.',
     h1: 'Free Data Matrix (ECC 200) 2D Barcode Generator',
-    lead: "Make a Data Matrix code, the small square 2D code used on parts, electronics and labels where space is tight. Type your text or number: the smallest size that fits is picked for you, or choose a fixed size if your label or specification calls for one.",
+    lead: "Make a Data Matrix code, the small 2D code used on parts, electronics and labels where space is tight. Type your text or number: the smallest size that fits is picked for you, or choose a fixed size if your label or specification calls for one.",
     technicalSpec: {
       standard: "ISO/IEC 16022, ECC 200",
-      size: "Automatic (smallest that fits), or a fixed square from 10 × 10 to 144 × 144 modules",
+      size: "Automatic (smallest square that fits), a fixed square from 10 × 10 to 144 × 144 modules, or one of six rectangles from 8 × 18 to 16 × 48",
       errorCorrection: "Built in (Reed-Solomon); not adjustable here",
       notSupported: "GS1 DataMatrix (the generator does not add FNC1 or GS1 data fields)",
       quietZone: "At least 1 module on every side",
@@ -392,7 +392,7 @@ const SEO_PAGES = [
     faqs: [
       {
         q: "Can I make a fixed size, such as 26 × 26?",
-        a: "Yes. Under Symbol Size, choose a square from 10 × 10 to 144 × 144. If your data doesn't fit, the studio tells you; pick a larger size or Auto. Rectangular sizes aren't offered yet."
+        a: "Yes, in the full studio. Under Squares (rows × columns), choose a square from 10 × 10 to 144 × 144 or one of six rectangles. If your data doesn't fit, the studio tells you; pick a larger size or Auto."
       },
       {
         q: "Can I use this for GS1 DataMatrix on medicines?",
@@ -2776,7 +2776,7 @@ const GUIDES = {
     "howTo": [
       "Type your text in the tool above, for example a serial or part number. Shorter text makes a smaller code.",
       "Check <strong>What's inside this code</strong>: it shows exactly what a scanner will read.",
-      "Download <strong>SVG</strong> for labels and print files, or <strong>PNG</strong> (2× or 4×) for documents. The full studio also exports EPS and lets you fix the <strong>Symbol Size</strong> (10 × 10 up to 144 × 144) so every label in a series has the same size.",
+      "Download <strong>SVG</strong> for labels and print files, or <strong>PNG</strong> (2× or 4×) for documents. The full studio also exports EPS and lets you fix the size under <strong>Squares (rows × columns)</strong> so every label in a series has the same size.",
       "Print one label and scan it with the camera-based scanner that will read it before printing the rest."
     ],
     "print": [
@@ -2790,7 +2790,7 @@ const GUIDES = {
       "<strong>Using it for GS1 DataMatrix on medicines or regulated products.</strong> This tool makes plain Data Matrix; GS1 DataMatrix needs a different data structure (see the questions below).",
       "<strong>Cutting off the margin</strong> when placing the code on a label or part.",
       "<strong>Printing too small for the scanner</strong> after scaling down.",
-      "<strong>Letting Auto pick different sizes across a series</strong> when labels must match: fix the Symbol Size in the studio."
+      "<strong>Letting Auto pick different sizes across a series</strong> when labels must match: choose a fixed size in the studio."
     ],
     "moreFaqs": [
       {
@@ -2799,11 +2799,11 @@ const GUIDES = {
       },
       {
         "q": "Can I make a rectangular Data Matrix?",
-        "a": "The standard has six rectangular sizes, from 8 × 18 to 16 × 48 modules. This tool makes square symbols only."
+        "a": "Yes, in the full studio. The six sizes are <a href=\"../index.html?symbology=data-matrix&amp;size=8x18&amp;data=SN1042\">8 × 18</a> (up to 10 digits or 6 letters), <a href=\"../index.html?symbology=data-matrix&amp;size=8x32&amp;data=SN1042\">8 × 32</a> (20 or 13), <a href=\"../index.html?symbology=data-matrix&amp;size=12x26&amp;data=SN1042\">12 × 26</a> (32 or 22), <a href=\"../index.html?symbology=data-matrix&amp;size=12x36&amp;data=SN1042\">12 × 36</a> (44 or 31), <a href=\"../index.html?symbology=data-matrix&amp;size=16x36&amp;data=SN1042\">16 × 36</a> (64 or 46) and <a href=\"../index.html?symbology=data-matrix&amp;size=16x48&amp;data=SN1042\">16 × 48</a> (98 or 72). Mixed text and symbols fit less. Each link opens the studio with that size and a sample serial number. The tool on this page makes squares."
       },
       {
         "q": "Is a Data Matrix code the same as a QR code?",
-        "a": "No. Both are square 2D codes, but they are different formats with their own standards: Data Matrix is ISO/IEC 16022 and QR Code is ISO/IEC 18004. You can tell them apart by their edges and corners: a QR code has a square position pattern in three of its corners, while a Data Matrix code has an L-shaped frame and dotted lines around its edges. If people will scan your code with a phone, test it with the phones they use. The <a href=\"../barcode-scanner.html\">scanner on this site</a> reads both."
+        "a": "No. Both are 2D codes made of small squares, but they are different formats with their own standards: Data Matrix is ISO/IEC 16022 and QR Code is ISO/IEC 18004. You can tell them apart by their edges and corners: a QR code has a square position pattern in three of its corners, while a Data Matrix code has an L-shaped frame and dotted lines around its edges. If people will scan your code with a phone, test it with the phones they use. The <a href=\"../barcode-scanner.html\">scanner on this site</a> reads both."
       }
     ]
   },

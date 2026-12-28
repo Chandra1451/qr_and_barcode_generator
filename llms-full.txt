@@ -25,7 +25,7 @@ Sum of (start character value + Σ(character value × character position 1..N)) 
 - Standard: ISO/IEC 16022
 - Max Capacity: 3,116 numeric, 2,335 alphanumeric
 - Finder Pattern: Solid "L" on left and bottom edges; alternating timing pattern on top and right edges
-- Shape: square symbols (rectangular sizes are also part of ISO/IEC 16022; this studio makes square symbols)
+- Shape: square (10 × 10 to 144 × 144) or one of six rectangles (8 × 18, 8 × 32, 12 × 26, 12 × 36, 16 × 36, 16 × 48)
 
 ### Aztec Code
 - Standard: ISO/IEC 24778

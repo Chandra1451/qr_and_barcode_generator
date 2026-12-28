@@ -1,26 +1,26 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js d9cdee11cf5e423a572f4ad9512934ad7ea80accb9dae5365ee76dc2d6ee4391
+// source js/barcode-onpage.js d566916f0558ccfb2d07e696f2d191e9f32a230be038ffde8af1e5a8fe6d96f4
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 7719b5e955d656b4e04975b1ccf11a05f39e42e5af33981f13f2788fcc1dc78a
+// source js/core/engine.js c7fb2723d3db14c81289c7ee4224f3275257d0350c01d04493fb8f618963554b
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 8fdd5815d7fcb3e0533f09b0d360faa89956480852ef5cdd2e2b1d2d5cd9116c
+// source js/export/image-exporter.js c455e95af62c2e2d9ee244d425a6c987e075440f194e67e709914b2e9aba0066
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
-// source js/generators/2d/data-matrix.js a54bd6141c0732a6c9cf2c10b2346254f7a2436f89b6c9bd3f466267bde47d89
+// source js/generators/2d/data-matrix.js 200fbc62aadc1853b917a69b7ba2d0713307c6552c25ccb251df0b4f942c8be8
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 50d8987a2e44f1830f900dec8b60051dc3474ae80146401f9e0a9630743d0d5c
 // source js/generators/logistics/code-39.js d92363cc9331907b5fe51402e1503dbb7fabccd2db5bd6cb64c319ed20ffabcb
-// source js/generators/logistics/itf-14.js 0017161ca6c07f6c327bf555bed10d6a9c7b7037f0a164fc9fca348305025fc6
-// source js/generators/registry.js 2cce2b24dd8d5a6a95bb1adb0bfd1c176ebfc57cd70bc2b39420d1671e61425e
-// source js/generators/retail/ean-13.js 71a3308b37584cadfccea9ae68e79e59a42787122ac91529387e263b1447a334
-// source js/generators/retail/isbn.js 41adb794cd9502c767908bcc94d151233372b4648ee2cdf84f7f1735988db92c
-// source js/generators/retail/upc-a.js 7fc1ef73b39f19d733b93b1af1846f03c92e6b7752d21277f8580bcbd3d3ab6a
+// source js/generators/logistics/itf-14.js 57e4290c58f84a35b32e59b2bd648a21812887b9366974810f94ebebba39523f
+// source js/generators/registry.js 9cb83cf6c0b220e45c5a15a527d0dee99d1c7f54881811422a7de6359b214d7c
+// source js/generators/retail/ean-13.js 44dedc000a3301dc991f497510cfa017b51bfcc444e605743050bd2428c07df8
+// source js/generators/retail/isbn.js b174b9f65188ab1297a12a5c455c1b633f38cd8a502ff156f15471fdf4cf5988
+// source js/generators/retail/upc-a.js 0e318facb89192d8efc09591365c045d3016be2c05ecf8dfa31df966684335af
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 642bc364fdeb2b7b537b52ad9efb705f4803df0393b33290afe2ae50a890cf06
-// code 939266c48a3f2164fbf5d891298977868f8a0c569e7c4dab9231761efa972c50
+// source js/reader/scan-check.js fa31e4d4df07a49de747de82ab7db049e09f8541208d1597d54da4b3e60d1a46
+// code c829e449979b9cbd231cda0a2d5620f2235ebc827343ed9609effaa873ed73ff
 // js/generators/2d/qr-code.js
 var qr_code_default = {
   id: "qr-code",
@@ -181,13 +181,19 @@ var qr_code_default = {
 };
 
 // js/generators/2d/data-matrix.js
+var SQUARES = [10, 12, 14, 16, 18, 20, 22, 24, 26, 32, 36, 40, 44, 48, 52, 64, 72, 80, 88, 96, 104, 120, 132, 144];
+var RECTANGLES = [[8, 18], [8, 32], [12, 26], [12, 36], [16, 36], [16, 48]];
+var AUTO_RECTANGLE = "rectangle";
+function isRectangularDataMatrix(symbolSize) {
+  return symbolSize === AUTO_RECTANGLE || RECTANGLES.some(([r, c]) => symbolSize === `${r}x${c}`);
+}
 var data_matrix_default = {
   id: "data-matrix",
   name: "Data Matrix (ECC 200)",
   category: "2d",
   specStandards: "ISO/IEC 16022",
   quietZone: "1 module on every side",
-  description: "Square 2D code that fits a lot of data into a small area. Used for marking small parts and products.",
+  description: "2D code, square or rectangular, that fits a lot of data into a small area. Used for marking small parts and products.",
   schema: {
     inputType: "textarea",
     placeholder: "e.g. [)>*06*12S98765*1PABC-123*Q50*1T12345",
@@ -199,14 +205,15 @@ var data_matrix_default = {
   },
   controls: [
     {
-      // Fixed ECC 200 square sizes (rows × columns, in modules). Auto lets bwip-js pick the smallest
-      // symbol that fits. Rectangles are left out until the label layout handles them (UCM-DM-01).
+      // Auto lets bwip-js pick the smallest square that fits; the rectangles are only drawn when chosen.
       id: "symbolSize",
       type: "select",
-      label: "Squares per side",
+      label: "Squares (rows × columns)",
       options: [
         { label: "Auto (smallest that fits)", value: "auto" },
-        ...[10, 12, 14, 16, 18, 20, 22, 24, 26, 32, 36, 40, 44, 48, 52, 64, 72, 80, 88, 96, 104, 120, 132, 144].map((n) => ({ label: `${n} × ${n}`, value: `${n}x${n}` }))
+        ...SQUARES.map((n) => ({ label: `${n} × ${n}`, value: `${n}x${n}` })),
+        { label: "Rectangle, smallest that fits", value: AUTO_RECTANGLE },
+        ...RECTANGLES.map(([r, c]) => ({ label: `${r} × ${c} rectangle`, value: `${r}x${c}` }))
       ],
       default: "auto"
     },
@@ -233,6 +240,7 @@ var data_matrix_default = {
   async render(targets, payload, options2, engineUtils) {
     if (targets.canvas) targets.canvas.style.display = "block";
     if (targets.container) targets.container.style.display = "none";
+    const rectangle = isRectangularDataMatrix(options2.symbolSize);
     const size = /^(\d+)x(\d+)$/.exec(String(options2.symbolSize || ""));
     try {
       return await engineUtils.renderBwip(targets.canvas, {
@@ -241,11 +249,16 @@ var data_matrix_default = {
         scale: options2.scale || 4,
         paddingwidth: options2.padding !== void 0 ? options2.padding : 5,
         paddingheight: options2.padding !== void 0 ? options2.padding : 5,
+        ...rectangle ? { format: "rectangle" } : {},
         ...size ? { rows: Number(size[1]), columns: Number(size[2]) } : {}
       });
     } catch (err) {
-      if (size && /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause))) {
-        throw new Error(`Too much data for a ${size[1]} × ${size[2]} symbol. Choose more squares per side, or Auto.`);
+      const tooSmall = /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause));
+      if (size && tooSmall) {
+        throw new Error(`Too much data for size ${size[1]} × ${size[2]}. Choose a bigger size, or Auto.`);
+      }
+      if (rectangle && tooSmall) {
+        throw new Error("Too much data for a rectangle. The largest holds up to 98 digits or 72 letters. Choose Auto or a square size.");
       }
       throw err;
     }

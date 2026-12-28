@@ -6,8 +6,8 @@
  * directly in client-side browser memory using jsPDF.
  */
 
-import { loadJsPdf } from '../core/dynamic-loader.js?v=3.59';
-import { engine } from '../core/engine.js?v=3.59';
+import { loadJsPdf } from '../core/dynamic-loader.js?v=3.60';
+import { engine } from '../core/engine.js?v=3.60';
 
 export const AVERY_TEMPLATES = {
   'avery-5160': {
@@ -364,7 +364,7 @@ export async function generatePdfSheetFromList({
   if (canPrepare) addPictureHook(jsPDF);
   const doc = new jsPDF({ compress: true, orientation: 'portrait', unit: tpl.unit, format: tpl.format });
   const { positions } = calculateLabelPositions(templateId, tpl.perSheet);
-  const isSquare = ['qr-code', 'data-matrix', 'aztec'].includes(generator.id);
+  const isSquare = ['qr-code', 'aztec'].includes(generator.id); // Data Matrix can be a rectangle (UCM-DM-03)
   const latinOnly = /^[\x20-\x7E\xA0-\xFF]*$/;
   const pictures = new Map(); // a value listed twice is stored once
   let captionsSkipped = 0;
@@ -456,7 +456,7 @@ export async function generatePdfLabelSheet({
   }
 
   const genId = effectiveGen.id || 'code128';
-  const isQrOrSquare2D = ['qr-code', 'data-matrix', 'aztec'].includes(genId);
+  const isQrOrSquare2D = ['qr-code', 'aztec'].includes(genId); // Data Matrix can be a rectangle (UCM-DM-03)
   // Draw with the image's real proportions (fixed 3:1 / 2.5:1 ratios used to stretch codes).
   const aspect = isQrOrSquare2D ? 1 : await imageAspect(imgDataUrl);
 

@@ -377,7 +377,7 @@
    "03-controls.spec.mjs › CTRL · data-matrix › CTRL-01 data-matrix: every registry control is rendered with correct attributes",
    "03-controls.spec.mjs › CTRL · data-matrix › CTRL-02 data-matrix: \"Size\" changes the preview for every value",
    "03-controls.spec.mjs › CTRL · data-matrix › CTRL-02 data-matrix: \"Space around the code\" changes the preview for every value",
-   "03-controls.spec.mjs › CTRL · data-matrix › CTRL-02 data-matrix: \"Squares per side\" changes the preview for every value",
+   "03-controls.spec.mjs › CTRL · data-matrix › CTRL-02 data-matrix: \"Squares (rows × columns)\" changes the preview for every value",
    "03-controls.spec.mjs › CTRL · data-matrix › CTRL-03 data-matrix: rapid slider scrubbing ends on the right image (no out-of-order renders)",
    "03-controls.spec.mjs › CTRL · data-matrix › CTRL-04 data-matrix: settings survive a payload edit",
    "03-controls.spec.mjs › CTRL · data-matrix › CTRL-05 data-matrix: switching away and back resets controls to defaults consistently",
@@ -836,7 +836,13 @@
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=code-128&preset=amazon-fnsku-5160&label=1 (from pages/amazon-fba-fnsku-barcode-generator.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=code-39 (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=code128 (from symbology-docs.html)",
-   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=data-matrix (from pages/data-matrix-generator.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=data-matrix (from changes.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=data-matrix&size=12x26&data=SN1042 (from pages/data-matrix-generator.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=data-matrix&size=12x36&data=SN1042 (from pages/data-matrix-generator.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=data-matrix&size=16x36&data=SN1042 (from pages/data-matrix-generator.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=data-matrix&size=16x48&data=SN1042 (from pages/data-matrix-generator.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=data-matrix&size=8x18&data=SN1042 (from pages/data-matrix-generator.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=data-matrix&size=8x32&data=SN1042 (from pages/data-matrix-generator.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=datamatrix (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=ean-13 (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=ean13 (from symbology-docs.html)",
@@ -1402,7 +1408,7 @@
    "34-error-messages.spec.mjs › ERR-06 homepage pdf417: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
    "34-error-messages.spec.mjs › ERR-07 homepage QR code: text that does not fit gives the plain message",
    "34-error-messages.spec.mjs › ERR-08 homepage isbn: 12 digits without hyphens make the barcode",
-   "34-error-messages.spec.mjs › ERR-09 a fixed Data Matrix size: \"more squares\" only when more squares can help",
+   "34-error-messages.spec.mjs › ERR-09 a fixed Data Matrix size: \"a bigger size\" only when that can help",
    "35-exact-controls.spec.mjs › EXACT · colour codes › EXACT-07 every way of writing a colour sets the picker",
    "35-exact-controls.spec.mjs › EXACT · colour codes › EXACT-08 a wrong or see-through code keeps the last colour and says so",
    "35-exact-controls.spec.mjs › EXACT · colour codes › EXACT-09 all eight pickers and their boxes follow each other, and the code changes",
@@ -1462,7 +1468,23 @@
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-01 on a phone with several lenses it changes between back and front only",
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-02 a front camera that is still closing is tried again",
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-03 a front camera that never opens: the back camera returns and the page says so",
-   "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-04 phones get the button and no list; one camera gets neither"
+   "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-04 phones get the button and no list; one camera gets neither",
+   "44-rectangular-data-matrix.spec.mjs › RECT-01 12 × 26: a size link opens the studio with that size, drawn in full, and the PNG scans",
+   "44-rectangular-data-matrix.spec.mjs › RECT-01 12 × 36: a size link opens the studio with that size, drawn in full, and the PNG scans",
+   "44-rectangular-data-matrix.spec.mjs › RECT-01 16 × 36: a size link opens the studio with that size, drawn in full, and the PNG scans",
+   "44-rectangular-data-matrix.spec.mjs › RECT-01 16 × 48: a size link opens the studio with that size, drawn in full, and the PNG scans",
+   "44-rectangular-data-matrix.spec.mjs › RECT-01 8 × 18: a size link opens the studio with that size, drawn in full, and the PNG scans",
+   "44-rectangular-data-matrix.spec.mjs › RECT-01 8 × 32: a size link opens the studio with that size, drawn in full, and the PNG scans",
+   "44-rectangular-data-matrix.spec.mjs › RECT-02 SVG and EPS keep the shape of a 16 × 48 code",
+   "44-rectangular-data-matrix.spec.mjs › RECT-03 avery-5160 PDF keeps the shape of a rectangle, and of squares, QR and Aztec",
+   "44-rectangular-data-matrix.spec.mjs › RECT-03 avery-l7160 PDF keeps the shape of a rectangle, and of squares, QR and Aztec",
+   "44-rectangular-data-matrix.spec.mjs › RECT-03 single-center PDF keeps the shape of a rectangle, and of squares, QR and Aztec",
+   "44-rectangular-data-matrix.spec.mjs › RECT-04 bulk label sheet and bulk ZIP keep the shape for every value",
+   "44-rectangular-data-matrix.spec.mjs › RECT-05 a bulk value too long for the chosen size: a plain message, and nothing is made",
+   "44-rectangular-data-matrix.spec.mjs › RECT-06 label maker: a rectangle opens in Vertical Stack, keeps its shape and scans; a square still opens Side-by-Side",
+   "44-rectangular-data-matrix.spec.mjs › RECT-07 text too long for a size, or for every rectangle, gets a plain message; Auto goes back to a square",
+   "44-rectangular-data-matrix.spec.mjs › RECT-08 size links: only listed sizes are used, and only for Data Matrix",
+   "44-rectangular-data-matrix.spec.mjs › RECT-09 the Data Matrix page links every rectangle to the studio"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -1909,7 +1931,7 @@
    "34-error-messages.spec.mjs › ERR-06 homepage pdf417: text that does not fit gives the plain message, not \"Valid\"; short text recovers",
    "34-error-messages.spec.mjs › ERR-07 homepage QR code: text that does not fit gives the plain message",
    "34-error-messages.spec.mjs › ERR-08 homepage isbn: 12 digits without hyphens make the barcode",
-   "34-error-messages.spec.mjs › ERR-09 a fixed Data Matrix size: \"more squares\" only when more squares can help",
+   "34-error-messages.spec.mjs › ERR-09 a fixed Data Matrix size: \"a bigger size\" only when that can help",
    "35-exact-controls.spec.mjs › EXACT · colour codes › EXACT-07 every way of writing a colour sets the picker",
    "35-exact-controls.spec.mjs › EXACT · colour codes › EXACT-08 a wrong or see-through code keeps the last colour and says so",
    "35-exact-controls.spec.mjs › EXACT · colour codes › EXACT-09 all eight pickers and their boxes follow each other, and the code changes",
@@ -2243,7 +2265,8 @@
   "e2e/specs/40-studio-start.spec.mjs": 24,
   "e2e/specs/41-label-preview.spec.mjs": 28,
   "e2e/specs/42-scanner-tools.spec.mjs": 45,
-  "e2e/specs/43-scanner-camera.spec.mjs": 33
+  "e2e/specs/43-scanner-camera.spec.mjs": 33,
+  "e2e/specs/44-rectangular-data-matrix.spec.mjs": 30
  },
  "allowedSkips": [
   {
@@ -2436,5 +2459,5 @@
   ]
  },
  "_about": "Test inventory for test-integrity.mjs (kit core 05, D2). Every change to this file is shown to the owner: removed tests, new skips and allowed hits need a reason.",
- "updated": "2026-12-27"
+ "updated": "2026-12-28"
 }

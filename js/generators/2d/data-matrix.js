@@ -1,3 +1,14 @@
+// Fixed ECC 200 sizes (rows × columns, in modules; ISO/IEC 16022). The longer DMRE rectangles are a separate
+// standard (ISO/IEC 21471) that ordinary readers may not know, so they are left out (UCM-DM-03).
+const SQUARES = [10, 12, 14, 16, 18, 20, 22, 24, 26, 32, 36, 40, 44, 48, 52, 64, 72, 80, 88, 96, 104, 120, 132, 144];
+const RECTANGLES = [[8, 18], [8, 32], [12, 26], [12, 36], [16, 36], [16, 48]];
+const AUTO_RECTANGLE = 'rectangle';
+
+/** True when the chosen size draws a code wider than it is tall. */
+export function isRectangularDataMatrix(symbolSize) {
+  return symbolSize === AUTO_RECTANGLE || RECTANGLES.some(([r, c]) => symbolSize === `${r}x${c}`);
+}
+
 /**
  * Data Matrix (ECC 200) Generator Plugin
  * Universal QR, Barcode & Code Generator Suite
@@ -11,7 +22,7 @@ export default {
   category: "2d",
   specStandards: "ISO/IEC 16022",
   quietZone: "1 module on every side",
-  description: "Square 2D code that fits a lot of data into a small area. Used for marking small parts and products.",
+  description: "2D code, square or rectangular, that fits a lot of data into a small area. Used for marking small parts and products.",
 
   schema: {
     inputType: "textarea",
@@ -24,15 +35,15 @@ export default {
 
   controls: [
     {
-      // Fixed ECC 200 square sizes (rows × columns, in modules). Auto lets bwip-js pick the smallest
-      // symbol that fits. Rectangles are left out until the label layout handles them (UCM-DM-01).
+      // Auto lets bwip-js pick the smallest square that fits; the rectangles are only drawn when chosen.
       id: "symbolSize",
       type: "select",
-      label: "Squares per side",
+      label: "Squares (rows × columns)",
       options: [
         { label: "Auto (smallest that fits)", value: "auto" },
-        ...[10, 12, 14, 16, 18, 20, 22, 24, 26, 32, 36, 40, 44, 48, 52, 64, 72, 80, 88, 96, 104, 120, 132, 144]
-          .map((n) => ({ label: `${n} × ${n}`, value: `${n}x${n}` }))
+        ...SQUARES.map((n) => ({ label: `${n} × ${n}`, value: `${n}x${n}` })),
+        { label: "Rectangle, smallest that fits", value: AUTO_RECTANGLE },
+        ...RECTANGLES.map(([r, c]) => ({ label: `${r} × ${c} rectangle`, value: `${r}x${c}` }))
       ],
       default: "auto"
     },
@@ -60,6 +71,7 @@ export default {
     if (targets.canvas) targets.canvas.style.display = 'block';
     if (targets.container) targets.container.style.display = 'none';
 
+    const rectangle = isRectangularDataMatrix(options.symbolSize);
     const size = /^(\d+)x(\d+)$/.exec(String(options.symbolSize || ''));
     try {
       return await engineUtils.renderBwip(targets.canvas, {
@@ -68,12 +80,17 @@ export default {
         scale: options.scale || 4,
         paddingwidth: options.padding !== undefined ? options.padding : 5,
         paddingheight: options.padding !== undefined ? options.padding : 5,
+        ...(rectangle ? { format: 'rectangle' } : {}),
         ...(size ? { rows: Number(size[1]), columns: Number(size[2]) } : {})
       });
     } catch (err) {
       // bwip-js reports a symbol that is too small for the data as "datamatrixNoValidSymbol".
-      if (size && /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause))) {
-        throw new Error(`Too much data for a ${size[1]} × ${size[2]} symbol. Choose more squares per side, or Auto.`);
+      const tooSmall = /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause));
+      if (size && tooSmall) {
+        throw new Error(`Too much data for size ${size[1]} × ${size[2]}. Choose a bigger size, or Auto.`);
+      }
+      if (rectangle && tooSmall) {
+        throw new Error('Too much data for a rectangle. The largest holds up to 98 digits or 72 letters. Choose Auto or a square size.');
       }
       throw err;
     }

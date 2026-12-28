@@ -3,6 +3,7 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-28', items: [
+    'Data Matrix: six rectangular sizes, from 8 × 18 to 16 × 48, in the <a href="index.html?symbology=data-matrix">studio</a>. The <a href="pages/data-matrix-generator.html">Data Matrix page</a> says how much each one holds.',
     'Scanner: "Switch camera" changes between the back and front camera on phones, and says so if the other one cannot be opened. On computers with two or more cameras you can pick one by name.',
     'Scan several counts a code held in view once, even if the page freezes for a moment.',
   ] },

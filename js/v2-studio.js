@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.59';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.59';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.60';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.60';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,18 +23,19 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.59';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.59';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.59';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.59';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.59';
-import { mountSavedLook } from './core/saved-look.js?v=3.59';
-import { mountScanCheck } from './reader/scan-check.js?v=3.59';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.59';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.59';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.59';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.59';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.59';
+} from './generators/registry.js?v=3.60';
+import { isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.60';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.60';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.60';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.60';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.60';
+import { mountSavedLook } from './core/saved-look.js?v=3.60';
+import { mountScanCheck } from './reader/scan-check.js?v=3.60';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.60';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.60';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.60';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.60';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.60';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -44,7 +45,7 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.59';
+} from './export/label-maker.js?v=3.60';
 
 class V2StudioApp {
   constructor() {
@@ -171,6 +172,14 @@ class V2StudioApp {
 
     if (paramWizard && targetGenId === 'qr-code' && getWizard(paramWizard)) {
       this.selectWizard(paramWizard);
+    }
+
+    // ?size=16x48 picks a Data Matrix size (UCM-DM-03). Only sizes in the list are used.
+    const paramSize = urlParams.get('size')?.toLowerCase();
+    const sizeSelect = targetGenId === 'data-matrix' && document.getElementById('ctrl-symbolSize');
+    if (sizeSelect && [...sizeSelect.options].some((o) => o.value === paramSize)) {
+      sizeSelect.value = paramSize;
+      sizeSelect.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
     if (paramPayload && targetGenId !== 'qr-code') {
@@ -2099,6 +2108,12 @@ class V2StudioApp {
     }));
   }
 
+  /** QR, Aztec and square Data Matrix. A Data Matrix rectangle is laid out like a wide barcode. */
+  isSquareCode() {
+    return ['qr-code', 'aztec'].includes(this.currentGenerator.id)
+      || (this.currentGenerator.id === 'data-matrix' && !isRectangularDataMatrix(this.currentOptions.symbolSize));
+  }
+
   openLabelMakerModal() {
     const isQR = this.currentGenerator.id === 'qr-code';
     const payload = isQR ? this.getWizardPayload() : (this.dom.payloadInput?.value || 'PROD-998822');
@@ -2117,9 +2132,8 @@ class V2StudioApp {
       }
     }
 
-    // Default layout: 2D = side-by-side, Amazon FBA = amazon-fba, 1D = vertical-stack
-    const isSquare2D = ['qr-code', 'data-matrix', 'aztec'].includes(this.currentGenerator.id);
-    let targetLayout = isSquare2D ? 'side-by-side' : 'vertical-stack';
+    // Default layout: square 2D = side-by-side, Amazon FBA = amazon-fba, 1D = vertical-stack
+    let targetLayout = this.isSquareCode() ? 'side-by-side' : 'vertical-stack';
     if (LABEL_PRESETS[this.labelState.presetId]?.category === 'fba') {
       targetLayout = 'amazon-fba';
       // FNSKU line = the barcode's payload (renderLabelPreview); product name starts empty so it isn't
@@ -2147,7 +2161,7 @@ class V2StudioApp {
     if (!this.dom.labelPreviewCanvas) return;
 
     const isQR = this.currentGenerator.id === 'qr-code';
-    const isSquare2D = ['qr-code', 'data-matrix', 'aztec'].includes(this.currentGenerator.id);
+    const isMatrix = ['data-matrix', 'aztec'].includes(this.currentGenerator.id);
 
     // Extract current code graphic
     let codeImg = null;
@@ -2156,7 +2170,7 @@ class V2StudioApp {
       if (qrCanvas) {
         codeImg = qrCanvas;
       }
-    } else if (!isSquare2D) {
+    } else if (!isMatrix) {
       // Linear codes get their own short, full-width render (see refreshLabelCode);
       // the tall on-screen preview shrank to ~0.7" on a 1" label and didn't scan.
       codeImg = this.labelCodeCanvas || null;
@@ -2187,7 +2201,7 @@ class V2StudioApp {
       showCodeText: true,
       codeImage: codeImg,
       codeText: isFba ? codeText : '',
-      isSquare2D
+      isSquare2D: this.isSquareCode()
     });
     if (this.dom.labelNameWarning) this.dom.labelNameWarning.hidden = !this.labelNameMissing();
     this.syncLabelSheetView();

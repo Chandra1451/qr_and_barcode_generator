@@ -121,11 +121,11 @@ test('ERR-08 homepage isbn: 12 digits without hyphens make the barcode', async (
   await expect(studio.validationStatus.locator('.status-valid')).toBeVisible();
 });
 
-test('ERR-09 a fixed Data Matrix size: "more squares" only when more squares can help', async ({ studio }) => {
+test('ERR-09 a fixed Data Matrix size: "a bigger size" only when that can help', async ({ studio }) => {
   await studio.open('?symbology=data-matrix');
   await studio.setControl('symbolSize', '26x26');
   await studio.setPayload('A'.repeat(200));
-  await expect(studio.errorText).toHaveText('Too much data for a 26 × 26 symbol. Choose more squares per side, or Auto.');
+  await expect(studio.errorText).toHaveText('Too much data for size 26 × 26. Choose a bigger size, or Auto.');
   await studio.setPayload('A'.repeat(3000));
   await expect(studio.errorText).toHaveText(TOO_LONG);
 });

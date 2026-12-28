@@ -5,7 +5,7 @@
  * Provides a standardized abstraction over bwip-js and qr-code-styling.
  */
 
-import { loadBwip, loadQRCodeStyling } from './dynamic-loader.js?v=3.59';
+import { loadBwip, loadQRCodeStyling } from './dynamic-loader.js?v=3.60';
 
 /**
  * A code could not be drawn from this text and these settings. The message is written for the visitor;

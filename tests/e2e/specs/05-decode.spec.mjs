@@ -311,7 +311,7 @@ test.describe('DEC-QRS · styled QR codes stay scannable', () => {
   });
 });
 
-// Data Matrix fixed symbol size (UCM-DM-01). ECC 200 squares only. The module count is read from the image:
+// Data Matrix fixed symbol size (UCM-DM-01). Rectangles: spec 44. The module count is read from the image:
 // the top edge of every ECC 200 symbol is an alternating dark/light timing pattern (ISO/IEC 16022), so with
 // no quiet zone the number of colour runs along the top pixel row equals the modules across.
 test.describe('DEC-DM · Data Matrix symbol size', () => {
@@ -343,7 +343,7 @@ test.describe('DEC-DM · Data Matrix symbol size', () => {
     await studio.open('?symbology=data-matrix');
     await studio.setControl('symbolSize', '10x10');
     await expect(studio.errorBox).toBeVisible();
-    await expect(studio.errorText).toHaveText('Too much data for a 10 × 10 symbol. Choose more squares per side, or Auto.');
+    await expect(studio.errorText).toHaveText('Too much data for size 10 × 10. Choose a bigger size, or Auto.');
     await studio.setControl('symbolSize', 'auto');
     await studio.waitForStableRender();
     await studio.expectNoRenderError();

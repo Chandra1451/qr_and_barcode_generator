@@ -11,7 +11,7 @@
   <script>/* Saved theme before the page is drawn: no light or dark flash (UCM-DARK-02). Same defaults as js/v2-nav.js. */try{var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('ucm_theme')||'light');d.setAttribute('data-accent',localStorage.getItem('ucm_accent')||'crimson')}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Data Matrix ECC 200 Generator: Parts Marking & SVG</title>
-  <meta name="description" content="Free Data Matrix (ECC 200) generator for parts, labels and internal tracking. Size fits your data, or pick a fixed square up to 144 × 144. SVG, PNG or EPS.">
+  <meta name="description" content="Free Data Matrix (ECC 200) generator for parts, labels and internal tracking. Size fits your data, or pick a square or rectangular size. SVG, PNG or EPS.">
   <link rel="canonical" href="https://universalcodemaker.com/pages/data-matrix-generator.html">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
@@ -27,13 +27,13 @@
 
   <!-- Open Graph & Social -->
   <meta property="og:title" content="Free Data Matrix ECC 200 Generator: Parts Marking & SVG">
-  <meta property="og:description" content="Free Data Matrix (ECC 200) generator for parts, labels and internal tracking. Size fits your data, or pick a fixed square up to 144 × 144. SVG, PNG or EPS.">
+  <meta property="og:description" content="Free Data Matrix (ECC 200) generator for parts, labels and internal tracking. Size fits your data, or pick a square or rectangular size. SVG, PNG or EPS.">
   <meta property="og:url" content="https://universalcodemaker.com/pages/data-matrix-generator.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://universalcodemaker.com/assets/og-preview.png?v=3">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Free Data Matrix ECC 200 Generator: Parts Marking & SVG">
-  <meta name="twitter:description" content="Free Data Matrix (ECC 200) generator for parts, labels and internal tracking. Size fits your data, or pick a fixed square up to 144 × 144. SVG, PNG or EPS.">
+  <meta name="twitter:description" content="Free Data Matrix (ECC 200) generator for parts, labels and internal tracking. Size fits your data, or pick a square or rectangular size. SVG, PNG or EPS.">
   <meta name="twitter:image" content="https://universalcodemaker.com/assets/og-preview.png?v=3">
 
   <!-- Self-hosted fonts (declared in ../css/v2-theme.css); preload visible above the fold -->
@@ -42,7 +42,7 @@
 
   <link rel="stylesheet" href="../css/v2-theme.css?v=3.13">
   <link rel="stylesheet" href="../css/v2-pages.css?v=3.13">
-  <link rel="stylesheet" href="../css/barcode-onpage.css?v=1.27">
+  <link rel="stylesheet" href="../css/barcode-onpage.css?v=1.28">
 
   <script>
     (function () {
@@ -64,7 +64,7 @@
   "@type": "WebApplication",
   "name": "Data Matrix Barcode Generator - Universal Code Maker",
   "url": "https://universalcodemaker.com/pages/data-matrix-generator.html",
-  "description": "Free Data Matrix (ECC 200) generator for parts, labels and internal tracking. Size fits your data, or pick a fixed square up to 144 × 144. SVG, PNG or EPS.",
+  "description": "Free Data Matrix (ECC 200) generator for parts, labels and internal tracking. Size fits your data, or pick a square or rectangular size. SVG, PNG or EPS.",
   "applicationCategory": "UtilityApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Works in all modern browsers.",
@@ -85,7 +85,7 @@
       "name": "Can I make a fixed size, such as 26 × 26?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Under Symbol Size, choose a square from 10 × 10 to 144 × 144. If your data doesn't fit, the studio tells you; pick a larger size or Auto. Rectangular sizes aren't offered yet."
+        "text": "Yes, in the full studio. Under Squares (rows × columns), choose a square from 10 × 10 to 144 × 144 or one of six rectangles. If your data doesn't fit, the studio tells you; pick a larger size or Auto."
       }
     },
     {
@@ -125,7 +125,7 @@
       "name": "Can I make a rectangular Data Matrix?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The standard has six rectangular sizes, from 8 × 18 to 16 × 48 modules. This tool makes square symbols only."
+        "text": "Yes, in the full studio. The six sizes are <a href=\"../index.html?symbology=data-matrix&amp;size=8x18&amp;data=SN1042\">8 × 18</a> (up to 10 digits or 6 letters), <a href=\"../index.html?symbology=data-matrix&amp;size=8x32&amp;data=SN1042\">8 × 32</a> (20 or 13), <a href=\"../index.html?symbology=data-matrix&amp;size=12x26&amp;data=SN1042\">12 × 26</a> (32 or 22), <a href=\"../index.html?symbology=data-matrix&amp;size=12x36&amp;data=SN1042\">12 × 36</a> (44 or 31), <a href=\"../index.html?symbology=data-matrix&amp;size=16x36&amp;data=SN1042\">16 × 36</a> (64 or 46) and <a href=\"../index.html?symbology=data-matrix&amp;size=16x48&amp;data=SN1042\">16 × 48</a> (98 or 72). Mixed text and symbols fit less. Each link opens the studio with that size and a sample serial number. The tool on this page makes squares."
       }
     },
     {
@@ -133,7 +133,7 @@
       "name": "Is a Data Matrix code the same as a QR code?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Both are square 2D codes, but they are different formats with their own standards: Data Matrix is ISO/IEC 16022 and QR Code is ISO/IEC 18004. You can tell them apart by their edges and corners: a QR code has a square position pattern in three of its corners, while a Data Matrix code has an L-shaped frame and dotted lines around its edges. If people will scan your code with a phone, test it with the phones they use. The <a href=\"../barcode-scanner.html\">scanner on this site</a> reads both."
+        "text": "No. Both are 2D codes made of small squares, but they are different formats with their own standards: Data Matrix is ISO/IEC 16022 and QR Code is ISO/IEC 18004. You can tell them apart by their edges and corners: a QR code has a square position pattern in three of its corners, while a Data Matrix code has an L-shaped frame and dotted lines around its edges. If people will scan your code with a phone, test it with the phones they use. The <a href=\"../barcode-scanner.html\">scanner on this site</a> reads both."
       }
     }
   ]
@@ -268,7 +268,7 @@
         2D Matrix
       </div>
       <h1 class="hero-title">Free Data Matrix (ECC 200) 2D Barcode Generator</h1>
-      <p class="hero-lead">Make a Data Matrix code, the small square 2D code used on parts, electronics and labels where space is tight. Type your text or number: the smallest size that fits is picked for you, or choose a fixed size if your label or specification calls for one.</p>
+      <p class="hero-lead">Make a Data Matrix code, the small 2D code used on parts, electronics and labels where space is tight. Type your text or number: the smallest size that fits is picked for you, or choose a fixed size if your label or specification calls for one.</p>
       <section id="dm-onpage" class="bc-onpage" data-bc-onpage data-generator="data-matrix" data-prefix="dm" data-name="Data Matrix" data-kind="text" data-full-length="0" data-start-hint="Enter some text to begin." aria-labelledby="dm-tool-title">
         <div class="bc-onpage-heading"><h2 id="dm-tool-title">Make your Data Matrix code</h2><span>SVG &amp; PNG downloads</span></div>
         <div class="bc-onpage-grid">
@@ -289,7 +289,7 @@
         </div>
         <p id="dm-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=data-matrix">open the full studio</a>. The printing guide is below.</p>
       </section>
-      <script type="module" src="../js/bundles/barcode-onpage.js?v=1.27"></script>
+      <script type="module" src="../js/bundles/barcode-onpage.js?v=1.28"></script>
       
       <a href="../index.html?symbology=data-matrix" class="bc-full-studio">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -315,7 +315,7 @@
   
     <div class="spec-row">
       <dt class="spec-key">Size</dt>
-      <dd class="spec-val">Automatic (smallest that fits), or a fixed square from 10 × 10 to 144 × 144 modules</dd>
+      <dd class="spec-val">Automatic (smallest square that fits), a fixed square from 10 × 10 to 144 × 144 modules, or one of six rectangles from 8 × 18 to 16 × 48</dd>
     </div>
   
     <div class="spec-row">
@@ -381,7 +381,7 @@
           <ol>
             <li>Type your text in the tool above, for example a serial or part number. Shorter text makes a smaller code.</li>
             <li>Check <strong>What's inside this code</strong>: it shows exactly what a scanner will read.</li>
-            <li>Download <strong>SVG</strong> for labels and print files, or <strong>PNG</strong> (2× or 4×) for documents. The full studio also exports EPS and lets you fix the <strong>Symbol Size</strong> (10 × 10 up to 144 × 144) so every label in a series has the same size.</li>
+            <li>Download <strong>SVG</strong> for labels and print files, or <strong>PNG</strong> (2× or 4×) for documents. The full studio also exports EPS and lets you fix the size under <strong>Squares (rows × columns)</strong> so every label in a series has the same size.</li>
             <li>Print one label and scan it with the camera-based scanner that will read it before printing the rest.</li>
           </ol>
           <a href="../index.html?symbology=data-matrix" class="guide-cta">Open the Data Matrix generator &rarr;</a>
@@ -402,7 +402,7 @@
             <li><strong>Using it for GS1 DataMatrix on medicines or regulated products.</strong> This tool makes plain Data Matrix; GS1 DataMatrix needs a different data structure (see the questions below).</li>
             <li><strong>Cutting off the margin</strong> when placing the code on a label or part.</li>
             <li><strong>Printing too small for the scanner</strong> after scaling down.</li>
-            <li><strong>Letting Auto pick different sizes across a series</strong> when labels must match: fix the Symbol Size in the studio.</li>
+            <li><strong>Letting Auto pick different sizes across a series</strong> when labels must match: choose a fixed size in the studio.</li>
           </ul>
         </div>
       </div>
@@ -459,7 +459,7 @@
         <span class="faq-icon">▼</span>
       </summary>
       <div class="faq-answer">
-        <p>Yes. Under Symbol Size, choose a square from 10 × 10 to 144 × 144. If your data doesn't fit, the studio tells you; pick a larger size or Auto. Rectangular sizes aren't offered yet.</p>
+        <p>Yes, in the full studio. Under Squares (rows × columns), choose a square from 10 × 10 to 144 × 144 or one of six rectangles. If your data doesn't fit, the studio tells you; pick a larger size or Auto.</p>
       </div>
     </details>
   
@@ -509,7 +509,7 @@
         <span class="faq-icon">▼</span>
       </summary>
       <div class="faq-answer">
-        <p>The standard has six rectangular sizes, from 8 × 18 to 16 × 48 modules. This tool makes square symbols only.</p>
+        <p>Yes, in the full studio. The six sizes are <a href="../index.html?symbology=data-matrix&amp;size=8x18&amp;data=SN1042">8 × 18</a> (up to 10 digits or 6 letters), <a href="../index.html?symbology=data-matrix&amp;size=8x32&amp;data=SN1042">8 × 32</a> (20 or 13), <a href="../index.html?symbology=data-matrix&amp;size=12x26&amp;data=SN1042">12 × 26</a> (32 or 22), <a href="../index.html?symbology=data-matrix&amp;size=12x36&amp;data=SN1042">12 × 36</a> (44 or 31), <a href="../index.html?symbology=data-matrix&amp;size=16x36&amp;data=SN1042">16 × 36</a> (64 or 46) and <a href="../index.html?symbology=data-matrix&amp;size=16x48&amp;data=SN1042">16 × 48</a> (98 or 72). Mixed text and symbols fit less. Each link opens the studio with that size and a sample serial number. The tool on this page makes squares.</p>
       </div>
     </details>
   
@@ -519,7 +519,7 @@
         <span class="faq-icon">▼</span>
       </summary>
       <div class="faq-answer">
-        <p>No. Both are square 2D codes, but they are different formats with their own standards: Data Matrix is ISO/IEC 16022 and QR Code is ISO/IEC 18004. You can tell them apart by their edges and corners: a QR code has a square position pattern in three of its corners, while a Data Matrix code has an L-shaped frame and dotted lines around its edges. If people will scan your code with a phone, test it with the phones they use. The <a href="../barcode-scanner.html">scanner on this site</a> reads both.</p>
+        <p>No. Both are 2D codes made of small squares, but they are different formats with their own standards: Data Matrix is ISO/IEC 16022 and QR Code is ISO/IEC 18004. You can tell them apart by their edges and corners: a QR code has a square position pattern in three of its corners, while a Data Matrix code has an L-shaped frame and dotted lines around its edges. If people will scan your code with a phone, test it with the phones they use. The <a href="../barcode-scanner.html">scanner on this site</a> reads both.</p>
       </div>
     </details>
   

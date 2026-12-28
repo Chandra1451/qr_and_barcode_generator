@@ -3,33 +3,33 @@
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
 // source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 7719b5e955d656b4e04975b1ccf11a05f39e42e5af33981f13f2788fcc1dc78a
+// source js/core/engine.js c7fb2723d3db14c81289c7ee4224f3275257d0350c01d04493fb8f618963554b
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 883bef044afae4d9fbfd2cd5eb5419156dc73c98f658a50a1698e825100e520d
+// source js/core/mini-preview.js fb76029d202af27eb1f9720cba165f0660b8647b82b3ab4ece7465639b29c170
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js 6be8063d0decf3b2e754dc8c3be4eb33d4ddd21ef5d5ff7f272f6719dfeceb9e
-// source js/export/batch-exporter.js e8cbe216b9d65037dd9280e1260ac88aec1e8845939d42ab2a99d42bc1f62e5b
+// source js/export/batch-exporter.js 145285e6ca1fb57c84913dffc8117780defca8f0a74ae2dd93b63415a07764c0
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 8fdd5815d7fcb3e0533f09b0d360faa89956480852ef5cdd2e2b1d2d5cd9116c
-// source js/export/label-maker.js e14b511ecdc4ddbc7acdeb377b6030dc29b5a5585048ed9d8d43db031fbfa6af
-// source js/export/pdf-exporter.js 5ae0f6892863fc3e08539d61572ce0d5526db4d36c1302efa97909dd88c1abd2
+// source js/export/image-exporter.js c455e95af62c2e2d9ee244d425a6c987e075440f194e67e709914b2e9aba0066
+// source js/export/label-maker.js 087233bce37da8fcb779f0735372d2730b2c50e83889fc878d5b169f96e489d9
+// source js/export/pdf-exporter.js b59898c53c5803bcd246f2a667271f8bb4d44b46cf688d864ab570ce57f2992d
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
-// source js/generators/2d/data-matrix.js a54bd6141c0732a6c9cf2c10b2346254f7a2436f89b6c9bd3f466267bde47d89
+// source js/generators/2d/data-matrix.js 200fbc62aadc1853b917a69b7ba2d0713307c6552c25ccb251df0b4f942c8be8
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 50d8987a2e44f1830f900dec8b60051dc3474ae80146401f9e0a9630743d0d5c
 // source js/generators/logistics/code-39.js d92363cc9331907b5fe51402e1503dbb7fabccd2db5bd6cb64c319ed20ffabcb
-// source js/generators/logistics/itf-14.js 0017161ca6c07f6c327bf555bed10d6a9c7b7037f0a164fc9fca348305025fc6
-// source js/generators/registry.js 2cce2b24dd8d5a6a95bb1adb0bfd1c176ebfc57cd70bc2b39420d1671e61425e
-// source js/generators/retail/ean-13.js 71a3308b37584cadfccea9ae68e79e59a42787122ac91529387e263b1447a334
-// source js/generators/retail/isbn.js 41adb794cd9502c767908bcc94d151233372b4648ee2cdf84f7f1735988db92c
-// source js/generators/retail/upc-a.js 7fc1ef73b39f19d733b93b1af1846f03c92e6b7752d21277f8580bcbd3d3ab6a
+// source js/generators/logistics/itf-14.js 57e4290c58f84a35b32e59b2bd648a21812887b9366974810f94ebebba39523f
+// source js/generators/registry.js 9cb83cf6c0b220e45c5a15a527d0dee99d1c7f54881811422a7de6359b214d7c
+// source js/generators/retail/ean-13.js 44dedc000a3301dc991f497510cfa017b51bfcc444e605743050bd2428c07df8
+// source js/generators/retail/isbn.js b174b9f65188ab1297a12a5c455c1b633f38cd8a502ff156f15471fdf4cf5988
+// source js/generators/retail/upc-a.js 0e318facb89192d8efc09591365c045d3016be2c05ecf8dfa31df966684335af
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 642bc364fdeb2b7b537b52ad9efb705f4803df0393b33290afe2ae50a890cf06
-// source js/v2-studio.js 882dcf27a4c819cf3ba939ebe3ac82d6ddb19dd367d7b1000a4e495b68e0d47e
+// source js/reader/scan-check.js fa31e4d4df07a49de747de82ab7db049e09f8541208d1597d54da4b3e60d1a46
+// source js/v2-studio.js 0ed40f0e5ad52db3eaf005c7475bae26ad82ebf82aa77a7ab278ddddf30614d6
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code fa6c45573edb03c53f635c55dec1fef6a90c64ec80cdb0d96e9d0ca353724b97
+// code d79112fc0686b1ca909f52e11bdcce708b966ec8017126bb838603afa2f88187
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -822,13 +822,19 @@ var qr_code_default = {
 };
 
 // js/generators/2d/data-matrix.js
+var SQUARES = [10, 12, 14, 16, 18, 20, 22, 24, 26, 32, 36, 40, 44, 48, 52, 64, 72, 80, 88, 96, 104, 120, 132, 144];
+var RECTANGLES = [[8, 18], [8, 32], [12, 26], [12, 36], [16, 36], [16, 48]];
+var AUTO_RECTANGLE = "rectangle";
+function isRectangularDataMatrix(symbolSize) {
+  return symbolSize === AUTO_RECTANGLE || RECTANGLES.some(([r, c]) => symbolSize === `${r}x${c}`);
+}
 var data_matrix_default = {
   id: "data-matrix",
   name: "Data Matrix (ECC 200)",
   category: "2d",
   specStandards: "ISO/IEC 16022",
   quietZone: "1 module on every side",
-  description: "Square 2D code that fits a lot of data into a small area. Used for marking small parts and products.",
+  description: "2D code, square or rectangular, that fits a lot of data into a small area. Used for marking small parts and products.",
   schema: {
     inputType: "textarea",
     placeholder: "e.g. [)>*06*12S98765*1PABC-123*Q50*1T12345",
@@ -840,14 +846,15 @@ var data_matrix_default = {
   },
   controls: [
     {
-      // Fixed ECC 200 square sizes (rows × columns, in modules). Auto lets bwip-js pick the smallest
-      // symbol that fits. Rectangles are left out until the label layout handles them (UCM-DM-01).
+      // Auto lets bwip-js pick the smallest square that fits; the rectangles are only drawn when chosen.
       id: "symbolSize",
       type: "select",
-      label: "Squares per side",
+      label: "Squares (rows × columns)",
       options: [
         { label: "Auto (smallest that fits)", value: "auto" },
-        ...[10, 12, 14, 16, 18, 20, 22, 24, 26, 32, 36, 40, 44, 48, 52, 64, 72, 80, 88, 96, 104, 120, 132, 144].map((n) => ({ label: `${n} × ${n}`, value: `${n}x${n}` }))
+        ...SQUARES.map((n) => ({ label: `${n} × ${n}`, value: `${n}x${n}` })),
+        { label: "Rectangle, smallest that fits", value: AUTO_RECTANGLE },
+        ...RECTANGLES.map(([r, c]) => ({ label: `${r} × ${c} rectangle`, value: `${r}x${c}` }))
       ],
       default: "auto"
     },
@@ -874,6 +881,7 @@ var data_matrix_default = {
   async render(targets, payload, options, engineUtils) {
     if (targets.canvas) targets.canvas.style.display = "block";
     if (targets.container) targets.container.style.display = "none";
+    const rectangle = isRectangularDataMatrix(options.symbolSize);
     const size = /^(\d+)x(\d+)$/.exec(String(options.symbolSize || ""));
     try {
       return await engineUtils.renderBwip(targets.canvas, {
@@ -882,11 +890,16 @@ var data_matrix_default = {
         scale: options.scale || 4,
         paddingwidth: options.padding !== void 0 ? options.padding : 5,
         paddingheight: options.padding !== void 0 ? options.padding : 5,
+        ...rectangle ? { format: "rectangle" } : {},
         ...size ? { rows: Number(size[1]), columns: Number(size[2]) } : {}
       });
     } catch (err) {
-      if (size && /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause))) {
-        throw new Error(`Too much data for a ${size[1]} × ${size[2]} symbol. Choose more squares per side, or Auto.`);
+      const tooSmall = /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause));
+      if (size && tooSmall) {
+        throw new Error(`Too much data for size ${size[1]} × ${size[2]}. Choose a bigger size, or Auto.`);
+      }
+      if (rectangle && tooSmall) {
+        throw new Error("Too much data for a rectangle. The largest holds up to 98 digits or 72 letters. Choose Auto or a square size.");
       }
       throw err;
     }
@@ -3403,7 +3416,7 @@ async function generatePdfSheetFromList({
   if (canPrepare) addPictureHook(jsPDF);
   const doc = new jsPDF({ compress: true, orientation: "portrait", unit: tpl.unit, format: tpl.format });
   const { positions } = calculateLabelPositions(templateId, tpl.perSheet);
-  const isSquare = ["qr-code", "data-matrix", "aztec"].includes(generator.id);
+  const isSquare = ["qr-code", "aztec"].includes(generator.id);
   const latinOnly = /^[\x20-\x7E\xA0-\xFF]*$/;
   const pictures = /* @__PURE__ */ new Map();
   let captionsSkipped = 0;
@@ -3483,7 +3496,7 @@ async function generatePdfLabelSheet({
     imgDataUrl = await getCodeImageDataUrl(effectiveGen, effectivePayload, options, logoDataUrl);
   }
   const genId = effectiveGen.id || "code128";
-  const isQrOrSquare2D = ["qr-code", "data-matrix", "aztec"].includes(genId);
+  const isQrOrSquare2D = ["qr-code", "aztec"].includes(genId);
   const aspect = isQrOrSquare2D ? 1 : await imageAspect(imgDataUrl);
   if (effectiveTemplateId === "single-center") {
     if (sheetTitle) {
@@ -4450,6 +4463,12 @@ var V2StudioApp = class {
     this.selectGenerator(initialGen.id);
     if (paramWizard && targetGenId === "qr-code" && getWizard(paramWizard)) {
       this.selectWizard(paramWizard);
+    }
+    const paramSize = urlParams.get("size")?.toLowerCase();
+    const sizeSelect = targetGenId === "data-matrix" && document.getElementById("ctrl-symbolSize");
+    if (sizeSelect && [...sizeSelect.options].some((o) => o.value === paramSize)) {
+      sizeSelect.value = paramSize;
+      sizeSelect.dispatchEvent(new Event("change", { bubbles: true }));
     }
     if (paramPayload && targetGenId !== "qr-code") {
       this.dom.payloadInput.value = paramPayload;
@@ -6106,6 +6125,10 @@ var V2StudioApp = class {
       }
     }));
   }
+  /** QR, Aztec and square Data Matrix. A Data Matrix rectangle is laid out like a wide barcode. */
+  isSquareCode() {
+    return ["qr-code", "aztec"].includes(this.currentGenerator.id) || this.currentGenerator.id === "data-matrix" && !isRectangularDataMatrix(this.currentOptions.symbolSize);
+  }
   openLabelMakerModal() {
     const isQR = this.currentGenerator.id === "qr-code";
     const payload = isQR ? this.getWizardPayload() : this.dom.payloadInput?.value || "PROD-998822";
@@ -6119,8 +6142,7 @@ var V2StudioApp = class {
         this.dom.labelFieldTitle.value = `${this.currentGenerator.name || "Commercial Product"}`;
       }
     }
-    const isSquare2D = ["qr-code", "data-matrix", "aztec"].includes(this.currentGenerator.id);
-    let targetLayout = isSquare2D ? "side-by-side" : "vertical-stack";
+    let targetLayout = this.isSquareCode() ? "side-by-side" : "vertical-stack";
     if (LABEL_PRESETS[this.labelState.presetId]?.category === "fba") {
       targetLayout = "amazon-fba";
       if (this.dom.labelFieldTitle) {
@@ -6142,14 +6164,14 @@ var V2StudioApp = class {
   renderLabelPreview() {
     if (!this.dom.labelPreviewCanvas) return;
     const isQR = this.currentGenerator.id === "qr-code";
-    const isSquare2D = ["qr-code", "data-matrix", "aztec"].includes(this.currentGenerator.id);
+    const isMatrix = ["data-matrix", "aztec"].includes(this.currentGenerator.id);
     let codeImg = null;
     if (isQR) {
       const qrCanvas = this.dom.qrStyledContainer?.querySelector("canvas");
       if (qrCanvas) {
         codeImg = qrCanvas;
       }
-    } else if (!isSquare2D) {
+    } else if (!isMatrix) {
       codeImg = this.labelCodeCanvas || null;
       this.refreshLabelCode();
       if (!codeImg && this.dom.previewCanvas && this.dom.previewCanvas.style.display !== "none") {
@@ -6175,7 +6197,7 @@ var V2StudioApp = class {
       showCodeText: true,
       codeImage: codeImg,
       codeText: isFba ? codeText : "",
-      isSquare2D
+      isSquare2D: this.isSquareCode()
     });
     if (this.dom.labelNameWarning) this.dom.labelNameWarning.hidden = !this.labelNameMissing();
     this.syncLabelSheetView();
