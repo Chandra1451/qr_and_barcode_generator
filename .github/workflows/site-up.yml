@@ -1,0 +1,35 @@
+# Opens the live site twice an hour. A failed run makes GitHub email the owner.
+# It only reads public pages and needs no keys.
+name: site up
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/site-up.yml']
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Open the main pages and the studio script
+        shell: bash
+        run: |
+          site=https://universalcodemaker.com
+          check() { # address, text that must be in the answer
+            for try in 1 2 3; do
+              if curl -fsS --compressed -m 30 -A 'UniversalCodeMaker-site-up-check' "$site$1" -o answer.txt && grep -qF "$2" answer.txt; then echo "ok   $1"; return 0; fi
+              echo "try $try failed: $1"; sleep 60
+            done
+            echo "::error::$1 did not load correctly three times in a row"; return 1
+          }
+          failed=0
+          check / 'btn-download-png' || failed=1
+          check /barcode-scanner.html 'js/reader/scanner.js' || failed=1
+          check /pages/ean-13-barcode-generator.html 'js/bundles/barcode-onpage.js' || failed=1
+          check /js/bundles/studio.js '// source js/v2-studio.js' || failed=1
+          exit $failed
