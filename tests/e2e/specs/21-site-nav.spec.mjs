@@ -120,8 +120,9 @@ test('NAV-09 phone menu: Dark and an accent apply at once, show as chosen, and a
   await btn(page).click();
   for (const sel of ['[data-site-theme="light"]', '[data-site-theme="dark"]', '[data-site-accent="cobalt"]']) {
     const box = await panel(page).locator(sel).boundingBox();
-    expect(box.width, sel).toBeGreaterThanOrEqual(44);
-    expect(box.height, sel).toBeGreaterThanOrEqual(44);
+    // Rounded to 0.01 px: while the menu slides in, a 44 px button can measure 43.999992 (GitHub, 2026-12-28).
+    expect(Math.round(box.width * 100) / 100, sel).toBeGreaterThanOrEqual(44);
+    expect(Math.round(box.height * 100) / 100, sel).toBeGreaterThanOrEqual(44);
   }
   await panel(page).locator('[data-site-theme="dark"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
