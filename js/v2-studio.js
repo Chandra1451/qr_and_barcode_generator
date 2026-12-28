@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.60';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.60';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.61';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.61';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,19 +23,19 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.60';
-import { isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.60';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.60';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.60';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.60';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.60';
-import { mountSavedLook } from './core/saved-look.js?v=3.60';
-import { mountScanCheck } from './reader/scan-check.js?v=3.60';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.60';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.60';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.60';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.60';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.60';
+} from './generators/registry.js?v=3.61';
+import { isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.61';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.61';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.61';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.61';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.61';
+import { mountSavedLook } from './core/saved-look.js?v=3.61';
+import { mountScanCheck } from './reader/scan-check.js?v=3.61';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.61';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.61';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.61';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.61';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.61';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -45,7 +45,7 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.60';
+} from './export/label-maker.js?v=3.61';
 
 class V2StudioApp {
   constructor() {
@@ -374,6 +374,7 @@ class V2StudioApp {
       btnExportLabelPng: document.getElementById('btn-export-label-png'),
       labelNameWarning: document.getElementById('label-name-warning'),
       labelSheetCanvas: document.getElementById('label-sheet-canvas'),
+      labelFitWarning: document.getElementById('label-fit-warning'),
       labelSheetNote: document.getElementById('label-sheet-note'),
       btnPreviewSheet: document.getElementById('btn-preview-sheet'),
       recentsNote: document.getElementById('recents-note'),
@@ -2095,11 +2096,9 @@ class V2StudioApp {
     // Export: Label Sheet PDF (one design repeated across the preset's sheet)
     this.dom.btnExportLabelSheet?.addEventListener('click', () => this.runBusy(this.dom.btnExportLabelSheet, 'Preparing PDF…', async () => {
       try {
-        const templateId = this.labelSheetTemplateId();
         const res = await exportLabelSheetPdf({
           canvas: this.dom.labelPreviewCanvas,
-          templateId,
-          quantity: AVERY_TEMPLATES[templateId]?.perSheet || 30
+          presetId: this.labelState.presetId
         });
         this.showToast(this.labelSavedText(`Sheet PDF ready: ${res.count} labels. Print at Actual size / 100%.`));
       } catch (err) {
@@ -2188,7 +2187,7 @@ class V2StudioApp {
     const codeText = codeImg === this.labelCodeCanvas && this.labelCodePayload != null ? this.labelCodePayload : payloadNow;
     this.syncLabelFieldsForLayout(isFba, payloadNow);
 
-    renderLabelToCanvas(this.dom.labelPreviewCanvas, {
+    const { shortened } = renderLabelToCanvas(this.dom.labelPreviewCanvas, {
       presetId: this.labelState.presetId,
       layoutId: this.labelState.layoutId,
       title: this.dom.labelFieldTitle?.value || '',
@@ -2204,12 +2203,20 @@ class V2StudioApp {
       isSquare2D: this.isSquareCode()
     });
     if (this.dom.labelNameWarning) this.dom.labelNameWarning.hidden = !this.labelNameMissing();
+    this.syncLabelFitWarning(shortened);
     this.syncLabelSheetView();
   }
 
-  /** The sheet the current label size prints on; sizes without a sheet of their own use Avery 5160. */
-  labelSheetTemplateId() {
-    return LABEL_PRESETS[this.labelState.presetId]?.averyTemplateId || 'avery-5160';
+  /** Says which fields were cut with "…" because they don't fit the label (UCM-LABEL-03). */
+  syncLabelFitWarning(shortened) {
+    this.labelTextCut = shortened.length > 0;
+    const box = this.dom.labelFitWarning;
+    if (!box) return;
+    const fields = { title: this.dom.labelFieldTitle, price: this.dom.labelFieldPrice, sku: this.dom.labelFieldSku, footnote: this.dom.labelFieldFootnote };
+    const names = shortened.map((key) => document.querySelector(`label[for="${fields[key]?.id}"]`)?.textContent.trim()).filter(Boolean);
+    const text = names.length ? `Too long for this label, so it ends in "…": ${names.join(', ')}. Shorten the text or choose a bigger label.` : '';
+    box.hidden = !text;
+    if (box.textContent !== text) box.textContent = text;
   }
 
   labelNameMissing() {
@@ -2218,25 +2225,37 @@ class V2StudioApp {
 
   /** The message after a label is saved or printed: also says when the Amazon label has no product name. */
   labelSavedText(text) {
-    return this.labelNameMissing() ? `${text} The product name is blank.` : text;
+    if (this.labelNameMissing()) text += ' The product name is blank.';
+    if (this.labelTextCut) text += ' Some text was too long and is cut short.';
+    return text;
   }
 
   /** One label, or the first page of the sheet ("Preview sheet"). Redrawn with every change to the label. */
   syncLabelSheetView() {
     const { labelSheetCanvas: sheet, labelPreviewCanvas: label, labelSheetNote: note, btnPreviewSheet: button } = this.dom;
     if (!sheet || !label || !note || !button) return;
-    const on = Boolean(this.labelState.sheetView);
-    sheet.hidden = note.hidden = !on;
+    const hasSheet = Boolean(LABEL_PRESETS[this.labelState.presetId]?.averyTemplateId);
+    const on = hasSheet && Boolean(this.labelState.sheetView);
+    button.disabled = !hasSheet;
+    const sheetButton = this.dom.btnExportLabelSheet;
+    if (sheetButton && sheetButton.dataset.busy !== 'true') sheetButton.disabled = !hasSheet;
+    sheet.hidden = !on;
+    note.hidden = hasSheet && !on;
     label.hidden = on;
     sheet.parentElement.classList.toggle('is-sheet', on);
     // Only when it changes: leaving a field redraws the label mid-press, and Safari drops a press whose text was replaced.
     const buttonText = on ? 'Show one label' : 'Preview sheet';
     const words = button.querySelector('span');
     if (words.textContent !== buttonText) words.textContent = buttonText;
+    if (!hasSheet) {
+      const text = 'This label is too big for our label sheets. Use "Single PDF", or choose one of the sheet sizes.';
+      if (note.textContent !== text) note.textContent = text;
+      return;
+    }
     if (!on) return;
-    const { template, stretched } = renderLabelSheetPreview(sheet, label, this.labelSheetTemplateId());
+    const { template, scale, fills } = renderLabelSheetPreview(sheet, label, this.labelState.presetId);
     const text = `First page: ${template.perSheet} labels on ${template.format === 'a4' ? 'A4' : 'US Letter'}. The grey lines show the label edges and don't print.`
-      + (stretched ? ` This label size has no sheet of its own, so it is stretched to fit ${template.name}.` : '');
+      + (fills ? '' : ` This label size has no sheet of its own, so it is centred on ${template.name}${scale < 0.995 ? ` and printed at ${Math.round(scale * 100)}% of its size` : ''}.`);
     if (note.textContent !== text) note.textContent = text;
   }
 

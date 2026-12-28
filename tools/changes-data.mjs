@@ -4,6 +4,7 @@
 export const CHANGES = [
   { date: '2026-12-28', items: [
     'Data Matrix: six rectangular sizes, from 8 × 18 to 16 × 48, in the <a href="index.html?symbology=data-matrix">studio</a>. The <a href="pages/data-matrix-generator.html">Data Matrix page</a> says how much each one holds.',
+    'Label maker: labels keep their shape on multi-label sheets. Before, the label sizes for rolls came out stretched. Long text now gets smaller or takes a second line instead of running off the label, and you are told if it had to be cut short.',
     'Scanner: "Switch camera" changes between the back and front camera on phones, and says so if the other one cannot be opened. On computers with two or more cameras you can pick one by name.',
     'Scan several counts a code held in view once, even if the page freezes for a moment.',
   ] },

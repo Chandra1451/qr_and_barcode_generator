@@ -3,33 +3,33 @@
 // source js/core/checksums.js 13fb8abdf2b8a9d7226fe72a296ab7ab2337f05f0a984f9e471ed7241037aead
 // source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js c7fb2723d3db14c81289c7ee4224f3275257d0350c01d04493fb8f618963554b
+// source js/core/engine.js 9b89ca55ef94819bd7074cbfa4d77decff7da43964fa020a09aadf776a638af6
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js fb76029d202af27eb1f9720cba165f0660b8647b82b3ab4ece7465639b29c170
+// source js/core/mini-preview.js c9bdd3d14951fc63333c8934ca75a884ccbd1f4c1ad77fc2be1328a4cfeb34e2
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js 6be8063d0decf3b2e754dc8c3be4eb33d4ddd21ef5d5ff7f272f6719dfeceb9e
-// source js/export/batch-exporter.js 145285e6ca1fb57c84913dffc8117780defca8f0a74ae2dd93b63415a07764c0
+// source js/export/batch-exporter.js 876ce5eb537466ebbafbc24a07c341d28d2dffee2ef74ac9c30284676570c48f
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js c455e95af62c2e2d9ee244d425a6c987e075440f194e67e709914b2e9aba0066
-// source js/export/label-maker.js 087233bce37da8fcb779f0735372d2730b2c50e83889fc878d5b169f96e489d9
-// source js/export/pdf-exporter.js b59898c53c5803bcd246f2a667271f8bb4d44b46cf688d864ab570ce57f2992d
+// source js/export/image-exporter.js e00d1e6da4bddc4c17b850ac86aca5f845a2a2ee2edb58bf4bb39f670c94c79b
+// source js/export/label-maker.js 1de3093af36f228a9577746b2097c61c9de82064e4b304e22cfc186ab3e02067
+// source js/export/pdf-exporter.js c841a1b30f25b9918b1c225198ac48f545fed4851cdbaf508596913117bfac6a
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 200fbc62aadc1853b917a69b7ba2d0713307c6552c25ccb251df0b4f942c8be8
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 50d8987a2e44f1830f900dec8b60051dc3474ae80146401f9e0a9630743d0d5c
 // source js/generators/logistics/code-39.js d92363cc9331907b5fe51402e1503dbb7fabccd2db5bd6cb64c319ed20ffabcb
-// source js/generators/logistics/itf-14.js 57e4290c58f84a35b32e59b2bd648a21812887b9366974810f94ebebba39523f
-// source js/generators/registry.js 9cb83cf6c0b220e45c5a15a527d0dee99d1c7f54881811422a7de6359b214d7c
-// source js/generators/retail/ean-13.js 44dedc000a3301dc991f497510cfa017b51bfcc444e605743050bd2428c07df8
-// source js/generators/retail/isbn.js b174b9f65188ab1297a12a5c455c1b633f38cd8a502ff156f15471fdf4cf5988
-// source js/generators/retail/upc-a.js 0e318facb89192d8efc09591365c045d3016be2c05ecf8dfa31df966684335af
+// source js/generators/logistics/itf-14.js 154836d69f0cfff57655706436cebe75f3f030d4bcce0453a67440fdb706cebf
+// source js/generators/registry.js 2837f93af6ee8ea564637b8b2281fd3d8dff9dbb285c73720599bad91c0d4460
+// source js/generators/retail/ean-13.js b2ec43ebfa5aabd8e7c094ff0d54a9903543006fdd106ed5f7ffe67c6a8e9707
+// source js/generators/retail/isbn.js 4954f5597b2f1839eaee82a89ed94ca586f5d389184671fc481f0be16d4341c2
+// source js/generators/retail/upc-a.js b548c35cb0a4e588c25f2e789787aacf0eea9e18f053e83d23f9828f033ee96c
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js fa31e4d4df07a49de747de82ab7db049e09f8541208d1597d54da4b3e60d1a46
-// source js/v2-studio.js 0ed40f0e5ad52db3eaf005c7475bae26ad82ebf82aa77a7ab278ddddf30614d6
+// source js/reader/scan-check.js 75d8aec2435263ca6b8527eac11c2e69948b1f2297d2d851c1e75aab8a06a292
+// source js/v2-studio.js 7d2495ee954b964b97383b65957a2b85a80a3c95a63dee0d50e16e38af2295fe
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code d79112fc0686b1ca909f52e11bdcce708b966ec8017126bb838603afa2f88187
+// code c6f35e45d63db64fffef0cb4284f510729c8938a2081dd775c2ee449c18ba259
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -3782,7 +3782,8 @@ var LABEL_PRESETS = {
     widthMm: 57.15,
     heightMm: 31.75,
     description: "Common retail price tag size",
-    defaultLayout: "vertical-stack"
+    defaultLayout: "vertical-stack",
+    averyTemplateId: "avery-5160"
   },
   "asset-200-100": {
     id: "asset-200-100",
@@ -3793,7 +3794,8 @@ var LABEL_PRESETS = {
     widthMm: 50.8,
     heightMm: 25.4,
     description: "Compact asset barcode & jewelry price tag",
-    defaultLayout: "side-by-side"
+    defaultLayout: "side-by-side",
+    averyTemplateId: "avery-5160"
   },
   "bin-300-200": {
     id: "bin-300-200",
@@ -3804,7 +3806,8 @@ var LABEL_PRESETS = {
     widthMm: 76.2,
     heightMm: 50.8,
     description: "Warehouse rack, bin location & inventory shelf tag",
-    defaultLayout: "warehouse-bin"
+    defaultLayout: "warehouse-bin",
+    averyTemplateId: "avery-5163"
   },
   "shipping-400-600": {
     id: "shipping-400-600",
@@ -3815,7 +3818,9 @@ var LABEL_PRESETS = {
     widthMm: 101.6,
     heightMm: 152.4,
     description: "Standard carrier & carton outer shipping label",
-    defaultLayout: "vertical-stack"
+    defaultLayout: "vertical-stack",
+    averyTemplateId: null
+    // bigger than the labels on any sheet here
   },
   "avery-5160": {
     id: "avery-5160",
@@ -3961,22 +3966,59 @@ var LABEL_LAYOUTS = {
   }
 };
 function wrapText(ctx, text, maxWidth) {
-  if (!text) return [];
-  const words = text.split(" ");
   const lines = [];
-  let currentLine = words[0];
-  for (let i = 1; i < words.length; i++) {
-    const word = words[i];
-    const width = ctx.measureText(currentLine + " " + word).width;
-    if (width < maxWidth) {
-      currentLine += " " + word;
-    } else {
-      lines.push(currentLine);
-      currentLine = word;
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    const joined = lines.length ? `${lines[lines.length - 1]} ${word}` : word;
+    if (lines.length && ctx.measureText(joined).width <= maxWidth) lines[lines.length - 1] = joined;
+    else lines.push(word);
+  }
+  return lines;
+}
+function wrapAnywhere(ctx, text, maxWidth) {
+  const fits = (line) => ctx.measureText(line).width <= maxWidth;
+  const lines = [""];
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    const last = lines[lines.length - 1];
+    const joined = last ? `${last} ${word}` : word;
+    if (fits(joined)) {
+      lines[lines.length - 1] = joined;
+      continue;
+    }
+    if (fits(word)) {
+      lines.push(word);
+      continue;
+    }
+    let part = last ? `${last} ` : "";
+    lines.pop();
+    for (const char of word) {
+      if (part && !fits(part + char)) {
+        lines.push(part.trimEnd());
+        part = "";
+      }
+      part += char;
+    }
+    lines.push(part);
+  }
+  return lines;
+}
+function fitText(ctx, text, { font, size, maxWidth, lineCounts = [1], min = 0.8 }) {
+  const clean = String(text || "").trim();
+  const smallest = Math.round(size * min);
+  for (const count of lineCounts) {
+    for (let px = size; px >= smallest; px--) {
+      ctx.font = font(px);
+      const lines2 = wrapText(ctx, clean, maxWidth);
+      if (lines2.length <= count && lines2.every((line) => ctx.measureText(line).width <= maxWidth)) return { lines: lines2, cut: false };
     }
   }
-  lines.push(currentLine);
-  return lines;
+  const most = lineCounts[lineCounts.length - 1];
+  const lines = wrapAnywhere(ctx, clean, maxWidth);
+  if (lines.length <= most) return { lines, cut: false };
+  const kept = lines.slice(0, most);
+  let last = Array.from(kept[most - 1]);
+  while (last.length && ctx.measureText(`${last.join("").trimEnd()}…`).width > maxWidth) last = last.slice(0, -1);
+  kept[most - 1] = `${last.join("").trimEnd()}…`;
+  return { lines: kept, cut: true };
 }
 function drawImageAspect(ctx, img, targetX, targetY, targetW, targetH, align = "center") {
   if (!img) return;
@@ -4045,52 +4087,74 @@ function renderLabelToCanvas(canvas, {
   }
   ctx.fillStyle = "#0f172a";
   ctx.textBaseline = "top";
+  const GROTESK = '"Space Grotesk", -apple-system, sans-serif';
+  const titleFace = (px) => `bold ${px}px ${GROTESK}`;
+  const semiFace = (px) => `600 ${px}px ${GROTESK}`;
+  const priceFace = (px) => `${isPriceBold ? 800 : 600} ${px}px ${GROTESK}`;
+  const monoFace = (px) => `700 ${px}px "JetBrains Mono", monospace`;
+  const noteFace = (px) => `500 ${px}px "Nunito", -apple-system, sans-serif`;
+  const shortened = /* @__PURE__ */ new Set();
+  const fit = (field, text, how) => {
+    const { lines, cut } = fitText(ctx, text, how);
+    if (cut) shortened.add(field);
+    return lines;
+  };
+  const linesFor = (codeH, lineH) => codeH - lineH >= innerH * 0.45 ? [1, 2] : [1];
   if (layout.id === "vertical-stack") {
     let currentY = padY;
-    ctx.font = 'bold 22px "Space Grotesk", -apple-system, sans-serif';
-    const priceFont = isPriceBold ? '800 32px "Space Grotesk", -apple-system, sans-serif' : '600 28px "Space Grotesk", -apple-system, sans-serif';
     let priceWidth = 0;
+    let priceText = "";
+    let priceFont = "";
     if (formattedPrice) {
-      ctx.font = priceFont;
-      priceWidth = ctx.measureText(formattedPrice).width + 16;
+      priceText = fit("price", formattedPrice, { font: priceFace, size: isPriceBold ? 32 : 28, maxWidth: innerW / 2, min: 0.6 })[0];
+      priceFont = ctx.font;
+      priceWidth = ctx.measureText(priceText).width + 16;
     }
-    ctx.font = 'bold 22px "Space Grotesk", -apple-system, sans-serif';
-    const titleLines = wrapText(ctx, title, innerW - priceWidth);
+    const titleLines = fit("title", title, { font: titleFace, size: 22, maxWidth: innerW - priceWidth, lineCounts: [2] });
     const titleLineH = 26;
-    titleLines.slice(0, 2).forEach((line, idx) => {
-      ctx.fillText(line, padX, currentY + idx * titleLineH);
-    });
-    if (formattedPrice) {
+    titleLines.forEach((line, idx) => ctx.fillText(line, padX, currentY + idx * titleLineH));
+    if (priceText) {
       ctx.font = priceFont;
       ctx.textAlign = "right";
-      ctx.fillText(formattedPrice, padX + innerW, currentY);
+      ctx.fillText(priceText, padX + innerW, currentY);
       ctx.textAlign = "left";
     }
     const headerHeight = Math.max(titleLines.length * titleLineH, formattedPrice ? 36 : 24);
     currentY += headerHeight + 8;
-    const hasSku = Boolean(sku && sku.trim().length > 0);
-    const hasFootnote = Boolean(footnote && footnote.trim().length > 0);
-    let footerHeight = 0;
-    if (hasSku) footerHeight += 22;
-    if (hasFootnote) footerHeight += 18;
-    const availableCodeH = padY + innerH - currentY - footerHeight - 8;
+    const hasSku = Boolean(sku && sku.trim());
+    const hasFootnote = Boolean(footnote && footnote.trim());
+    let availableCodeH = padY + innerH - currentY - 8 - (hasSku ? 22 : 0) - (hasFootnote ? 18 : 0);
+    let skuLines = [];
+    let skuFont = "";
+    if (hasSku) {
+      skuLines = fit("sku", sku, { font: monoFace, size: 18, maxWidth: innerW, lineCounts: linesFor(availableCodeH, 22) });
+      skuFont = ctx.font;
+      availableCodeH -= (skuLines.length - 1) * 22;
+    }
+    let noteLines = [];
+    let noteFont = "";
+    if (hasFootnote) {
+      noteLines = fit("footnote", footnote, { font: noteFace, size: 14, maxWidth: innerW, lineCounts: linesFor(availableCodeH, 18) });
+      noteFont = ctx.font;
+      availableCodeH -= (noteLines.length - 1) * 18;
+    }
     if (codeImage && availableCodeH > 30) {
       drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, "center");
     }
-    let footerY = padY + innerH - footerHeight;
-    if (hasSku) {
-      ctx.font = '700 18px "JetBrains Mono", monospace';
-      ctx.textAlign = "center";
-      ctx.fillText(sku.trim(), padX + innerW / 2, footerY);
+    let footerY = padY + innerH - skuLines.length * 22 - noteLines.length * 18;
+    ctx.textAlign = "center";
+    ctx.font = skuFont || ctx.font;
+    for (const line of skuLines) {
+      ctx.fillText(line, padX + innerW / 2, footerY);
       footerY += 22;
     }
-    if (hasFootnote) {
-      ctx.font = '500 14px "Nunito", -apple-system, sans-serif';
-      ctx.fillStyle = "#64748b";
-      ctx.textAlign = "center";
-      ctx.fillText(footnote.trim(), padX + innerW / 2, footerY);
-      ctx.fillStyle = "#0f172a";
+    ctx.font = noteFont || ctx.font;
+    ctx.fillStyle = "#64748b";
+    for (const line of noteLines) {
+      ctx.fillText(line, padX + innerW / 2, footerY);
+      footerY += 18;
     }
+    ctx.fillStyle = "#0f172a";
     ctx.textAlign = "left";
   } else if (layout.id === "side-by-side") {
     const splitRatio = isSquare2D ? 0.44 : 0.48;
@@ -4101,33 +4165,29 @@ function renderLabelToCanvas(canvas, {
       drawImageAspect(ctx, codeImage, padX, padY, leftW, innerH, "center");
     }
     let rightY = padY + 4;
-    if (title) {
-      ctx.font = 'bold 22px "Space Grotesk", -apple-system, sans-serif';
-      const titleLines = wrapText(ctx, title, rightW);
-      titleLines.slice(0, 2).forEach((line) => {
+    if (title && title.trim()) {
+      for (const line of fit("title", title, { font: titleFace, size: 22, maxWidth: rightW, lineCounts: [2] })) {
         ctx.fillText(line, rightX, rightY);
         rightY += 26;
-      });
+      }
       rightY += 6;
     }
     if (formattedPrice) {
-      ctx.font = isPriceBold ? '800 36px "Space Grotesk", -apple-system, sans-serif' : '600 30px "Space Grotesk", -apple-system, sans-serif';
-      ctx.fillText(formattedPrice, rightX, rightY);
+      ctx.fillText(fit("price", formattedPrice, { font: priceFace, size: isPriceBold ? 36 : 30, maxWidth: rightW, min: 0.6 })[0], rightX, rightY);
       rightY += 40;
     }
-    if (sku && sku.trim().length > 0) {
-      ctx.font = '700 17px "JetBrains Mono", monospace';
-      ctx.fillText(sku.trim(), rightX, rightY);
-      rightY += 24;
+    if (sku && sku.trim()) {
+      for (const line of fit("sku", sku, { font: monoFace, size: 17, maxWidth: rightW, lineCounts: [1, 2] })) {
+        ctx.fillText(line, rightX, rightY);
+        rightY += 24;
+      }
     }
-    if (footnote && footnote.trim().length > 0) {
-      ctx.font = '500 13px "Nunito", -apple-system, sans-serif';
+    if (footnote && footnote.trim()) {
       ctx.fillStyle = "#64748b";
-      const noteLines = wrapText(ctx, footnote, rightW);
-      noteLines.slice(0, 2).forEach((line) => {
+      for (const line of fit("footnote", footnote, { font: noteFace, size: 13, maxWidth: rightW, lineCounts: [2] })) {
         ctx.fillText(line, rightX, rightY);
         rightY += 18;
-      });
+      }
       ctx.fillStyle = "#0f172a";
     }
   } else if (layout.id === "warehouse-bin") {
@@ -4136,58 +4196,68 @@ function renderLabelToCanvas(canvas, {
     ctx.fillStyle = "#0f172a";
     ctx.fillRect(padX, currentY, innerW, bannerH);
     ctx.fillStyle = "#ffffff";
-    ctx.font = '700 24px "JetBrains Mono", monospace';
     ctx.textAlign = "center";
-    const headerText = footnote && footnote.trim().length > 0 ? footnote.trim() : sku || "AISLE 01 • BIN A-01";
-    ctx.fillText(headerText, padX + innerW / 2, currentY + 10);
-    ctx.textAlign = "left";
+    const hasFootnote = Boolean(footnote && footnote.trim());
+    const headerText = hasFootnote ? footnote : sku || "AISLE 01 • BIN A-01";
+    const banner = fit(hasFootnote ? "footnote" : "sku", headerText, { font: monoFace, size: 24, maxWidth: innerW - 16, min: 0.6 });
+    ctx.fillText(banner[0], padX + innerW / 2, currentY + (bannerH - parseInt(/(\d+)px/.exec(ctx.font)[1], 10)) / 2);
     ctx.fillStyle = "#0f172a";
     currentY += bannerH + 12;
-    let footerH = 0;
-    if (title) footerH += 26;
-    if (sku) footerH += 22;
-    const availableCodeH = padY + innerH - currentY - footerH - 6;
+    let availableCodeH = padY + innerH - currentY - 6 - (title ? 26 : 0) - (sku ? 22 : 0);
+    let titleLines = [];
+    let titleFont = "";
+    if (title) {
+      titleLines = fit("title", title, { font: titleFace, size: 20, maxWidth: innerW, lineCounts: linesFor(availableCodeH, 26) });
+      titleFont = ctx.font;
+      availableCodeH -= (titleLines.length - 1) * 26;
+    }
+    let skuLines = [];
+    let skuFont = "";
+    if (sku) {
+      skuLines = fit("sku", sku, { font: monoFace, size: 18, maxWidth: innerW, lineCounts: linesFor(availableCodeH, 22) });
+      skuFont = ctx.font;
+      availableCodeH -= (skuLines.length - 1) * 22;
+    }
     if (codeImage && availableCodeH > 40) {
       drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, "center");
     }
-    let metaY = padY + innerH - footerH;
-    if (title) {
-      ctx.font = 'bold 20px "Space Grotesk", -apple-system, sans-serif';
-      ctx.textAlign = "center";
-      ctx.fillText(title, padX + innerW / 2, metaY);
+    let metaY = padY + innerH - titleLines.length * 26 - skuLines.length * 22;
+    ctx.font = titleFont || ctx.font;
+    for (const line of titleLines) {
+      ctx.fillText(line, padX + innerW / 2, metaY);
       metaY += 26;
     }
-    if (sku) {
-      ctx.font = '700 18px "JetBrains Mono", monospace';
-      ctx.textAlign = "center";
-      ctx.fillText(sku, padX + innerW / 2, metaY);
+    ctx.font = skuFont || ctx.font;
+    for (const line of skuLines) {
+      ctx.fillText(line, padX + innerW / 2, metaY);
+      metaY += 22;
     }
     ctx.textAlign = "left";
   } else if (layout.id === "minimal-price") {
     let currentY = padY;
+    ctx.textAlign = "center";
     if (formattedPrice) {
-      ctx.font = '800 46px "Space Grotesk", -apple-system, sans-serif';
-      ctx.textAlign = "center";
-      ctx.fillText(formattedPrice, padX + innerW / 2, currentY);
+      ctx.fillText(fit("price", formattedPrice, { font: (px) => `800 ${px}px ${GROTESK}`, size: 46, maxWidth: innerW, min: 0.6 })[0], padX + innerW / 2, currentY);
       currentY += 54;
     } else if (title) {
-      ctx.font = 'bold 26px "Space Grotesk", -apple-system, sans-serif';
-      ctx.textAlign = "center";
-      ctx.fillText(title, padX + innerW / 2, currentY);
-      currentY += 34;
+      const titleRoom = padY + innerH - currentY - 34 - 34;
+      for (const line of fit("title", title, { font: titleFace, size: 26, maxWidth: innerW, lineCounts: linesFor(titleRoom, 34) })) {
+        ctx.fillText(line, padX + innerW / 2, currentY);
+        currentY += 34;
+      }
     }
-    const footerH = 26;
-    const availableCodeH = padY + innerH - currentY - footerH - 8;
+    const [bottomField, bottomText] = [["sku", sku], ["title", title], ["footnote", footnote]].find(([, text]) => text && text.trim()) || [];
+    let availableCodeH = padY + innerH - currentY - 34;
+    let bottomLines = [];
+    if (bottomText) {
+      bottomLines = fit(bottomField, bottomText, { font: (px) => `600 ${px}px "JetBrains Mono", monospace`, size: 16, maxWidth: innerW, lineCounts: linesFor(availableCodeH, 20) });
+      availableCodeH -= (bottomLines.length - 1) * 20;
+    }
+    ctx.fillStyle = "#475569";
+    bottomLines.forEach((line, i) => ctx.fillText(line, padX + innerW / 2, padY + innerH - (bottomLines.length - i) * 20));
+    ctx.fillStyle = "#0f172a";
     if (codeImage && availableCodeH > 35) {
       drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, "center");
-    }
-    const bottomText = sku || title || footnote || "";
-    if (bottomText) {
-      ctx.font = '600 16px "JetBrains Mono", monospace';
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#475569";
-      ctx.fillText(bottomText, padX + innerW / 2, padY + innerH - 20);
-      ctx.fillStyle = "#0f172a";
     }
     ctx.textAlign = "left";
   } else if (layout.id === "amazon-fba") {
@@ -4196,11 +4266,9 @@ function renderLabelToCanvas(canvas, {
     const fbaW = canvasW - fbaX * 2;
     const fbaH = canvasH - fbaY * 2;
     let currentY = fbaY;
-    ctx.font = '600 20px "Space Grotesk", -apple-system, sans-serif';
-    const titleLines = title.trim() ? wrapText(ctx, title.trim(), fbaW) : [""];
-    const maxTitleLines = Math.min(titleLines.length, 2);
-    for (let i = 0; i < maxTitleLines; i++) {
-      ctx.fillText(titleLines[i], fbaX, currentY);
+    const titleLines = title.trim() ? fit("title", title, { font: semiFace, size: 20, maxWidth: fbaW, lineCounts: [2] }) : [""];
+    for (const line of titleLines) {
+      ctx.fillText(line, fbaX, currentY);
       currentY += 24;
     }
     currentY += 4;
@@ -4211,17 +4279,16 @@ function renderLabelToCanvas(canvas, {
     }
     let botY = fbaY + fbaH - bottomH;
     const fnskuText = codeText || sku || "";
-    ctx.font = '700 18px "JetBrains Mono", monospace';
     ctx.textAlign = "center";
-    ctx.fillText(fnskuText, fbaX + fbaW / 2, botY);
+    ctx.fillText(fit("sku", fnskuText, { font: monoFace, size: 18, maxWidth: fbaW, min: 0.6 })[0] || "", fbaX + fbaW / 2, botY);
     botY += 22;
     const condText = footnote || "New";
-    ctx.font = '600 15px "Space Grotesk", -apple-system, sans-serif';
     ctx.fillStyle = "#475569";
-    ctx.fillText(condText, fbaX + fbaW / 2, botY);
+    ctx.fillText(fit("footnote", condText, { font: semiFace, size: 15, maxWidth: fbaW })[0] || "", fbaX + fbaW / 2, botY);
     ctx.fillStyle = "#0f172a";
     ctx.textAlign = "left";
   }
+  return { shortened: [...shortened] };
 }
 function exportLabelPng(canvas, filename = "product-label.png") {
   canvas.toBlob(async (rawBlob) => {
@@ -4258,9 +4325,16 @@ async function exportSingleLabelPdf({
   doc.save(outName);
   return { success: true, filename: outName };
 }
-function renderLabelSheetPreview(sheetCanvas, labelCanvas, templateId = "avery-5160") {
+function placeLabel(pos, preset) {
+  const scale = Math.min(1, pos.width / preset.widthMm, pos.height / preset.heightMm);
+  const width = preset.widthMm * scale;
+  const height = preset.heightMm * scale;
+  return { x: pos.x + (pos.width - width) / 2, y: pos.y + (pos.height - height) / 2, width, height, scale };
+}
+function renderLabelSheetPreview(sheetCanvas, labelCanvas, presetId) {
   const PX_PER_MM = 4;
-  const { template, positions } = calculateLabelPositions(templateId, Infinity);
+  const preset = LABEL_PRESETS[presetId];
+  const { template, positions } = calculateLabelPositions(preset.averyTemplateId, Infinity);
   sheetCanvas.width = Math.round(template.pageWidth * PX_PER_MM);
   sheetCanvas.height = Math.round(template.pageHeight * PX_PER_MM);
   const ctx = sheetCanvas.getContext("2d");
@@ -4270,22 +4344,22 @@ function renderLabelSheetPreview(sheetCanvas, labelCanvas, templateId = "avery-5
   ctx.strokeStyle = "#c3c9d4";
   ctx.lineWidth = 1;
   for (const p of positions) {
-    const box = [p.x, p.y, p.width, p.height].map((mm) => mm * PX_PER_MM);
-    ctx.drawImage(labelCanvas, ...box);
-    ctx.strokeRect(...box);
+    const at = placeLabel(p, preset);
+    ctx.drawImage(labelCanvas, ...[at.x, at.y, at.width, at.height].map((mm) => mm * PX_PER_MM));
+    ctx.strokeRect(...[p.x, p.y, p.width, p.height].map((mm) => mm * PX_PER_MM));
   }
-  const shape = labelCanvas.width / labelCanvas.height / (template.labelWidth / template.labelHeight);
-  return { template, stretched: Math.abs(shape - 1) > 0.03 };
+  const { scale, width, height } = placeLabel(positions[0], preset);
+  return { template, scale, fills: template.labelWidth - width < 1 && template.labelHeight - height < 1 };
 }
 async function exportLabelSheetPdf({
   canvas,
-  templateId = "avery-5160",
-  quantity = 30,
+  presetId,
   filename = ""
 }) {
+  const preset = LABEL_PRESETS[presetId];
+  const templateId = preset.averyTemplateId;
   const jsPDF = await loadJsPdf();
-  const effectiveTplId = templateId || "avery-5160";
-  const tpl = AVERY_TEMPLATES[effectiveTplId] || AVERY_TEMPLATES["avery-5160"];
+  const tpl = AVERY_TEMPLATES[templateId];
   const doc = new jsPDF({
     compress: true,
     // lossless Flate: a 30-label sheet is ~6 KB instead of ~2 MB
@@ -4293,12 +4367,13 @@ async function exportLabelSheetPdf({
     unit: tpl.unit,
     format: tpl.format
   });
-  const { positions } = calculateLabelPositions(effectiveTplId, quantity);
+  const { positions } = calculateLabelPositions(templateId, tpl.perSheet);
   const imgData = canvas.toDataURL("image/png");
   positions.forEach((pos) => {
-    doc.addImage(imgData, "PNG", pos.x, pos.y, pos.width, pos.height);
+    const at = placeLabel(pos, preset);
+    doc.addImage(imgData, "PNG", at.x, at.y, at.width, at.height);
   });
-  const outName = filename || `sheet-${effectiveTplId}-${Date.now()}.pdf`;
+  const outName = filename || `sheet-${templateId}-${Date.now()}.pdf`;
   doc.save(outName);
   return { success: true, count: positions.length, filename: outName };
 }
@@ -4642,6 +4717,7 @@ var V2StudioApp = class {
       btnExportLabelPng: document.getElementById("btn-export-label-png"),
       labelNameWarning: document.getElementById("label-name-warning"),
       labelSheetCanvas: document.getElementById("label-sheet-canvas"),
+      labelFitWarning: document.getElementById("label-fit-warning"),
       labelSheetNote: document.getElementById("label-sheet-note"),
       btnPreviewSheet: document.getElementById("btn-preview-sheet"),
       recentsNote: document.getElementById("recents-note"),
@@ -6113,11 +6189,9 @@ var V2StudioApp = class {
     });
     this.dom.btnExportLabelSheet?.addEventListener("click", () => this.runBusy(this.dom.btnExportLabelSheet, "Preparing PDF…", async () => {
       try {
-        const templateId = this.labelSheetTemplateId();
         const res = await exportLabelSheetPdf({
           canvas: this.dom.labelPreviewCanvas,
-          templateId,
-          quantity: AVERY_TEMPLATES[templateId]?.perSheet || 30
+          presetId: this.labelState.presetId
         });
         this.showToast(this.labelSavedText(`Sheet PDF ready: ${res.count} labels. Print at Actual size / 100%.`));
       } catch (err) {
@@ -6184,7 +6258,7 @@ var V2StudioApp = class {
     const payloadNow = (this.dom.payloadInput?.value || "").trim();
     const codeText = codeImg === this.labelCodeCanvas && this.labelCodePayload != null ? this.labelCodePayload : payloadNow;
     this.syncLabelFieldsForLayout(isFba, payloadNow);
-    renderLabelToCanvas(this.dom.labelPreviewCanvas, {
+    const { shortened } = renderLabelToCanvas(this.dom.labelPreviewCanvas, {
       presetId: this.labelState.presetId,
       layoutId: this.labelState.layoutId,
       title: this.dom.labelFieldTitle?.value || "",
@@ -6200,33 +6274,53 @@ var V2StudioApp = class {
       isSquare2D: this.isSquareCode()
     });
     if (this.dom.labelNameWarning) this.dom.labelNameWarning.hidden = !this.labelNameMissing();
+    this.syncLabelFitWarning(shortened);
     this.syncLabelSheetView();
   }
-  /** The sheet the current label size prints on; sizes without a sheet of their own use Avery 5160. */
-  labelSheetTemplateId() {
-    return LABEL_PRESETS[this.labelState.presetId]?.averyTemplateId || "avery-5160";
+  /** Says which fields were cut with "…" because they don't fit the label (UCM-LABEL-03). */
+  syncLabelFitWarning(shortened) {
+    this.labelTextCut = shortened.length > 0;
+    const box = this.dom.labelFitWarning;
+    if (!box) return;
+    const fields = { title: this.dom.labelFieldTitle, price: this.dom.labelFieldPrice, sku: this.dom.labelFieldSku, footnote: this.dom.labelFieldFootnote };
+    const names = shortened.map((key) => document.querySelector(`label[for="${fields[key]?.id}"]`)?.textContent.trim()).filter(Boolean);
+    const text = names.length ? `Too long for this label, so it ends in "…": ${names.join(", ")}. Shorten the text or choose a bigger label.` : "";
+    box.hidden = !text;
+    if (box.textContent !== text) box.textContent = text;
   }
   labelNameMissing() {
     return this.labelState.layoutId === "amazon-fba" && !(this.dom.labelFieldTitle?.value || "").trim();
   }
   /** The message after a label is saved or printed: also says when the Amazon label has no product name. */
   labelSavedText(text) {
-    return this.labelNameMissing() ? `${text} The product name is blank.` : text;
+    if (this.labelNameMissing()) text += " The product name is blank.";
+    if (this.labelTextCut) text += " Some text was too long and is cut short.";
+    return text;
   }
   /** One label, or the first page of the sheet ("Preview sheet"). Redrawn with every change to the label. */
   syncLabelSheetView() {
     const { labelSheetCanvas: sheet, labelPreviewCanvas: label, labelSheetNote: note, btnPreviewSheet: button } = this.dom;
     if (!sheet || !label || !note || !button) return;
-    const on = Boolean(this.labelState.sheetView);
-    sheet.hidden = note.hidden = !on;
+    const hasSheet = Boolean(LABEL_PRESETS[this.labelState.presetId]?.averyTemplateId);
+    const on = hasSheet && Boolean(this.labelState.sheetView);
+    button.disabled = !hasSheet;
+    const sheetButton = this.dom.btnExportLabelSheet;
+    if (sheetButton && sheetButton.dataset.busy !== "true") sheetButton.disabled = !hasSheet;
+    sheet.hidden = !on;
+    note.hidden = hasSheet && !on;
     label.hidden = on;
     sheet.parentElement.classList.toggle("is-sheet", on);
     const buttonText = on ? "Show one label" : "Preview sheet";
     const words = button.querySelector("span");
     if (words.textContent !== buttonText) words.textContent = buttonText;
+    if (!hasSheet) {
+      const text2 = 'This label is too big for our label sheets. Use "Single PDF", or choose one of the sheet sizes.';
+      if (note.textContent !== text2) note.textContent = text2;
+      return;
+    }
     if (!on) return;
-    const { template, stretched } = renderLabelSheetPreview(sheet, label, this.labelSheetTemplateId());
-    const text = `First page: ${template.perSheet} labels on ${template.format === "a4" ? "A4" : "US Letter"}. The grey lines show the label edges and don't print.` + (stretched ? ` This label size has no sheet of its own, so it is stretched to fit ${template.name}.` : "");
+    const { template, scale, fills } = renderLabelSheetPreview(sheet, label, this.labelState.presetId);
+    const text = `First page: ${template.perSheet} labels on ${template.format === "a4" ? "A4" : "US Letter"}. The grey lines show the label edges and don't print.` + (fills ? "" : ` This label size has no sheet of its own, so it is centred on ${template.name}${scale < 0.995 ? ` and printed at ${Math.round(scale * 100)}% of its size` : ""}.`);
     if (note.textContent !== text) note.textContent = text;
   }
   /** Field captions for the Amazon layout (product name, FNSKU, condition) vs the general ones. */

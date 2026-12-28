@@ -1484,7 +1484,18 @@
    "44-rectangular-data-matrix.spec.mjs › RECT-06 label maker: a rectangle opens in Vertical Stack, keeps its shape and scans; a square still opens Side-by-Side",
    "44-rectangular-data-matrix.spec.mjs › RECT-07 text too long for a size, or for every rectangle, gets a plain message; Auto goes back to a square",
    "44-rectangular-data-matrix.spec.mjs › RECT-08 size links: only listed sizes are used, and only for Data Matrix",
-   "44-rectangular-data-matrix.spec.mjs › RECT-09 the Data Matrix page links every rectangle to the studio"
+   "44-rectangular-data-matrix.spec.mjs › RECT-09 the Data Matrix page links every rectangle to the studio",
+   "45-label-fit.spec.mjs › FIT-01 amazon-fnsku-a4-24: every label on the sheet PDF keeps its shape, centred in its place",
+   "45-label-fit.spec.mjs › FIT-01 asset-200-100: every label on the sheet PDF keeps its shape, centred in its place",
+   "45-label-fit.spec.mjs › FIT-01 avery-5160: every label on the sheet PDF keeps its shape, centred in its place",
+   "45-label-fit.spec.mjs › FIT-01 bin-300-200: every label on the sheet PDF keeps its shape, centred in its place",
+   "45-label-fit.spec.mjs › FIT-01 retail-225-125: every label on the sheet PDF keeps its shape, centred in its place",
+   "45-label-fit.spec.mjs › FIT-02 a 4 × 6 inch label has no sheet: the sheet buttons are off, with the reason, and come back",
+   "45-label-fit.spec.mjs › FIT-03 long text (huge) stays inside every label size and layout, and a cut is reported",
+   "45-label-fit.spec.mjs › FIT-03 long text (link) stays inside every label size and layout, and a cut is reported",
+   "45-label-fit.spec.mjs › FIT-03 long text (oneWord) stays inside every label size and layout, and a cut is reported",
+   "45-label-fit.spec.mjs › FIT-03 long text (words) stays inside every label size and layout, and a cut is reported",
+   "45-label-fit.spec.mjs › FIT-04 text that is cut gets a warning naming the field, also after a download; short text does not"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2266,7 +2277,8 @@
   "e2e/specs/41-label-preview.spec.mjs": 28,
   "e2e/specs/42-scanner-tools.spec.mjs": 45,
   "e2e/specs/43-scanner-camera.spec.mjs": 33,
-  "e2e/specs/44-rectangular-data-matrix.spec.mjs": 30
+  "e2e/specs/44-rectangular-data-matrix.spec.mjs": 30,
+  "e2e/specs/45-label-fit.spec.mjs": 26
  },
  "allowedSkips": [
   {

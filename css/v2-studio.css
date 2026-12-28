@@ -2775,6 +2775,7 @@ h1, h2, h3, h4 {
 .label-sheet-note, .recents-note { margin: 0; font-size: 0.8rem; line-height: 1.4; color: var(--text-muted); }
 .recents-note { margin-bottom: 1rem; }
 .recents-note[hidden], .label-name-warning[hidden] { display: none; }
+#btn-preview-sheet[disabled], #btn-export-label-sheet[disabled] { opacity: 0.45; cursor: not-allowed; }
 .label-name-warning { margin: 0.4rem 0 0; font-size: 0.82rem; line-height: 1.4; font-weight: 600; color: var(--laser-text); }
 
 .label-hint-box {

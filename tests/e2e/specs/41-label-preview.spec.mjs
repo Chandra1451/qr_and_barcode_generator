@@ -63,7 +63,7 @@ test('SHEET-01 "Preview sheet" shows the first page at the chosen size, follows 
   await expect(sheet).toBeVisible();
   await expect(page.locator('#label-preview-canvas')).toBeHidden();
   await expect(page.locator('#label-sheet-note')).toContainText('First page: 24 labels on A4.');
-  await expect(page.locator('#label-sheet-note')).not.toContainText('stretched');
+  await expect(page.locator('#label-sheet-note')).not.toContainText('no sheet of its own');
   // Every one of the 24 places holds a label (3 across, 8 down).
   await expect.poll(async () => (await readSheet(page, 3, 8, { page: [210, 297], left: 7.2, top: 12.9, w: 66, h: 33.9 })).filled).toBe(24);
   expect((await readSheet(page, 3, 8, { page: [210, 297], left: 7.2, top: 12.9, w: 66, h: 33.9 })).shape).toBeCloseTo(297 / 210, 2);
@@ -75,8 +75,8 @@ test('SHEET-01 "Preview sheet" shows the first page at the chosen size, follows 
 
   await page.locator('#label-preset-select').selectOption('avery-5163');
   await expect(page.locator('#label-sheet-note')).toContainText('First page: 10 labels on US Letter.');
-  await page.locator('#label-preset-select').selectOption('shipping-400-600');
-  await expect(page.locator('#label-sheet-note')).toContainText('stretched to fit Avery 5160');
+  await page.locator('#label-preset-select').selectOption('retail-225-125');
+  await expect(page.locator('#label-sheet-note')).toContainText('centred on Avery 5160 / 8160 (Address Labels) and printed at 80% of its size');
 
   await button.click();
   await expect(sheet).toBeHidden();
