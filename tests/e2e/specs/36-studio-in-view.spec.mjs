@@ -1,6 +1,6 @@
 /**
  * UCM-UX-01 release A: the code and its download buttons stay within reach, QR colour sets,
- * and the "Last updated" date in every footer.
+ * and the "Site last updated" date in every footer.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -96,7 +96,7 @@ test('UPDATED-01 every footer shows the date of the newest What changed entry', 
   const wrong = files.filter((f) => {
     const s = read(f);
     return s.includes('Free, Client-Side Code Generator.')
-      && [...s.matchAll(/class="footer-updated" href="[^"]*">Last updated ([^<]+)</g)].map((m) => m[1]).join() !== newest;
+      && [...s.matchAll(/class="footer-updated" href="[^"]*">Site last updated ([^<]+)</g)].map((m) => m[1]).join() !== newest;
   });
   expect(wrong).toEqual([]);
   await page.goto('/pages/wifi-qr-code-generator.html');

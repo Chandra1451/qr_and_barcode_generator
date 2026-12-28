@@ -17,7 +17,7 @@ export function syncChangesPage(siteRoot) {
   return false;
 }
 
-/** Writes the "Last updated" date into the footer of the hand-written root pages. Generated pages get it from their template. */
+/** Writes the "Site last updated" date into the footer of the hand-written root pages. Generated pages get it from their template. */
 export function syncFooterDate(siteRoot) {
   let updated = 0;
   for (const name of fs.readdirSync(siteRoot).filter((f) => f.endsWith('.html'))) {

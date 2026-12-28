@@ -5174,7 +5174,7 @@ const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).for
 
 // <lastmod> = the date the page's content really last changed: today if it has uncommitted
 // content edits, otherwise the newest commit that changed its content. Changes that only bump
-// a cache-busting ?v=, a script's address or the footer's "Last updated" date don't count (visitors see the same page). Stamping
+// a cache-busting ?v=, a script's address or the footer's "Site last updated" date don't count (visitors see the same page). Stamping
 // every URL with today's date on each run teaches Google to ignore our lastmod values.
 const SITE_ROOT = path.join(__dirname, '..');
 const GIT_OPTS = { cwd: SITE_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 };

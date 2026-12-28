@@ -127,5 +127,5 @@ export function changesListHtml() {
 
 /** The footer date on every page: the newest entry above, so it moves only when visitors get a change. */
 export function footerUpdatedHtml(changesHref) {
-  return ` <a class="footer-updated" href="${changesHref}">Last updated ${longDate(CHANGES[0].date)}</a>`;
+  return ` <a class="footer-updated" href="${changesHref}">Site last updated ${longDate(CHANGES[0].date)}</a>`;
 }
