@@ -36,6 +36,36 @@ const SITE_URL = 'https://universalcodemaker.com';
 const ASSET_VERSION = '3.13';
 const PAGES_DIR = path.join(__dirname, '..', 'pages');
 
+// GS1 fees shown in the guides. Change a price only here, with its new check date in the guides' text.
+// Sources and check dates: projects/universalcodemaker/80_growth/sources/.
+const GS1_FEES = {
+  usSingle: '$30', // GS1 US, one GTIN, no yearly fee
+  usPrefix: '$250', // GS1 US, company prefix for 10 products
+  usPrefixYear: '$50', // GS1 US, yearly renewal of that prefix
+  indiaFirstYear: '₹50,200', // GS1 India, 100 barcodes, first year
+  indiaRefundCap: '₹50,650', // MSME scheme, most that is refunded
+};
+
+/** The GS1 US and GS1 UK rows of the fee tables in two guides. */
+const GS1_FEE_ROWS_US_UK = `              <tr>
+                <th scope="row"><strong><a href="https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode" target="_blank" rel="noopener noreferrer">GS1 US</a>: Single GTIN-12</strong></th>
+                <td>USD ${GS1_FEES.usSingle}</td>
+                <td><strong>$0 (No renewal fee)</strong></td>
+                <td>A few products sold in the US or on Amazon</td>
+              </tr>
+              <tr>
+                <th scope="row"><strong><a href="https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode" target="_blank" rel="noopener noreferrer">GS1 US</a>: Company Prefix (10 items)</strong></th>
+                <td>USD ${GS1_FEES.usPrefix}</td>
+                <td>USD ${GS1_FEES.usPrefixYear} / year</td>
+                <td>Growing businesses planning larger catalogues under their own brand prefix</td>
+              </tr>
+              <tr>
+                <th scope="row"><strong><a href="https://www.gs1uk.org/" target="_blank" rel="noopener noreferrer">GS1 UK</a>: Membership</strong></th>
+                <td>£50 + VAT (10 barcodes)</td>
+                <td>£50 + VAT / year</td>
+                <td>UK sellers with turnover up to £99,999; 100 barcodes £100 and 1,000 barcodes £130 a year + VAT (GS1 UK, checked 23 Nov 2026)</td>
+              </tr>`;
+
 if (!fs.existsSync(PAGES_DIR)) {
   fs.mkdirSync(PAGES_DIR, { recursive: true });
 }
@@ -3214,12 +3244,12 @@ const ARTICLES = [
       {
         "id": "cost",
         "h2": "What it costs",
-        "html": "\n        <p>The fee has four parts: a one-time registration fee, a subscription fee for the period you choose, an interest-free security deposit that is refunded, and taxes. GS1 India says the subscription depends on your turnover, the number of barcodes and the subscription period. Its current fee table took effect on 1 October 2026.</p>\n        <p><strong>Example (checked 12 October 2026):</strong> 100 barcodes for one year, turnover up to ₹5 crore, came to ₹50,200: ₹27,000 registration + ₹13,000 subscription + 18% GST + ₹3,000 security deposit. Longer terms and larger plans cost more. Use <a href=\"https://www.gs1india.org/register-for-barcodes\" target=\"_blank\" rel=\"noopener noreferrer\">GS1 India’s calculator</a> for your own figure.</p>\n        <p>Choose the plan size carefully: you pick 100, 1,000, 10,000 or 1,00,000 numbers, and GS1 India says that number can't be changed later; for more numbers you register again. Renew the subscription before it expires to keep using your numbers.</p>"
+        "html": "\n        <p>The fee has four parts: a one-time registration fee, a subscription fee for the period you choose, an interest-free security deposit that is refunded, and taxes. GS1 India says the subscription depends on your turnover, the number of barcodes and the subscription period. Its current fee table took effect on 1 October 2026.</p>\n        <p><strong>Example (checked 12 October 2026):</strong> 100 barcodes for one year, turnover up to ₹5 crore, came to " + GS1_FEES.indiaFirstYear + ": ₹27,000 registration + ₹13,000 subscription + 18% GST + ₹3,000 security deposit. Longer terms and larger plans cost more. Use <a href=\"https://www.gs1india.org/register-for-barcodes\" target=\"_blank\" rel=\"noopener noreferrer\">GS1 India’s calculator</a> for your own figure.</p>\n        <p>Choose the plan size carefully: you pick 100, 1,000, 10,000 or 1,00,000 numbers, and GS1 India says that number can't be changed later; for more numbers you register again. Renew the subscription before it expires to keep using your numbers.</p>"
       },
       {
         "id": "msme",
         "h2": "MSME refund for micro-manufacturers",
-        "html": "\n        <p>Under a Ministry of MSME scheme described on <a href=\"https://www.gs1india.org/msme\" target=\"_blank\" rel=\"noopener noreferrer\">GS1 India’s MSME page</a>, micro-manufacturing enterprises registered with MSME can get <strong>80%</strong> of the one-time registration fee and the annual recurring fees reimbursed for the first 3 years. The refund is capped at ₹50,650 and applies to the 100 and 1,000 barcode plans.</p>\n        <p>You register with GS1 India and pay its fees first. Then you apply to your nearest MSME Development Institute (MSME-DI) with its application form, your GS1 India allotment letter, the invoice and the receipt. The MSME-DI decides each claim, so check the MSME page for the current steps before you count on it.</p>"
+        "html": "\n        <p>Under a Ministry of MSME scheme described on <a href=\"https://www.gs1india.org/msme\" target=\"_blank\" rel=\"noopener noreferrer\">GS1 India’s MSME page</a>, micro-manufacturing enterprises registered with MSME can get <strong>80%</strong> of the one-time registration fee and the annual recurring fees reimbursed for the first 3 years. The refund is capped at " + GS1_FEES.indiaRefundCap + " and applies to the 100 and 1,000 barcode plans.</p>\n        <p>You register with GS1 India and pay its fees first. Then you apply to your nearest MSME Development Institute (MSME-DI) with its application form, your GS1 India allotment letter, the invoice and the receipt. The MSME-DI decides each claim, so check the MSME page for the current steps before you count on it.</p>"
       },
       {
         "id": "free",
@@ -3266,7 +3296,7 @@ const ARTICLES = [
     badge: 'Seller Guide',
     queryParam: 'symbology=ean-13',
     metaTitle: 'How to Get a Barcode for Your Product (GTIN Guide)',
-    metaDescription: 'Step-by-step guide to getting product barcodes: official GS1 pricing ($30 single GTIN), EAN-13 vs UPC-A, check digit calculation, and free vector generation.',
+    metaDescription: 'Step-by-step guide to getting product barcodes: official GS1 pricing (' + GS1_FEES.usSingle + ' single GTIN), EAN-13 vs UPC-A, check digit calculation, and free vector generation.',
     h1: 'How to Get a Barcode for Your Product',
     lead: 'For a retail product, first obtain or confirm the product identifier your retailer requires. Then make the barcode image that carries it. This guide explains the difference between a GTIN and its barcode, how to choose the matching generator, and what to check before printing.',
     datePublished: '2026-10-07',
@@ -3334,7 +3364,7 @@ const ARTICLES = [
               <text x="16" y="118" font-family="var(--font-body, sans-serif)" font-size="12" fill="var(--text-primary)">• 12 digits (UPC-A) for US</text>
               <text x="16" y="138" font-family="var(--font-body, sans-serif)" font-size="12" fill="var(--text-primary)">• 13 digits (EAN) worldwide</text>
               <text x="16" y="158" font-family="var(--font-body, sans-serif)" font-size="12" fill="var(--text-primary)">• Listed in GS1 records</text>
-              <text x="16" y="190" font-family="var(--font-mono, monospace)" font-size="11" fill="var(--optic-blue)">$30 Single / $250 Prefix</text>
+              <text x="16" y="190" font-family="var(--font-mono, monospace)" font-size="11" fill="var(--optic-blue)">${GS1_FEES.usSingle} Single / ${GS1_FEES.usPrefix} Prefix</text>
             </g>
 
             <!-- Arrow 1 -> 2 -->
@@ -3441,29 +3471,12 @@ const ARTICLES = [
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row"><strong><a href="https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode" target="_blank" rel="noopener noreferrer">GS1 US</a>: Single GTIN-12</strong></th>
-                <td>USD $30</td>
-                <td><strong>$0 (No renewal fee)</strong></td>
-                <td>A few products sold in the US or on Amazon</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong><a href="https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode" target="_blank" rel="noopener noreferrer">GS1 US</a>: Company Prefix (10 items)</strong></th>
-                <td>USD $250</td>
-                <td>USD $50 / year</td>
-                <td>Growing businesses planning larger catalogues under their own brand prefix</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong><a href="https://www.gs1uk.org/" target="_blank" rel="noopener noreferrer">GS1 UK</a>: Membership</strong></th>
-                <td>£50 + VAT (10 barcodes)</td>
-                <td>£50 + VAT / year</td>
-                <td>UK sellers with turnover up to £99,999; 100 barcodes £100 and 1,000 barcodes £130 a year + VAT (GS1 UK, checked 23 Nov 2026)</td>
-              </tr>
+${GS1_FEE_ROWS_US_UK}
               <tr>
                 <th scope="row"><strong><a href="https://www.gs1india.org/register-for-barcodes" target="_blank" rel="noopener noreferrer">GS1 India</a>: 100 Barcode Block</strong></th>
-                <td>₹50,200 for the first year (100 barcodes, turnover up to ₹5 crore; checked 12 Oct 2026)</td>
+                <td>${GS1_FEES.indiaFirstYear} for the first year (100 barcodes, turnover up to ₹5 crore; checked 12 Oct 2026)</td>
                 <td>Yearly subscription renewal</td>
-                <td>Indian brand owners. MSME-registered micro-manufacturing enterprises can get up to 80% of the fees for the first 3 years refunded (capped at ₹50,650; 100 and 1,000 barcode plans)</td>
+                <td>Indian brand owners. MSME-registered micro-manufacturing enterprises can get up to 80% of the fees for the first 3 years refunded (capped at ${GS1_FEES.indiaRefundCap}; 100 and 1,000 barcode plans)</td>
               </tr>
               <tr>
                 <th scope="row"><strong>National GS1 offices</strong></th>
@@ -3610,7 +3623,7 @@ const ARTICLES = [
     faqs: [
       {
         q: 'Can I buy a single barcode number instead of an expensive company prefix?',
-        a: 'Yes. If you only need a few numbers, GS1 US sells single GTINs for $30 each with no annual renewal fee. Other GS1 offices, such as GS1 UK and GS1 India, set their own fees; check their websites. Avoid cheap third-party brokers, as unverified reseller barcodes risk rejection on Amazon and retail stores.'
+        a: 'Yes. If you only need a few numbers, GS1 US sells single GTINs for ' + GS1_FEES.usSingle + ' each with no annual renewal fee. Other GS1 offices, such as GS1 UK and GS1 India, set their own fees; check their websites. Avoid cheap third-party brokers, as unverified reseller barcodes risk rejection on Amazon and retail stores.'
       },
       {
         q: 'Why do cheap reseller barcodes get rejected by Amazon and major retailers?',
@@ -3686,7 +3699,7 @@ const ARTICLES = [
           <li><strong>To list a new product</strong>, most Amazon categories need a product number (a GTIN: UPC, EAN, JAN or ISBN). Amazon.in says it checks UPCs against the GS1 database, and GS1 US says retailers do the same, so get yours from GS1. No barcode at all? Many private-label, handmade and generic products can get a <a href="#gtin-exemption">GTIN exemption</a> instead.</li>
           <li><strong>To ship to Amazon's warehouses (FBA)</strong>, every unit needs a barcode Amazon can track. Since 31 March 2026 in the US, only brand owners registered as brand representatives can use the product's own UPC; everyone else puts an Amazon <strong>FNSKU</strong> label on each unit. On Amazon.in, FNSKU labels are the default.</li>
           <li><strong>If you ship orders yourself</strong>, you don't need FNSKU labels: they are only for stock sent to Amazon's fulfilment centres.</li>
-          <li><strong>Making the barcode image is free.</strong> What costs money is the GS1 number: $30 for a single number from GS1 US, from ₹50,200 for the first year from GS1 India (<a href="#costs">costs</a>).</li>
+          <li><strong>Making the barcode image is free.</strong> What costs money is the GS1 number: ${GS1_FEES.usSingle} for a single number from GS1 US, from ${GS1_FEES.indiaFirstYear} for the first year from GS1 India (<a href="#costs">costs</a>).</li>
         </ol>
         <div class="article-callout"><p>Amazon's rules change. Every Amazon and GS1 page this guide relies on is listed under Sources at the end, with the date it was read. Main pages: <a href="https://sellercentral.amazon.com/help/hub/reference/external/G200317470" target="_blank" rel="noopener noreferrer">Amazon product ID policy</a>, <a href="https://sellercentral.amazon.com/help/hub/reference/external/G200141490" target="_blank" rel="noopener noreferrer">Amazon barcodes for FBA</a>, <a href="https://sellercentral.amazon.com/help/hub/reference/external/GEFKUGES6NSE7CBP" target="_blank" rel="noopener noreferrer">FBA barcode FAQ</a>, <a href="https://sellercentral.amazon.in/help/hub/reference/external/G201100910" target="_blank" rel="noopener noreferrer">Amazon.in barcode requirements</a>.</p></div>
         <div class="seller-guide-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
@@ -3808,16 +3821,16 @@ const ARTICLES = [
           <table class="article-table">
             <thead><tr><th>GS1 office</th><th>Smallest option</th><th>First year</th><th>After that</th></tr></thead>
             <tbody>
-              <tr><td>GS1 US</td><td>1 GTIN</td><td>$30</td><td>No annual fee</td></tr>
-              <tr><td>GS1 US</td><td>Company prefix, 10 products</td><td>$250</td><td>$50 a year</td></tr>
-              <tr><td>GS1 India</td><td>100 barcodes, turnover up to ₹5 crore</td><td>₹50,200 (₹27,000 registration + ₹13,000 subscription + 18% GST + ₹3,000 security deposit)</td><td>Renew the subscription to keep using the numbers (GS1 India's fee table)</td></tr>
+              <tr><td>GS1 US</td><td>1 GTIN</td><td>${GS1_FEES.usSingle}</td><td>No annual fee</td></tr>
+              <tr><td>GS1 US</td><td>Company prefix, 10 products</td><td>${GS1_FEES.usPrefix}</td><td>${GS1_FEES.usPrefixYear} a year</td></tr>
+              <tr><td>GS1 India</td><td>100 barcodes, turnover up to ₹5 crore</td><td>${GS1_FEES.indiaFirstYear} (₹27,000 registration + ₹13,000 subscription + 18% GST + ₹3,000 security deposit)</td><td>Renew the subscription to keep using the numbers (GS1 India's fee table)</td></tr>
             </tbody>
           </table>
         </div>
         <ul>
-          <li>GS1 US prices: <a href="https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode" target="_blank" rel="noopener noreferrer">GS1 US: Get a barcode</a> (checked 23 November 2026). GS1 India prices: <a href="https://www.gs1india.org/register-for-barcodes" target="_blank" rel="noopener noreferrer">GS1 India registration</a> (fee table effective 1 October 2026; the ₹50,200 example was checked on 12 October 2026; longer terms and larger capacities cost more).</li>
+          <li>GS1 US prices: <a href="https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode" target="_blank" rel="noopener noreferrer">GS1 US: Get a barcode</a> (checked 23 November 2026). GS1 India prices: <a href="https://www.gs1india.org/register-for-barcodes" target="_blank" rel="noopener noreferrer">GS1 India registration</a> (fee table effective 1 October 2026; the ${GS1_FEES.indiaFirstYear} example was checked on 12 October 2026; longer terms and larger capacities cost more).</li>
           <li>In India, barcodes starting with 890 come only from GS1 India, and each company or brand applies separately. You choose 100, 1,000, 10,000 or 1,00,000 numbers, and can't change that later.</li>
-          <li>Indian micro-manufacturing enterprises can get up to 80% of the GS1 fees for the first 3 years refunded (up to ₹50,650) under the Ministry of MSME's barcode scheme, for the 100 and 1,000 barcode plans.</li>
+          <li>Indian micro-manufacturing enterprises can get up to 80% of the GS1 fees for the first 3 years refunded (up to ${GS1_FEES.indiaRefundCap}) under the Ministry of MSME's barcode scheme, for the 100 and 1,000 barcode plans.</li>
           <li>FNSKUs don't come from GS1: you print them from your Seller Central account.</li>
         </ul>`
       },
@@ -3858,7 +3871,7 @@ const ARTICLES = [
       },
       {
         q: 'How do I buy a legitimate GTIN barcode to list products on Amazon?',
-        a: 'Obtain your product identifiers directly from your national GS1 organization (such as GS1 US, GS1 UK, or GS1 India). For small catalogs, GS1 US provides single GTINs for $30 with no annual renewal fees, or company prefixes starting at $250 for 10 products. Amazon.in says it checks UPCs against the GS1 database and removes invalid UPC listings, and GS1 US says a number associated with another company risks rejection.'
+        a: 'Obtain your product identifiers directly from your national GS1 organization (such as GS1 US, GS1 UK, or GS1 India). For small catalogs, GS1 US provides single GTINs for ' + GS1_FEES.usSingle + ' with no annual renewal fees, or company prefixes starting at ' + GS1_FEES.usPrefix + ' for 10 products. Amazon.in says it checks UPCs against the GS1 database and removes invalid UPC listings, and GS1 US says a number associated with another company risks rejection.'
       },
       {
         q: 'What is the difference between an Amazon FNSKU and a manufacturer UPC barcode?',
@@ -4126,24 +4139,7 @@ const ARTICLES = [
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row"><strong><a href="https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode" target="_blank" rel="noopener noreferrer">GS1 US</a>: Single GTIN-12</strong></th>
-                <td>USD $30</td>
-                <td><strong>$0 (No renewal fee)</strong></td>
-                <td>A few products sold in the US or on Amazon</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong><a href="https://www.gs1us.org/upcs-barcodes-prefixes/get-a-barcode" target="_blank" rel="noopener noreferrer">GS1 US</a>: Company Prefix (10 items)</strong></th>
-                <td>USD $250</td>
-                <td>USD $50 / year</td>
-                <td>Growing businesses planning larger catalogues under their own brand prefix</td>
-              </tr>
-              <tr>
-                <th scope="row"><strong><a href="https://www.gs1uk.org/" target="_blank" rel="noopener noreferrer">GS1 UK</a>: Membership</strong></th>
-                <td>£50 + VAT (10 barcodes)</td>
-                <td>£50 + VAT / year</td>
-                <td>UK sellers with turnover up to £99,999; 100 barcodes £100 and 1,000 barcodes £130 a year + VAT (GS1 UK, checked 23 Nov 2026)</td>
-              </tr>
+${GS1_FEE_ROWS_US_UK}
               <tr>
                 <th scope="row"><strong>National GS1 offices</strong></th>
                 <td>Varies by country</td>
@@ -4246,7 +4242,7 @@ const ARTICLES = [
       },
       {
         q: 'What is the cheapest way to get a legitimate UPC or EAN barcode?',
-        a: 'If you only need a few numbers, GS1 US sells single GTINs for $30 with no annual renewal fee. Other GS1 offices, such as GS1 UK and GS1 India, set their own fees; check their websites. Avoid cheap third-party brokers, as unverified reseller barcodes risk rejection on Amazon and retail stores. For a complete breakdown of licensing options, see our guide: <a href="./how-to-get-a-barcode-for-your-product.html">How to get a barcode for your product</a>.'
+        a: 'If you only need a few numbers, GS1 US sells single GTINs for ' + GS1_FEES.usSingle + ' with no annual renewal fee. Other GS1 offices, such as GS1 UK and GS1 India, set their own fees; check their websites. Avoid cheap third-party brokers, as unverified reseller barcodes risk rejection on Amazon and retail stores. For a complete breakdown of licensing options, see our guide: <a href="./how-to-get-a-barcode-for-your-product.html">How to get a barcode for your product</a>.'
       },
       {
         q: 'How do I convert a UPC-A to an EAN-13?',
