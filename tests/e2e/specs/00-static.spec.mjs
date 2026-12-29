@@ -940,6 +940,28 @@ test('STATIC-WORD-01 keyword wording: check digit "checker", bulk "QR code", Cod
   expect(readSiteFile('pages/code-128-barcode-generator.html')).not.toContain('High-Density Shipping');
 });
 
+test('STATIC-WORD-02 static vs dynamic guide and keyword wording: homepage questions match their structured data, ISBN to barcode, GTIN calculator', () => {
+  const guide = readSiteFile('pages/static-vs-dynamic-qr-codes.html');
+  expect(guide, 'the guide says we do not make dynamic codes').toContain("We don't make dynamic codes.");
+  expect(guide).toContain('<title>Static vs Dynamic QR Codes: Do QR Codes Expire?</title>');
+
+  const home = readSiteFile('index.html');
+  const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const shown = new Map([...home.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map((m) => [plain(m[1]), plain(m[2])]));
+  const faq = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((m) => JSON.parse(m[1])['@graph'] || [JSON.parse(m[1])]).find((n) => n['@type'] === 'FAQPage');
+  const data = new Map(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]));
+  for (const q of ['Do the QR codes expire?', 'Are the QR codes customizable?', 'Can I make an inverted (white on black) QR code?']) {
+    expect(shown.get(q), `${q} on the page`).toBeTruthy();
+    expect(data.get(q), `${q} in structured data`).toBe(shown.get(q));
+  }
+  expect(shown.get('Can I make an inverted (white on black) QR code?')).toContain("many scanners can't read");
+  expect(home).toContain('href="pages/static-vs-dynamic-qr-codes.html">static vs dynamic QR codes</a>');
+
+  expect(readSiteFile('pages/isbn-book-barcode-generator.html')).toContain('ISBN to barcode: how to make, print and test it');
+  expect(readSiteFile('pages/check-digit-calculator.html')).toContain('This GTIN calculator works out the last digit');
+});
+
 test('STATIC-EANQP-01 the EAN-13 page answers what the 13 digits mean (GS1-sourced) and the UPC vs EAN-13 guide links to it, not repeating it (UCM-EAN-QP-01)', () => {
   const ean = readSiteFile('pages/ean-13-barcode-generator.html');
   expect(ean).toContain('<title>EAN-13 Barcode Generator: Make a 13-Digit Product Barcode</title>');

@@ -49,6 +49,7 @@ export const NAV_GROUPS = [
     { href: 'pages/do-i-need-a-barcode-to-sell-on-amazon.html', label: 'Barcodes for selling on Amazon' },
     { href: 'pages/barcode-for-products-in-india.html', label: 'Barcodes for products in India' },
     { href: 'pages/upc-vs-ean-13-barcode.html', label: 'UPC vs EAN-13' },
+    { href: 'pages/static-vs-dynamic-qr-codes.html', label: 'Static and dynamic QR codes' },
     { href: 'symbology-docs.html', label: 'Barcode formats explained' },
   ] },
   { title: 'About this site', links: [

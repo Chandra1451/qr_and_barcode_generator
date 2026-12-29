@@ -20,6 +20,7 @@ import { upiOnpageHtml } from './upi-onpage-template.mjs';
 import { checkDigitOnpageHtml } from './check-digit-onpage-template.mjs';
 import { upcEanConverterHtml, upcEanConverterCssLink } from './upc-ean-converter-template.mjs';
 import checkDigitArticle from './articles/check-digit-calculator.mjs';
+import staticDynamicArticle from './articles/static-vs-dynamic-qr-codes.mjs';
 import { siteNavHeadHtml, siteNavButtonHtml, siteNavDialogHtml, footerGuidesColumnHtml } from './site-nav.mjs';
 import { syncRootPagesSiteNav } from './sync-site-nav.mjs';
 import { PAGE_SUPPLIES, GUIDE_SECTIONS, STORE, DISCLOSURE, SUPPLIES, supplyLinkHtml, joinAnd } from '../js/core/supplies-data.js';
@@ -1258,9 +1259,9 @@ const SEO_PAGES = [
     queryParam: 'symbology=isbn',
     category: 'Retail & POS',
     metaTitle: 'Free ISBN Book Barcode Generator: Bookland EAN-13 & SVG',
-    metaDescription: 'Free ISBN barcode generator for book covers. Enter your 13-digit ISBN and an optional 5-digit price add-on. Download SVG, PNG or EPS for the cover.',
+    metaDescription: 'ISBN to barcode, free, for book covers. Enter your 13-digit ISBN and an optional 5-digit price add-on. Download SVG, PNG or EPS for the cover.',
     h1: 'Free ISBN-13 Bookland Barcode Generator',
-    lead: "Make the barcode for the back cover of a book from your 13-digit ISBN, with an optional 5-digit price add-on. The ISBN itself comes from your national ISBN agency; this tool draws the barcode.",
+    lead: "Turn your 13-digit ISBN into a barcode for the back cover of your book, with an optional 5-digit price add-on. The ISBN itself comes from your national ISBN agency; this tool draws the barcode.",
     technicalSpec: {
       input: "A 13-digit ISBN starting 978 or 979, with or without hyphens",
       symbol: "EAN-13 (Bookland), the barcode used for ISBNs",
@@ -2839,7 +2840,7 @@ const GUIDES = {
   },
   // UCM-IMP-05 phase 2, page 2 (owner "yes" 2026-12-01, option 1). Facts and sources: projects/universalcodemaker/80_growth/sources/isbn-guide.md
   "isbn-book-barcode-generator": {
-    "title": "How to make, print and test an ISBN barcode",
+    "title": "ISBN to barcode: how to make, print and test it",
     "howTo": [
       "Get the ISBN for this exact edition and format from your national ISBN agency. A hardback, a paperback and an e-book each need their own ISBN.",
       "Type it above <strong>with the hyphens your agency gave you</strong>, so the tool can print the \"ISBN …\" line above the barcode. The tool checks the last digit and stops if it is wrong.",
@@ -3189,6 +3190,7 @@ const GUIDES = {
 // need a tool, then link into the matching generators. Same chrome as the landing pages.
 const ARTICLES = [
   checkDigitArticle,
+  staticDynamicArticle,
   {
     "slug": "barcode-for-products-in-india",
     "name": "How to Get a Barcode for Products in India",

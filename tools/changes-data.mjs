@@ -2,6 +2,10 @@
 // Add an entry at each release that visitors would notice, and list corrections too. Source: 70_delivery/releases.md.
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
+  { date: '2026-12-29', items: [
+    'New guide: <a href="pages/static-vs-dynamic-qr-codes.html">static and dynamic QR codes</a>. It covers whether codes expire, whether you can change a printed one, and how to tell which kind you have.',
+    'The <a href="index.html#how-it-works">homepage questions</a> now cover customizing a QR code, and why many scanners can\'t read white-on-black codes.',
+  ] },
   { date: '2026-12-28', items: [
     'Data Matrix: six rectangular sizes, from 8 × 18 to 16 × 48, in the <a href="index.html?symbology=data-matrix">studio</a>. The <a href="pages/data-matrix-generator.html">Data Matrix page</a> says how much each one holds.',
     'Label maker: labels keep their shape on multi-label sheets. Before, the label sizes for rolls came out stretched. Long text now gets smaller or takes a second line instead of running off the label, and you are told if it had to be cut short.',

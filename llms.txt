@@ -46,6 +46,7 @@ Each guide lists its sources and shows when its facts were last checked.
 - [UPC vs EAN-13: Which Barcode Do You Need?](https://universalcodemaker.com/pages/upc-vs-ean-13-barcode.html): 12 vs 13 digits, quiet zones, GS1 pricing and how to convert between them; facts last checked 2026-11-23.
 - [How to Get a Barcode for Products in India](https://universalcodemaker.com/pages/barcode-for-products-in-india.html): GS1 India documents and fees, the MSME refund for micro-manufacturers, Amazon.in rules and making the barcode; facts last checked 2026-11-23.
 - [What to Print and Scan Barcodes With](https://universalcodemaker.com/pages/barcode-printing-supplies.html): label sheets and thermal sizes that fit the label maker presets, Amazon FNSKU and box label rules, and which scanners read 2D codes. Its Amazon links are affiliate links to the US store.
+- [Static vs Dynamic QR Codes](https://universalcodemaker.com/pages/static-vs-dynamic-qr-codes.html): whether QR codes expire, changing a printed code, when a dynamic code from another service is the better choice, and how to tell which kind you have.
 
 ## About the site
 - [About: who runs it and how we check things](https://universalcodemaker.com/about.html)
