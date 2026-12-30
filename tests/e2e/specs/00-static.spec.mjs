@@ -964,7 +964,7 @@ test('STATIC-WORD-02 static vs dynamic guide and keyword wording: homepage quest
 
 test('STATIC-WORD-03 the Data Matrix size chart matches what the site draws, and the new keyword sections are on their pages (UCM-KW-05)', () => {
   const page = readSiteFile('pages/data-matrix-generator.html');
-  const rows = [...page.matchAll(/<tr><td>(\d+) × (\d+)<\/td><td>(\d+) digits or (\d+) capital letters<\/td><td>([\d.]+) mm<\/td><td>([\d.]+) mm<\/td><\/tr>/g)]
+  const rows = [...page.matchAll(/<tr><td>(\d+) × (\d+)<\/td><td>(\d+)(?: digits)? or (\d+)(?: capital letters)?<\/td><td>([\d.]+) mm<\/td><td>([\d.]+) mm<\/td><\/tr>/g)]
     .map((m) => m.slice(1).map(Number));
   expect(rows.map((r) => r[0])).toEqual([10, 12, 14, 16, 18, 20, 22, 24, 26]);
 

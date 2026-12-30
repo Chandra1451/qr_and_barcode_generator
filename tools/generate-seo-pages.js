@@ -4833,11 +4833,11 @@ const PAGE_SECTIONS = {
     id: 'size-chart', title: 'Data Matrix size chart',
     html: `
       <p>A Data Matrix code grows with the text you put in it. To work out the printed size, multiply the number of modules (the small squares) by the size of one module. A 16 × 16 code with 0.25 mm modules is 4 mm wide, plus a blank margin of at least one module on each side.</p>
-      <div class="article-table-wrap" tabindex="0" role="region" aria-label="Data Matrix size chart">
+      <div class="article-table-wrap" style="margin-bottom: 0.9rem;" tabindex="0" role="region" aria-label="Data Matrix size chart">
         <table class="article-table">
           <thead><tr><th scope="col">Size in modules</th><th scope="col">Holds up to</th><th scope="col">Width at 0.25 mm modules</th><th scope="col">Width at 0.5 mm modules</th></tr></thead>
           <tbody>
-${DATA_MATRIX_SIZES.map(([n, digits, letters]) => `            <tr><td>${n} × ${n}</td><td>${digits} digits or ${letters} capital letters</td><td>${n * 0.25} mm</td><td>${n * 0.5} mm</td></tr>`).join('\n')}
+${DATA_MATRIX_SIZES.map(([n, digits, letters], i) => `            <tr><td>${n} × ${n}</td><td>${i === 0 ? `${digits} digits or ${letters} capital letters` : `${digits} or ${letters}`}</td><td>${n * 0.25} mm</td><td>${n * 0.5} mm</td></tr>`).join('\n')}
           </tbody>
         </table>
       </div>
