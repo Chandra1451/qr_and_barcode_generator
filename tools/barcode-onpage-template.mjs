@@ -5,7 +5,7 @@
 // The pages load js/bundles/barcode-onpage.js, built from js/barcode-onpage.js by tools/build-bundles.mjs (UCM-LOAD-02).
 import { PRICE_CHOICES } from '../js/core/isbn-price.js';
 
-export const BARCODE_ONPAGE_VERSION = '1.36';
+export const BARCODE_ONPAGE_VERSION = '1.37';
 
 // Print note for the number formats (group 1). Text formats (group 3) give their own `printNote`.
 const NUMBER_PRINT_NOTE = 'Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run.';
@@ -65,7 +65,29 @@ export const BARCODE_ONPAGE = {
     startHint: 'Enter some text to begin.',
     printNote: 'Black on white. SVG keeps physical dimensions. Leave a blank margin of at least 1 module on every side. Scan a printed sample before a production run.',
   },
+  // Four boxes instead of one (js/core/gs1-fields.js). Sources: projects/universalcodemaker/80_growth/sources/gs1-data-matrix.md.
+  'gs1-data-matrix-generator': {
+    generator: 'gs1-data-matrix', prefix: 'gs1dm', name: 'GS1 Data Matrix', kind: 'gs1',
+    title: 'Make your GS1 Data Matrix code',
+    label: 'GTIN (product number)',
+    help: 'The number under the product\'s barcode: 8, 12, 13 or 14 digits.',
+    placeholder: 'e.g. 9506000134352',
+    inputmode: 'numeric',
+    note: 'The other boxes are optional. Your customer or regulator decides which ones a pack needs.',
+    startHint: 'Enter a GTIN to begin.',
+    printNote: 'Black on white. At 100%, each small square prints 0.495 mm wide. SVG keeps physical dimensions; PNG includes print-resolution metadata. Leave a blank margin of at least 1 module on every side. Have a printed sample checked before a production run.',
+  },
 };
+
+/** GS1 Data Matrix: the optional parts, and the text to print beside the code. */
+const gs1FieldsHtml = (p) => `
+            <div class="bc-more-fields">
+              <div><label for="${p}-expiry">Expiry date</label><input id="${p}-expiry" type="date" autocomplete="off" aria-describedby="${p}-status"></div>
+              <div><label for="${p}-batch">Batch or lot number</label><input id="${p}-batch" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="${p}-status" placeholder="e.g. ABC123"></div>
+              <div><label for="${p}-serial">Serial number</label><input id="${p}-serial" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="${p}-status" placeholder="e.g. SN0001"></div>
+            </div>`;
+const gs1PrintHtml = (p) => `
+            <div class="bc-gs1-print" id="${p}-gs1-print" hidden><p>Print this text beside the code. It is not in the picture.</p><code id="${p}-gs1-text"></code><button type="button" id="${p}-gs1-copy">Copy this text</button></div>`;
 
 /** Optional price: a menu, the price, and the finished code in a box that cannot be edited. */
 const priceMenuHtml = (p) => `
@@ -84,23 +106,24 @@ export function barcodeOnpageHtml(slug) {
   if (!c) return '';
   const p = c.prefix;
   const isText = c.kind === 'text';
+  const isGs1 = c.kind === 'gs1';
   const describedBy = [`${p}-help`, c.note ? `${p}-format-help` : '', `${p}-status`].filter(Boolean).join(' ');
   const field = isText
     ? `<textarea id="${p}-number" rows="4" autocomplete="off" spellcheck="false" aria-describedby="${describedBy}" placeholder="${c.placeholder}"></textarea>`
     : `<input id="${p}-number" type="text" inputmode="${c.inputmode}" autocomplete="off" spellcheck="false" aria-describedby="${describedBy}" placeholder="${c.placeholder}">`;
-  return `<section id="${p}-onpage" class="bc-onpage" data-bc-onpage data-generator="${c.generator}" data-prefix="${p}" data-name="${c.name}" data-kind="${isText ? 'text' : 'number'}" data-full-length="${c.fullLength || 0}" data-start-hint="${c.startHint}" aria-labelledby="${p}-tool-title">
+  return `<section id="${p}-onpage" class="bc-onpage" data-bc-onpage data-generator="${c.generator}" data-prefix="${p}" data-name="${c.name}" data-kind="${c.kind || 'number'}" data-full-length="${c.fullLength || 0}" data-start-hint="${c.startHint}" aria-labelledby="${p}-tool-title">
         <div class="bc-onpage-heading"><h2 id="${p}-tool-title">${c.title}</h2><span>SVG &amp; PNG downloads</span></div>
         <div class="bc-onpage-grid">
           <form id="${p}-form" novalidate>
             <label for="${p}-number">${c.label}</label>
             <p id="${p}-help">${c.help}</p>
-            ${field}${c.note ? `\n            <p id="${p}-format-help">${c.note}</p>` : ''}${c.priceMenu ? priceMenuHtml(p) : ''}
+            ${field}${c.note ? `\n            <p id="${p}-format-help">${c.note}</p>` : ''}${c.priceMenu ? priceMenuHtml(p) : ''}${isGs1 ? gs1FieldsHtml(p) : ''}
             <div class="bc-actions"><button id="${p}-generate" class="bc-generate" type="submit" disabled>Generate barcode</button><button id="${p}-example" type="button" disabled>Try an example</button></div>
           </form>
           <div class="bc-result">
             <div id="${p}-preview" class="bc-preview" aria-label="Barcode preview"><p>Your barcode will appear here.</p></div>
             <button type="button" id="${p}-size" class="bc-size" aria-pressed="false" disabled>Show printed size</button>
-            <p id="${p}-status" class="bc-status" role="status" aria-live="polite" aria-atomic="true">${c.startHint}</p>${isText ? `\n            <details class="bc-inside" id="${p}-inside-box" hidden><summary>What's inside this code</summary><code id="${p}-inside"></code></details>` : ''}
+            <p id="${p}-status" class="bc-status" role="status" aria-live="polite" aria-atomic="true">${c.startHint}</p>${isText ? `\n            <details class="bc-inside" id="${p}-inside-box" hidden><summary>What's inside this code</summary><code id="${p}-inside"></code></details>` : ''}${isGs1 ? gs1PrintHtml(p) : ''}
             <div class="bc-downloads" aria-label="Barcode downloads"><button type="button" data-bc-export="svg" disabled>Download SVG</button><button type="button" data-bc-export="png2" disabled>PNG 2×</button><button type="button" data-bc-export="png4" disabled>PNG 4×</button></div>
             <div class="bc-check"><button type="button" id="${p}-check" disabled>Check it scans</button><p id="${p}-check-result" class="scan-check-output" role="status" aria-live="polite" hidden></p></div>
             <p class="bc-print-help">${c.printNote || NUMBER_PRINT_NOTE}</p>

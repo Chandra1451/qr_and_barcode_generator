@@ -60,7 +60,7 @@ test('TRACE-01 every feature has draft acceptance checks that point to existing 
 // projects/universalcodemaker/80_growth/sources/format-standards.md); no "GS1" label on non-GS1 formats.
 test.describe('STATIC-FACTS · formats and site metadata state checked facts', () => {
   const STANDARDS = {
-    'qr-code': 'ISO/IEC 18004', 'data-matrix': 'ISO/IEC 16022', aztec: 'ISO/IEC 24778', pdf417: 'ISO/IEC 15438',
+    'qr-code': 'ISO/IEC 18004', 'data-matrix': 'ISO/IEC 16022', 'gs1-data-matrix': 'GS1 General Specifications (Data Matrix: ISO/IEC 16022)', aztec: 'ISO/IEC 24778', pdf417: 'ISO/IEC 15438',
     'code-128': 'ISO/IEC 15417', 'code-39': 'ISO/IEC 16388', 'itf-14': 'GS1 General Specifications (ITF: ISO/IEC 16390)',
     'ean-13': 'GS1 General Specifications', 'upc-a': 'GS1 General Specifications', isbn: 'ISBN: ISO 2108; drawn as EAN-13 (GS1)',
   };
@@ -701,11 +701,11 @@ test.describe('STATIC-BUNDLE · combined scripts match their sources', () => {
     expect(ALL_PAGES.filter((p) => p !== 'index.html' && scriptsOf(p).includes(STUDIO_BUNDLE))).toEqual([]);
   });
 
-  test('STATIC-BUNDLE-02 the five barcode pages load the combined file once and none of its source files', () => {
+  test('STATIC-BUNDLE-02 the six barcode pages load the combined file once and none of its source files', () => {
     const sources = [...sourcesOf(ENTRY)];
     const pages = ALL_PAGES.filter((p) => htmlOf[p].includes('data-bc-onpage '));
     expect(pages.map((p) => path.posix.basename(p, '.html')).sort()).toEqual([
-      'data-matrix-generator', 'ean-13-barcode-generator', 'isbn-book-barcode-generator', 'pdf417-barcode-generator', 'upc-a-barcode-generator',
+      'data-matrix-generator', 'ean-13-barcode-generator', 'gs1-data-matrix-generator', 'isbn-book-barcode-generator', 'pdf417-barcode-generator', 'upc-a-barcode-generator',
     ]);
     for (const p of pages) {
       const scripts = scriptsOf(p);
@@ -839,8 +839,8 @@ test('STATIC-OG-01 every page links the current link-preview card, which is 1200
   for (const p of ALL_PAGES) {
     const html = readSiteFile(p);
     if (!html.includes('og:image')) continue; // the 404 page has no link preview
-    expect(html, `${p}: og:image`).toContain('og-preview.png?v=3');
-    expect(html, `${p}: no older card version`).not.toMatch(/og-preview\.png\?v=[12]\b/);
+    expect(html, `${p}: og:image`).toContain('og-preview.png?v=4');
+    expect(html, `${p}: no older card version`).not.toMatch(/og-preview\.png\?v=[123]\b/);
   }
   const png = fs.readFileSync(path.join(SITE_ROOT, 'assets/og-preview.png'));
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
@@ -986,7 +986,8 @@ test('STATIC-WORD-03 the Data Matrix size chart matches what the site draws, and
     ['isbn-book-barcode-generator', 'isbn-barcode-with-price', 'ISBN barcode with price'],
     ['shopify-barcode-generator', 'price-tags', 'Print price tags for Shopify products'],
   ]) expect(readSiteFile(`pages/${file}.html`).replace(/\r\n/g, '\n'), file).toContain(`id="${id}" aria-labelledby="${id}-title">\n      <h2 id="${id}-title">${title}</h2>`);
-  expect(page, 'the page says it does not make GS1 DataMatrix').toContain('not GS1 DataMatrix codes');
+  expect(page, 'the page sends GS1 work to the GS1 page').toContain('It makes plain Data Matrix codes. Medicines and other regulated packaging usually need a <a href="./gs1-data-matrix-generator.html">GS1 Data Matrix</a>.');
+  expect(page).not.toMatch(/can't make|does not add/);
   expect(readSiteFile('pages/barcode-for-products-in-india.html')).toContain('<h2 id="amazon-in-title">Barcodes and UPC codes for Amazon India</h2>');
 });
 

@@ -72,6 +72,22 @@
     {
       "key": "aztec.padding.default",
       "reason": "5 modules: 2D matrix symbols need a 1-module quiet zone (Aztec none); 10 modules would double the margin. Same picture as before the module fix (UCM-DM-02, 2026-11-23)."
+    },
+    {
+      "key": "gs1-data-matrix.scale.min",
+      "reason": "Same options as Data Matrix: it is the same symbol (UCM-GS1DM-01)"
+    },
+    {
+      "key": "gs1-data-matrix.scale.max",
+      "reason": "Same options as Data Matrix: it is the same symbol (UCM-GS1DM-01)"
+    },
+    {
+      "key": "gs1-data-matrix.scale.default",
+      "reason": "Same options as Data Matrix: it is the same symbol (UCM-GS1DM-01)"
+    },
+    {
+      "key": "gs1-data-matrix.padding.default",
+      "reason": "Same options as Data Matrix: it is the same symbol (UCM-GS1DM-01)"
     }
   ]
 }

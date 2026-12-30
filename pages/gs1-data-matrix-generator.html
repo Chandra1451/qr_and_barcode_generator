@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- Google Analytics: loads only after consent (js/core/consent-analytics.js) -->
+  <script src="/js/core/consent-analytics.js?v=1.1" defer></script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3988564922048072" crossorigin="anonymous"></script>
+
+
+  <meta charset="UTF-8">
+  <script>/* Saved theme before the page is drawn: no light or dark flash (UCM-DARK-02). Same defaults as js/v2-nav.js. */try{var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('ucm_theme')||'light');d.setAttribute('data-accent',localStorage.getItem('ucm_accent')||'crimson')}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GS1 Data Matrix Generator: GTIN, Expiry, Batch, Serial</title>
+  <meta name="description" content="Free GS1 Data Matrix generator. Type the GTIN, expiry date, batch and serial number. Checks the number and date, then downloads SVG or PNG.">
+  <link rel="canonical" href="https://universalcodemaker.com/pages/gs1-data-matrix-generator.html">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <meta name="theme-color" content="#ff2a4b">
+
+  <!-- Favicons & App Icons (Google Search & Multi-Platform Compliant) -->
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png?v=2">
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png?v=2">
+  <link rel="shortcut icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph & Social -->
+  <meta property="og:title" content="GS1 Data Matrix Generator: GTIN, Expiry, Batch, Serial">
+  <meta property="og:description" content="Free GS1 Data Matrix generator. Type the GTIN, expiry date, batch and serial number. Checks the number and date, then downloads SVG or PNG.">
+  <meta property="og:url" content="https://universalcodemaker.com/pages/gs1-data-matrix-generator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://universalcodemaker.com/assets/og-preview.png?v=4">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GS1 Data Matrix Generator: GTIN, Expiry, Batch, Serial">
+  <meta name="twitter:description" content="Free GS1 Data Matrix generator. Type the GTIN, expiry date, batch and serial number. Checks the number and date, then downloads SVG or PNG.">
+  <meta name="twitter:image" content="https://universalcodemaker.com/assets/og-preview.png?v=4">
+
+  <!-- Self-hosted fonts (declared in ../css/v2-theme.css); preload visible above the fold -->
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../css/v2-theme.css?v=3.13">
+  <link rel="stylesheet" href="../css/v2-pages.css?v=3.13">
+  <link rel="stylesheet" href="../css/barcode-onpage.css?v=1.37">
+
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('ucm_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      const savedAccent = localStorage.getItem('ucm_accent') || 'crimson';
+      document.documentElement.setAttribute('data-accent', savedAccent);
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/site-nav.css?v=1.2">
+  <script type="module" src="../js/core/site-nav.js?v=1.2"></script>
+
+  <link rel="stylesheet" href="../css/tool-pages.css?v=1.1">
+
+  <!-- Structured Data JSON-LD Schemas -->
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GS1 Data Matrix Generator - Universal Code Maker",
+  "url": "https://universalcodemaker.com/pages/gs1-data-matrix-generator.html",
+  "description": "Free GS1 Data Matrix generator. Type the GTIN, expiry date, batch and serial number. Checks the number and date, then downloads SVG or PNG.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript. Works in all modern browsers.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between Data Matrix and GS1 Data Matrix?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They look alike. A GS1 Data Matrix starts with a hidden marker that tells the scanner the content follows GS1 rules, and each part has a number in front of it that says what it is: 01 for the GTIN, 17 for the expiry date. In a plain <a href=\"./data-matrix-generator.html\">Data Matrix</a> you can put any text. A system that expects GS1 data may refuse the plain kind, even if the text looks the same."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a GTIN first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The GTIN is the number under the barcode your product already has. This site draws the code and does not give out numbers. New ones come from the GS1 office in your country: see <a href=\"./how-to-get-a-barcode-for-your-product.html\">how to get a barcode for your product</a>."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the brackets part of the code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. In (01) or (17) the brackets only help people read the printed text. The scanner gets the numbers without them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My GTIN has 12 or 13 digits. Is that right?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The code always holds 14 digits, so the tool puts zeros in front of a shorter GTIN. The product number stays the same."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make many codes at once, each with its own serial number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in the <a href=\"../index.html?symbology=gs1-data-matrix\">full studio</a>. Put one code on each line, with the numbers in brackets, for example (01)09506000134352(17)271231(10)ABC123(21)SN0001. You get a ZIP of images or a sheet of labels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use other GS1 numbers, such as a production date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in the studio. Type them in brackets the same way: (11) is the production date and (15) is the best before date. GS1's list, linked below, has the rest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which characters can a batch or serial number have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to 20: letters A to Z, digits and common signs such as - . / and _. Spaces and accented letters are not allowed. GS1 does allow brackets, but this tool refuses them because it uses brackets to tell the parts apart."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I read a GS1 Data Matrix?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the <a href=\"../barcode-scanner.html\">scanner on this site</a> with a photo or your camera. It lists the product number, expiry date, batch and serial number separately."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://universalcodemaker.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "GS1 Data Matrix Generator",
+      "item": "https://universalcodemaker.com/pages/gs1-data-matrix-generator.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="v2-header">
+    <div class="wrap">
+      <div class="v2-header-container">
+        <a href="../index.html" class="v2-brand">
+          <div class="v2-brand-badge" style="background: var(--surface);">
+            <img src="../assets/logo-icon.png?v=2" alt="" width="34" height="34" style="display: block; object-fit: contain;">
+          </div>
+          <div>
+            <div class="v2-brand-title">
+              Universal Code Maker
+            </div>
+            <span class="v2-brand-tagline">QR codes and barcodes, made in your browser</span>
+          </div>
+        </a>
+
+        <div class="v2-nav-links">
+          <a href="../index.html?symbology=gs1-data-matrix" class="btn btn-laser btn-sm" style="text-decoration: none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Launch Studio
+          </a>
+          <a href="../about.html" class="v2-nav-link">About</a>
+          <a href="../symbology-docs.html" class="v2-nav-link">Docs</a>
+          <a href="../barcode-scanner.html" class="v2-nav-link">Scanner</a>
+          <div class="v2-accent-picker" title="Accent colour" aria-label="Accent colour">
+            <button type="button" class="accent-dot active" data-accent="crimson" title="Red" aria-label="Red accent"></button>
+            <button type="button" class="accent-dot" data-accent="cobalt" title="Blue" aria-label="Blue accent"></button>
+            <button type="button" class="accent-dot" data-accent="amber" title="Amber" aria-label="Amber accent"></button>
+            <button type="button" class="accent-dot" data-accent="emerald" title="Green" aria-label="Green accent"></button>
+          </div>
+          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch to dark theme">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span>Dark</span>
+          </button>
+        </div>
+        <a href="#site-directory" class="site-nav-btn" id="site-nav-btn" aria-haspopup="dialog" aria-controls="site-nav" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span>Menu</span>
+          </a>
+      </div>
+    </div>
+  </header>
+  <dialog id="site-nav" class="site-nav" aria-labelledby="site-nav-title">
+    <div class="site-nav-inner">
+      <div class="site-nav-head">
+        <h2 id="site-nav-title">All tools and guides</h2>
+        <button type="button" class="site-nav-close" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+        </button>
+      </div>
+      <nav aria-label="All tools and guides">
+        <div class="site-nav-phone">
+          <a class="site-nav-studio" href="../index.html#studio">Open the studio</a>
+          <p class="site-nav-label" id="site-nav-display">Display</p>
+          <div class="site-nav-display" role="group" aria-labelledby="site-nav-display">
+            <div class="site-nav-theme" role="group" aria-label="Theme">
+              <button type="button" class="site-nav-choice" data-site-theme="light" aria-pressed="false">Light</button>
+              <button type="button" class="site-nav-choice" data-site-theme="dark" aria-pressed="false">Dark</button>
+            </div>
+            <div class="site-nav-accents" role="group" aria-label="Accent colour">
+              <button type="button" class="site-nav-accent" data-site-accent="crimson" aria-pressed="false" aria-label="Red accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="cobalt" aria-pressed="false" aria-label="Blue accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="amber" aria-pressed="false" aria-label="Amber accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="emerald" aria-pressed="false" aria-label="Green accent"><span></span></button>
+            </div>
+          </div>
+        </div>
+        <p class="site-nav-label">Start here</p>
+        <ul class="site-nav-start"><li><a href="../index.html">Studio (every code type)</a></li><li><a href="../barcode-scanner.html">Barcode and QR scanner</a></li><li><a href="../pages/check-digit-calculator.html">Check digit calculator</a></li></ul>
+      <details class="site-nav-group">
+        <summary>Product barcodes <span class="site-nav-count">6</span></summary>
+        <ul><li><a href="../pages/ean-13-barcode-generator.html">EAN-13</a></li><li><a href="../pages/upc-a-barcode-generator.html">UPC-A</a></li><li><a href="../pages/isbn-book-barcode-generator.html">ISBN (books)</a></li><li><a href="../pages/itf-14-barcode-generator.html">ITF-14 (cartons)</a></li><li><a href="../pages/amazon-fba-fnsku-barcode-generator.html">Amazon FBA (FNSKU labels)</a></li><li><a href="../pages/shopify-barcode-generator.html">Shopify product barcodes</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>Other barcodes <span class="site-nav-count">6</span></summary>
+        <ul><li><a href="../pages/code-128-barcode-generator.html">Code 128</a></li><li><a href="../pages/code-39-barcode-generator.html">Code 39</a></li><li><a href="../pages/data-matrix-generator.html">Data Matrix</a></li><li><a href="../pages/gs1-data-matrix-generator.html" aria-current="page">GS1 Data Matrix</a></li><li><a href="../pages/aztec-code-generator.html">Aztec</a></li><li><a href="../pages/pdf417-barcode-generator.html">PDF417</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>QR codes <span class="site-nav-count">12</span></summary>
+        <ul><li><a href="../pages/wifi-qr-code-generator.html">Wi-Fi</a></li><li><a href="../pages/upi-qr-code-generator.html">UPI payments</a></li><li><a href="../pages/vcard-qr-code-generator.html">Contact card (vCard)</a></li><li><a href="../pages/whatsapp-qr-code-generator.html">WhatsApp</a></li><li><a href="../pages/google-reviews-qr-code-generator.html">Google reviews</a></li><li><a href="../pages/google-maps-location-qr-code-generator.html">Google Maps location</a></li><li><a href="../pages/email-qr-code-generator.html">Email</a></li><li><a href="../pages/sms-qr-code-generator.html">SMS</a></li><li><a href="../pages/phone-call-qr-code-generator.html">Phone call</a></li><li><a href="../pages/calendar-event-qr-code-generator.html">Calendar event</a></li><li><a href="../pages/crypto-qr-code-generator.html">Crypto payment</a></li><li><a href="../pages/plain-text-qr-code-generator.html">Plain text</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>Printing and bulk <span class="site-nav-count">3</span></summary>
+        <ul><li><a href="../pages/avery-5160-barcode-generator.html">Avery 5160 label sheets</a></li><li><a href="../pages/bulk-barcode-generator-excel.html">Bulk barcodes from a list</a></li><li><a href="../pages/barcode-printing-supplies.html">What to print and scan barcodes with</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>Guides <span class="site-nav-count">6</span></summary>
+        <ul><li><a href="../pages/how-to-get-a-barcode-for-your-product.html">How to get a barcode for your product</a></li><li><a href="../pages/do-i-need-a-barcode-to-sell-on-amazon.html">Barcodes for selling on Amazon</a></li><li><a href="../pages/barcode-for-products-in-india.html">Barcodes for products in India</a></li><li><a href="../pages/upc-vs-ean-13-barcode.html">UPC vs EAN-13</a></li><li><a href="../pages/static-vs-dynamic-qr-codes.html">Static and dynamic QR codes</a></li><li><a href="../symbology-docs.html">Barcode formats explained</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>About this site <span class="site-nav-count">5</span></summary>
+        <ul><li><a href="../about.html">About</a></li><li><a href="../changes.html">What changed</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy-policy.html">Privacy policy</a></li><li><a href="../terms.html">Terms</a></li></ul>
+      </details>
+      </nav>
+    </div>
+  </dialog>
+
+  <main class="seo-page-container">
+
+    <!-- Hero Section -->
+    <section class="hero-banner">
+      <div class="hero-badge">
+        <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="10"/></svg>
+        2D Matrix
+      </div>
+      <h1 class="hero-title">GS1 Data Matrix Generator</h1>
+      <p class="hero-lead">Make the small square code that carries a product's GTIN together with its expiry date, batch and serial number. Fill in the boxes you need. The tool checks the GTIN and the date, and gives you the text to print beside the code.</p>
+      <section id="gs1dm-onpage" class="bc-onpage" data-bc-onpage data-generator="gs1-data-matrix" data-prefix="gs1dm" data-name="GS1 Data Matrix" data-kind="gs1" data-full-length="0" data-start-hint="Enter a GTIN to begin." aria-labelledby="gs1dm-tool-title">
+        <div class="bc-onpage-heading"><h2 id="gs1dm-tool-title">Make your GS1 Data Matrix code</h2><span>SVG &amp; PNG downloads</span></div>
+        <div class="bc-onpage-grid">
+          <form id="gs1dm-form" novalidate>
+            <label for="gs1dm-number">GTIN (product number)</label>
+            <p id="gs1dm-help">The number under the product's barcode: 8, 12, 13 or 14 digits.</p>
+            <input id="gs1dm-number" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="gs1dm-help gs1dm-format-help gs1dm-status" placeholder="e.g. 9506000134352">
+            <p id="gs1dm-format-help">The other boxes are optional. Your customer or regulator decides which ones a pack needs.</p>
+            <div class="bc-more-fields">
+              <div><label for="gs1dm-expiry">Expiry date</label><input id="gs1dm-expiry" type="date" autocomplete="off" aria-describedby="gs1dm-status"></div>
+              <div><label for="gs1dm-batch">Batch or lot number</label><input id="gs1dm-batch" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="gs1dm-status" placeholder="e.g. ABC123"></div>
+              <div><label for="gs1dm-serial">Serial number</label><input id="gs1dm-serial" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="gs1dm-status" placeholder="e.g. SN0001"></div>
+            </div>
+            <div class="bc-actions"><button id="gs1dm-generate" class="bc-generate" type="submit" disabled>Generate barcode</button><button id="gs1dm-example" type="button" disabled>Try an example</button></div>
+          </form>
+          <div class="bc-result">
+            <div id="gs1dm-preview" class="bc-preview" aria-label="Barcode preview"><p>Your barcode will appear here.</p></div>
+            <button type="button" id="gs1dm-size" class="bc-size" aria-pressed="false" disabled>Show printed size</button>
+            <p id="gs1dm-status" class="bc-status" role="status" aria-live="polite" aria-atomic="true">Enter a GTIN to begin.</p>
+            <div class="bc-gs1-print" id="gs1dm-gs1-print" hidden><p>Print this text beside the code. It is not in the picture.</p><code id="gs1dm-gs1-text"></code><button type="button" id="gs1dm-gs1-copy">Copy this text</button></div>
+            <div class="bc-downloads" aria-label="Barcode downloads"><button type="button" data-bc-export="svg" disabled>Download SVG</button><button type="button" data-bc-export="png2" disabled>PNG 2×</button><button type="button" data-bc-export="png4" disabled>PNG 4×</button></div>
+            <div class="bc-check"><button type="button" id="gs1dm-check" disabled>Check it scans</button><p id="gs1dm-check-result" class="scan-check-output" role="status" aria-live="polite" hidden></p></div>
+            <p class="bc-print-help">Black on white. At 100%, each small square prints 0.495 mm wide. SVG keeps physical dimensions; PNG includes print-resolution metadata. Leave a blank margin of at least 1 module on every side. Have a printed sample checked before a production run.</p>
+          </div>
+        </div>
+        <p id="gs1dm-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=gs1-data-matrix">open the full studio</a>. The printing guide is below.</p>
+      </section>
+      <script type="module" src="../js/bundles/barcode-onpage.js?v=1.37"></script>
+      
+      <a href="../index.html?symbology=gs1-data-matrix" class="bc-full-studio">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        Open the GS1 Data Matrix generator
+      </a>
+    </section>
+
+    <!-- Technical Specs & Use Cases Grid -->
+    <section class="content-grid">
+      <div class="info-card">
+        <h2 class="info-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg>
+          Specs at a glance
+        </h2>
+        <dl class="spec-table">
+          
+    <div class="spec-row">
+      <dt class="spec-key">Standard</dt>
+      <dd class="spec-val">GS1 General Specifications; the symbol is ISO/IEC 16022, ECC 200</dd>
+    </div>
+  
+    <div class="spec-row">
+      <dt class="spec-key">Holds</dt>
+      <dd class="spec-val">GTIN (01), expiry date (17), batch or lot (10) and serial number (21). The studio takes other GS1 numbers too</dd>
+    </div>
+  
+    <div class="spec-row">
+      <dt class="spec-key">Printed Size</dt>
+      <dd class="spec-val">0.495 mm for each small square, so the example code is 9.9 mm wide without its margin</dd>
+    </div>
+  
+    <div class="spec-row">
+      <dt class="spec-key">Quiet Zone</dt>
+      <dd class="spec-val">At least 1 module on every side</dd>
+    </div>
+  
+    <div class="spec-row">
+      <dt class="spec-key">Not Supported</dt>
+      <dd class="spec-val">GS1-128, GS1 QR codes and GS1 Digital Link</dd>
+    </div>
+  
+    <div class="spec-row">
+      <dt class="spec-key">Privacy</dt>
+      <dd class="spec-val">Built in your browser; the generator does not upload what you type</dd>
+    </div>
+  
+        </dl>
+      </div>
+
+      <div class="info-card">
+        <h2 class="info-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--optic-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>
+          Where it gets used
+        </h2>
+        <ul class="use-cases-list">
+          
+    <li class="use-case-item">
+      <span class="use-case-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      <span>Medicine packs that carry a GTIN, expiry date, batch and serial number</span>
+    </li>
+  
+    <li class="use-case-item">
+      <span class="use-case-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      <span>Medical devices that need the production details in the code</span>
+    </li>
+  
+    <li class="use-case-item">
+      <span class="use-case-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+      <span>Food and other goods where the batch and date have to be scanned</span>
+    </li>
+  
+        </ul>
+      </div>
+    </section>
+
+    <!-- Practical guide: how to make it, print it, and what to avoid -->
+    <section class="guide-card" aria-labelledby="guide-title">
+      <h2 id="guide-title" class="guide-title">How to make, print and test a GS1 Data Matrix</h2>
+      <div class="guide-grid">
+        <div class="guide-block guide-steps">
+          <h3>Step by step</h3>
+          <ol>
+            <li>Type the GTIN from the product's barcode. If a digit is wrong, the tool usually notices, because the last digit is worked out from the others.</li>
+            <li>Add the expiry date, batch and serial number if the pack needs them. Capital and small letters count as different, so type the batch exactly as it is printed on the pack.</li>
+            <li>Press <strong>Generate barcode</strong>, then <strong>Check it scans</strong>. The check also makes sure the code is marked as GS1.</li>
+            <li>Download <strong>SVG</strong> for the pack design and copy the text to print beside the code. Label sheets, EPS and a list of many codes are in the full studio.</li>
+            <li>Print one pack or label at full size and have it checked before the rest.</li>
+          </ol>
+          <a href="../index.html?symbology=gs1-data-matrix" class="guide-cta">Open the GS1 Data Matrix generator &rarr;</a>
+        </div>
+        <div class="guide-block">
+          <h3>Printing &amp; size</h3>
+          <ul>
+            <li><strong>Size:</strong> each small square prints 0.495 mm wide. GS1 asks for 0.396 to 0.990 mm on medicines scanned at a pharmacy till. Packs scanned only in hospitals can go smaller, down to 0.254 mm.</li>
+            <li><strong>Warehouses:</strong> packs that are also scanned in general distribution need squares of 0.750 mm or more. Scale the SVG to 152%, with width and height locked together.</li>
+            <li><strong>Margin:</strong> keep at least 1 module of clear space on every side. The picture from this page has 10.</li>
+            <li><strong>Text beside the code:</strong> GS1 recommends printing what the code holds next to it. It is not part of the picture, so you can place it where the pack has room.</li>
+            <li><strong>Colours:</strong> dark squares on a light, plain background.</li>
+          </ul>
+        </div>
+        <div class="guide-block guide-mistakes">
+          <h3>Common mistakes</h3>
+          <ul>
+            <li><strong>Making a plain Data Matrix with brackets typed in.</strong> It scans on a phone and shows the same text, but it lacks the GS1 marker.</li>
+            <li><strong>Leaving the day out of the expiry date.</strong> Since 1 January 2025, GS1 no longer allows day 00 for regulated healthcare products. This page always asks for a full date.</li>
+            <li><strong>One serial number on every pack.</strong> A serial number belongs to a single pack. Make a list in the studio instead.</li>
+            <li><strong>Shrinking the code to fit</strong> without checking the size of the small squares.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Is this the right format? (batch 5: the page's own questions only, plain section) -->
+    
+    <section class="doc-section page-fit" aria-labelledby="fit-title">
+      <h2 id="fit-title">Is this the right format?</h2>
+        <h3>Not sure which boxes to fill in?</h3>
+        <p>Ask whoever will scan the pack: the medicines regulator, the hospital or the retailer. The rules differ by country and product, and this page does not know yours.</p>
+        <h3>Only a serial number for your own parts?</h3>
+        <p>A plain <a href="./data-matrix-generator.html">Data Matrix</a> is simpler and needs no GTIN.</p>
+        <h3>Outer cartons?</h3>
+        <p>Many use <a href="./itf-14-barcode-generator.html">ITF-14</a>, which holds the GTIN alone. If yours need the batch or date as well, ask the receiver which code they scan. This site can't make GS1-128.</p>
+    </section>
+    
+
+    <!-- Before you print: cautions, standards and official pages, printing supplies (batch 5: one plain section) -->
+    
+    <section class="doc-section page-before-print" aria-labelledby="before-print-title">
+      <h2 id="before-print-title">Before you print</h2>
+      <h3>When it goes on a pack</h3>
+      <ul>
+          <li>Have a printed sample checked by a barcode verification service, such as the one your GS1 office may offer, or with your own verifier. A phone reading it is not enough for regulated products.</li>
+          <li>Compare the date and batch with the pack itself. The tool can tell that a date exists, not that it is the right one.</li>
+          <li>This site is not connected to GS1, and it does not approve packaging.</li>
+      </ul>
+      <h3>Sources</h3>
+      <ul>
+          <li><a href="https://ref.gs1.org/ai/" target="_blank" rel="noopener noreferrer">GS1: Application Identifiers</a>: The official list of the numbers in brackets, with the format of each part.</li>
+          <li><a href="https://ref.gs1.org/guidelines/datamatrix/" target="_blank" rel="noopener noreferrer">GS1 DataMatrix Guideline</a>: How the code is built, how large to print it and the text beside it.</li>
+          <li><a href="https://www.gs1uk.org/insights/news/change-of-date-format-for-regulated-healthcare-products" target="_blank" rel="noopener noreferrer">GS1 UK: Change of date format for regulated healthcare products</a>: Why the expiry date needs a real day since 1 January 2025.</li>
+      </ul>
+      <p class="sources-checked">Sources last checked: <time datetime="2026-12-30">30 December 2026</time>.</p>
+    </section>
+    
+    <aside class="supplies-box" aria-labelledby="supplies-title">
+      <h2 id="supplies-title">Printing these?</h2>
+      <p>Label sizes, printers and scanners, with the facts behind them: <a href="./barcode-printing-supplies.html#scanners">What to print and scan barcodes with</a>.</p>
+      <p>Search on Amazon.com (US store): <a href="https://www.amazon.com/s?k=2d+barcode+scanner&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">2D barcode scanners</a> and <a href="https://www.amazon.com/s?k=2+x+1+direct+thermal+labels&tag=universal0d96-20" target="_blank" rel="noopener noreferrer sponsored">2 × 1 in thermal labels</a>.</p>
+      <p class="supplies-disclosure">Affiliate links: Universal Code Maker is an Amazon Associate and earns from qualifying purchases. Prices, delivery and stock are for the US store.</p>
+    </aside>
+
+    <!-- Interactive FAQ Section -->
+    <section class="faq-section">
+      <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--optic-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Common questions
+      </h2>
+      <div class="faq-accordion">
+        
+    <details class="faq-item" open>
+      <summary class="faq-question">
+        <span>What is the difference between Data Matrix and GS1 Data Matrix?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>They look alike. A GS1 Data Matrix starts with a hidden marker that tells the scanner the content follows GS1 rules, and each part has a number in front of it that says what it is: 01 for the GTIN, 17 for the expiry date. In a plain <a href="./data-matrix-generator.html">Data Matrix</a> you can put any text. A system that expects GS1 data may refuse the plain kind, even if the text looks the same.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Do I need a GTIN first?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes. The GTIN is the number under the barcode your product already has. This site draws the code and does not give out numbers. New ones come from the GS1 office in your country: see <a href="./how-to-get-a-barcode-for-your-product.html">how to get a barcode for your product</a>.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Are the brackets part of the code?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>No. In (01) or (17) the brackets only help people read the printed text. The scanner gets the numbers without them.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>My GTIN has 12 or 13 digits. Is that right?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes. The code always holds 14 digits, so the tool puts zeros in front of a shorter GTIN. The product number stays the same.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Can I make many codes at once, each with its own serial number?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes, in the <a href="../index.html?symbology=gs1-data-matrix">full studio</a>. Put one code on each line, with the numbers in brackets, for example (01)09506000134352(17)271231(10)ABC123(21)SN0001. You get a ZIP of images or a sheet of labels.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Can I use other GS1 numbers, such as a production date?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes, in the studio. Type them in brackets the same way: (11) is the production date and (15) is the best before date. GS1's list, linked below, has the rest.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Which characters can a batch or serial number have?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Up to 20: letters A to Z, digits and common signs such as - . / and _. Spaces and accented letters are not allowed. GS1 does allow brackets, but this tool refuses them because it uses brackets to tell the parts apart.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>How do I read a GS1 Data Matrix?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Open the <a href="../barcode-scanner.html">scanner on this site</a> with a photo or your camera. It lists the product number, expiry date, batch and serial number separately.</p>
+      </div>
+    </details>
+  
+      </div>
+    </section>
+
+    <!-- Related Tools Cross-Links -->
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Related tools
+      </h2>
+      <div class="related-grid">
+        
+    <a href="./data-matrix-generator.html" class="related-card">
+      <span class="related-tag">2D Matrix</span>
+      <span class="related-title">
+        <span>Data Matrix Barcode Generator</span>
+        <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </span>
+    </a>
+  
+    <a href="./itf-14-barcode-generator.html" class="related-card">
+      <span class="related-tag">Logistics & Shipping</span>
+      <span class="related-title">
+        <span>ITF-14 Barcode Generator</span>
+        <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </span>
+    </a>
+  
+    <a href="./how-to-get-a-barcode-for-your-product.html" class="related-card">
+      <span class="related-tag">Seller Guide</span>
+      <span class="related-title">
+        <span>How to Get a Barcode for Your Product</span>
+        <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </span>
+    </a>
+  
+    <a href="./check-digit-calculator.html" class="related-card">
+      <span class="related-tag">Calculator</span>
+      <span class="related-title">
+        <span>GTIN Check Digit Calculator</span>
+        <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </span>
+    </a>
+  
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="v2-footer">
+    <div class="wrap">
+      <!-- Same footer as the studio and root pages (keep in sync with index.html) -->
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+            <div class="v2-brand-badge" style="width: 38px; height: 38px; background: var(--surface);">
+              <img src="../assets/logo-icon.png?v=2" alt="" width="30" height="30" style="display: block; object-fit: contain;">
+            </div>
+            <div class="v2-brand-title">
+              Universal Code Maker
+            </div>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
+            Browser-based QR &amp; barcode tools with local payload generation, practical export options, and print-testing guidance.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-links-col">
+            <h2 class="footer-heading">Quick Links</h2>
+            <ul>
+              <li><a href="../index.html">Studio</a></li>
+              <li><a href="../index.html#symbologies">Symbologies Directory</a></li>
+              <li><a href="../barcode-scanner.html">Barcode &amp; QR Scanner</a></li>
+            <li><a href="../pages/barcode-printing-supplies.html">Printing supplies</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-col">
+            <h2 class="footer-heading">Standards &amp; Docs</h2>
+            <ul>
+              <li><a href="../symbology-docs.html">Symbology Documentation</a></li>
+              <li><a href="../about.html">About &amp; Mission</a></li>
+              <li><a href="../privacy-policy.html">Your codes stay in your browser</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-col">
+            <h2 class="footer-heading">Ecosystem</h2>
+            <ul>
+              <li><a href="https://primordialparadigm.com" target="_blank" rel="noopener">Primordial Paradigm ↗</a></li>
+              <li><a href="../contact.html">Report Feedback</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Column Programmatic SEO & Symbology Directory Matrix -->
+      <div class="v2-footer-matrix" id="site-directory">
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Retail &amp; Publishing
+          </h2>
+          <ul>
+            <li><a href="./ean-13-barcode-generator.html">EAN-13 Barcode Generator</a></li>
+            <li><a href="./upc-a-barcode-generator.html">UPC-A Barcode Generator</a></li>
+            <li><a href="./isbn-book-barcode-generator.html">ISBN Bookland Barcode</a></li>
+            <li><a href="./shopify-barcode-generator.html">Shopify Product Barcode</a></li>
+            <li><a href="./amazon-fba-fnsku-barcode-generator.html">Amazon FBA / FNSKU Barcode</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            Logistics, Sheets &amp; Bulk
+          </h2>
+          <ul>
+            <li><a href="./avery-5160-barcode-generator.html">Avery 5160 Label Generator</a></li>
+            <li><a href="./bulk-barcode-generator-excel.html">Bulk Excel Barcode Generator</a></li>
+            <li><a href="./code-128-barcode-generator.html">Code 128 Shipping Barcode</a></li>
+            <li><a href="./code-39-barcode-generator.html">Code 39 Asset Barcode</a></li>
+            <li><a href="./itf-14-barcode-generator.html">ITF-14 Carton Barcode</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--optic-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            2D Industrial &amp; Density
+          </h2>
+          <ul>
+            <li><a href="./data-matrix-generator.html">Data Matrix 2D Generator</a></li>
+            <li><a href="./gs1-data-matrix-generator.html">GS1 Data Matrix Generator</a></li>
+            <li><a href="./aztec-code-generator.html">Aztec Code Generator</a></li>
+            <li><a href="./pdf417-barcode-generator.html">PDF417 Barcode Generator</a></li>
+            <li><a href="../symbology-docs.html">Barcode &amp; QR Symbology Guides</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--sensor-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Smart QR Generators
+          </h2>
+          <ul>
+            <li><a href="./google-reviews-qr-code-generator.html">Google Review QR</a></li>
+            <li><a href="./upi-qr-code-generator.html">UPI Scan-to-Pay QR</a></li>
+            <li><a href="./wifi-qr-code-generator.html">Wi-Fi Network QR Code</a></li>
+            <li><a href="./vcard-qr-code-generator.html">vCard Digital Contact QR</a></li>
+            <li><a href="./google-maps-location-qr-code-generator.html">Google Maps Location QR</a></li>
+            <li><a href="./crypto-qr-code-generator.html">Crypto Wallet QR Code</a></li>
+            <li><a href="./calendar-event-qr-code-generator.html">Calendar Event (iCal) QR</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Messaging &amp; Text QR
+          </h2>
+          <ul>
+            <li><a href="./whatsapp-qr-code-generator.html">WhatsApp Direct Chat QR</a></li>
+            <li><a href="./email-qr-code-generator.html">Email Message QR Code</a></li>
+            <li><a href="./sms-qr-code-generator.html">SMS Direct Message QR</a></li>
+            <li><a href="./phone-call-qr-code-generator.html">Phone Call Dialer QR</a></li>
+            <li><a href="./plain-text-qr-code-generator.html">Plain Text QR Code</a></li>
+          </ul>
+        </div>
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Guides &amp; Calculators
+          </h2>
+          <ul>
+            <li><a href="../pages/check-digit-calculator.html">Check Digit Calculator</a></li>
+            <li><a href="../pages/how-to-get-a-barcode-for-your-product.html">How to get a barcode for your product</a></li>
+            <li><a href="../pages/do-i-need-a-barcode-to-sell-on-amazon.html">Barcodes for selling on Amazon</a></li>
+            <li><a href="../pages/barcode-for-products-in-india.html">Barcodes for products in India</a></li>
+            <li><a href="../pages/upc-vs-ean-13-barcode.html">UPC vs EAN-13</a></li>
+            <li><a href="../pages/static-vs-dynamic-qr-codes.html">Static and dynamic QR codes</a></li>
+            <li><a href="../symbology-docs.html">Barcode formats explained</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator. <a class="footer-updated" href="../changes.html">Site last updated 30 December 2026</a></p>
+        <ul class="v2-footer-legal-links">
+          <li><a href="../terms.html">Terms of Service</a></li>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li class="js-consent-settings" hidden><a href="../privacy-policy.html#consent">Privacy and cookie settings</a></li>
+          <li><a href="../symbology-docs.html">Symbology Docs</a></li>
+          <li><a href="../about.html">About Us</a></li>
+          <li><a href="../contact.html">Contact Us</a></li>
+        </ul>
+        <div class="v2-trademark-notice">
+          QR Code is a registered trademark of DENSO WAVE INCORPORATED. Avery&reg; and Avery template numbers are registered trademarks of Avery Products Corporation / CCL Industries Inc. GS1, EAN, and UPC are registered trademarks of GS1 AISBL. Amazon is a trademark of Amazon.com, Inc. or its affiliates. Google and Google Reviews are trademarks of Google LLC. WhatsApp is a registered trademark of Meta Platforms, Inc. UPI is a registered trademark of NPCI. All product and company names are trademarks&trade; or registered&reg; trademarks of their respective holders; use does not imply any affiliation or endorsement.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Navigation & Theme Sync Script -->
+  <script src="../js/v2-nav.js?v=2.5"></script>
+  <script src="../js/core/header-offset.js?v=1.0"></script>
+
+</body>
+</html>

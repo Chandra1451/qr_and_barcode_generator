@@ -19,7 +19,7 @@
   <meta property="og:title" content="What changed on Universal Code Maker">
   <meta property="og:description" content="New tools, updates and corrections, newest first.">
   <meta property="og:url" content="https://universalcodemaker.com/changes.html">
-  <meta property="og:image" content="https://universalcodemaker.com/assets/og-preview.png?v=3">
+  <meta property="og:image" content="https://universalcodemaker.com/assets/og-preview.png?v=4">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicons -->
@@ -129,8 +129,8 @@
         <ul><li><a href="pages/ean-13-barcode-generator.html">EAN-13</a></li><li><a href="pages/upc-a-barcode-generator.html">UPC-A</a></li><li><a href="pages/isbn-book-barcode-generator.html">ISBN (books)</a></li><li><a href="pages/itf-14-barcode-generator.html">ITF-14 (cartons)</a></li><li><a href="pages/amazon-fba-fnsku-barcode-generator.html">Amazon FBA (FNSKU labels)</a></li><li><a href="pages/shopify-barcode-generator.html">Shopify product barcodes</a></li></ul>
       </details>
       <details class="site-nav-group">
-        <summary>Other barcodes <span class="site-nav-count">5</span></summary>
-        <ul><li><a href="pages/code-128-barcode-generator.html">Code 128</a></li><li><a href="pages/code-39-barcode-generator.html">Code 39</a></li><li><a href="pages/data-matrix-generator.html">Data Matrix</a></li><li><a href="pages/aztec-code-generator.html">Aztec</a></li><li><a href="pages/pdf417-barcode-generator.html">PDF417</a></li></ul>
+        <summary>Other barcodes <span class="site-nav-count">6</span></summary>
+        <ul><li><a href="pages/code-128-barcode-generator.html">Code 128</a></li><li><a href="pages/code-39-barcode-generator.html">Code 39</a></li><li><a href="pages/data-matrix-generator.html">Data Matrix</a></li><li><a href="pages/gs1-data-matrix-generator.html">GS1 Data Matrix</a></li><li><a href="pages/aztec-code-generator.html">Aztec</a></li><li><a href="pages/pdf417-barcode-generator.html">PDF417</a></li></ul>
       </details>
       <details class="site-nav-group">
         <summary>QR codes <span class="site-nav-count">12</span></summary>
@@ -165,6 +165,8 @@
       <section class="doc-section changes-entry">
         <h2><time datetime="2026-12-30">30 December 2026</time></h2>
         <ul>
+          <li>New: <a href="pages/gs1-data-matrix-generator.html">GS1 Data Matrix</a>, for packs that need the GTIN, expiry date, batch and serial number in one code. The <a href="index.html?symbology=gs1-data-matrix">studio</a> takes other GS1 numbers too, and can make a list of codes at once.</li>
+          <li>Scanner: "Create a copy in Studio" now keeps a GS1 Data Matrix as GS1. Before, the copy was a plain code without the GS1 marker. The button is no longer shown for GS1 codes the studio can't make, such as GS1-128.</li>
           <li>Barcodes: "Show size" above the <a href="index.html?symbology=ean-13">studio</a> preview draws measuring lines and lists the printed size of the bars, the bars with their numbers and the whole image, in mm and inches. Use it to check a printout with a ruler. The barcode pages have it too, under the preview.</li>
           <li>Code 128, Code 39 and ITF-14: you can set how big the text under the bars prints. The number under an ITF-14 frame now sits a little lower, because the GS1 rules ask for a gap of at least 1.02 mm. It was about 0.5 mm.</li>
           <li>ISBN barcodes: choose US or Canadian dollars and type the price on the cover. The <a href="pages/isbn-book-barcode-generator.html">ISBN page</a> and the studio work out the 5-digit price code for you.</li>
@@ -426,6 +428,7 @@
           </h2>
           <ul>
             <li><a href="pages/data-matrix-generator.html">Data Matrix 2D Generator</a></li>
+            <li><a href="pages/gs1-data-matrix-generator.html">GS1 Data Matrix Generator</a></li>
             <li><a href="pages/aztec-code-generator.html">Aztec Code Generator</a></li>
             <li><a href="pages/pdf417-barcode-generator.html">PDF417 Barcode Generator</a></li>
             <li><a href="symbology-docs.html">Barcode &amp; QR Symbology Guides</a></li>

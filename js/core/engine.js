@@ -5,7 +5,7 @@
  * Provides a standardized abstraction over bwip-js and qr-code-styling.
  */
 
-import { loadBwip, loadQRCodeStyling } from './dynamic-loader.js?v=3.68';
+import { loadBwip, loadQRCodeStyling } from './dynamic-loader.js?v=3.69';
 
 /**
  * A code could not be drawn from this text and these settings. The message is written for the visitor;
@@ -45,7 +45,7 @@ const EAN_UPC_BCIDS = new Set(['ean13', 'ean8', 'upca', 'upce', 'isbn', 'ismn', 
 // bwip-js draws Data Matrix and Aztec modules 2 units wide (other formats 1), but its padding is in units.
 // The studio's quiet-zone padding is in modules ("x"), so it is multiplied here (UCM-DM-02, measured on
 // bwip-js 4.11.4: Data Matrix 26 x 26 and Aztec 19 x 19 are 104 and 76 units wide at scale 2).
-const UNITS_PER_MODULE = { datamatrix: 2, azteccode: 2 };
+const UNITS_PER_MODULE = { datamatrix: 2, gs1datamatrix: 2, azteccode: 2 };
 const paddingUnits = (bwipOptions) => {
   const modules = bwipOptions.padding !== undefined ? Number(bwipOptions.padding)
     : (bwipOptions.paddingwidth !== undefined ? Number(bwipOptions.paddingwidth) : 10);
@@ -371,7 +371,7 @@ export class BarcodeEngine {
 
   /** bwip-js options for every barcode drawing: preview, PNG, SVG and EPS. */
   bwipConfig(bwipOptions) {
-    const is2DCode = ['datamatrix', 'azteccode', 'qrcode', 'pdf417', 'micropdf417', 'maxicode', 'dotcode', 'hanxin', 'gridmatrix'].includes(bwipOptions.bcid);
+    const is2DCode = ['datamatrix', 'gs1datamatrix', 'azteccode', 'qrcode', 'pdf417', 'micropdf417', 'maxicode', 'dotcode', 'hanxin', 'gridmatrix'].includes(bwipOptions.bcid);
     const isTransparent = bwipOptions.transparentBg === true || bwipOptions.backgroundcolor === 'transparent';
 
     const cornerRadius = Number(bwipOptions.cornerRadius) || 0;

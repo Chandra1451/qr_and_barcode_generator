@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.68';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.68';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.69';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.69';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,21 +23,21 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.68';
-import { isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.68';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.68';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.68';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.68';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.68';
-import { mountSizeMarks } from './core/size-marks.js?v=3.68';
-import { mountSavedLook } from './core/saved-look.js?v=3.68';
-import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.68';
-import { mountScanCheck } from './reader/scan-check.js?v=3.68';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.68';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.68';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.68';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.68';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.68';
+} from './generators/registry.js?v=3.69';
+import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.69';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.69';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.69';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.69';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.69';
+import { mountSizeMarks } from './core/size-marks.js?v=3.69';
+import { mountSavedLook } from './core/saved-look.js?v=3.69';
+import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.69';
+import { mountScanCheck } from './reader/scan-check.js?v=3.69';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.69';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.69';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.69';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.69';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.69';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -47,7 +47,7 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.68';
+} from './export/label-maker.js?v=3.69';
 
 class V2StudioApp {
   constructor() {
@@ -161,6 +161,8 @@ class V2StudioApp {
       'isbn13': 'isbn',
       'isbn-13': 'isbn',
       'datamatrix': 'data-matrix',
+      'gs1datamatrix': 'gs1-data-matrix',
+      'gs1-datamatrix': 'gs1-data-matrix',
       'azteccode': 'aztec',
       'qrcode': 'qr-code'
     };
@@ -180,7 +182,7 @@ class V2StudioApp {
 
     // ?size=16x48 picks a Data Matrix size (UCM-DM-03). Only sizes in the list are used.
     const paramSize = urlParams.get('size')?.toLowerCase();
-    const sizeSelect = targetGenId === 'data-matrix' && document.getElementById('ctrl-symbolSize');
+    const sizeSelect = isDataMatrix(targetGenId) && document.getElementById('ctrl-symbolSize');
     if (sizeSelect && [...sizeSelect.options].some((o) => o.value === paramSize)) {
       sizeSelect.value = paramSize;
       sizeSelect.dispatchEvent(new Event('change', { bubbles: true }));
@@ -2209,7 +2211,7 @@ class V2StudioApp {
   /** QR, Aztec and square Data Matrix. A Data Matrix rectangle is laid out like a wide barcode. */
   isSquareCode() {
     return ['qr-code', 'aztec'].includes(this.currentGenerator.id)
-      || (this.currentGenerator.id === 'data-matrix' && !isRectangularDataMatrix(this.currentOptions.symbolSize));
+      || (isDataMatrix(this.currentGenerator.id) && !isRectangularDataMatrix(this.currentOptions.symbolSize));
   }
 
   openLabelMakerModal() {
@@ -2259,7 +2261,7 @@ class V2StudioApp {
     if (!this.dom.labelPreviewCanvas) return;
 
     const isQR = this.currentGenerator.id === 'qr-code';
-    const isMatrix = ['data-matrix', 'aztec'].includes(this.currentGenerator.id);
+    const isMatrix = this.currentGenerator.id === 'aztec' || isDataMatrix(this.currentGenerator.id);
 
     // Extract current code graphic
     let codeImg = null;

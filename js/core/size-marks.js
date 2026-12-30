@@ -7,11 +7,10 @@
  * the preview and `moduleMm` wide in every download (print-size.js), which gives the millimetres.
  * QR codes have no set print size, so they get no lines.
  */
-import { moduleMmOf } from './print-size.js?v=3.68';
+import { moduleMmOf } from './print-size.js?v=3.69';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const LINE = '#d92335'; // seen on white, on the dark stage and on a black code
-const FLAT = ['data-matrix', 'aztec', 'pdf417'];
 
 /**
  * Box in canvas pixels: { left, right, top, bottom }, right and bottom exclusive. Null for an empty canvas.
@@ -177,7 +176,7 @@ export function mountSizeMarks({ stage, button }) {
     /** Measure the barcode that `canvas` shows now. */
     draw(canvas, generator, { scale, height, includetext, barcolor = '#000000', backgroundcolor }) {
       const hex = (colour) => `#${String(colour).replace('#', '')}`;
-      const flat = FLAT.includes(generator.id);
+      const flat = generator.category === '2d';
       const box = inkBox(canvas, { all: flat, bar: hex(barcolor) });
       button.hidden = false;
       button.disabled = false;

@@ -411,7 +411,7 @@ const SEO_PAGES = [
       standard: "ISO/IEC 16022, ECC 200",
       size: "Automatic (smallest square that fits), a fixed square from 10 × 10 to 144 × 144 modules, or one of six rectangles from 8 × 18 to 16 × 48",
       errorCorrection: "Built in (Reed-Solomon); not adjustable here",
-      notSupported: "GS1 DataMatrix (the generator does not add FNC1 or GS1 data fields)",
+      gs1Version: 'Has its own page: <a href="./gs1-data-matrix-generator.html">GS1 Data Matrix</a>, for a GTIN, expiry date, batch and serial number',
       quietZone: "At least 1 module on every side",
       privacy: "Built in your browser; the generator does not upload what you encode"
     },
@@ -427,7 +427,7 @@ const SEO_PAGES = [
       },
       {
         q: "Can I use this for GS1 DataMatrix on medicines?",
-        a: "No. GS1 DataMatrix needs an FNC1 character and GS1 application identifiers, which this generator does not add. Use a tool built for GS1 DataMatrix for regulated packaging."
+        a: "Not this page. It makes plain Data Matrix codes. The <a href=\"./gs1-data-matrix-generator.html\">GS1 Data Matrix generator</a> adds the GS1 marker and the product number, expiry date, batch and serial number. Have the printed code checked against the rules for your product before you use it on packaging."
       },
       {
         q: "Can a damaged code still be read?",
@@ -438,7 +438,50 @@ const SEO_PAGES = [
         a: "Many phone scanner apps and most 2D barcode scanners read Data Matrix, but the iPhone and Android camera apps may not. Test with the device your users have."
       }
     ],
-    relatedSlugs: ['pdf417-barcode-generator', 'aztec-code-generator', 'code-128-barcode-generator']
+    relatedSlugs: ['gs1-data-matrix-generator', 'pdf417-barcode-generator', 'aztec-code-generator', 'code-128-barcode-generator']
+  },
+  {
+    slug: 'gs1-data-matrix-generator',
+    name: 'GS1 Data Matrix Generator',
+    shortName: 'GS1 Data Matrix',
+    queryParam: 'symbology=gs1-data-matrix',
+    category: '2D Matrix',
+    metaTitle: 'GS1 Data Matrix Generator: GTIN, Expiry, Batch, Serial',
+    metaDescription: 'Free GS1 Data Matrix generator. Type the GTIN, expiry date, batch and serial number. Checks the number and date, then downloads SVG or PNG.',
+    h1: 'GS1 Data Matrix Generator',
+    lead: "Make the small square code that carries a product's GTIN together with its expiry date, batch and serial number. Fill in the boxes you need. The tool checks the GTIN and the date, and gives you the text to print beside the code.",
+    technicalSpec: {
+      standard: "GS1 General Specifications; the symbol is ISO/IEC 16022, ECC 200",
+      holds: "GTIN (01), expiry date (17), batch or lot (10) and serial number (21). The studio takes other GS1 numbers too",
+      printedSize: "0.495 mm for each small square, so the example code is 9.9 mm wide without its margin",
+      quietZone: "At least 1 module on every side",
+      notSupported: "GS1-128, GS1 QR codes and GS1 Digital Link",
+      privacy: "Built in your browser; the generator does not upload what you type"
+    },
+    useCases: [
+      "Medicine packs that carry a GTIN, expiry date, batch and serial number",
+      "Medical devices that need the production details in the code",
+      "Food and other goods where the batch and date have to be scanned"
+    ],
+    faqs: [
+      {
+        q: "What is the difference between Data Matrix and GS1 Data Matrix?",
+        a: "They look alike. A GS1 Data Matrix starts with a hidden marker that tells the scanner the content follows GS1 rules, and each part has a number in front of it that says what it is: 01 for the GTIN, 17 for the expiry date. In a plain <a href=\"./data-matrix-generator.html\">Data Matrix</a> you can put any text. A system that expects GS1 data may refuse the plain kind, even if the text looks the same."
+      },
+      {
+        q: "Do I need a GTIN first?",
+        a: "Yes. The GTIN is the number under the barcode your product already has. This site draws the code and does not give out numbers. New ones come from the GS1 office in your country: see <a href=\"./how-to-get-a-barcode-for-your-product.html\">how to get a barcode for your product</a>."
+      },
+      {
+        q: "Are the brackets part of the code?",
+        a: "No. In (01) or (17) the brackets only help people read the printed text. The scanner gets the numbers without them."
+      },
+      {
+        q: "My GTIN has 12 or 13 digits. Is that right?",
+        a: "Yes. The code always holds 14 digits, so the tool puts zeros in front of a shorter GTIN. The product number stays the same."
+      }
+    ],
+    relatedSlugs: ['data-matrix-generator', 'itf-14-barcode-generator', 'how-to-get-a-barcode-for-your-product', 'check-digit-calculator']
   },
   {
     slug: 'aztec-code-generator',
@@ -1720,7 +1763,7 @@ const ENRICHMENTS = {
       },
       {
         "q": "Regulated medicine or GS1 healthcare packaging?",
-        "a": "You need GS1 DataMatrix, which this generator can't make."
+        "a": "You need a GS1 Data Matrix, which has <a href=\"./gs1-data-matrix-generator.html\">its own page</a>."
       },
       {
         "q": "People will scan it with phone cameras?",
@@ -1752,6 +1795,51 @@ const ENRICHMENTS = {
         "desc": "Symbol sizes, capacity, error correction and how readers find the code.",
         "url": "https://www.keyence.com/ss/products/auto_id/codereader/basic_2d/datamatrix.jsp",
         "checked": "2026-12-12"
+      }
+    ]
+  },
+  // UCM-GS1DM-01. Facts and sources: projects/universalcodemaker/80_growth/sources/gs1-data-matrix.md
+  "gs1-data-matrix-generator": {
+    "decisionGuide": [
+      {
+        "q": "Not sure which boxes to fill in?",
+        "a": "Ask whoever will scan the pack: the medicines regulator, the hospital or the retailer. The rules differ by country and product, and this page does not know yours."
+      },
+      {
+        "q": "Only a serial number for your own parts?",
+        "a": "A plain <a href=\"./data-matrix-generator.html\">Data Matrix</a> is simpler and needs no GTIN."
+      },
+      {
+        "q": "Outer cartons?",
+        "a": "Many use <a href=\"./itf-14-barcode-generator.html\">ITF-14</a>, which holds the GTIN alone. If yours need the batch or date as well, ask the receiver which code they scan. This site can't make GS1-128."
+      }
+    ],
+    "legalCaution": {
+      "title": "When it goes on a pack",
+      "points": [
+        "Have a printed sample checked by a barcode verification service, such as the one your GS1 office may offer, or with your own verifier. A phone reading it is not enough for regulated products.",
+        "Compare the date and batch with the pack itself. The tool can tell that a date exists, not that it is the right one.",
+        "This site is not connected to GS1, and it does not approve packaging."
+      ]
+    },
+    "authorityLinks": [
+      {
+        "name": "GS1: Application Identifiers",
+        "desc": "The official list of the numbers in brackets, with the format of each part.",
+        "url": "https://ref.gs1.org/ai/",
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "GS1 DataMatrix Guideline",
+        "desc": "How the code is built, how large to print it and the text beside it.",
+        "url": "https://ref.gs1.org/guidelines/datamatrix/",
+        "checked": "2026-12-30"
+      },
+      {
+        "name": "GS1 UK: Change of date format for regulated healthcare products",
+        "desc": "Why the expiry date needs a real day since 1 January 2025.",
+        "url": "https://www.gs1uk.org/insights/news/change-of-date-format-for-regulated-healthcare-products",
+        "checked": "2026-12-30"
       }
     ]
   },
@@ -2822,7 +2910,7 @@ const GUIDES = {
       "<strong>Contrast:</strong> dark modules on a light background; test the printed label, not the screen."
     ],
     "mistakes": [
-      "<strong>Using it for GS1 DataMatrix on medicines or regulated products.</strong> This tool makes plain Data Matrix; GS1 DataMatrix needs a different data structure (see the questions below).",
+      "<strong>Using it for GS1 DataMatrix on medicines or regulated products.</strong> This page makes plain Data Matrix. Use the <a href=\"./gs1-data-matrix-generator.html\">GS1 Data Matrix generator</a> for those.",
       "<strong>Cutting off the margin</strong> when placing the code on a label or part.",
       "<strong>Printing too small for the scanner</strong> after scaling down.",
       "<strong>Letting Auto pick different sizes across a series</strong> when labels must match: choose a fixed size in the studio."
@@ -2830,7 +2918,7 @@ const GUIDES = {
     "moreFaqs": [
       {
         "q": "What is a DMC code?",
-        "a": "DMC is short for Data Matrix code. ECC 200 is the version in use today, and it is the one this page makes. It makes plain Data Matrix codes, not GS1 DataMatrix codes for medicines or other regulated packaging."
+        "a": "DMC is short for Data Matrix code. ECC 200 is the version in use today, and it is the one this page makes. It makes plain Data Matrix codes. Medicines and other regulated packaging usually need a <a href=\"./gs1-data-matrix-generator.html\">GS1 Data Matrix</a>."
       },
       {
         "q": "How much text fits in a Data Matrix?",
@@ -2843,6 +2931,48 @@ const GUIDES = {
       {
         "q": "Is a Data Matrix code the same as a QR code?",
         "a": "No. Both are 2D codes made of small squares, but they are different formats with their own standards: Data Matrix is ISO/IEC 16022 and QR Code is ISO/IEC 18004. You can tell them apart by their edges and corners: a QR code has a square position pattern in three of its corners, while a Data Matrix code has an L-shaped frame and dotted lines around its edges. If people will scan your code with a phone, test it with the phones they use. The <a href=\"../barcode-scanner.html\">scanner on this site</a> reads both."
+      }
+    ]
+  },
+  // UCM-GS1DM-01. Facts and sources: projects/universalcodemaker/80_growth/sources/gs1-data-matrix.md
+  "gs1-data-matrix-generator": {
+    "title": "How to make, print and test a GS1 Data Matrix",
+    "howTo": [
+      "Type the GTIN from the product's barcode. If a digit is wrong, the tool usually notices, because the last digit is worked out from the others.",
+      "Add the expiry date, batch and serial number if the pack needs them. Capital and small letters count as different, so type the batch exactly as it is printed on the pack.",
+      "Press <strong>Generate barcode</strong>, then <strong>Check it scans</strong>. The check also makes sure the code is marked as GS1.",
+      "Download <strong>SVG</strong> for the pack design and copy the text to print beside the code. Label sheets, EPS and a list of many codes are in the full studio.",
+      "Print one pack or label at full size and have it checked before the rest."
+    ],
+    "print": [
+      "<strong>Size:</strong> each small square prints 0.495 mm wide. GS1 asks for 0.396 to 0.990 mm on medicines scanned at a pharmacy till. Packs scanned only in hospitals can go smaller, down to 0.254 mm.",
+      "<strong>Warehouses:</strong> packs that are also scanned in general distribution need squares of 0.750 mm or more. Scale the SVG to 152%, with width and height locked together.",
+      "<strong>Margin:</strong> keep at least 1 module of clear space on every side. The picture from this page has 10.",
+      "<strong>Text beside the code:</strong> GS1 recommends printing what the code holds next to it. It is not part of the picture, so you can place it where the pack has room.",
+      "<strong>Colours:</strong> dark squares on a light, plain background."
+    ],
+    "mistakes": [
+      "<strong>Making a plain Data Matrix with brackets typed in.</strong> It scans on a phone and shows the same text, but it lacks the GS1 marker.",
+      "<strong>Leaving the day out of the expiry date.</strong> Since 1 January 2025, GS1 no longer allows day 00 for regulated healthcare products. This page always asks for a full date.",
+      "<strong>One serial number on every pack.</strong> A serial number belongs to a single pack. Make a list in the studio instead.",
+      "<strong>Shrinking the code to fit</strong> without checking the size of the small squares."
+    ],
+    "moreFaqs": [
+      {
+        "q": "Can I make many codes at once, each with its own serial number?",
+        "a": "Yes, in the <a href=\"../index.html?symbology=gs1-data-matrix\">full studio</a>. Put one code on each line, with the numbers in brackets, for example (01)09506000134352(17)271231(10)ABC123(21)SN0001. You get a ZIP of images or a sheet of labels."
+      },
+      {
+        "q": "Can I use other GS1 numbers, such as a production date?",
+        "a": "Yes, in the studio. Type them in brackets the same way: (11) is the production date and (15) is the best before date. GS1's list, linked below, has the rest."
+      },
+      {
+        "q": "Which characters can a batch or serial number have?",
+        "a": "Up to 20: letters A to Z, digits and common signs such as - . / and _. Spaces and accented letters are not allowed. GS1 does allow brackets, but this tool refuses them because it uses brackets to tell the parts apart."
+      },
+      {
+        "q": "How do I read a GS1 Data Matrix?",
+        "a": "Open the <a href=\"../barcode-scanner.html\">scanner on this site</a> with a photo or your camera. It lists the product number, expiry date, batch and serial number separately."
       }
     ]
   },
@@ -3034,7 +3164,7 @@ const GUIDES = {
       "ctaQuery": "symbology=qr-code&label=open&preset=avery-5160"
     },
     "howTo": [
-      "Make your code in the studio: any of the 10 formats, including <strong>QR codes</strong> for links, Wi-Fi, contact cards or Google reviews. For QR codes, keep the content short (a short link rather than a long one) so the dots stay big enough for a small label.",
+      "Make your code in the studio: any of the 11 formats, including <strong>QR codes</strong> for links, Wi-Fi, contact cards or Google reviews. For QR codes, keep the content short (a short link rather than a long one) so the dots stay big enough for a small label.",
       "Open the <strong>Physical Label Maker</strong> and choose <strong>Avery® 5160 — 30 Labels / Sheet</strong>. The button above opens it with this preset.",
       "Pick the <strong>Split</strong> layout to put a QR code on the left and your title, price or SKU on the right. Barcodes work in the other layouts too.",
       "Click <strong>Label Sheet (PDF)</strong>. Every label on the sheet gets the same design. To print only the code, without text, use <strong>Print Avery PDF Label Sheet</strong> in the studio instead (1 to 300 labels).",
@@ -4389,7 +4519,7 @@ function generateArticleHtml(article) {
     ...(article.sources ? { "citation": article.sources.map(src => ({ "@type": "CreativeWork", "name": src.name, "url": src.url })) } : {}),
     "author": { "@type": "Organization", "name": "Universal Code Maker", "url": `${SITE_URL}/` },
     "publisher": { "@type": "Organization", "name": "Universal Code Maker", "url": `${SITE_URL}/` },
-    "image": `${SITE_URL}/assets/og-preview.png?v=3`
+    "image": `${SITE_URL}/assets/og-preview.png?v=4`
   };
 
   const faqJsonLd = {
@@ -4563,11 +4693,11 @@ function headTopHtml(meta, pageUrl) {
   <meta property="og:description" content="${page.metaDescription}">
   <meta property="og:url" content="${pageUrl}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="${SITE_URL}/assets/og-preview.png?v=3">
+  <meta property="og:image" content="${SITE_URL}/assets/og-preview.png?v=4">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${page.metaTitle}">
   <meta name="twitter:description" content="${page.metaDescription}">
-  <meta name="twitter:image" content="${SITE_URL}/assets/og-preview.png?v=3">
+  <meta name="twitter:image" content="${SITE_URL}/assets/og-preview.png?v=4">
 
   <!-- Self-hosted fonts (declared in ../css/v2-theme.css); preload visible above the fold -->
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -4740,6 +4870,7 @@ const SITE_FOOTER_HTML = `  <!-- Site Footer -->
           </h2>
           <ul>
             <li><a href="./data-matrix-generator.html">Data Matrix 2D Generator</a></li>
+            <li><a href="./gs1-data-matrix-generator.html">GS1 Data Matrix Generator</a></li>
             <li><a href="./aztec-code-generator.html">Aztec Code Generator</a></li>
             <li><a href="./pdf417-barcode-generator.html">PDF417 Barcode Generator</a></li>
             <li><a href="../symbology-docs.html">Barcode &amp; QR Symbology Guides</a></li>

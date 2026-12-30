@@ -5,8 +5,8 @@
  * Powered by bwip-js (bcid: ean13). Standard global retail product barcode.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.68';
-import { computeEan13 } from '../../core/checksums.js?v=3.68';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.69';
+import { computeEan13 } from '../../core/checksums.js?v=3.69';
 
 export default {
   id: "ean-13",

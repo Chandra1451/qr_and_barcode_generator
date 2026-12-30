@@ -19,9 +19,9 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Universal Code Maker">
   <meta property="og:title" content="Barcode &amp; QR Symbology Documentation | Universal Code Maker">
-  <meta property="og:description" content="Reference for the 10 barcode and QR code formats Universal Code Maker makes: QR Code, Code 128, EAN-13, UPC-A, Data Matrix, Aztec, PDF417, ITF-14, ISBN-13 and Code 39. Character sets, check digits and quiet zones.">
+  <meta property="og:description" content="Reference for the 11 barcode and QR code formats Universal Code Maker makes: QR Code, Code 128, EAN-13, UPC-A, Data Matrix, GS1 Data Matrix, Aztec, PDF417, ITF-14, ISBN-13 and Code 39. Character sets, check digits and quiet zones.">
   <meta property="og:url" content="https://universalcodemaker.com/symbology-docs.html">
-  <meta property="og:image" content="https://universalcodemaker.com/assets/og-preview.png?v=3">
+  <meta property="og:image" content="https://universalcodemaker.com/assets/og-preview.png?v=4">
   <meta name="twitter:card" content="summary_large_image">
 
   <script type="application/ld+json">
@@ -31,12 +31,12 @@
       {
         "@type": "TechArticle",
         "headline": "Barcode & QR Symbology Documentation",
-        "description": "Reference for the 10 barcode and QR code formats Universal Code Maker makes: QR Code, Code 128, EAN-13, UPC-A, Data Matrix, Aztec, PDF417, ITF-14, ISBN-13 and Code 39. Character sets, check digits and quiet zones.",
+        "description": "Reference for the 11 barcode and QR code formats Universal Code Maker makes: QR Code, Code 128, EAN-13, UPC-A, Data Matrix, GS1 Data Matrix, Aztec, PDF417, ITF-14, ISBN-13 and Code 39. Character sets, check digits and quiet zones.",
         "url": "https://universalcodemaker.com/symbology-docs.html",
-        "image": "https://universalcodemaker.com/assets/og-preview.png?v=3",
+        "image": "https://universalcodemaker.com/assets/og-preview.png?v=4",
         "inLanguage": "en",
         "dateModified": "2026-11-23",
-        "about": ["QR Code", "Code 128", "EAN-13", "UPC-A", "Data Matrix", "Aztec Code", "PDF417", "ITF-14", "ISBN-13", "Code 39"],
+        "about": ["QR Code", "Code 128", "EAN-13", "UPC-A", "Data Matrix", "GS1 Data Matrix", "Aztec Code", "PDF417", "ITF-14", "ISBN-13", "Code 39"],
         "author": { "@type": "Organization", "name": "Universal Code Maker", "url": "https://universalcodemaker.com/", "logo": "https://universalcodemaker.com/assets/logo-icon.png?v=2" },
         "publisher": { "@type": "Organization", "name": "Universal Code Maker", "url": "https://universalcodemaker.com/", "logo": "https://universalcodemaker.com/assets/logo-icon.png?v=2" }
       },
@@ -730,8 +730,8 @@
         <ul><li><a href="pages/ean-13-barcode-generator.html">EAN-13</a></li><li><a href="pages/upc-a-barcode-generator.html">UPC-A</a></li><li><a href="pages/isbn-book-barcode-generator.html">ISBN (books)</a></li><li><a href="pages/itf-14-barcode-generator.html">ITF-14 (cartons)</a></li><li><a href="pages/amazon-fba-fnsku-barcode-generator.html">Amazon FBA (FNSKU labels)</a></li><li><a href="pages/shopify-barcode-generator.html">Shopify product barcodes</a></li></ul>
       </details>
       <details class="site-nav-group">
-        <summary>Other barcodes <span class="site-nav-count">5</span></summary>
-        <ul><li><a href="pages/code-128-barcode-generator.html">Code 128</a></li><li><a href="pages/code-39-barcode-generator.html">Code 39</a></li><li><a href="pages/data-matrix-generator.html">Data Matrix</a></li><li><a href="pages/aztec-code-generator.html">Aztec</a></li><li><a href="pages/pdf417-barcode-generator.html">PDF417</a></li></ul>
+        <summary>Other barcodes <span class="site-nav-count">6</span></summary>
+        <ul><li><a href="pages/code-128-barcode-generator.html">Code 128</a></li><li><a href="pages/code-39-barcode-generator.html">Code 39</a></li><li><a href="pages/data-matrix-generator.html">Data Matrix</a></li><li><a href="pages/gs1-data-matrix-generator.html">GS1 Data Matrix</a></li><li><a href="pages/aztec-code-generator.html">Aztec</a></li><li><a href="pages/pdf417-barcode-generator.html">PDF417</a></li></ul>
       </details>
       <details class="site-nav-group">
         <summary>QR codes <span class="site-nav-count">12</span></summary>
@@ -760,7 +760,7 @@
     <div class="docs-hero">
       <h1 class="docs-title">Barcode &amp; QR Symbology Documentation</h1>
       <p class="docs-subtitle">
-        What each of the 10 formats on this site holds, how its check digit works, how much quiet zone it needs, and where it is used. Each section links to the studio with that format selected.
+        What each of the 11 formats on this site holds, how its check digit works, how much quiet zone it needs, and where it is used. Each section links to the studio with that format selected.
       </p>
 
       <div class="docs-filter-bar">
@@ -927,10 +927,14 @@
           <p class="docs-text">
             Data Matrix is used in direct-part marking and regulated traceability workflows. The required data, symbol size and verification process depend on the applicable specification and recipient.
           </p>
+          <p class="docs-text">
+            <strong>GS1 Data Matrix</strong> is the same symbol with GS1 data in it: a marker at the start (FNC1), then parts such as the GTIN, expiry date, batch and serial number, each with its own GS1 number. Medicines and medical devices normally use this kind.
+          </p>
           <nav class="docs-related" aria-label="Related generators">
             <span class="docs-related-label">Make one</span>
             <ul>
               <li><a href="pages/data-matrix-generator.html">Free Data Matrix code generator</a></li>
+              <li><a href="pages/gs1-data-matrix-generator.html">GS1 Data Matrix generator</a></li>
             </ul>
           </nav>
         </section>
@@ -1392,7 +1396,7 @@
                 Ultra-compact 2D matrix symbol capable of encoding serial numbers and lot dates in very small spaces. Widely used for direct part marking (laser etching and dot-peening).
               </p>
               <div class="scenario-meta">
-                <div><strong>Regulated use:</strong> UDI and pharmaceutical traceability normally use GS1 DataMatrix, with FNC1 and GS1 data fields. This generator makes plain Data Matrix ECC 200 and does not add them; verify the current rule, required data and issuing authority for your product and market.</div>
+                <div><strong>Regulated use:</strong> UDI and pharmaceutical traceability normally use GS1 DataMatrix, with FNC1 and GS1 data fields. The <a href="pages/gs1-data-matrix-generator.html" style="font-weight: 700; color: var(--accent-text); text-decoration: underline;">GS1 Data Matrix generator</a> adds them; verify the current rule, required data and issuing authority for your product and market.</div>
                 <div><strong>Scanners:</strong> Requires 2D area-imager cameras (cannot use 1D red lasers).</div>
                 <div><strong>Dedicated Tool:</strong> Design compact industrial 2D symbols with our <a href="pages/data-matrix-generator.html" style="font-weight: 700; color: var(--accent-text); text-decoration: underline;">Free Data Matrix 2D Generator</a>.</div>
               </div>
@@ -1970,6 +1974,7 @@ bwipjs.toCanvas('myCanvas', {<br>
           </h2>
           <ul>
             <li><a href="pages/data-matrix-generator.html">Data Matrix 2D Generator</a></li>
+            <li><a href="pages/gs1-data-matrix-generator.html">GS1 Data Matrix Generator</a></li>
             <li><a href="pages/aztec-code-generator.html">Aztec Code Generator</a></li>
             <li><a href="pages/pdf417-barcode-generator.html">PDF417 Barcode Generator</a></li>
             <li><a href="symbology-docs.html">Barcode &amp; QR Symbology Guides</a></li>

@@ -3,35 +3,37 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 732f2568a28b86c1a71258b37af9388b41d158d3bc43c073c7f129161bb96720
+// source js/core/engine.js 1376e7fbfbcfa6cc7b34e169ea44196709066790304674661eda90060ba1cb28
+// source js/core/gs1-text.js 48aca56ff047657b3bcecf35c4bfadde462fbd4c310d53358a91ce6dd70a65ee
 // source js/core/isbn-price.js 1dcae8f6d1661c6b8a025a53fd63a63c1aa4dd1ea6a75e5dfaa10f9b1ecf4103
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 1c1daded21bdebb8692b18f057432fc9bf982c3c42c683c52ec3b51efb326e38
+// source js/core/mini-preview.js c58dbf6fd0b71b2f3aef99f93462d77ab2976aa627507cb0eb9e17521e91e26a
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
-// source js/core/size-marks.js 66ea132cdf960f436b4c02841f700da173f9ed3d4a2944081e7a4eb5c6f191d2
-// source js/export/batch-exporter.js fa739ce6e2dbb1f91d668cc52cb921dd895d3af9d2cb117938d8887c6da5dd4e
+// source js/core/size-marks.js 1ac83467439650fcede060cdf66a0d992d566d734babbc741db1eaaa5d05819e
+// source js/export/batch-exporter.js e8faad2f168b058f02921de8204a2405fb4759d7b3cfb353d0d62547005b978b
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js b425c337b9c8359e775fd282e9303aaefdb4ceb0efae714258827c083aaecf67
-// source js/export/label-maker.js c9291f1131891710ebe6e2d4594d3a06ae2085eec8489ad1abc89b7a042eec8d
-// source js/export/pdf-exporter.js 7cd482c619cd02af5c277c421c8feb7c2286774e6ec1c38e42582d928dfc8298
+// source js/export/image-exporter.js ff777a605e9d73c1673ed614b461de6c3bbd272bc36ec3be1c8ec5f80f5bd15c
+// source js/export/label-maker.js 483e8b4608221e75df97e18f754c293357f9c086de1c36ddea0afabf2398fdd5
+// source js/export/pdf-exporter.js 6b9002d89dbca3b8b56a15d1a7e5a0619eb928f19c65cff0b79d566d5ff57411
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
-// source js/generators/2d/data-matrix.js 200fbc62aadc1853b917a69b7ba2d0713307c6552c25ccb251df0b4f942c8be8
+// source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
+// source js/generators/2d/gs1-data-matrix.js f3fe25c52290e786a362f1e16ef98cf0d532bae9ea86dc7df811c769e37fe7e0
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 580328dcae478c2585b16ea4bf4ed30d7a88a1ddfec630fc9c2ac08596172e0b
-// source js/generators/registry.js 013c9e0830e96968281be6a2cce4e38f068cf925a230b080f81625c0d9dd8345
-// source js/generators/retail/ean-13.js f371be84dd3f9b696c50aa506e139410099ba0af3b7fe635fb6c1557a789a3de
-// source js/generators/retail/isbn.js 2d2d2a54a3f621c2f1523173d842a3f3184810e75d65dfe991983c5d8671af69
-// source js/generators/retail/upc-a.js 564c65bb86a1ddecdc94b304b6108727c7389416290e68fd78e0e5100ad2d44b
+// source js/generators/logistics/itf-14.js a7a560559e98b47e475359c20bb94c2bd313c0b06ffc89b4375e6d83155566e6
+// source js/generators/registry.js 1dfdb70839668df375d5a03f52b1e4f875f847e9e35b33db95e41b816baaa7ee
+// source js/generators/retail/ean-13.js 0ba2148729fc1691460c5a710381bf3242b981976cadf3275d393434016eb4a8
+// source js/generators/retail/isbn.js dbe13ab0292b905ff412e48d4d7c1c2fdcd8afcea429ae24c3c5b1caef497a90
+// source js/generators/retail/upc-a.js fb71ba889f0afee6adccca0421f35281d30348cd707ae92953a635fe038ea0c6
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 778923ed4e0d555829f501c17e50cb7ff6c997c44917b9f1dff567d41ad00c0c
-// source js/v2-studio.js 6c17a71e8e34de5d10228681680b4d03a973f52bc285fb3bfaffd8b4c7f604fb
+// source js/reader/scan-check.js f4a6b6c55aba2a2e4a99c79611808bf477ae942488f45ca9ef508f1e6389b11f
+// source js/v2-studio.js 55383d74d3c8f1386cd89dda0f8ccc4288cbd40900a77080d243a29cdf383d3d
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code e001871ec600a1bc65a97fb7c06430cf0d9ed2dbb6280b3176fe44de41a253d8
+// code 02f395a28aa40a6dfd2be0733eba08cbdb15ea02a196b1b1a9adb2bfea6ad7b6
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -220,7 +222,7 @@ function plainDrawError(err) {
   return new CodeDrawError(tooLong ? "That is too much text for one code. Shorten it, or split it into several codes." : "This code could not be made. Check the text and the settings, then try again.", { cause: err, tooLong });
 }
 var EAN_UPC_BCIDS = /* @__PURE__ */ new Set(["ean13", "ean8", "upca", "upce", "isbn", "ismn", "issn"]);
-var UNITS_PER_MODULE = { datamatrix: 2, azteccode: 2 };
+var UNITS_PER_MODULE = { datamatrix: 2, gs1datamatrix: 2, azteccode: 2 };
 var paddingUnits = (bwipOptions) => {
   const modules = bwipOptions.padding !== void 0 ? Number(bwipOptions.padding) : bwipOptions.paddingwidth !== void 0 ? Number(bwipOptions.paddingwidth) : 10;
   return modules * (UNITS_PER_MODULE[bwipOptions.bcid] || 1);
@@ -466,7 +468,7 @@ var BarcodeEngine = class {
   }
   /** bwip-js options for every barcode drawing: preview, PNG, SVG and EPS. */
   bwipConfig(bwipOptions) {
-    const is2DCode = ["datamatrix", "azteccode", "qrcode", "pdf417", "micropdf417", "maxicode", "dotcode", "hanxin", "gridmatrix"].includes(bwipOptions.bcid);
+    const is2DCode = ["datamatrix", "gs1datamatrix", "azteccode", "qrcode", "pdf417", "micropdf417", "maxicode", "dotcode", "hanxin", "gridmatrix"].includes(bwipOptions.bcid);
     const isTransparent = bwipOptions.transparentBg === true || bwipOptions.backgroundcolor === "transparent";
     const cornerRadius = Number(bwipOptions.cornerRadius) || 0;
     const requestedPad = paddingUnits(bwipOptions);
@@ -808,6 +810,67 @@ var AUTO_RECTANGLE = "rectangle";
 function isRectangularDataMatrix(symbolSize) {
   return symbolSize === AUTO_RECTANGLE || RECTANGLES.some(([r, c]) => symbolSize === `${r}x${c}`);
 }
+var isDataMatrix = (generatorId) => generatorId === "data-matrix" || generatorId === "gs1-data-matrix";
+var dataMatrixControls = [
+  {
+    // Auto lets bwip-js pick the smallest square that fits; the rectangles are only drawn when chosen.
+    id: "symbolSize",
+    type: "select",
+    label: "Squares (rows × columns)",
+    options: [
+      { label: "Auto (smallest that fits)", value: "auto" },
+      ...SQUARES.map((n) => ({ label: `${n} × ${n}`, value: `${n}x${n}` })),
+      { label: "Rectangle, smallest that fits", value: AUTO_RECTANGLE },
+      ...RECTANGLES.map(([r, c]) => ({ label: `${r} × ${c} rectangle`, value: `${r}x${c}` }))
+    ],
+    default: "auto"
+  },
+  {
+    id: "scale",
+    type: "slider",
+    label: "Size",
+    min: 2,
+    max: 8,
+    default: 4
+  },
+  {
+    id: "padding",
+    type: "slider",
+    label: "Space around the code",
+    min: 0,
+    max: 40,
+    // 5 modules: the same margin the earlier half-module padding drew at 10 (UCM-DM-02).
+    default: 5,
+    unit: "x"
+    // modules; js/core/engine.js converts to bwip-js units (2 per module for this format)
+  }
+];
+async function drawDataMatrix(bcid, targets, payload, options, engineUtils) {
+  if (targets.canvas) targets.canvas.style.display = "block";
+  if (targets.container) targets.container.style.display = "none";
+  const rectangle = isRectangularDataMatrix(options.symbolSize);
+  const size = /^(\d+)x(\d+)$/.exec(String(options.symbolSize || ""));
+  try {
+    return await engineUtils.renderBwip(targets.canvas, {
+      bcid,
+      text: payload,
+      scale: options.scale || 4,
+      paddingwidth: options.padding !== void 0 ? options.padding : 5,
+      paddingheight: options.padding !== void 0 ? options.padding : 5,
+      ...rectangle ? { format: "rectangle" } : {},
+      ...size ? { rows: Number(size[1]), columns: Number(size[2]) } : {}
+    });
+  } catch (err) {
+    const tooSmall = /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause));
+    if (size && tooSmall) {
+      throw new Error(`Too much data for size ${size[1]} × ${size[2]}. Choose a bigger size, or Auto.`);
+    }
+    if (rectangle && tooSmall) {
+      throw new Error("Too much data for a rectangle. The largest holds up to 98 digits or 72 letters. Choose Auto or a square size.");
+    }
+    throw err;
+  }
+}
 var data_matrix_default = {
   id: "data-matrix",
   name: "Data Matrix (ECC 200)",
@@ -824,64 +887,121 @@ var data_matrix_default = {
     defaultPayload: "https://example.com/item/1029384",
     autoChecksum: false
   },
-  controls: [
-    {
-      // Auto lets bwip-js pick the smallest square that fits; the rectangles are only drawn when chosen.
-      id: "symbolSize",
-      type: "select",
-      label: "Squares (rows × columns)",
-      options: [
-        { label: "Auto (smallest that fits)", value: "auto" },
-        ...SQUARES.map((n) => ({ label: `${n} × ${n}`, value: `${n}x${n}` })),
-        { label: "Rectangle, smallest that fits", value: AUTO_RECTANGLE },
-        ...RECTANGLES.map(([r, c]) => ({ label: `${r} × ${c} rectangle`, value: `${r}x${c}` }))
-      ],
-      default: "auto"
-    },
-    {
-      id: "scale",
-      type: "slider",
-      label: "Size",
-      min: 2,
-      max: 8,
-      default: 4
-    },
-    {
-      id: "padding",
-      type: "slider",
-      label: "Space around the code",
-      min: 0,
-      max: 40,
-      // 5 modules: the same margin the earlier half-module padding drew at 10 (UCM-DM-02).
-      default: 5,
-      unit: "x"
-      // modules; js/core/engine.js converts to bwip-js units (2 per module for this format)
-    }
-  ],
+  controls: dataMatrixControls,
+  render: (targets, payload, options, engineUtils) => drawDataMatrix("datamatrix", targets, payload, options, engineUtils)
+};
+
+// js/core/checksums.js
+function calculateMod10(digits) {
+  if (typeof digits !== "string" || !/^\d+$/.test(digits)) {
+    throw new Error("Input must be a numeric string");
+  }
+  let sum = 0;
+  for (let i = digits.length - 1, weight = 3; i >= 0; i--, weight = weight === 3 ? 1 : 3) {
+    sum += parseInt(digits[i], 10) * weight;
+  }
+  const remainder = sum % 10;
+  return remainder === 0 ? 0 : 10 - remainder;
+}
+function validateMod10(fullCode) {
+  if (typeof fullCode !== "string" || !/^\d+$/.test(fullCode) || fullCode.length < 2) {
+    return false;
+  }
+  const payload = fullCode.slice(0, -1);
+  const expectedCheckDigit = parseInt(fullCode.slice(-1), 10);
+  return calculateMod10(payload) === expectedCheckDigit;
+}
+function computeEan13(eanInput) {
+  const clean = (eanInput || "").replace(/\D/g, "");
+  if (clean.length === 12) {
+    return clean + calculateMod10(clean);
+  }
+  if (clean.length === 13) {
+    const base = clean.slice(0, 12);
+    return base + calculateMod10(base);
+  }
+  throw new Error("EAN-13 requires exactly 12 or 13 digits");
+}
+function computeUpcA(upcInput) {
+  const clean = (upcInput || "").replace(/\D/g, "");
+  if (clean.length === 11) {
+    return clean + calculateMod10(clean);
+  }
+  if (clean.length === 12) {
+    const base = clean.slice(0, 11);
+    return base + calculateMod10(base);
+  }
+  throw new Error("UPC-A requires exactly 11 or 12 digits");
+}
+function computeItf14(itfInput) {
+  const clean = (itfInput || "").replace(/\D/g, "");
+  if (clean.length === 13) {
+    return clean + calculateMod10(clean);
+  }
+  if (clean.length === 14) {
+    const base = clean.slice(0, 13);
+    return base + calculateMod10(base);
+  }
+  throw new Error("ITF-14 requires exactly 13 or 14 digits");
+}
+
+// js/core/gs1-text.js
+var PARTS = /^(?:\(\d{2,4}\)[^()]+)+$/;
+var wrongDigit = (digits) => `The last digit of the GTIN should be ${calculateMod10(digits.slice(0, -1))}, not ${digits.slice(-1)}. Check the number.`;
+function gs1TextProblem(text) {
+  if (!text.startsWith("(")) return "Start with a GS1 number in brackets, for example (01) and then the 14-digit GTIN.";
+  if (!PARTS.test(text)) return "Write each part as a GS1 number in brackets, then its value, for example (10)ABC123. Values can't have brackets in them.";
+  const gtin = /\(01\)([^(]*)/.exec(text)?.[1];
+  if (gtin !== void 0 && !/^\d{14}$/.test(gtin)) return "After (01), the GTIN needs 14 digits. Put zeros in front of a shorter one.";
+  if (gtin !== void 0 && !validateMod10(gtin)) return wrongDigit(gtin);
+  return null;
+}
+var DRAW_PROBLEMS = [
+  [/GS1badChecksum/, (part) => `The check digit after ${part} is wrong.`],
+  [/GS1valueTooShort/, (part) => `The value after ${part} is too short.`],
+  [/GS1valueTooLong/, (part) => `The value after ${part} is too long.`],
+  [/GS1bad(Month|Day)/, (part) => `The date after ${part} does not exist. Dates are written YYMMDD, for example 271231.`],
+  [/GS1unknownAI/, (part) => `${part} is not a GS1 number this tool knows.`],
+  [/GS1missingAIs/, (part) => `${part} can't be used without another part. Most need the GTIN, (01), in the same code.`],
+  [/GS1badCSET\d+character/, (part) => `The value after ${part} has a character GS1 codes don't allow, such as a space.`],
+  [/GS1repeatedDifferingAIs/, () => "The same GS1 number is in the text twice with different values."],
+  [/GS1exclusiveAIs/, (part) => `${part} can't be in the same code as one of the other parts.`],
+  [/GS1/, (part) => `The value after ${part} does not follow the GS1 rules.`]
+];
+function gs1DrawProblem(err) {
+  const message = String(err?.message || err);
+  const ai = /AIs? \(?(\d{2,4})\b/.exec(message)?.[1];
+  const found = DRAW_PROBLEMS.find(([pattern]) => pattern.test(message));
+  return found ? found[1](ai ? `(${ai})` : "one of the brackets") : null;
+}
+
+// js/generators/2d/gs1-data-matrix.js
+var gs1_data_matrix_default = {
+  id: "gs1-data-matrix",
+  name: "GS1 Data Matrix",
+  category: "2d",
+  specStandards: "GS1 General Specifications (Data Matrix: ISO/IEC 16022)",
+  quietZone: "1 module on every side",
+  // One small square prints 0.495 mm wide, GS1's target size for shop and pharmacy tills (js/core/print-size.js).
+  // Half of it here, because bwip-js draws a square 2 units wide.
+  moduleMm: 0.495 / 2,
+  description: "Data Matrix with a GTIN, expiry date, batch or serial number that GS1 scanners can tell apart.",
+  schema: {
+    inputType: "text",
+    placeholder: "e.g. (01)09506000134352(17)271231(10)ABC123",
+    regex: /\S/,
+    errorMessage: "GS1 Data Matrix payload cannot be empty.",
+    defaultPayload: "(01)09506000134352(17)271231(10)ABC123",
+    autoChecksum: false,
+    validate: gs1TextProblem
+  },
+  controls: dataMatrixControls,
   async render(targets, payload, options, engineUtils) {
-    if (targets.canvas) targets.canvas.style.display = "block";
-    if (targets.container) targets.container.style.display = "none";
-    const rectangle = isRectangularDataMatrix(options.symbolSize);
-    const size = /^(\d+)x(\d+)$/.exec(String(options.symbolSize || ""));
     try {
-      return await engineUtils.renderBwip(targets.canvas, {
-        bcid: "datamatrix",
-        text: payload,
-        scale: options.scale || 4,
-        paddingwidth: options.padding !== void 0 ? options.padding : 5,
-        paddingheight: options.padding !== void 0 ? options.padding : 5,
-        ...rectangle ? { format: "rectangle" } : {},
-        ...size ? { rows: Number(size[1]), columns: Number(size[2]) } : {}
-      });
+      return await drawDataMatrix("gs1datamatrix", targets, payload, options, engineUtils);
     } catch (err) {
-      const tooSmall = /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause));
-      if (size && tooSmall) {
-        throw new Error(`Too much data for size ${size[1]} × ${size[2]}. Choose a bigger size, or Auto.`);
-      }
-      if (rectangle && tooSmall) {
-        throw new Error("Too much data for a rectangle. The largest holds up to 98 digits or 72 letters. Choose Auto or a square size.");
-      }
-      throw err;
+      const problem2 = gs1DrawProblem(err?.cause);
+      throw problem2 ? new CodeDrawError(problem2, { cause: err.cause }) : err;
     }
   }
 };
@@ -1140,52 +1260,6 @@ function pngDataUrlWithDpi(dataUrl, dpi) {
 async function pngBlobWithDpi(blob, dpi) {
   const bytes = new Uint8Array(await blob.arrayBuffer());
   return new Blob([pngBytesWithDpi(bytes, dpi)], { type: "image/png" });
-}
-
-// js/core/checksums.js
-function calculateMod10(digits) {
-  if (typeof digits !== "string" || !/^\d+$/.test(digits)) {
-    throw new Error("Input must be a numeric string");
-  }
-  let sum = 0;
-  for (let i = digits.length - 1, weight = 3; i >= 0; i--, weight = weight === 3 ? 1 : 3) {
-    sum += parseInt(digits[i], 10) * weight;
-  }
-  const remainder = sum % 10;
-  return remainder === 0 ? 0 : 10 - remainder;
-}
-function computeEan13(eanInput) {
-  const clean = (eanInput || "").replace(/\D/g, "");
-  if (clean.length === 12) {
-    return clean + calculateMod10(clean);
-  }
-  if (clean.length === 13) {
-    const base = clean.slice(0, 12);
-    return base + calculateMod10(base);
-  }
-  throw new Error("EAN-13 requires exactly 12 or 13 digits");
-}
-function computeUpcA(upcInput) {
-  const clean = (upcInput || "").replace(/\D/g, "");
-  if (clean.length === 11) {
-    return clean + calculateMod10(clean);
-  }
-  if (clean.length === 12) {
-    const base = clean.slice(0, 11);
-    return base + calculateMod10(base);
-  }
-  throw new Error("UPC-A requires exactly 11 or 12 digits");
-}
-function computeItf14(itfInput) {
-  const clean = (itfInput || "").replace(/\D/g, "");
-  if (clean.length === 13) {
-    return clean + calculateMod10(clean);
-  }
-  if (clean.length === 14) {
-    const base = clean.slice(0, 13);
-    return base + calculateMod10(base);
-  }
-  throw new Error("ITF-14 requires exactly 13 or 14 digits");
 }
 
 // js/generators/retail/ean-13.js
@@ -1788,6 +1862,7 @@ function getGeneratorsByCategory(category) {
 }
 registerGenerator(qr_code_default);
 registerGenerator(data_matrix_default);
+registerGenerator(gs1_data_matrix_default);
 registerGenerator(aztec_default);
 registerGenerator(pdf417_default);
 registerGenerator(ean_13_default);
@@ -2527,7 +2602,6 @@ function mountMiniPreview({ stage, deck }) {
 // js/core/size-marks.js
 var SVG = "http://www.w3.org/2000/svg";
 var LINE = "#d92335";
-var FLAT = ["data-matrix", "aztec", "pdf417"];
 function inkBox(canvas, { all = false, not = false, bar = "#000000" } = {}) {
   const { width, height } = canvas;
   if (!width || !height) return null;
@@ -2690,7 +2764,7 @@ function mountSizeMarks({ stage, button }) {
     /** Measure the barcode that `canvas` shows now. */
     draw(canvas, generator, { scale, height, includetext, barcolor = "#000000", backgroundcolor }) {
       const hex = (colour) => `#${String(colour).replace("#", "")}`;
-      const flat = FLAT.includes(generator.id);
+      const flat = generator.category === "2d";
       const box = inkBox(canvas, { all: flat, bar: hex(barcolor) });
       button.hidden = false;
       button.disabled = false;
@@ -3064,7 +3138,8 @@ async function checkScan(source, generatorId, payload) {
   const results = await decodeImageData(toImageData(source, width, height, MAX_SIDE));
   if (!results.length) return { status: "unreadable", text: "" };
   const expected = normaliseRead(generatorId, expectedScanText(generatorId, payload));
-  const same2 = results.find((r) => readMatches(generatorId, normaliseRead(generatorId, r.text), expected));
+  const isGs1 = generatorId === "gs1-data-matrix";
+  const same2 = results.find((r) => (!isGs1 || r.contentType === "GS1") && readMatches(generatorId, normaliseRead(generatorId, r.text), expected));
   return same2 ? { status: "match", text: same2.text } : { status: "different", text: results[0].text };
 }
 var shown = (text) => text.length > SHOWN_CHARS ? `${text.slice(0, SHOWN_CHARS)}…` : text;
@@ -3307,7 +3382,7 @@ async function exportHighResPng({ generator, payload, options, scaleFactor = 1, 
   }
   const offscreenCanvas = document.createElement("canvas");
   const baseScale = Number(options.scale) || 3;
-  const is2DCode = ["data-matrix", "aztec", "pdf417"].includes(generator.id);
+  const is2DCode = generator.category === "2d";
   const scaledOptions = {
     ...options,
     scale: baseScale * scaleFactor,
@@ -4818,6 +4893,8 @@ var V2StudioApp = class {
       "isbn13": "isbn",
       "isbn-13": "isbn",
       "datamatrix": "data-matrix",
+      "gs1datamatrix": "gs1-data-matrix",
+      "gs1-datamatrix": "gs1-data-matrix",
       "azteccode": "aztec",
       "qrcode": "qr-code"
     };
@@ -4832,7 +4909,7 @@ var V2StudioApp = class {
       this.selectWizard(paramWizard);
     }
     const paramSize = urlParams.get("size")?.toLowerCase();
-    const sizeSelect = targetGenId === "data-matrix" && document.getElementById("ctrl-symbolSize");
+    const sizeSelect = isDataMatrix(targetGenId) && document.getElementById("ctrl-symbolSize");
     if (sizeSelect && [...sizeSelect.options].some((o) => o.value === paramSize)) {
       sizeSelect.value = paramSize;
       sizeSelect.dispatchEvent(new Event("change", { bubbles: true }));
@@ -6579,7 +6656,7 @@ var V2StudioApp = class {
   }
   /** QR, Aztec and square Data Matrix. A Data Matrix rectangle is laid out like a wide barcode. */
   isSquareCode() {
-    return ["qr-code", "aztec"].includes(this.currentGenerator.id) || this.currentGenerator.id === "data-matrix" && !isRectangularDataMatrix(this.currentOptions.symbolSize);
+    return ["qr-code", "aztec"].includes(this.currentGenerator.id) || isDataMatrix(this.currentGenerator.id) && !isRectangularDataMatrix(this.currentOptions.symbolSize);
   }
   openLabelMakerModal() {
     const isQR = this.currentGenerator.id === "qr-code";
@@ -6616,7 +6693,7 @@ var V2StudioApp = class {
   renderLabelPreview() {
     if (!this.dom.labelPreviewCanvas) return;
     const isQR = this.currentGenerator.id === "qr-code";
-    const isMatrix = ["data-matrix", "aztec"].includes(this.currentGenerator.id);
+    const isMatrix = this.currentGenerator.id === "aztec" || isDataMatrix(this.currentGenerator.id);
     let codeImg = null;
     if (isQR) {
       const qrCanvas = this.dom.qrStyledContainer?.querySelector("canvas");

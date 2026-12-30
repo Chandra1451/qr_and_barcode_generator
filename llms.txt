@@ -1,16 +1,16 @@
 # Free QR Code & Barcode Generator - Universal Code Maker
 
-> A free web app that makes static QR codes and barcodes in your browser: 10 barcode formats and 13 QR code types. No sign-up or watermark; Universal Code Maker does not control a redirect or expiry for the generated static codes.
+> A free web app that makes static QR codes and barcodes in your browser: 11 barcode formats and 13 QR code types. No sign-up or watermark; Universal Code Maker does not control a redirect or expiry for the generated static codes.
 
 ## Core Capabilities
 - **QR Codes**: Standard QR Code with custom dot and corner styles, colours, gradients and a centred logo.
 - **QR Code Types (13)**: Website link, Wi-Fi auto-connect (WPA/WPA2/WPA3, WEP, open, hidden network), vCard 3.0 contact, email, SMS, phone call, cryptocurrency payment (Bitcoin, Ethereum, Solana), calendar event (iCalendar), map location, plain text, Google review link, WhatsApp chat, UPI payment (India).
 - **Retail Barcodes**: EAN-13, UPC-A, ISBN-13 (books), with check digits calculated and verified.
 - **Logistics & Industrial**: Code 128, Code 39, ITF-14.
-- **2D Codes**: Data Matrix (ECC 200), Aztec Code, PDF417.
+- **2D Codes**: Data Matrix (ECC 200), GS1 Data Matrix (GTIN, expiry date, batch, serial number and other GS1 data), Aztec Code, PDF417.
 - **Barcode & QR Scanner**: Reads QR, Data Matrix, Aztec, PDF417, EAN/UPC, Code 128, Code 39 and more from an uploaded image or the device camera, decoded in the browser (the image is not uploaded).
 - **Check Digit Calculator**: Calculates or checks the last digit of EAN-13, UPC-A, GTIN-14 and ISBN-13 numbers, one at a time or a list.
-- **Export Formats**: Vector SVG, vector EPS for barcodes (print shops, older design software), PNG at 1x, 2x or 4x (2x and 4x are 300+ DPI); barcode PNG, SVG and EPS files open at real print size (EAN-13, UPC-A and ISBN at GS1's recommended 0.33 mm bar width, ITF-14 at 0.495 mm), PDF label sheets (Avery 5160, 5163, L7160 and Amazon FBA/FNSKU labels), batch ZIP download, and Avery PDF sheets with a different code on each label (up to 200 values).
+- **Export Formats**: Vector SVG, vector EPS for barcodes (print shops, older design software), PNG at 1x, 2x or 4x (2x and 4x are 300+ DPI); barcode PNG, SVG and EPS files open at real print size (EAN-13, UPC-A and ISBN at GS1's recommended 0.33 mm bar width, ITF-14 and GS1 Data Matrix at 0.495 mm), PDF label sheets (Avery 5160, 5163, L7160 and Amazon FBA/FNSKU labels), batch ZIP download, and Avery PDF sheets with a different code on each label (up to 200 values).
 
 ## How It Works & Privacy
 - Barcode and QR encoding and rendering run in the user's browser via JavaScript (`bwip-js` and `qr-code-styling`).
@@ -28,6 +28,7 @@
 - [Code 39 Barcode Generator](https://universalcodemaker.com/pages/code-39-barcode-generator.html)
 - [ITF-14 Carton Barcode Generator](https://universalcodemaker.com/pages/itf-14-barcode-generator.html)
 - [Data Matrix Generator](https://universalcodemaker.com/pages/data-matrix-generator.html)
+- [GS1 Data Matrix Generator](https://universalcodemaker.com/pages/gs1-data-matrix-generator.html)
 - [Aztec Code Generator](https://universalcodemaker.com/pages/aztec-code-generator.html)
 - [PDF417 Barcode Generator](https://universalcodemaker.com/pages/pdf417-barcode-generator.html)
 - [Wi-Fi QR Code Generator](https://universalcodemaker.com/pages/wifi-qr-code-generator.html)

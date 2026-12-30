@@ -36,7 +36,7 @@ async function readOnce(pngBytes) {
   const results = await readFn(blob, { tryHarder: true, tryRotate: true, tryInvert: true, maxNumberOfSymbols: 4 });
   return results
     .filter((r) => r.isValid !== false && typeof r.text === 'string')
-    .map((r) => ({ text: r.text, format: r.format }));
+    .map((r) => ({ text: r.text, format: r.format, contentType: r.contentType }));
 }
 
 /** Threshold to pure black/white (keeps geometry; like a scanner's binarisation). */

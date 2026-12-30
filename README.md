@@ -10,7 +10,7 @@ For a simple example, choose QR Code in the studio, select Website URL and enter
 
 ## What it does
 
-- Generates 10 barcode formats and 13 QR code types.
+- Generates 11 barcode formats and 13 QR code types.
 - Lets you change colours, padding and text, and style QR codes with gradients, dot patterns and logos.
 - Downloads SVG and PNG images, with EPS export for non-QR barcodes.
 - Makes PDF label sheets for Avery 5160, 5163 and L7160, plus individual label layouts.
@@ -19,11 +19,11 @@ For a simple example, choose QR Code in the studio, select Website URL and enter
 
 ## Supported codes
 
-The 10 formats are grouped in the studio:
+The 11 formats are grouped in the studio:
 
 - Retail: EAN-13, UPC-A and ISBN-13.
 - Inventory and shipping: Code 128, Code 39 and ITF-14.
-- QR and other 2D codes: QR Code, Data Matrix, Aztec and PDF417.
+- QR and other 2D codes: QR Code, Data Matrix, GS1 Data Matrix, Aztec and PDF417.
 
 The 13 QR input types include website links, Wi-Fi, contacts and payment links. Choose a type in the studio to see its input fields.
 
@@ -58,7 +58,7 @@ The main files are:
 - `index.html` and `js/v2-studio.js`: the studio interface and controls. The homepage loads `js/bundles/studio.js`, one file built from `js/v2-studio.js` and the files it imports; see the build step below.
 - `js/generators/`, `js/core/` and `js/export/`: code generation, rendering and downloads.
 - `js/reader/scanner.js`: the scanner.
-- `js/barcode-onpage.js`: the tool on the EAN-13, UPC-A, ISBN, PDF417 and Data Matrix pages. Those pages load `js/bundles/barcode-onpage.js`, one file built from it and the files it imports. Edit the source files, then run `npm ci --ignore-scripts` once and `node tools/build-bundles.mjs`.
+- `js/barcode-onpage.js`: the tool on the EAN-13, UPC-A, ISBN, PDF417, Data Matrix and GS1 Data Matrix pages. Those pages load `js/bundles/barcode-onpage.js`, one file built from it and the files it imports. Edit the source files, then run `npm ci --ignore-scripts` once and `node tools/build-bundles.mjs`.
 - `tools/generate-seo-pages.js`: generated tool pages, guides and sitemap.
 
 With the local server running, open <http://127.0.0.1:8080/tests/test-runner.html> for the browser unit tests. Playwright setup and commands are in [tests/e2e/README.md](tests/e2e/README.md). That suite checks rendering, independently decoded outputs, downloads, layout, accessibility and privacy behaviour.

@@ -35,6 +35,7 @@ test('CHECK-02 studio: each barcode type and the QR code read back and match', a
     ['itf-14', '1540014128876'],
     ['isbn', '978-0-306-40615-7'],
     ['data-matrix', 'LOT 7781'],
+    ['gs1-data-matrix', '(01)09506000134352(17)271231(10)ABC123(21)SN0001'],
     ['pdf417', 'Check it scans'],
     ['aztec', 'TICKET 0042']
   ];

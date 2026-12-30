@@ -22,6 +22,7 @@ export const NAV_GROUPS = [
     { href: 'pages/code-128-barcode-generator.html', label: 'Code 128' },
     { href: 'pages/code-39-barcode-generator.html', label: 'Code 39' },
     { href: 'pages/data-matrix-generator.html', label: 'Data Matrix' },
+    { href: 'pages/gs1-data-matrix-generator.html', label: 'GS1 Data Matrix' },
     { href: 'pages/aztec-code-generator.html', label: 'Aztec' },
     { href: 'pages/pdf417-barcode-generator.html', label: 'PDF417' },
   ] },

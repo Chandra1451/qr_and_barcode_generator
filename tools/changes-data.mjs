@@ -3,6 +3,8 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-30', items: [
+    'New: <a href="pages/gs1-data-matrix-generator.html">GS1 Data Matrix</a>, for packs that need the GTIN, expiry date, batch and serial number in one code. The <a href="index.html?symbology=gs1-data-matrix">studio</a> takes other GS1 numbers too, and can make a list of codes at once.',
+    'Scanner: "Create a copy in Studio" now keeps a GS1 Data Matrix as GS1. Before, the copy was a plain code without the GS1 marker. The button is no longer shown for GS1 codes the studio can\'t make, such as GS1-128.',
     'Barcodes: "Show size" above the <a href="index.html?symbology=ean-13">studio</a> preview draws measuring lines and lists the printed size of the bars, the bars with their numbers and the whole image, in mm and inches. Use it to check a printout with a ruler. The barcode pages have it too, under the preview.',
     'Code 128, Code 39 and ITF-14: you can set how big the text under the bars prints. The number under an ITF-14 frame now sits a little lower, because the GS1 rules ask for a gap of at least 1.02 mm. It was about 0.5 mm.',
     'ISBN barcodes: choose US or Canadian dollars and type the price on the cover. The <a href="pages/isbn-book-barcode-generator.html">ISBN page</a> and the studio work out the 5-digit price code for you.',

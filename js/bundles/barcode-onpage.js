@@ -1,28 +1,31 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js 785c313722540ca020ce390915919af4e18ca02a788dc8b7ffbae538afbfb214
+// source js/barcode-onpage.js 1925c29f7d8401c13e88c99776aac8d2560155b2deaa63fbc82c978f89000802
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 732f2568a28b86c1a71258b37af9388b41d158d3bc43c073c7f129161bb96720
+// source js/core/engine.js 1376e7fbfbcfa6cc7b34e169ea44196709066790304674661eda90060ba1cb28
+// source js/core/gs1-fields.js fe24cc069ae2b2fbb6c5059ac43f23cfe2f926437b14c959321b17c2dea67f98
+// source js/core/gs1-text.js 48aca56ff047657b3bcecf35c4bfadde462fbd4c310d53358a91ce6dd70a65ee
 // source js/core/isbn-price.js 1dcae8f6d1661c6b8a025a53fd63a63c1aa4dd1ea6a75e5dfaa10f9b1ecf4103
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/core/size-marks.js 66ea132cdf960f436b4c02841f700da173f9ed3d4a2944081e7a4eb5c6f191d2
+// source js/core/size-marks.js 1ac83467439650fcede060cdf66a0d992d566d734babbc741db1eaaa5d05819e
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js b425c337b9c8359e775fd282e9303aaefdb4ceb0efae714258827c083aaecf67
+// source js/export/image-exporter.js ff777a605e9d73c1673ed614b461de6c3bbd272bc36ec3be1c8ec5f80f5bd15c
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
-// source js/generators/2d/data-matrix.js 200fbc62aadc1853b917a69b7ba2d0713307c6552c25ccb251df0b4f942c8be8
+// source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
+// source js/generators/2d/gs1-data-matrix.js f3fe25c52290e786a362f1e16ef98cf0d532bae9ea86dc7df811c769e37fe7e0
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 580328dcae478c2585b16ea4bf4ed30d7a88a1ddfec630fc9c2ac08596172e0b
-// source js/generators/registry.js 013c9e0830e96968281be6a2cce4e38f068cf925a230b080f81625c0d9dd8345
-// source js/generators/retail/ean-13.js f371be84dd3f9b696c50aa506e139410099ba0af3b7fe635fb6c1557a789a3de
-// source js/generators/retail/isbn.js 2d2d2a54a3f621c2f1523173d842a3f3184810e75d65dfe991983c5d8671af69
-// source js/generators/retail/upc-a.js 564c65bb86a1ddecdc94b304b6108727c7389416290e68fd78e0e5100ad2d44b
+// source js/generators/logistics/itf-14.js a7a560559e98b47e475359c20bb94c2bd313c0b06ffc89b4375e6d83155566e6
+// source js/generators/registry.js 1dfdb70839668df375d5a03f52b1e4f875f847e9e35b33db95e41b816baaa7ee
+// source js/generators/retail/ean-13.js 0ba2148729fc1691460c5a710381bf3242b981976cadf3275d393434016eb4a8
+// source js/generators/retail/isbn.js dbe13ab0292b905ff412e48d4d7c1c2fdcd8afcea429ae24c3c5b1caef497a90
+// source js/generators/retail/upc-a.js fb71ba889f0afee6adccca0421f35281d30348cd707ae92953a635fe038ea0c6
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js 778923ed4e0d555829f501c17e50cb7ff6c997c44917b9f1dff567d41ad00c0c
-// code baf2621f9a7f6409f09f0c06beb65c2446754f2f2b480a754447ecdc151d8917
+// source js/reader/scan-check.js f4a6b6c55aba2a2e4a99c79611808bf477ae942488f45ca9ef508f1e6389b11f
+// code e63dee823abd14f70ee0a2e9d3be78d3fb3b9bac582eedc379afa1d949a8a63b
 // js/generators/2d/qr-code.js
 var qr_code_default = {
   id: "qr-code",
@@ -189,6 +192,66 @@ var AUTO_RECTANGLE = "rectangle";
 function isRectangularDataMatrix(symbolSize) {
   return symbolSize === AUTO_RECTANGLE || RECTANGLES.some(([r, c]) => symbolSize === `${r}x${c}`);
 }
+var dataMatrixControls = [
+  {
+    // Auto lets bwip-js pick the smallest square that fits; the rectangles are only drawn when chosen.
+    id: "symbolSize",
+    type: "select",
+    label: "Squares (rows × columns)",
+    options: [
+      { label: "Auto (smallest that fits)", value: "auto" },
+      ...SQUARES.map((n) => ({ label: `${n} × ${n}`, value: `${n}x${n}` })),
+      { label: "Rectangle, smallest that fits", value: AUTO_RECTANGLE },
+      ...RECTANGLES.map(([r, c]) => ({ label: `${r} × ${c} rectangle`, value: `${r}x${c}` }))
+    ],
+    default: "auto"
+  },
+  {
+    id: "scale",
+    type: "slider",
+    label: "Size",
+    min: 2,
+    max: 8,
+    default: 4
+  },
+  {
+    id: "padding",
+    type: "slider",
+    label: "Space around the code",
+    min: 0,
+    max: 40,
+    // 5 modules: the same margin the earlier half-module padding drew at 10 (UCM-DM-02).
+    default: 5,
+    unit: "x"
+    // modules; js/core/engine.js converts to bwip-js units (2 per module for this format)
+  }
+];
+async function drawDataMatrix(bcid, targets, payload, options2, engineUtils) {
+  if (targets.canvas) targets.canvas.style.display = "block";
+  if (targets.container) targets.container.style.display = "none";
+  const rectangle = isRectangularDataMatrix(options2.symbolSize);
+  const size = /^(\d+)x(\d+)$/.exec(String(options2.symbolSize || ""));
+  try {
+    return await engineUtils.renderBwip(targets.canvas, {
+      bcid,
+      text: payload,
+      scale: options2.scale || 4,
+      paddingwidth: options2.padding !== void 0 ? options2.padding : 5,
+      paddingheight: options2.padding !== void 0 ? options2.padding : 5,
+      ...rectangle ? { format: "rectangle" } : {},
+      ...size ? { rows: Number(size[1]), columns: Number(size[2]) } : {}
+    });
+  } catch (err) {
+    const tooSmall = /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause));
+    if (size && tooSmall) {
+      throw new Error(`Too much data for size ${size[1]} × ${size[2]}. Choose a bigger size, or Auto.`);
+    }
+    if (rectangle && tooSmall) {
+      throw new Error("Too much data for a rectangle. The largest holds up to 98 digits or 72 letters. Choose Auto or a square size.");
+    }
+    throw err;
+  }
+}
 var data_matrix_default = {
   id: "data-matrix",
   name: "Data Matrix (ECC 200)",
@@ -205,64 +268,710 @@ var data_matrix_default = {
     defaultPayload: "https://example.com/item/1029384",
     autoChecksum: false
   },
-  controls: [
-    {
-      // Auto lets bwip-js pick the smallest square that fits; the rectangles are only drawn when chosen.
-      id: "symbolSize",
-      type: "select",
-      label: "Squares (rows × columns)",
-      options: [
-        { label: "Auto (smallest that fits)", value: "auto" },
-        ...SQUARES.map((n) => ({ label: `${n} × ${n}`, value: `${n}x${n}` })),
-        { label: "Rectangle, smallest that fits", value: AUTO_RECTANGLE },
-        ...RECTANGLES.map(([r, c]) => ({ label: `${r} × ${c} rectangle`, value: `${r}x${c}` }))
-      ],
-      default: "auto"
-    },
-    {
-      id: "scale",
-      type: "slider",
-      label: "Size",
-      min: 2,
-      max: 8,
-      default: 4
-    },
-    {
-      id: "padding",
-      type: "slider",
-      label: "Space around the code",
-      min: 0,
-      max: 40,
-      // 5 modules: the same margin the earlier half-module padding drew at 10 (UCM-DM-02).
-      default: 5,
-      unit: "x"
-      // modules; js/core/engine.js converts to bwip-js units (2 per module for this format)
+  controls: dataMatrixControls,
+  render: (targets, payload, options2, engineUtils) => drawDataMatrix("datamatrix", targets, payload, options2, engineUtils)
+};
+
+// js/core/dynamic-loader.js
+var loadPromises = /* @__PURE__ */ new Map();
+var LOAD_LIMIT_MS = 6e4;
+var EngineLoadError = class extends Error {
+  constructor(message, { engine: engine2 = "", timedOut = false } = {}) {
+    super(message);
+    this.name = "EngineLoadError";
+    this.engine = engine2;
+    this.timedOut = timedOut;
+  }
+};
+function getVendorPrefix() {
+  if (typeof window !== "undefined" && window.location && window.location.pathname) {
+    const path = window.location.pathname.toLowerCase();
+    if (path.includes("/pages/") || path.includes("/tests/")) {
+      return "../";
     }
-  ],
-  async render(targets, payload, options2, engineUtils) {
-    if (targets.canvas) targets.canvas.style.display = "block";
-    if (targets.container) targets.container.style.display = "none";
-    const rectangle = isRectangularDataMatrix(options2.symbolSize);
-    const size = /^(\d+)x(\d+)$/.exec(String(options2.symbolSize || ""));
+  }
+  return "./";
+}
+function injectScript(sources, timeoutMs = 2e4, engine2 = "") {
+  const urlList = Array.isArray(sources) ? sources : [sources];
+  return new Promise((resolve, reject) => {
+    let index = 0;
+    let inFlight = 0;
+    let settled = false;
+    const limitTimer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      reject(new EngineLoadError(`${engine2 || "Script"} did not load within ${LOAD_LIMIT_MS / 1e3} s`, { engine: engine2, timedOut: true }));
+    }, LOAD_LIMIT_MS);
+    function failIfExhausted() {
+      if (!settled && inFlight === 0 && index >= urlList.length) {
+        settled = true;
+        clearTimeout(limitTimer);
+        reject(new EngineLoadError(`Failed to load script after trying all sources: ${urlList.join(", ")}`, { engine: engine2 }));
+      }
+    }
+    function tryNext() {
+      if (settled) return;
+      if (index >= urlList.length) return failIfExhausted();
+      const currentSrc = urlList[index++];
+      const script = document.createElement("script");
+      script.src = currentSrc;
+      script.async = true;
+      script.crossOrigin = currentSrc.startsWith("http") ? "anonymous" : "";
+      inFlight++;
+      const timer = setTimeout(() => {
+        if (settled) return;
+        console.warn(`[DynamicLoader] ${currentSrc} is slow; also trying the next source...`);
+        tryNext();
+      }, timeoutMs);
+      script.onload = () => {
+        clearTimeout(timer);
+        inFlight--;
+        if (!settled) {
+          settled = true;
+          clearTimeout(limitTimer);
+          resolve();
+        }
+      };
+      script.onerror = () => {
+        clearTimeout(timer);
+        inFlight--;
+        script.remove();
+        if (settled) return;
+        console.warn(`[DynamicLoader] Error loading ${currentSrc}. Trying next fallback...`);
+        if (index < urlList.length) tryNext();
+        else failIfExhausted();
+      };
+      document.head.appendChild(script);
+    }
+    tryNext();
+  });
+}
+function memoLoad(key, factory) {
+  if (!loadPromises.has(key)) {
+    const p = factory();
+    loadPromises.set(key, p);
+    p.catch(() => {
+      if (loadPromises.get(key) === p) loadPromises.delete(key);
+    });
+  }
+  return loadPromises.get(key);
+}
+async function loadBwip() {
+  if (typeof window !== "undefined" && window.bwipjs) {
+    return window.bwipjs;
+  }
+  return memoLoad("bwip-js", async () => {
+    const prefix = getVendorPrefix();
+    const sources = [
+      `${prefix}js/vendor/bwip-js-min.js?v=4.11.4`,
+      "https://cdn.jsdelivr.net/npm/bwip-js@4.11.4/dist/bwip-js-min.js",
+      "https://unpkg.com/bwip-js@4.11.4/dist/bwip-js-min.js"
+    ];
+    await injectScript(sources, 3e4, "bwip-js");
+    if (!window.bwipjs) {
+      throw new EngineLoadError("bwip-js script loaded but window.bwipjs is undefined", { engine: "bwip-js" });
+    }
+    return window.bwipjs;
+  });
+}
+async function loadQRCodeStyling() {
+  if (typeof window !== "undefined" && window.QRCodeStyling) {
+    return window.QRCodeStyling;
+  }
+  return memoLoad("qr-code-styling", async () => {
+    const prefix = getVendorPrefix();
+    const sources = [
+      `${prefix}js/vendor/qr-code-styling.js?v=1.9.2`,
+      "https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js",
+      "https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"
+    ];
+    await injectScript(sources, 2e4, "qr-code-styling");
+    if (!window.QRCodeStyling) {
+      throw new EngineLoadError("qr-code-styling script loaded but window.QRCodeStyling is undefined", { engine: "qr-code-styling" });
+    }
+    return window.QRCodeStyling;
+  });
+}
+
+// js/core/engine.js
+var CodeDrawError = class extends Error {
+  constructor(message, { cause, tooLong = false } = {}) {
+    super(message, { cause });
+    this.name = "CodeDrawError";
+    this.tooLong = tooLong;
+  }
+};
+var TOO_LONG = /TooMuchData|TooLong|NoValidSymbol|insufficientCapacity|Maximum length|code length overflow/i;
+function plainDrawError(err) {
+  const tooLong = TOO_LONG.test(String(err?.message || err));
+  return new CodeDrawError(tooLong ? "That is too much text for one code. Shorten it, or split it into several codes." : "This code could not be made. Check the text and the settings, then try again.", { cause: err, tooLong });
+}
+var EAN_UPC_BCIDS = /* @__PURE__ */ new Set(["ean13", "ean8", "upca", "upce", "isbn", "ismn", "issn"]);
+var UNITS_PER_MODULE = { datamatrix: 2, gs1datamatrix: 2, azteccode: 2 };
+var paddingUnits = (bwipOptions) => {
+  const modules = bwipOptions.padding !== void 0 ? Number(bwipOptions.padding) : bwipOptions.paddingwidth !== void 0 ? Number(bwipOptions.paddingwidth) : 10;
+  return modules * (UNITS_PER_MODULE[bwipOptions.bcid] || 1);
+};
+function toQrByteString(text) {
+  const str = String(text ?? "");
+  if (!/[^\x00-\x7F]/.test(str)) return str;
+  let out = "";
+  for (const byte of new TextEncoder().encode(str)) out += String.fromCharCode(byte);
+  return out;
+}
+function snapQrToMargin(instance, marginPx, codeAreaPx = 300, dotScale = 1) {
+  const count = instance?._qr?.getModuleCount?.();
+  if (!count) return null;
+  const dot = Math.max(1, Math.floor(codeAreaPx / count)) * dotScale;
+  const size = count * dot + 2 * Math.round(marginPx);
+  instance.update({ width: size, height: size });
+  return size;
+}
+function cornerSafeInset(radiusPx) {
+  const r = Number(radiusPx) || 0;
+  return r > 0 ? Math.ceil(r * (1 - Math.SQRT1_2)) + 1 : 0;
+}
+function svgWithRoundedCorners(svgString, radius) {
+  if (!radius || radius <= 0 || !svgString) return svgString;
+  const vbMatch = svgString.match(/viewBox=["']\s*([0-9.-]+)\s+([0-9.-]+)\s+([0-9.-]+)\s+([0-9.-]+)\s*["']/i);
+  let x = 0, y = 0, width = 0, height = 0;
+  if (vbMatch) {
+    x = parseFloat(vbMatch[1]);
+    y = parseFloat(vbMatch[2]);
+    width = parseFloat(vbMatch[3]);
+    height = parseFloat(vbMatch[4]);
+  } else {
+    const wMatch = svgString.match(/width=["']([0-9.]+)["']/i);
+    const hMatch = svgString.match(/height=["']([0-9.]+)["']/i);
+    if (wMatch && hMatch) {
+      width = parseFloat(wMatch[1]);
+      height = parseFloat(hMatch[1]);
+    }
+  }
+  if (!width || !height) return svgString;
+  const r = Math.min(radius, width / 2, height / 2);
+  const clipId = `ucm-rounded-corners-${Date.now().toString(36)}`;
+  const clipDef = `<defs><clipPath id="${clipId}"><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${r}" ry="${r}" /></clipPath></defs>`;
+  const svgOpenTagStart = svgString.search(/<svg[\s>]/);
+  if (svgOpenTagStart === -1) return svgString;
+  const svgOpenTagEnd = svgString.indexOf(">", svgOpenTagStart);
+  if (svgOpenTagEnd === -1) return svgString;
+  const openTag = svgString.slice(0, svgOpenTagEnd + 1);
+  const closingTagIndex = svgString.lastIndexOf("</svg>");
+  if (closingTagIndex === -1) return svgString;
+  const innerContent = svgString.slice(svgOpenTagEnd + 1, closingTagIndex);
+  return `${openTag}
+${clipDef}
+<g clip-path="url(#${clipId})">
+${innerContent}
+</g>
+</svg>`;
+}
+function qrStylingConfig(styling = {}, { data = "", image = "", scale = 1, type = "canvas" } = {}) {
+  const hasLogo = Boolean(image && String(image).trim().length > 0);
+  const dotsOptions = {
+    type: styling.dotsType || "rounded",
+    color: styling.dotsColor || "#0f172a",
+    ...styling.dotsOptions
+  };
+  if (styling.gradientEnabled) {
+    const rotationRad = (Number(styling.gradientRotation) || 45) * Math.PI / 180;
+    dotsOptions.gradient = {
+      type: styling.gradientType || "linear",
+      rotation: rotationRad,
+      colorStops: [
+        { offset: 0, color: styling.gradientColor1 || "#06b6d4" },
+        { offset: 1, color: styling.gradientColor2 || "#3b82f6" }
+      ]
+    };
+  }
+  const cornerRadius = Number(styling.cornerRadius) || 0;
+  const requestedPad = styling.padding !== void 0 ? Number(styling.padding) : styling.margin !== void 0 ? Number(styling.margin) : 10;
+  const margin = Math.max(requestedPad * scale, cornerSafeInset(cornerRadius * scale));
+  const logoMargin = (styling.imageMargin !== void 0 ? Number(styling.imageMargin) : 4) * scale;
+  return {
+    margin,
+    scale,
+    config: {
+      width: 320 * scale,
+      height: 320 * scale,
+      margin,
+      type,
+      data: toQrByteString(data || "https://example.com"),
+      image: hasLogo ? image : "",
+      imageOptions: {
+        hideBackgroundDots: true,
+        imageSize: styling.imageSize || 0.28,
+        margin: logoMargin,
+        crossOrigin: "anonymous",
+        ...styling.imageOptions
+      },
+      dotsOptions,
+      cornersSquareOptions: {
+        color: styling.cornerColor || "#0f172a",
+        type: styling.cornerType || "extra-rounded",
+        ...styling.cornersSquareOptions
+      },
+      cornersDotOptions: {
+        color: styling.cornerDotColor || styling.cornerColor || "#06b6d4",
+        type: styling.cornerDotType || "dot",
+        ...styling.cornersDotOptions
+      },
+      backgroundOptions: {
+        color: styling.transparentBg ? "transparent" : styling.backgroundColor || "#ffffff",
+        ...styling.backgroundOptions
+      },
+      qrOptions: {
+        errorCorrectionLevel: hasLogo ? "H" : styling.errorCorrectionLevel || "M",
+        ...styling.qrOptions
+      }
+    }
+  };
+}
+function setCanvasCssRadius(canvas, radius) {
+  if (!canvas) return;
+  const r = Number(radius) || 0;
+  if (r <= 0 || !canvas.width || !canvas.height) {
+    canvas.style.borderRadius = "0px";
+    return;
+  }
+  const clamped = Math.min(r, canvas.width / 2, canvas.height / 2);
+  canvas.style.borderRadius = `${clamped / canvas.width * 100}% / ${clamped / canvas.height * 100}%`;
+}
+function applyCanvasCornerRadius(canvas, radius) {
+  if (!canvas || !radius || radius <= 0) return;
+  const width = canvas.width;
+  const height = canvas.height;
+  if (!width || !height) return;
+  const r = Math.min(radius, width / 2, height / 2);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-in";
+  ctx.beginPath();
+  if (typeof ctx.roundRect === "function") {
+    ctx.roundRect(0, 0, width, height, r);
+  } else {
+    ctx.moveTo(r, 0);
+    ctx.lineTo(width - r, 0);
+    ctx.quadraticCurveTo(width, 0, width, r);
+    ctx.lineTo(width, height - r);
+    ctx.quadraticCurveTo(width, height, width - r, height);
+    ctx.lineTo(r, height);
+    ctx.quadraticCurveTo(0, height, 0, height - r);
+    ctx.lineTo(0, r);
+    ctx.quadraticCurveTo(0, 0, r, 0);
+    ctx.closePath();
+  }
+  ctx.fillStyle = "#ffffff";
+  ctx.fill();
+  ctx.restore();
+}
+var BarcodeEngine = class {
+  constructor() {
+    this.bwip = null;
+    this.QRCodeStyling = null;
+    this.currentQrInstance = null;
+  }
+  /**
+   * Initializes the engine dependencies
+   */
+  async init() {
+    const [bwip, qrcs] = await Promise.all([
+      loadBwip(),
+      loadQRCodeStyling()
+    ]);
+    this.bwip = bwip;
+    this.QRCodeStyling = qrcs;
+    return true;
+  }
+  /**
+   * Validates a payload against a generator schema
+   * @param {object} generator - The generator plugin
+   * @param {string} payload - The input string
+   * @returns {{ valid: boolean, error: string | null }}
+   */
+  validate(generator, payload) {
+    if (!generator || !generator.schema) {
+      return { valid: true, error: null };
+    }
+    const { regex, errorMessage, required = true } = generator.schema;
+    if (!payload && required) {
+      return { valid: false, error: "Input payload is required." };
+    }
+    if (regex && !regex.test(payload)) {
+      return {
+        valid: false,
+        error: errorMessage || "Payload does not match required format."
+      };
+    }
+    if (typeof generator.schema.validate === "function") {
+      const problem2 = generator.schema.validate(payload);
+      if (problem2) return { valid: false, error: problem2 };
+    }
+    return { valid: true, error: null };
+  }
+  /**
+   * Renders a barcode to an HTML5 Canvas using bwip-js
+   * @param {HTMLCanvasElement} canvas - Target canvas element
+   * @param {object} bwipOptions - Options for bwip-js
+   */
+  async renderBwipCanvas(canvas, bwipOptions) {
+    if (!this.bwip) {
+      this.bwip = await loadBwip();
+    }
+    const config = this.bwipConfig(bwipOptions);
+    const cornerRadius = Number(bwipOptions.cornerRadius) || 0;
     try {
-      return await engineUtils.renderBwip(targets.canvas, {
-        bcid: "datamatrix",
-        text: payload,
-        scale: options2.scale || 4,
-        paddingwidth: options2.padding !== void 0 ? options2.padding : 5,
-        paddingheight: options2.padding !== void 0 ? options2.padding : 5,
-        ...rectangle ? { format: "rectangle" } : {},
-        ...size ? { rows: Number(size[1]), columns: Number(size[2]) } : {}
-      });
+      this.bwip.toCanvas(canvas, config);
+      if (cornerRadius > 0) applyCanvasCornerRadius(canvas, cornerRadius);
+      setCanvasCssRadius(canvas, cornerRadius);
+      return { success: true };
     } catch (err) {
-      const tooSmall = /NoValidSymbol/i.test(String(err?.cause?.message || err?.cause));
-      if (size && tooSmall) {
-        throw new Error(`Too much data for size ${size[1]} × ${size[2]}. Choose a bigger size, or Auto.`);
-      }
-      if (rectangle && tooSmall) {
-        throw new Error("Too much data for a rectangle. The largest holds up to 98 digits or 72 letters. Choose Auto or a square size.");
-      }
-      throw err;
+      throw plainDrawError(err);
+    }
+  }
+  /**
+   * Generates pure SVG string using bwip-js
+   * @param {object} bwipOptions - Options for bwip-js
+   * @returns {Promise<string>} SVG XML string
+   */
+  async renderBwipSVG(bwipOptions) {
+    return (await this.renderBwipVector(bwipOptions)).svg;
+  }
+  /** SVG plus the bwip-js scale it was drawn at (the EPS export needs the scale for true size). */
+  async renderBwipVector(bwipOptions) {
+    if (!this.bwip) {
+      this.bwip = await loadBwip();
+    }
+    const config = this.bwipConfig(bwipOptions);
+    try {
+      return { svg: this.bwip.toSVG(config), scale: Number(config.scale) || 3 };
+    } catch (err) {
+      throw plainDrawError(err);
+    }
+  }
+  /** bwip-js options for every barcode drawing: preview, PNG, SVG and EPS. */
+  bwipConfig(bwipOptions) {
+    const is2DCode = ["datamatrix", "gs1datamatrix", "azteccode", "qrcode", "pdf417", "micropdf417", "maxicode", "dotcode", "hanxin", "gridmatrix"].includes(bwipOptions.bcid);
+    const isTransparent = bwipOptions.transparentBg === true || bwipOptions.backgroundcolor === "transparent";
+    const cornerRadius = Number(bwipOptions.cornerRadius) || 0;
+    const requestedPad = paddingUnits(bwipOptions);
+    const minSafePad = Math.ceil(cornerSafeInset(cornerRadius) / (Number(bwipOptions.scale) || 3));
+    const finalPad = Math.max(requestedPad, minSafePad);
+    const config = {
+      scale: 3,
+      includetext: true,
+      ...!EAN_UPC_BCIDS.has(bwipOptions.bcid) && { textxalign: "center", textsize: 13 },
+      ...!is2DCode && { height: 35 },
+      ...bwipOptions,
+      paddingwidth: finalPad,
+      paddingheight: finalPad
+    };
+    if (isTransparent) {
+      delete config.backgroundcolor;
+    } else if (!config.backgroundcolor) {
+      config.backgroundcolor = "FFFFFF";
+    } else {
+      config.backgroundcolor = String(config.backgroundcolor).replace("#", "");
+    }
+    if (config.barcolor) {
+      config.barcolor = String(config.barcolor).replace("#", "");
+    } else {
+      config.barcolor = "000000";
+    }
+    config.bordercolor = config.barcolor;
+    config.textcolor = String(config.textcolor || config.barcolor).replace("#", "");
+    return config;
+  }
+  /** The QR library works out the size here, so text that does not fit fails here. */
+  newQr(config) {
+    try {
+      return new this.QRCodeStyling(config);
+    } catch (err) {
+      throw plainDrawError(err);
+    }
+  }
+  /**
+   * Renders a styled QR Code using qr-code-styling into a container element
+   * @param {HTMLElement} container - DOM element to render inside
+   * @param {object} stylingOptions - Configuration for QRCodeStyling
+   * @returns {Promise<object>} The active QRCodeStyling instance
+   */
+  /** The QR library fills its canvas a moment after it is on the page. Resolves when that is done; at once for any other canvas. */
+  async qrDrawn(canvas) {
+    if (!canvas || this.currentQrInstance?._domCanvas !== canvas) return;
+    await this.currentQrInstance._canvasDrawingPromise;
+  }
+  async renderQRCode(container, stylingOptions) {
+    if (!this.QRCodeStyling) {
+      this.QRCodeStyling = await loadQRCodeStyling();
+    }
+    const cornerRadius = Number(stylingOptions.cornerRadius) || 0;
+    const { config: options2, margin: qrMargin } = qrStylingConfig(stylingOptions, {
+      data: stylingOptions.data,
+      image: stylingOptions.image
+    });
+    container.innerHTML = "";
+    this.currentQrInstance = this.newQr(options2);
+    snapQrToMargin(this.currentQrInstance, qrMargin, 300);
+    this.currentQrInstance.append(container);
+    container.style.overflow = "visible";
+    const qrCanvas = container.querySelector("canvas");
+    container.style.borderRadius = "0px";
+    if (qrCanvas) {
+      if (cornerRadius > 0) applyCanvasCornerRadius(qrCanvas, cornerRadius);
+      setCanvasCssRadius(qrCanvas, cornerRadius);
+    }
+    return this.currentQrInstance;
+  }
+  /**
+   * Styled QR for exports (PNG, PDF sheet, batch): same settings, geometry and corners as the
+   * preview, at `scale` × the preview size.
+   * @returns {Promise<Blob|string>} PNG Blob, or SVG text when format is 'svg'
+   */
+  async renderStyledQr(styling, { data, image = "", scale = 1, format = "png" } = {}) {
+    if (!this.QRCodeStyling) {
+      this.QRCodeStyling = await loadQRCodeStyling();
+    }
+    const { config, margin } = qrStylingConfig(styling, { data, image, scale, type: format === "svg" ? "svg" : "canvas" });
+    const instance = this.newQr(config);
+    snapQrToMargin(instance, margin, 300, scale);
+    const radius = Math.round((Number(styling.cornerRadius) || 0) * scale);
+    if (format === "svg") {
+      const svg = await (await instance.getRawData("svg")).text();
+      return radius > 0 ? svgWithRoundedCorners(svg, radius) : svg;
+    }
+    const blob = await instance.getRawData("png");
+    if (radius <= 0) return blob;
+    const img = new Image();
+    const url = URL.createObjectURL(blob);
+    try {
+      img.src = url;
+      await img.decode();
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = img.width;
+    canvas.height = img.height;
+    canvas.getContext("2d").drawImage(img, 0, 0);
+    applyCanvasCornerRadius(canvas, radius);
+    return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  }
+  /**
+   * Universal rendering gateway: delegates to the specific generator's render() implementation
+   * @param {object} generator - The generator plugin
+   * @param {string} payload - Input payload
+   * @param {object} options - UI control options
+   * @param {object} targets - { canvas: HTMLCanvasElement, container: HTMLElement }
+   */
+  async render(generator, payload, options2, targets) {
+    if (!generator) {
+      throw new Error("No generator specified.");
+    }
+    const validation = this.validate(generator, payload);
+    if (!validation.valid) {
+      throw new Error(validation.error);
+    }
+    return generator.render(targets, payload, options2, this.engineUtilsFor(options2));
+  }
+  /**
+   * Renders a 1D/2D barcode to an SVG string through the generator's own render()
+   * (its bcid, checksum completion, text, height, columns, addon...), with the same
+   * colours and padding as the preview. Every SVG/PDF/batch export goes through here,
+   * so exports can't drift from the preview.
+   * @returns {Promise<string>} SVG markup
+   */
+  async renderSVG(generator, payload, options2 = {}) {
+    if (!generator) throw new Error("No generator specified.");
+    if (generator.id === "qr-code") throw new Error("Use the QR instance for QR SVG export.");
+    const validation = this.validate(generator, payload);
+    if (!validation.valid) throw new Error(validation.error);
+    const utils = this.engineUtilsFor(options2);
+    utils.renderBwip = (_canvas, opts) => utils.renderBwipSVG(opts);
+    return generator.render({}, payload, options2, utils);
+  }
+  /** Like renderSVG, but returns { svg, scale } for exports that need the drawing scale (EPS). */
+  async renderVector(generator, payload, options2 = {}) {
+    if (!generator) throw new Error("No generator specified.");
+    if (generator.id === "qr-code") throw new Error("Vector EPS is available for barcodes; use SVG for QR codes.");
+    const validation = this.validate(generator, payload);
+    if (!validation.valid) throw new Error(validation.error);
+    const utils = this.engineUtilsFor(options2);
+    utils.renderBwip = (_canvas, opts) => utils.renderBwipVector(opts);
+    return generator.render({}, payload, options2, utils);
+  }
+  /** Helpers passed to generator.render(); studio-wide options (colours, padding, corners) are merged in. */
+  engineUtilsFor(options2) {
+    const shared = (opts) => ({
+      ...options2.barcolor ? { barcolor: options2.barcolor } : {},
+      ...options2.textcolor ? { textcolor: options2.textcolor } : {},
+      ...options2.backgroundcolor !== void 0 ? { backgroundcolor: options2.backgroundcolor } : {},
+      ...options2.transparentBg !== void 0 ? { transparentBg: options2.transparentBg } : {},
+      ...options2.cornerRadius !== void 0 ? { cornerRadius: options2.cornerRadius } : {},
+      ...options2.padding !== void 0 ? { padding: options2.padding } : {},
+      ...opts
+    });
+    return {
+      renderBwip: (canvas, opts) => this.renderBwipCanvas(canvas, shared(opts)),
+      renderBwipSVG: (opts) => this.renderBwipSVG(shared(opts)),
+      renderBwipVector: (opts) => this.renderBwipVector(shared(opts)),
+      renderQRCode: (container, opts) => this.renderQRCode(container, {
+        ...options2.cornerRadius !== void 0 ? { cornerRadius: options2.cornerRadius } : {},
+        ...options2.padding !== void 0 ? { padding: options2.padding } : {},
+        ...opts
+      }),
+      bwip: this.bwip,
+      QRCodeStyling: this.QRCodeStyling
+    };
+  }
+};
+var engine = new BarcodeEngine();
+
+// js/core/checksums.js
+function calculateMod10(digits) {
+  if (typeof digits !== "string" || !/^\d+$/.test(digits)) {
+    throw new Error("Input must be a numeric string");
+  }
+  let sum = 0;
+  for (let i = digits.length - 1, weight = 3; i >= 0; i--, weight = weight === 3 ? 1 : 3) {
+    sum += parseInt(digits[i], 10) * weight;
+  }
+  const remainder = sum % 10;
+  return remainder === 0 ? 0 : 10 - remainder;
+}
+function validateMod10(fullCode) {
+  if (typeof fullCode !== "string" || !/^\d+$/.test(fullCode) || fullCode.length < 2) {
+    return false;
+  }
+  const payload = fullCode.slice(0, -1);
+  const expectedCheckDigit = parseInt(fullCode.slice(-1), 10);
+  return calculateMod10(payload) === expectedCheckDigit;
+}
+function computeEan13(eanInput) {
+  const clean = (eanInput || "").replace(/\D/g, "");
+  if (clean.length === 12) {
+    return clean + calculateMod10(clean);
+  }
+  if (clean.length === 13) {
+    const base = clean.slice(0, 12);
+    return base + calculateMod10(base);
+  }
+  throw new Error("EAN-13 requires exactly 12 or 13 digits");
+}
+function computeUpcA(upcInput) {
+  const clean = (upcInput || "").replace(/\D/g, "");
+  if (clean.length === 11) {
+    return clean + calculateMod10(clean);
+  }
+  if (clean.length === 12) {
+    const base = clean.slice(0, 11);
+    return base + calculateMod10(base);
+  }
+  throw new Error("UPC-A requires exactly 11 or 12 digits");
+}
+function computeItf14(itfInput) {
+  const clean = (itfInput || "").replace(/\D/g, "");
+  if (clean.length === 13) {
+    return clean + calculateMod10(clean);
+  }
+  if (clean.length === 14) {
+    const base = clean.slice(0, 13);
+    return base + calculateMod10(base);
+  }
+  throw new Error("ITF-14 requires exactly 13 or 14 digits");
+}
+
+// js/core/gs1-text.js
+var GTIN_LENGTHS = [8, 12, 13, 14];
+var MAX_TEXT = 20;
+var ALLOWED = /^[!"%&'*+,\-./0-9:;<=>?A-Z_a-z]+$/;
+var PARTS = /^(?:\(\d{2,4}\)[^()]+)+$/;
+var wrongDigit = (digits) => `The last digit of the GTIN should be ${calculateMod10(digits.slice(0, -1))}, not ${digits.slice(-1)}. Check the number.`;
+function textProblem(name, value) {
+  if (value.length > MAX_TEXT) return `The ${name} can be up to ${MAX_TEXT} characters. This one has ${value.length}.`;
+  if (/[()]/.test(value)) return `The ${name} can't have brackets here, because brackets separate the parts of the code.`;
+  if (/\s/.test(value)) return `The ${name} can't have spaces. GS1 codes don't allow them.`;
+  if (!ALLOWED.test(value)) return `The ${name} has a character GS1 codes don't allow. Use letters A to Z, digits and simple signs such as - . / _`;
+  return "";
+}
+function buildGs1Text({ gtin = "", expiry = "", batch = "", serial = "" }, thisYear = (/* @__PURE__ */ new Date()).getFullYear()) {
+  const digits = gtin.replace(/[\s-]/g, "");
+  if (!digits) return { field: "gtin", error: "Enter the GTIN, the product number under the barcode." };
+  if (!/^\d+$/.test(digits)) return { field: "gtin", error: "A GTIN has digits only." };
+  if (!GTIN_LENGTHS.includes(digits.length)) return { field: "gtin", error: `A GTIN has 8, 12, 13 or 14 digits. This one has ${digits.length}.` };
+  if (!validateMod10(digits)) return { field: "gtin", error: wrongDigit(digits) };
+  let text = `(01)${digits.padStart(14, "0")}`;
+  if (expiry) {
+    const [, year, month, day] = /^(\d{4})-(\d\d)-(\d\d)$/.exec(expiry) || [];
+    if (Number(year) < thisYear - 49 || Number(year) > thisYear + 50) return { field: "expiry", error: "Check the year of the expiry date." };
+    if (!year || new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))).toISOString().slice(0, 10) !== expiry) return { field: "expiry", error: "That expiry date does not exist." };
+    text += `(17)${year.slice(2)}${month}${day}`;
+  }
+  for (const [field, name, ai, value] of [["batch", "batch number", "10", batch.trim()], ["serial", "serial number", "21", serial.trim()]]) {
+    if (!value) continue;
+    const error = textProblem(name, value);
+    if (error) return { field, error };
+    text += `(${ai})${value}`;
+  }
+  return { text, padded: digits.length < 14 };
+}
+function gs1TextProblem(text) {
+  if (!text.startsWith("(")) return "Start with a GS1 number in brackets, for example (01) and then the 14-digit GTIN.";
+  if (!PARTS.test(text)) return "Write each part as a GS1 number in brackets, then its value, for example (10)ABC123. Values can't have brackets in them.";
+  const gtin = /\(01\)([^(]*)/.exec(text)?.[1];
+  if (gtin !== void 0 && !/^\d{14}$/.test(gtin)) return "After (01), the GTIN needs 14 digits. Put zeros in front of a shorter one.";
+  if (gtin !== void 0 && !validateMod10(gtin)) return wrongDigit(gtin);
+  return null;
+}
+var DRAW_PROBLEMS = [
+  [/GS1badChecksum/, (part) => `The check digit after ${part} is wrong.`],
+  [/GS1valueTooShort/, (part) => `The value after ${part} is too short.`],
+  [/GS1valueTooLong/, (part) => `The value after ${part} is too long.`],
+  [/GS1bad(Month|Day)/, (part) => `The date after ${part} does not exist. Dates are written YYMMDD, for example 271231.`],
+  [/GS1unknownAI/, (part) => `${part} is not a GS1 number this tool knows.`],
+  [/GS1missingAIs/, (part) => `${part} can't be used without another part. Most need the GTIN, (01), in the same code.`],
+  [/GS1badCSET\d+character/, (part) => `The value after ${part} has a character GS1 codes don't allow, such as a space.`],
+  [/GS1repeatedDifferingAIs/, () => "The same GS1 number is in the text twice with different values."],
+  [/GS1exclusiveAIs/, (part) => `${part} can't be in the same code as one of the other parts.`],
+  [/GS1/, (part) => `The value after ${part} does not follow the GS1 rules.`]
+];
+function gs1DrawProblem(err) {
+  const message = String(err?.message || err);
+  const ai = /AIs? \(?(\d{2,4})\b/.exec(message)?.[1];
+  const found = DRAW_PROBLEMS.find(([pattern]) => pattern.test(message));
+  return found ? found[1](ai ? `(${ai})` : "one of the brackets") : null;
+}
+
+// js/generators/2d/gs1-data-matrix.js
+var gs1_data_matrix_default = {
+  id: "gs1-data-matrix",
+  name: "GS1 Data Matrix",
+  category: "2d",
+  specStandards: "GS1 General Specifications (Data Matrix: ISO/IEC 16022)",
+  quietZone: "1 module on every side",
+  // One small square prints 0.495 mm wide, GS1's target size for shop and pharmacy tills (js/core/print-size.js).
+  // Half of it here, because bwip-js draws a square 2 units wide.
+  moduleMm: 0.495 / 2,
+  description: "Data Matrix with a GTIN, expiry date, batch or serial number that GS1 scanners can tell apart.",
+  schema: {
+    inputType: "text",
+    placeholder: "e.g. (01)09506000134352(17)271231(10)ABC123",
+    regex: /\S/,
+    errorMessage: "GS1 Data Matrix payload cannot be empty.",
+    defaultPayload: "(01)09506000134352(17)271231(10)ABC123",
+    autoChecksum: false,
+    validate: gs1TextProblem
+  },
+  controls: dataMatrixControls,
+  async render(targets, payload, options2, engineUtils) {
+    try {
+      return await drawDataMatrix("gs1datamatrix", targets, payload, options2, engineUtils);
+    } catch (err) {
+      const problem2 = gs1DrawProblem(err?.cause);
+      throw problem2 ? new CodeDrawError(problem2, { cause: err.cause }) : err;
     }
   }
 };
@@ -514,52 +1223,6 @@ function pngDataUrlWithDpi(dataUrl, dpi) {
   let s = "";
   for (let i = 0; i < out.length; i += 32768) s += String.fromCharCode.apply(null, out.subarray(i, i + 32768));
   return "data:image/png;base64," + btoa(s);
-}
-
-// js/core/checksums.js
-function calculateMod10(digits) {
-  if (typeof digits !== "string" || !/^\d+$/.test(digits)) {
-    throw new Error("Input must be a numeric string");
-  }
-  let sum = 0;
-  for (let i = digits.length - 1, weight = 3; i >= 0; i--, weight = weight === 3 ? 1 : 3) {
-    sum += parseInt(digits[i], 10) * weight;
-  }
-  const remainder = sum % 10;
-  return remainder === 0 ? 0 : 10 - remainder;
-}
-function computeEan13(eanInput) {
-  const clean = (eanInput || "").replace(/\D/g, "");
-  if (clean.length === 12) {
-    return clean + calculateMod10(clean);
-  }
-  if (clean.length === 13) {
-    const base = clean.slice(0, 12);
-    return base + calculateMod10(base);
-  }
-  throw new Error("EAN-13 requires exactly 12 or 13 digits");
-}
-function computeUpcA(upcInput) {
-  const clean = (upcInput || "").replace(/\D/g, "");
-  if (clean.length === 11) {
-    return clean + calculateMod10(clean);
-  }
-  if (clean.length === 12) {
-    const base = clean.slice(0, 11);
-    return base + calculateMod10(base);
-  }
-  throw new Error("UPC-A requires exactly 11 or 12 digits");
-}
-function computeItf14(itfInput) {
-  const clean = (itfInput || "").replace(/\D/g, "");
-  if (clean.length === 13) {
-    return clean + calculateMod10(clean);
-  }
-  if (clean.length === 14) {
-    const base = clean.slice(0, 13);
-    return base + calculateMod10(base);
-  }
-  throw new Error("ITF-14 requires exactly 13 or 14 digits");
 }
 
 // js/generators/retail/ean-13.js
@@ -1153,6 +1816,7 @@ function getGenerator(id) {
 }
 registerGenerator(qr_code_default);
 registerGenerator(data_matrix_default);
+registerGenerator(gs1_data_matrix_default);
 registerGenerator(aztec_default);
 registerGenerator(pdf417_default);
 registerGenerator(ean_13_default);
@@ -1161,564 +1825,6 @@ registerGenerator(isbn_default);
 registerGenerator(code_128_default);
 registerGenerator(itf_14_default);
 registerGenerator(code_39_default);
-
-// js/core/dynamic-loader.js
-var loadPromises = /* @__PURE__ */ new Map();
-var LOAD_LIMIT_MS = 6e4;
-var EngineLoadError = class extends Error {
-  constructor(message, { engine: engine2 = "", timedOut = false } = {}) {
-    super(message);
-    this.name = "EngineLoadError";
-    this.engine = engine2;
-    this.timedOut = timedOut;
-  }
-};
-function getVendorPrefix() {
-  if (typeof window !== "undefined" && window.location && window.location.pathname) {
-    const path = window.location.pathname.toLowerCase();
-    if (path.includes("/pages/") || path.includes("/tests/")) {
-      return "../";
-    }
-  }
-  return "./";
-}
-function injectScript(sources, timeoutMs = 2e4, engine2 = "") {
-  const urlList = Array.isArray(sources) ? sources : [sources];
-  return new Promise((resolve, reject) => {
-    let index = 0;
-    let inFlight = 0;
-    let settled = false;
-    const limitTimer = setTimeout(() => {
-      if (settled) return;
-      settled = true;
-      reject(new EngineLoadError(`${engine2 || "Script"} did not load within ${LOAD_LIMIT_MS / 1e3} s`, { engine: engine2, timedOut: true }));
-    }, LOAD_LIMIT_MS);
-    function failIfExhausted() {
-      if (!settled && inFlight === 0 && index >= urlList.length) {
-        settled = true;
-        clearTimeout(limitTimer);
-        reject(new EngineLoadError(`Failed to load script after trying all sources: ${urlList.join(", ")}`, { engine: engine2 }));
-      }
-    }
-    function tryNext() {
-      if (settled) return;
-      if (index >= urlList.length) return failIfExhausted();
-      const currentSrc = urlList[index++];
-      const script = document.createElement("script");
-      script.src = currentSrc;
-      script.async = true;
-      script.crossOrigin = currentSrc.startsWith("http") ? "anonymous" : "";
-      inFlight++;
-      const timer = setTimeout(() => {
-        if (settled) return;
-        console.warn(`[DynamicLoader] ${currentSrc} is slow; also trying the next source...`);
-        tryNext();
-      }, timeoutMs);
-      script.onload = () => {
-        clearTimeout(timer);
-        inFlight--;
-        if (!settled) {
-          settled = true;
-          clearTimeout(limitTimer);
-          resolve();
-        }
-      };
-      script.onerror = () => {
-        clearTimeout(timer);
-        inFlight--;
-        script.remove();
-        if (settled) return;
-        console.warn(`[DynamicLoader] Error loading ${currentSrc}. Trying next fallback...`);
-        if (index < urlList.length) tryNext();
-        else failIfExhausted();
-      };
-      document.head.appendChild(script);
-    }
-    tryNext();
-  });
-}
-function memoLoad(key, factory) {
-  if (!loadPromises.has(key)) {
-    const p = factory();
-    loadPromises.set(key, p);
-    p.catch(() => {
-      if (loadPromises.get(key) === p) loadPromises.delete(key);
-    });
-  }
-  return loadPromises.get(key);
-}
-async function loadBwip() {
-  if (typeof window !== "undefined" && window.bwipjs) {
-    return window.bwipjs;
-  }
-  return memoLoad("bwip-js", async () => {
-    const prefix = getVendorPrefix();
-    const sources = [
-      `${prefix}js/vendor/bwip-js-min.js?v=4.11.4`,
-      "https://cdn.jsdelivr.net/npm/bwip-js@4.11.4/dist/bwip-js-min.js",
-      "https://unpkg.com/bwip-js@4.11.4/dist/bwip-js-min.js"
-    ];
-    await injectScript(sources, 3e4, "bwip-js");
-    if (!window.bwipjs) {
-      throw new EngineLoadError("bwip-js script loaded but window.bwipjs is undefined", { engine: "bwip-js" });
-    }
-    return window.bwipjs;
-  });
-}
-async function loadQRCodeStyling() {
-  if (typeof window !== "undefined" && window.QRCodeStyling) {
-    return window.QRCodeStyling;
-  }
-  return memoLoad("qr-code-styling", async () => {
-    const prefix = getVendorPrefix();
-    const sources = [
-      `${prefix}js/vendor/qr-code-styling.js?v=1.9.2`,
-      "https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js",
-      "https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"
-    ];
-    await injectScript(sources, 2e4, "qr-code-styling");
-    if (!window.QRCodeStyling) {
-      throw new EngineLoadError("qr-code-styling script loaded but window.QRCodeStyling is undefined", { engine: "qr-code-styling" });
-    }
-    return window.QRCodeStyling;
-  });
-}
-
-// js/core/engine.js
-var CodeDrawError = class extends Error {
-  constructor(message, { cause, tooLong = false } = {}) {
-    super(message, { cause });
-    this.name = "CodeDrawError";
-    this.tooLong = tooLong;
-  }
-};
-var TOO_LONG = /TooMuchData|TooLong|NoValidSymbol|insufficientCapacity|Maximum length|code length overflow/i;
-function plainDrawError(err) {
-  const tooLong = TOO_LONG.test(String(err?.message || err));
-  return new CodeDrawError(tooLong ? "That is too much text for one code. Shorten it, or split it into several codes." : "This code could not be made. Check the text and the settings, then try again.", { cause: err, tooLong });
-}
-var EAN_UPC_BCIDS = /* @__PURE__ */ new Set(["ean13", "ean8", "upca", "upce", "isbn", "ismn", "issn"]);
-var UNITS_PER_MODULE = { datamatrix: 2, azteccode: 2 };
-var paddingUnits = (bwipOptions) => {
-  const modules = bwipOptions.padding !== void 0 ? Number(bwipOptions.padding) : bwipOptions.paddingwidth !== void 0 ? Number(bwipOptions.paddingwidth) : 10;
-  return modules * (UNITS_PER_MODULE[bwipOptions.bcid] || 1);
-};
-function toQrByteString(text) {
-  const str = String(text ?? "");
-  if (!/[^\x00-\x7F]/.test(str)) return str;
-  let out = "";
-  for (const byte of new TextEncoder().encode(str)) out += String.fromCharCode(byte);
-  return out;
-}
-function snapQrToMargin(instance, marginPx, codeAreaPx = 300, dotScale = 1) {
-  const count = instance?._qr?.getModuleCount?.();
-  if (!count) return null;
-  const dot = Math.max(1, Math.floor(codeAreaPx / count)) * dotScale;
-  const size = count * dot + 2 * Math.round(marginPx);
-  instance.update({ width: size, height: size });
-  return size;
-}
-function cornerSafeInset(radiusPx) {
-  const r = Number(radiusPx) || 0;
-  return r > 0 ? Math.ceil(r * (1 - Math.SQRT1_2)) + 1 : 0;
-}
-function svgWithRoundedCorners(svgString, radius) {
-  if (!radius || radius <= 0 || !svgString) return svgString;
-  const vbMatch = svgString.match(/viewBox=["']\s*([0-9.-]+)\s+([0-9.-]+)\s+([0-9.-]+)\s+([0-9.-]+)\s*["']/i);
-  let x = 0, y = 0, width = 0, height = 0;
-  if (vbMatch) {
-    x = parseFloat(vbMatch[1]);
-    y = parseFloat(vbMatch[2]);
-    width = parseFloat(vbMatch[3]);
-    height = parseFloat(vbMatch[4]);
-  } else {
-    const wMatch = svgString.match(/width=["']([0-9.]+)["']/i);
-    const hMatch = svgString.match(/height=["']([0-9.]+)["']/i);
-    if (wMatch && hMatch) {
-      width = parseFloat(wMatch[1]);
-      height = parseFloat(hMatch[1]);
-    }
-  }
-  if (!width || !height) return svgString;
-  const r = Math.min(radius, width / 2, height / 2);
-  const clipId = `ucm-rounded-corners-${Date.now().toString(36)}`;
-  const clipDef = `<defs><clipPath id="${clipId}"><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${r}" ry="${r}" /></clipPath></defs>`;
-  const svgOpenTagStart = svgString.search(/<svg[\s>]/);
-  if (svgOpenTagStart === -1) return svgString;
-  const svgOpenTagEnd = svgString.indexOf(">", svgOpenTagStart);
-  if (svgOpenTagEnd === -1) return svgString;
-  const openTag = svgString.slice(0, svgOpenTagEnd + 1);
-  const closingTagIndex = svgString.lastIndexOf("</svg>");
-  if (closingTagIndex === -1) return svgString;
-  const innerContent = svgString.slice(svgOpenTagEnd + 1, closingTagIndex);
-  return `${openTag}
-${clipDef}
-<g clip-path="url(#${clipId})">
-${innerContent}
-</g>
-</svg>`;
-}
-function qrStylingConfig(styling = {}, { data = "", image = "", scale = 1, type = "canvas" } = {}) {
-  const hasLogo = Boolean(image && String(image).trim().length > 0);
-  const dotsOptions = {
-    type: styling.dotsType || "rounded",
-    color: styling.dotsColor || "#0f172a",
-    ...styling.dotsOptions
-  };
-  if (styling.gradientEnabled) {
-    const rotationRad = (Number(styling.gradientRotation) || 45) * Math.PI / 180;
-    dotsOptions.gradient = {
-      type: styling.gradientType || "linear",
-      rotation: rotationRad,
-      colorStops: [
-        { offset: 0, color: styling.gradientColor1 || "#06b6d4" },
-        { offset: 1, color: styling.gradientColor2 || "#3b82f6" }
-      ]
-    };
-  }
-  const cornerRadius = Number(styling.cornerRadius) || 0;
-  const requestedPad = styling.padding !== void 0 ? Number(styling.padding) : styling.margin !== void 0 ? Number(styling.margin) : 10;
-  const margin = Math.max(requestedPad * scale, cornerSafeInset(cornerRadius * scale));
-  const logoMargin = (styling.imageMargin !== void 0 ? Number(styling.imageMargin) : 4) * scale;
-  return {
-    margin,
-    scale,
-    config: {
-      width: 320 * scale,
-      height: 320 * scale,
-      margin,
-      type,
-      data: toQrByteString(data || "https://example.com"),
-      image: hasLogo ? image : "",
-      imageOptions: {
-        hideBackgroundDots: true,
-        imageSize: styling.imageSize || 0.28,
-        margin: logoMargin,
-        crossOrigin: "anonymous",
-        ...styling.imageOptions
-      },
-      dotsOptions,
-      cornersSquareOptions: {
-        color: styling.cornerColor || "#0f172a",
-        type: styling.cornerType || "extra-rounded",
-        ...styling.cornersSquareOptions
-      },
-      cornersDotOptions: {
-        color: styling.cornerDotColor || styling.cornerColor || "#06b6d4",
-        type: styling.cornerDotType || "dot",
-        ...styling.cornersDotOptions
-      },
-      backgroundOptions: {
-        color: styling.transparentBg ? "transparent" : styling.backgroundColor || "#ffffff",
-        ...styling.backgroundOptions
-      },
-      qrOptions: {
-        errorCorrectionLevel: hasLogo ? "H" : styling.errorCorrectionLevel || "M",
-        ...styling.qrOptions
-      }
-    }
-  };
-}
-function setCanvasCssRadius(canvas, radius) {
-  if (!canvas) return;
-  const r = Number(radius) || 0;
-  if (r <= 0 || !canvas.width || !canvas.height) {
-    canvas.style.borderRadius = "0px";
-    return;
-  }
-  const clamped = Math.min(r, canvas.width / 2, canvas.height / 2);
-  canvas.style.borderRadius = `${clamped / canvas.width * 100}% / ${clamped / canvas.height * 100}%`;
-}
-function applyCanvasCornerRadius(canvas, radius) {
-  if (!canvas || !radius || radius <= 0) return;
-  const width = canvas.width;
-  const height = canvas.height;
-  if (!width || !height) return;
-  const r = Math.min(radius, width / 2, height / 2);
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  ctx.save();
-  ctx.globalCompositeOperation = "destination-in";
-  ctx.beginPath();
-  if (typeof ctx.roundRect === "function") {
-    ctx.roundRect(0, 0, width, height, r);
-  } else {
-    ctx.moveTo(r, 0);
-    ctx.lineTo(width - r, 0);
-    ctx.quadraticCurveTo(width, 0, width, r);
-    ctx.lineTo(width, height - r);
-    ctx.quadraticCurveTo(width, height, width - r, height);
-    ctx.lineTo(r, height);
-    ctx.quadraticCurveTo(0, height, 0, height - r);
-    ctx.lineTo(0, r);
-    ctx.quadraticCurveTo(0, 0, r, 0);
-    ctx.closePath();
-  }
-  ctx.fillStyle = "#ffffff";
-  ctx.fill();
-  ctx.restore();
-}
-var BarcodeEngine = class {
-  constructor() {
-    this.bwip = null;
-    this.QRCodeStyling = null;
-    this.currentQrInstance = null;
-  }
-  /**
-   * Initializes the engine dependencies
-   */
-  async init() {
-    const [bwip, qrcs] = await Promise.all([
-      loadBwip(),
-      loadQRCodeStyling()
-    ]);
-    this.bwip = bwip;
-    this.QRCodeStyling = qrcs;
-    return true;
-  }
-  /**
-   * Validates a payload against a generator schema
-   * @param {object} generator - The generator plugin
-   * @param {string} payload - The input string
-   * @returns {{ valid: boolean, error: string | null }}
-   */
-  validate(generator, payload) {
-    if (!generator || !generator.schema) {
-      return { valid: true, error: null };
-    }
-    const { regex, errorMessage, required = true } = generator.schema;
-    if (!payload && required) {
-      return { valid: false, error: "Input payload is required." };
-    }
-    if (regex && !regex.test(payload)) {
-      return {
-        valid: false,
-        error: errorMessage || "Payload does not match required format."
-      };
-    }
-    if (typeof generator.schema.validate === "function") {
-      const problem2 = generator.schema.validate(payload);
-      if (problem2) return { valid: false, error: problem2 };
-    }
-    return { valid: true, error: null };
-  }
-  /**
-   * Renders a barcode to an HTML5 Canvas using bwip-js
-   * @param {HTMLCanvasElement} canvas - Target canvas element
-   * @param {object} bwipOptions - Options for bwip-js
-   */
-  async renderBwipCanvas(canvas, bwipOptions) {
-    if (!this.bwip) {
-      this.bwip = await loadBwip();
-    }
-    const config = this.bwipConfig(bwipOptions);
-    const cornerRadius = Number(bwipOptions.cornerRadius) || 0;
-    try {
-      this.bwip.toCanvas(canvas, config);
-      if (cornerRadius > 0) applyCanvasCornerRadius(canvas, cornerRadius);
-      setCanvasCssRadius(canvas, cornerRadius);
-      return { success: true };
-    } catch (err) {
-      throw plainDrawError(err);
-    }
-  }
-  /**
-   * Generates pure SVG string using bwip-js
-   * @param {object} bwipOptions - Options for bwip-js
-   * @returns {Promise<string>} SVG XML string
-   */
-  async renderBwipSVG(bwipOptions) {
-    return (await this.renderBwipVector(bwipOptions)).svg;
-  }
-  /** SVG plus the bwip-js scale it was drawn at (the EPS export needs the scale for true size). */
-  async renderBwipVector(bwipOptions) {
-    if (!this.bwip) {
-      this.bwip = await loadBwip();
-    }
-    const config = this.bwipConfig(bwipOptions);
-    try {
-      return { svg: this.bwip.toSVG(config), scale: Number(config.scale) || 3 };
-    } catch (err) {
-      throw plainDrawError(err);
-    }
-  }
-  /** bwip-js options for every barcode drawing: preview, PNG, SVG and EPS. */
-  bwipConfig(bwipOptions) {
-    const is2DCode = ["datamatrix", "azteccode", "qrcode", "pdf417", "micropdf417", "maxicode", "dotcode", "hanxin", "gridmatrix"].includes(bwipOptions.bcid);
-    const isTransparent = bwipOptions.transparentBg === true || bwipOptions.backgroundcolor === "transparent";
-    const cornerRadius = Number(bwipOptions.cornerRadius) || 0;
-    const requestedPad = paddingUnits(bwipOptions);
-    const minSafePad = Math.ceil(cornerSafeInset(cornerRadius) / (Number(bwipOptions.scale) || 3));
-    const finalPad = Math.max(requestedPad, minSafePad);
-    const config = {
-      scale: 3,
-      includetext: true,
-      ...!EAN_UPC_BCIDS.has(bwipOptions.bcid) && { textxalign: "center", textsize: 13 },
-      ...!is2DCode && { height: 35 },
-      ...bwipOptions,
-      paddingwidth: finalPad,
-      paddingheight: finalPad
-    };
-    if (isTransparent) {
-      delete config.backgroundcolor;
-    } else if (!config.backgroundcolor) {
-      config.backgroundcolor = "FFFFFF";
-    } else {
-      config.backgroundcolor = String(config.backgroundcolor).replace("#", "");
-    }
-    if (config.barcolor) {
-      config.barcolor = String(config.barcolor).replace("#", "");
-    } else {
-      config.barcolor = "000000";
-    }
-    config.bordercolor = config.barcolor;
-    config.textcolor = String(config.textcolor || config.barcolor).replace("#", "");
-    return config;
-  }
-  /** The QR library works out the size here, so text that does not fit fails here. */
-  newQr(config) {
-    try {
-      return new this.QRCodeStyling(config);
-    } catch (err) {
-      throw plainDrawError(err);
-    }
-  }
-  /**
-   * Renders a styled QR Code using qr-code-styling into a container element
-   * @param {HTMLElement} container - DOM element to render inside
-   * @param {object} stylingOptions - Configuration for QRCodeStyling
-   * @returns {Promise<object>} The active QRCodeStyling instance
-   */
-  /** The QR library fills its canvas a moment after it is on the page. Resolves when that is done; at once for any other canvas. */
-  async qrDrawn(canvas) {
-    if (!canvas || this.currentQrInstance?._domCanvas !== canvas) return;
-    await this.currentQrInstance._canvasDrawingPromise;
-  }
-  async renderQRCode(container, stylingOptions) {
-    if (!this.QRCodeStyling) {
-      this.QRCodeStyling = await loadQRCodeStyling();
-    }
-    const cornerRadius = Number(stylingOptions.cornerRadius) || 0;
-    const { config: options2, margin: qrMargin } = qrStylingConfig(stylingOptions, {
-      data: stylingOptions.data,
-      image: stylingOptions.image
-    });
-    container.innerHTML = "";
-    this.currentQrInstance = this.newQr(options2);
-    snapQrToMargin(this.currentQrInstance, qrMargin, 300);
-    this.currentQrInstance.append(container);
-    container.style.overflow = "visible";
-    const qrCanvas = container.querySelector("canvas");
-    container.style.borderRadius = "0px";
-    if (qrCanvas) {
-      if (cornerRadius > 0) applyCanvasCornerRadius(qrCanvas, cornerRadius);
-      setCanvasCssRadius(qrCanvas, cornerRadius);
-    }
-    return this.currentQrInstance;
-  }
-  /**
-   * Styled QR for exports (PNG, PDF sheet, batch): same settings, geometry and corners as the
-   * preview, at `scale` × the preview size.
-   * @returns {Promise<Blob|string>} PNG Blob, or SVG text when format is 'svg'
-   */
-  async renderStyledQr(styling, { data, image = "", scale = 1, format = "png" } = {}) {
-    if (!this.QRCodeStyling) {
-      this.QRCodeStyling = await loadQRCodeStyling();
-    }
-    const { config, margin } = qrStylingConfig(styling, { data, image, scale, type: format === "svg" ? "svg" : "canvas" });
-    const instance = this.newQr(config);
-    snapQrToMargin(instance, margin, 300, scale);
-    const radius = Math.round((Number(styling.cornerRadius) || 0) * scale);
-    if (format === "svg") {
-      const svg = await (await instance.getRawData("svg")).text();
-      return radius > 0 ? svgWithRoundedCorners(svg, radius) : svg;
-    }
-    const blob = await instance.getRawData("png");
-    if (radius <= 0) return blob;
-    const img = new Image();
-    const url = URL.createObjectURL(blob);
-    try {
-      img.src = url;
-      await img.decode();
-    } finally {
-      URL.revokeObjectURL(url);
-    }
-    const canvas = document.createElement("canvas");
-    canvas.width = img.width;
-    canvas.height = img.height;
-    canvas.getContext("2d").drawImage(img, 0, 0);
-    applyCanvasCornerRadius(canvas, radius);
-    return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-  }
-  /**
-   * Universal rendering gateway: delegates to the specific generator's render() implementation
-   * @param {object} generator - The generator plugin
-   * @param {string} payload - Input payload
-   * @param {object} options - UI control options
-   * @param {object} targets - { canvas: HTMLCanvasElement, container: HTMLElement }
-   */
-  async render(generator, payload, options2, targets) {
-    if (!generator) {
-      throw new Error("No generator specified.");
-    }
-    const validation = this.validate(generator, payload);
-    if (!validation.valid) {
-      throw new Error(validation.error);
-    }
-    return generator.render(targets, payload, options2, this.engineUtilsFor(options2));
-  }
-  /**
-   * Renders a 1D/2D barcode to an SVG string through the generator's own render()
-   * (its bcid, checksum completion, text, height, columns, addon...), with the same
-   * colours and padding as the preview. Every SVG/PDF/batch export goes through here,
-   * so exports can't drift from the preview.
-   * @returns {Promise<string>} SVG markup
-   */
-  async renderSVG(generator, payload, options2 = {}) {
-    if (!generator) throw new Error("No generator specified.");
-    if (generator.id === "qr-code") throw new Error("Use the QR instance for QR SVG export.");
-    const validation = this.validate(generator, payload);
-    if (!validation.valid) throw new Error(validation.error);
-    const utils = this.engineUtilsFor(options2);
-    utils.renderBwip = (_canvas, opts) => utils.renderBwipSVG(opts);
-    return generator.render({}, payload, options2, utils);
-  }
-  /** Like renderSVG, but returns { svg, scale } for exports that need the drawing scale (EPS). */
-  async renderVector(generator, payload, options2 = {}) {
-    if (!generator) throw new Error("No generator specified.");
-    if (generator.id === "qr-code") throw new Error("Vector EPS is available for barcodes; use SVG for QR codes.");
-    const validation = this.validate(generator, payload);
-    if (!validation.valid) throw new Error(validation.error);
-    const utils = this.engineUtilsFor(options2);
-    utils.renderBwip = (_canvas, opts) => utils.renderBwipVector(opts);
-    return generator.render({}, payload, options2, utils);
-  }
-  /** Helpers passed to generator.render(); studio-wide options (colours, padding, corners) are merged in. */
-  engineUtilsFor(options2) {
-    const shared = (opts) => ({
-      ...options2.barcolor ? { barcolor: options2.barcolor } : {},
-      ...options2.textcolor ? { textcolor: options2.textcolor } : {},
-      ...options2.backgroundcolor !== void 0 ? { backgroundcolor: options2.backgroundcolor } : {},
-      ...options2.transparentBg !== void 0 ? { transparentBg: options2.transparentBg } : {},
-      ...options2.cornerRadius !== void 0 ? { cornerRadius: options2.cornerRadius } : {},
-      ...options2.padding !== void 0 ? { padding: options2.padding } : {},
-      ...opts
-    });
-    return {
-      renderBwip: (canvas, opts) => this.renderBwipCanvas(canvas, shared(opts)),
-      renderBwipSVG: (opts) => this.renderBwipSVG(shared(opts)),
-      renderBwipVector: (opts) => this.renderBwipVector(shared(opts)),
-      renderQRCode: (container, opts) => this.renderQRCode(container, {
-        ...options2.cornerRadius !== void 0 ? { cornerRadius: options2.cornerRadius } : {},
-        ...options2.padding !== void 0 ? { padding: options2.padding } : {},
-        ...opts
-      }),
-      bwip: this.bwip,
-      QRCodeStyling: this.QRCodeStyling
-    };
-  }
-};
-var engine = new BarcodeEngine();
 
 // js/export/image-exporter.js
 function applySvgCornerRadius(svgString, radius) {
@@ -1756,7 +1862,7 @@ async function exportHighResPng({ generator, payload, options: options2, scaleFa
   }
   const offscreenCanvas = document.createElement("canvas");
   const baseScale = Number(options2.scale) || 3;
-  const is2DCode = ["data-matrix", "aztec", "pdf417"].includes(generator.id);
+  const is2DCode = generator.category === "2d";
   const scaledOptions = {
     ...options2,
     scale: baseScale * scaleFactor,
@@ -1803,7 +1909,6 @@ async function exportVectorSvg({ generator, payload, options: options2, logoData
 // js/core/size-marks.js
 var SVG = "http://www.w3.org/2000/svg";
 var LINE = "#d92335";
-var FLAT = ["data-matrix", "aztec", "pdf417"];
 function inkBox(canvas, { all = false, not = false, bar = "#000000" } = {}) {
   const { width, height } = canvas;
   if (!width || !height) return null;
@@ -1966,7 +2071,7 @@ function mountSizeMarks({ stage, button }) {
     /** Measure the barcode that `canvas` shows now. */
     draw(canvas, generator, { scale, height, includetext, barcolor = "#000000", backgroundcolor }) {
       const hex = (colour) => `#${String(colour).replace("#", "")}`;
-      const flat = FLAT.includes(generator.id);
+      const flat = generator.category === "2d";
       const box = inkBox(canvas, { all: flat, bar: hex(barcolor) });
       button.hidden = false;
       button.disabled = false;
@@ -2053,6 +2158,65 @@ function mountIsbnPrice({ choice, price, priceRow, code, codeRow, note }, typedC
   price.addEventListener("input", changed);
   refresh();
   return { read, refresh };
+}
+
+// js/core/gs1-fields.js
+var EXAMPLE = { gtin: "9506000134352", expiry: "2027-12-31", batch: "ABC123", serial: "" };
+function mountGs1Fields({ gtin, expiry, batch, serial, print, printText, copy }, onChange) {
+  const fields = { gtin, expiry, batch, serial };
+  const boxes = Object.values(fields);
+  const copyLabel = copy.textContent;
+  let shown2 = "";
+  let timer = 0;
+  for (const box of [expiry, batch, serial]) box.addEventListener("input", onChange);
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(shown2);
+      copy.textContent = "Copied";
+    } catch {
+      getSelection().selectAllChildren(printText);
+      copy.textContent = "Selected: press Ctrl+C";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      copy.textContent = copyLabel;
+    }, 2e3);
+  });
+  return {
+    boxes,
+    /** { text, padded }, or { error } with the box at fault marked and focused. */
+    read() {
+      for (const box of boxes) box.removeAttribute("aria-invalid");
+      const values = Object.fromEntries(Object.entries(fields).map(([name, box]) => [name, box.value]));
+      let result = buildGs1Text(values);
+      if (expiry.validity.badInput && result.field !== "gtin") {
+        result = { field: "expiry", error: "Finish the expiry date, or clear it. It needs a real day, month and year." };
+      }
+      if (result.error) {
+        fields[result.field].setAttribute("aria-invalid", "true");
+        fields[result.field].focus();
+      }
+      return result;
+    },
+    show(text) {
+      shown2 = text;
+      printText.replaceChildren(...text.match(/\([^(]+/g).map((part) => {
+        const span = document.createElement("span");
+        span.textContent = part;
+        return span;
+      }));
+      print.hidden = false;
+    },
+    clear() {
+      for (const box of boxes) box.removeAttribute("aria-invalid");
+      shown2 = "";
+      print.hidden = true;
+      copy.textContent = copyLabel;
+    },
+    example() {
+      for (const [name, value] of Object.entries(EXAMPLE)) fields[name].value = value;
+    }
+  };
 }
 
 // js/reader/decoder.js
@@ -2187,7 +2351,8 @@ async function checkScan(source, generatorId, payload) {
   const results = await decodeImageData(toImageData(source, width, height, MAX_SIDE));
   if (!results.length) return { status: "unreadable", text: "" };
   const expected = normaliseRead(generatorId, expectedScanText(generatorId, payload));
-  const same = results.find((r) => readMatches(generatorId, normaliseRead(generatorId, r.text), expected));
+  const isGs1 = generatorId === "gs1-data-matrix";
+  const same = results.find((r) => (!isGs1 || r.contentType === "GS1") && readMatches(generatorId, normaliseRead(generatorId, r.text), expected));
   return same ? { status: "match", text: same.text } : { status: "different", text: results[0].text };
 }
 var shown = (text) => text.length > SHOWN_CHARS ? `${text.slice(0, SHOWN_CHARS)}…` : text;
@@ -2278,6 +2443,7 @@ function setup(section) {
     }
   }) : () => {
   };
+  const gs1 = el("gs1-print") && mountGs1Fields({ gtin: input, expiry: el("expiry"), batch: el("batch"), serial: el("serial"), print: el("gs1-print"), printText: el("gs1-text"), copy: el("gs1-copy") }, () => changed());
   const sizeMarks = mountSizeMarks({ stage: preview, button: el("size") });
   const disableDownloads = () => {
     resetCheck();
@@ -2302,6 +2468,7 @@ function setup(section) {
     readyPayload = "";
     isExample = false;
     input.removeAttribute("aria-invalid");
+    gs1?.clear();
     disableDownloads();
     clearPreview();
     if (insideBox) insideBox.hidden = true;
@@ -2318,11 +2485,16 @@ function setup(section) {
   );
   async function generate() {
     const current = ++revision;
-    let payload = input.value.trim();
     readyPayload = "";
     disableDownloads();
     clearPreview();
     if (insideBox) insideBox.hidden = true;
+    const typed = gs1?.read();
+    if (typed?.error) {
+      status.textContent = typed.error;
+      return;
+    }
+    let payload = typed ? typed.text : input.value.trim();
     const validation = engine.validate(generator, payload);
     if (!validation.valid) {
       input.setAttribute("aria-invalid", "true");
@@ -2349,7 +2521,11 @@ function setup(section) {
       preview.replaceChildren(canvas);
       sizeMarks.draw(canvas, generator, options);
       readyPayload = payload;
-      if (isText) {
+      if (gs1) {
+        canvas.setAttribute("aria-label", `${name} code: ${payload}`);
+        gs1.show(payload);
+        status.textContent = `${isExample ? "Demonstration only. " : ""}${typed.padded ? "Zeros were put in front of the GTIN to make 14 digits. " : ""}Ready to download.`;
+      } else if (isText) {
         canvas.setAttribute("aria-label", `${name} code`);
         inside.textContent = payload;
         insideBox.hidden = false;
@@ -2386,7 +2562,8 @@ function setup(section) {
     void generate();
   });
   exampleButton.addEventListener("click", () => {
-    input.value = generator.schema.defaultPayload;
+    if (gs1) gs1.example();
+    else input.value = generator.schema.defaultPayload;
     price?.refresh();
     changed();
     isExample = true;
@@ -2399,7 +2576,7 @@ function setup(section) {
     downloads.forEach((item) => {
       item.disabled = true;
     });
-    const boxes = [input, priceChoice, priceInput].filter(Boolean);
+    const boxes = gs1 ? gs1.boxes : [input, priceChoice, priceInput].filter(Boolean);
     boxes.forEach((box) => {
       box.disabled = true;
     });

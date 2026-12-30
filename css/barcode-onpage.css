@@ -18,6 +18,14 @@
 .bc-price select:focus-visible { outline:3px solid var(--accent-text); outline-offset:3px; }
 .bc-price-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); align-items:end; gap:.75rem; margin-top:.75rem; }
 .bc-price-fields label { font-size:.92rem; margin-bottom:.35rem; }
+.bc-more-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); align-items:start; gap:.75rem; margin-top:1rem; }
+.bc-more-fields label { font-size:.92rem; margin-bottom:.35rem; }
+/* GS1 Data Matrix: the text to print beside the code (js/core/gs1-fields.js) */
+.bc-gs1-print { margin:.5rem 0 1rem; padding:.75rem; border:2px solid var(--border); border-radius:4px; background:var(--surface-alt); }
+.bc-onpage .bc-gs1-print p { margin:0 0 .5rem; }
+.bc-gs1-print code { display:block; margin-bottom:.75rem; color:var(--text-primary); font:600 .95rem var(--font-mono); overflow-wrap:anywhere; }
+.bc-gs1-print span { display:inline-block; max-width:100%; }
+.bc-gs1-print[hidden] { display:none; }
 .bc-onpage .bc-price input[readonly] { background:var(--surface-alt); border-style:dashed; }
 .bc-onpage .isbn-price-error { color:var(--laser-text); }
 .bc-price [hidden] { display:none; }

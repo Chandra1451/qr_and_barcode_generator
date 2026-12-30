@@ -27,6 +27,12 @@ Sum of (start character value + Σ(character value × character position 1..N)) 
 - Finder Pattern: Solid "L" on left and bottom edges; alternating timing pattern on top and right edges
 - Shape: square (10 × 10 to 144 × 144) or one of six rectangles (8 × 18, 8 × 32, 12 × 26, 12 × 36, 16 × 36, 16 × 48)
 
+### GS1 Data Matrix
+- Standard: GS1 General Specifications; the symbol is Data Matrix, ISO/IEC 16022
+- Input: GS1 Application Identifiers in brackets, for example (01)09506000134352(17)271231(10)ABC123. The brackets are not encoded; FNC1 and separators are added.
+- Print size: 0.495 mm modules at 100%
+- The tool draws the code. It does not issue GTINs or approve packaging.
+
 ### Aztec Code
 - Standard: ISO/IEC 24778
 - Max Capacity: 3,832 numeric, 3,067 alphanumeric

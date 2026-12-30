@@ -36,6 +36,7 @@ export const PAGE_SUPPLIES = {
   'code-128-barcode-generator': { section: 'thermal', items: ['thermal-2x1', 'thermal-printer', 'avery-5160'] },
   'code-39-barcode-generator': { section: 'thermal', items: ['thermal-2x1', 'thermal-printer', 'avery-5160'] },
   'data-matrix-generator': { section: 'scanners', items: ['scanner-2d', 'thermal-2x1'] },
+  'gs1-data-matrix-generator': { section: 'scanners', items: ['scanner-2d', 'thermal-2x1'] },
   'pdf417-barcode-generator': { section: 'scanners', items: ['scanner-2d', 'thermal-4x6'] },
   'aztec-code-generator': { section: 'scanners', items: ['scanner-2d'] },
 };

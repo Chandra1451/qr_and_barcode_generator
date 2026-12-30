@@ -15,10 +15,10 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
-import { validateMod10 } from '../core/checksums.js?v=3.68';
-import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.68';
-import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.68';
-import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.68';
+import { validateMod10 } from '../core/checksums.js?v=3.69';
+import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.69';
+import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.69';
+import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.69';
 
 export { normaliseFormat };
 
@@ -85,9 +85,17 @@ export function upiDetails(text) {
 /** Friendly name for a decoded format (old or new zxing-wasm name). */
 export const formatLabel = (format) => FORMAT_NAMES[normaliseFormat(format)] || format;
 
-/** Which Studio generator can recreate a decoded code (null = none). */
-export function studioGeneratorFor(format, text) {
-  switch (normaliseFormat(format)) {
+/**
+ * Which Studio generator can recreate a decoded code (null = none). `contentType` is the reader's: a GS1 code
+ * needs the GS1 marker, which the Studio only makes for Data Matrix (UCM-GS1DM-01).
+ */
+export function studioGeneratorFor(format, text, contentType) {
+  const name = normaliseFormat(format);
+  if (contentType === 'GS1') {
+    if (name === 'DataMatrix') return 'gs1-data-matrix';
+    if (/QR|Code128|Aztec/.test(name)) return null;
+  }
+  switch (name) {
     case 'QRCode':
     case 'QRCodeModel1':
     case 'QRCodeModel2':
@@ -904,7 +912,7 @@ class ScannerPage {
       actions.appendChild(open);
     }
 
-    const genId = studioGeneratorFor(result.format, text);
+    const genId = studioGeneratorFor(result.format, text, result.contentType);
     if (genId) {
       const edit = el('button', 'btn btn-laser btn-sm', 'Create a copy in Studio');
       edit.type = 'button';

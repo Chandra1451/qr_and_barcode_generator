@@ -8,9 +8,9 @@
  * - Direct 1-click clipboard copy
  */
 
-import { engine, applyCanvasCornerRadius, svgWithRoundedCorners } from '../core/engine.js?v=3.68';
-import { svgToEps } from './eps-exporter.js?v=3.68';
-import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize, epsPtPerUnit } from '../core/print-size.js?v=3.68';
+import { engine, applyCanvasCornerRadius, svgWithRoundedCorners } from '../core/engine.js?v=3.69';
+import { svgToEps } from './eps-exporter.js?v=3.69';
+import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize, epsPtPerUnit } from '../core/print-size.js?v=3.69';
 
 /**
  * Injects a rounded clipPath into an SVG XML string to export lossless rounded corners
@@ -81,7 +81,7 @@ export async function exportHighResPng({ generator, payload, options, scaleFacto
   // bwip-js barcodes
   const offscreenCanvas = document.createElement('canvas');
   const baseScale = Number(options.scale) || 3;
-  const is2DCode = ['data-matrix', 'aztec', 'pdf417'].includes(generator.id);
+  const is2DCode = generator.category === '2d';
 
   // In bwip-js, 'scale' scales both width and height uniformly (e.g. 2x, 4x DPI).
   // The 'height' option specifies the physical bar height in mm, which bwip-js ALREADY multiplies by scale.

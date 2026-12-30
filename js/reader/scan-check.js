@@ -6,8 +6,8 @@
  * Wording follows 10_brief/verified-brand-and-claims.md: one reader in one browser, never a promise
  * that every phone, printer or scanner will read the code.
  */
-import { calculateMod10 } from '../core/checksums.js?v=3.68';
-import { isDecoderReady, decodeImageData, toImageData } from './decoder.js?v=3.68';
+import { calculateMod10 } from '../core/checksums.js?v=3.69';
+import { isDecoderReady, decodeImageData, toImageData } from './decoder.js?v=3.69';
 
 const MAX_SIDE = 2400;
 const SHOWN_CHARS = 120;
@@ -66,7 +66,9 @@ export async function checkScan(source, generatorId, payload) {
   const results = await decodeImageData(toImageData(source, width, height, MAX_SIDE));
   if (!results.length) return { status: 'unreadable', text: '' };
   const expected = normaliseRead(generatorId, expectedScanText(generatorId, payload));
-  const same = results.find((r) => readMatches(generatorId, normaliseRead(generatorId, r.text), expected));
+  // A plain Data Matrix with the same brackets typed in it reads as the same text, but is not a GS1 code.
+  const isGs1 = generatorId === 'gs1-data-matrix';
+  const same = results.find((r) => (!isGs1 || r.contentType === 'GS1') && readMatches(generatorId, normaliseRead(generatorId, r.text), expected));
   return same ? { status: 'match', text: same.text } : { status: 'different', text: results[0].text };
 }
 

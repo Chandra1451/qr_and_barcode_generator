@@ -30,11 +30,11 @@
   <meta property="og:description" content="Free Data Matrix (ECC 200) generator for parts, labels and internal tracking. Size fits your data, or pick a square or rectangular size. SVG, PNG or EPS.">
   <meta property="og:url" content="https://universalcodemaker.com/pages/data-matrix-generator.html">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://universalcodemaker.com/assets/og-preview.png?v=3">
+  <meta property="og:image" content="https://universalcodemaker.com/assets/og-preview.png?v=4">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Free Data Matrix ECC 200 Generator: Parts Marking & SVG">
   <meta name="twitter:description" content="Free Data Matrix (ECC 200) generator for parts, labels and internal tracking. Size fits your data, or pick a square or rectangular size. SVG, PNG or EPS.">
-  <meta name="twitter:image" content="https://universalcodemaker.com/assets/og-preview.png?v=3">
+  <meta name="twitter:image" content="https://universalcodemaker.com/assets/og-preview.png?v=4">
 
   <!-- Self-hosted fonts (declared in ../css/v2-theme.css); preload visible above the fold -->
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,7 +42,7 @@
 
   <link rel="stylesheet" href="../css/v2-theme.css?v=3.13">
   <link rel="stylesheet" href="../css/v2-pages.css?v=3.13">
-  <link rel="stylesheet" href="../css/barcode-onpage.css?v=1.36">
+  <link rel="stylesheet" href="../css/barcode-onpage.css?v=1.37">
 
   <script>
     (function () {
@@ -93,7 +93,7 @@
       "name": "Can I use this for GS1 DataMatrix on medicines?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. GS1 DataMatrix needs an FNC1 character and GS1 application identifiers, which this generator does not add. Use a tool built for GS1 DataMatrix for regulated packaging."
+        "text": "Not this page. It makes plain Data Matrix codes. The <a href=\"./gs1-data-matrix-generator.html\">GS1 Data Matrix generator</a> adds the GS1 marker and the product number, expiry date, batch and serial number. Have the printed code checked against the rules for your product before you use it on packaging."
       }
     },
     {
@@ -117,7 +117,7 @@
       "name": "What is a DMC code?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "DMC is short for Data Matrix code. ECC 200 is the version in use today, and it is the one this page makes. It makes plain Data Matrix codes, not GS1 DataMatrix codes for medicines or other regulated packaging."
+        "text": "DMC is short for Data Matrix code. ECC 200 is the version in use today, and it is the one this page makes. It makes plain Data Matrix codes. Medicines and other regulated packaging usually need a <a href=\"./gs1-data-matrix-generator.html\">GS1 Data Matrix</a>."
       }
     },
     {
@@ -244,8 +244,8 @@
         <ul><li><a href="../pages/ean-13-barcode-generator.html">EAN-13</a></li><li><a href="../pages/upc-a-barcode-generator.html">UPC-A</a></li><li><a href="../pages/isbn-book-barcode-generator.html">ISBN (books)</a></li><li><a href="../pages/itf-14-barcode-generator.html">ITF-14 (cartons)</a></li><li><a href="../pages/amazon-fba-fnsku-barcode-generator.html">Amazon FBA (FNSKU labels)</a></li><li><a href="../pages/shopify-barcode-generator.html">Shopify product barcodes</a></li></ul>
       </details>
       <details class="site-nav-group">
-        <summary>Other barcodes <span class="site-nav-count">5</span></summary>
-        <ul><li><a href="../pages/code-128-barcode-generator.html">Code 128</a></li><li><a href="../pages/code-39-barcode-generator.html">Code 39</a></li><li><a href="../pages/data-matrix-generator.html" aria-current="page">Data Matrix</a></li><li><a href="../pages/aztec-code-generator.html">Aztec</a></li><li><a href="../pages/pdf417-barcode-generator.html">PDF417</a></li></ul>
+        <summary>Other barcodes <span class="site-nav-count">6</span></summary>
+        <ul><li><a href="../pages/code-128-barcode-generator.html">Code 128</a></li><li><a href="../pages/code-39-barcode-generator.html">Code 39</a></li><li><a href="../pages/data-matrix-generator.html" aria-current="page">Data Matrix</a></li><li><a href="../pages/gs1-data-matrix-generator.html">GS1 Data Matrix</a></li><li><a href="../pages/aztec-code-generator.html">Aztec</a></li><li><a href="../pages/pdf417-barcode-generator.html">PDF417</a></li></ul>
       </details>
       <details class="site-nav-group">
         <summary>QR codes <span class="site-nav-count">12</span></summary>
@@ -298,7 +298,7 @@
         </div>
         <p id="dm-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=data-matrix">open the full studio</a>. The printing guide is below.</p>
       </section>
-      <script type="module" src="../js/bundles/barcode-onpage.js?v=1.36"></script>
+      <script type="module" src="../js/bundles/barcode-onpage.js?v=1.37"></script>
       
       <a href="../index.html?symbology=data-matrix" class="bc-full-studio">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -333,8 +333,8 @@
     </div>
   
     <div class="spec-row">
-      <dt class="spec-key">Not Supported</dt>
-      <dd class="spec-val">GS1 DataMatrix (the generator does not add FNC1 or GS1 data fields)</dd>
+      <dt class="spec-key">Gs1 Version</dt>
+      <dd class="spec-val">Has its own page: <a href="./gs1-data-matrix-generator.html">GS1 Data Matrix</a>, for a GTIN, expiry date, batch and serial number</dd>
     </div>
   
     <div class="spec-row">
@@ -408,7 +408,7 @@
         <div class="guide-block guide-mistakes">
           <h3>Common mistakes</h3>
           <ul>
-            <li><strong>Using it for GS1 DataMatrix on medicines or regulated products.</strong> This tool makes plain Data Matrix; GS1 DataMatrix needs a different data structure (see the questions below).</li>
+            <li><strong>Using it for GS1 DataMatrix on medicines or regulated products.</strong> This page makes plain Data Matrix. Use the <a href="./gs1-data-matrix-generator.html">GS1 Data Matrix generator</a> for those.</li>
             <li><strong>Cutting off the margin</strong> when placing the code on a label or part.</li>
             <li><strong>Printing too small for the scanner</strong> after scaling down.</li>
             <li><strong>Letting Auto pick different sizes across a series</strong> when labels must match: choose a fixed size in the studio.</li>
@@ -446,7 +446,7 @@
         <h3>Tiny parts or labels?</h3>
         <p>Data Matrix is a good fit.</p>
         <h3>Regulated medicine or GS1 healthcare packaging?</h3>
-        <p>You need GS1 DataMatrix, which this generator can't make.</p>
+        <p>You need a GS1 Data Matrix, which has <a href="./gs1-data-matrix-generator.html">its own page</a>.</p>
         <h3>People will scan it with phone cameras?</h3>
         <p>A QR code is the safer choice.</p>
     </section>
@@ -500,7 +500,7 @@
         <span class="faq-icon">▼</span>
       </summary>
       <div class="faq-answer">
-        <p>No. GS1 DataMatrix needs an FNC1 character and GS1 application identifiers, which this generator does not add. Use a tool built for GS1 DataMatrix for regulated packaging.</p>
+        <p>Not this page. It makes plain Data Matrix codes. The <a href="./gs1-data-matrix-generator.html">GS1 Data Matrix generator</a> adds the GS1 marker and the product number, expiry date, batch and serial number. Have the printed code checked against the rules for your product before you use it on packaging.</p>
       </div>
     </details>
   
@@ -530,7 +530,7 @@
         <span class="faq-icon">▼</span>
       </summary>
       <div class="faq-answer">
-        <p>DMC is short for Data Matrix code. ECC 200 is the version in use today, and it is the one this page makes. It makes plain Data Matrix codes, not GS1 DataMatrix codes for medicines or other regulated packaging.</p>
+        <p>DMC is short for Data Matrix code. ECC 200 is the version in use today, and it is the one this page makes. It makes plain Data Matrix codes. Medicines and other regulated packaging usually need a <a href="./gs1-data-matrix-generator.html">GS1 Data Matrix</a>.</p>
       </div>
     </details>
   
@@ -575,6 +575,14 @@
       </h2>
       <div class="related-grid">
         
+    <a href="./gs1-data-matrix-generator.html" class="related-card">
+      <span class="related-tag">2D Matrix</span>
+      <span class="related-title">
+        <span>GS1 Data Matrix Generator</span>
+        <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </span>
+    </a>
+  
     <a href="./pdf417-barcode-generator.html" class="related-card">
       <span class="related-tag">2D Stacked</span>
       <span class="related-title">
@@ -688,6 +696,7 @@
           </h2>
           <ul>
             <li><a href="./data-matrix-generator.html">Data Matrix 2D Generator</a></li>
+            <li><a href="./gs1-data-matrix-generator.html">GS1 Data Matrix Generator</a></li>
             <li><a href="./aztec-code-generator.html">Aztec Code Generator</a></li>
             <li><a href="./pdf417-barcode-generator.html">PDF417 Barcode Generator</a></li>
             <li><a href="../symbology-docs.html">Barcode &amp; QR Symbology Guides</a></li>

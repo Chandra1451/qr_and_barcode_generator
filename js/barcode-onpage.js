@@ -1,12 +1,13 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02). Each <section data-bc-onpage data-generator="…"> on a page becomes
 // a small generator that reuses the studio's format rules, check digits, renderer and exporters.
 // Markup: tools/barcode-onpage-template.mjs. Behaviour matches the original EAN-13 tool (spec 18).
-import { getGenerator } from './generators/registry.js?v=3.68';
-import { engine } from './core/engine.js?v=3.68';
-import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.68';
-import { mountSizeMarks } from './core/size-marks.js?v=3.68';
-import { mountIsbnPrice } from './core/isbn-price.js?v=3.68';
-import { mountScanCheck } from './reader/scan-check.js?v=3.68';
+import { getGenerator } from './generators/registry.js?v=3.69';
+import { engine } from './core/engine.js?v=3.69';
+import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.69';
+import { mountSizeMarks } from './core/size-marks.js?v=3.69';
+import { mountIsbnPrice } from './core/isbn-price.js?v=3.69';
+import { mountGs1Fields } from './core/gs1-fields.js?v=3.69';
+import { mountScanCheck } from './reader/scan-check.js?v=3.69';
 
 const options = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: '#000000', backgroundcolor: '#ffffff' });
 
@@ -46,6 +47,9 @@ function setup(section) {
     })
     : () => {};
 
+  // GS1 Data Matrix page: four boxes make one text, and the text to print beside the code is shown.
+  const gs1 = el('gs1-print') && mountGs1Fields({ gtin: input, expiry: el('expiry'), batch: el('batch'), serial: el('serial'), print: el('gs1-print'), printText: el('gs1-text'), copy: el('gs1-copy') }, () => changed());
+
   const sizeMarks = mountSizeMarks({ stage: preview, button: el('size') });
 
   const disableDownloads = () => {
@@ -73,6 +77,7 @@ function setup(section) {
     readyPayload = '';
     isExample = false;
     input.removeAttribute('aria-invalid');
+    gs1?.clear();
     disableDownloads();
     clearPreview();
     if (insideBox) insideBox.hidden = true;
@@ -92,11 +97,16 @@ function setup(section) {
 
   async function generate() {
     const current = ++revision;
-    let payload = input.value.trim();
     readyPayload = '';
     disableDownloads();
     clearPreview();
     if (insideBox) insideBox.hidden = true;
+    const typed = gs1?.read();
+    if (typed?.error) {
+      status.textContent = typed.error;
+      return;
+    }
+    let payload = typed ? typed.text : input.value.trim();
     const validation = engine.validate(generator, payload);
     if (!validation.valid) {
       input.setAttribute('aria-invalid', 'true');
@@ -124,7 +134,11 @@ function setup(section) {
       preview.replaceChildren(canvas);
       sizeMarks.draw(canvas, generator, options);
       readyPayload = payload;
-      if (isText) {
+      if (gs1) {
+        canvas.setAttribute('aria-label', `${name} code: ${payload}`);
+        gs1.show(payload);
+        status.textContent = `${isExample ? 'Demonstration only. ' : ''}${typed.padded ? 'Zeros were put in front of the GTIN to make 14 digits. ' : ''}Ready to download.`;
+      } else if (isText) {
         canvas.setAttribute('aria-label', `${name} code`);
         inside.textContent = payload;
         insideBox.hidden = false;
@@ -158,7 +172,8 @@ function setup(section) {
   input.addEventListener('input', () => { price?.refresh(); changed(); });
   form.addEventListener('submit', (event) => { event.preventDefault(); void generate(); });
   exampleButton.addEventListener('click', () => {
-    input.value = generator.schema.defaultPayload;
+    if (gs1) gs1.example();
+    else input.value = generator.schema.defaultPayload;
     price?.refresh();
     changed();
     isExample = true;
@@ -169,7 +184,7 @@ function setup(section) {
     const payload = readyPayload;
     const previousMessage = status.textContent;
     downloads.forEach((item) => { item.disabled = true; });
-    const boxes = [input, priceChoice, priceInput].filter(Boolean);
+    const boxes = gs1 ? gs1.boxes : [input, priceChoice, priceInput].filter(Boolean);
     boxes.forEach((box) => { box.disabled = true; });
     generateButton.disabled = exampleButton.disabled = true;
     status.textContent = 'Preparing your download…';
