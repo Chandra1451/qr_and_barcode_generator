@@ -985,7 +985,7 @@ test('STATIC-WORD-03 the Data Matrix size chart matches what the site draws, and
     ['crypto-qr-code-generator', 'solana-qr-code', 'Make a Solana QR code'],
     ['isbn-book-barcode-generator', 'isbn-barcode-with-price', 'ISBN barcode with price'],
     ['shopify-barcode-generator', 'price-tags', 'Print price tags for Shopify products'],
-  ]) expect(readSiteFile(`pages/${file}.html`), file).toContain(`id="${id}" aria-labelledby="${id}-title">\n      <h2 id="${id}-title">${title}</h2>`);
+  ]) expect(readSiteFile(`pages/${file}.html`).replace(/\r\n/g, '\n'), file).toContain(`id="${id}" aria-labelledby="${id}-title">\n      <h2 id="${id}-title">${title}</h2>`);
   expect(page, 'the page says it does not make GS1 DataMatrix').toContain('not GS1 DataMatrix codes');
   expect(readSiteFile('pages/barcode-for-products-in-india.html')).toContain('<h2 id="amazon-in-title">Barcodes and UPC codes for Amazon India</h2>');
 });

@@ -158,6 +158,11 @@ test('PRICE-06 studio: the menu sets the price, and an impossible one is not dro
 });
 
 const NUMBER_FORMATS = ['ean-13', 'upc-a', 'isbn', 'code-128', 'code-39', 'itf-14'];
+// On phones the colour settings start folded away.
+const openColours = async (page) => {
+  if (!(await page.locator('#ctrl-barcodeColor').isVisible())) await page.locator('#styling-accordion .accordion-toggle').first().click();
+  await expect(page.locator('#ctrl-barcodeColor')).toBeVisible();
+};
 const svgColours = async (studio, page) => {
   const svg = (await studio.download(page.locator('#btn-download-svg'))).buffer.toString();
   return [...new Set(svg.match(/#[0-9a-f]{6}/gi).map((c) => c.toLowerCase()))].sort();
@@ -166,6 +171,7 @@ const svgColours = async (studio, page) => {
 for (const id of NUMBER_FORMATS) {
   test(`NUMCOL-01 ${id}: the numbers and frame follow the bars, or take their own colour`, async ({ studio, page }) => {
     await studio.open(`?symbology=${id}`);
+    await openColours(page);
     await studio.setControl('barcodeColor', '#ffffff');
     await studio.setControl('barcodeBgColor', '#14532d');
     await studio.waitForStableRender();
@@ -183,6 +189,7 @@ for (const id of NUMBER_FORMATS) {
 
 test('NUMCOL-02 a ready-made colour set colours the numbers too, and 2D codes have no number colour', async ({ studio, page }) => {
   await studio.open('?symbology=ean-13');
+  await openColours(page);
   await studio.setControl('barcodeTextMatch', false);
   await studio.setControl('barcodeTextColor', '#b91c1c');
   await expect(page.locator('#barcode-text-color-row')).toBeVisible();
@@ -197,10 +204,12 @@ test('NUMCOL-02 a ready-made colour set colours the numbers too, and 2D codes ha
 
 test('NUMCOL-03 "Use my last look" brings the number colour back', async ({ studio, page }) => {
   await studio.open('?symbology=ean-13');
+  await openColours(page);
   await studio.setControl('barcodeTextMatch', false);
   await studio.setControl('barcodeTextColor', '#b91c1c');
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('ucm_last_look'))?.barcode?.barcodeTextColor)).toBe('#b91c1c');
   await studio.open('?symbology=ean-13');
+  await openColours(page);
   await expect(studio.control('barcodeTextMatch')).toBeChecked();
   await page.locator('#btn-use-last-look').click();
   await expect(studio.control('barcodeTextMatch')).not.toBeChecked();
