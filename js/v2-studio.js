@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.66';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.66';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.67';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.67';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,20 +23,21 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.66';
-import { isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.66';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.66';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.66';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.66';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.66';
-import { mountSavedLook } from './core/saved-look.js?v=3.66';
-import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.66';
-import { mountScanCheck } from './reader/scan-check.js?v=3.66';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.66';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.66';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.66';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.66';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.66';
+} from './generators/registry.js?v=3.67';
+import { isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.67';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.67';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.67';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.67';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.67';
+import { mountSizeMarks } from './core/size-marks.js?v=3.67';
+import { mountSavedLook } from './core/saved-look.js?v=3.67';
+import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.67';
+import { mountScanCheck } from './reader/scan-check.js?v=3.67';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.67';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.67';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.67';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.67';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.67';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -46,7 +47,7 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.66';
+} from './export/label-maker.js?v=3.67';
 
 class V2StudioApp {
   constructor() {
@@ -1242,6 +1243,9 @@ class V2StudioApp {
       this.applyControlHints(payload, options);
       this.miniPreview?.draw(isQR ? this.dom.qrStyledContainer.querySelector('canvas') : this.dom.previewCanvas, this.currentGenerator.name, this.cornerRadius);
 
+      if (isQR) this.sizeMarks?.clear(true);
+      else this.sizeMarks?.draw(this.dom.previewCanvas, this.currentGenerator, options);
+
       // Trigger Laser Sweep Animation
       this.triggerLaserSweep();
 
@@ -1424,6 +1428,7 @@ class V2StudioApp {
   /* --- Barcode Styling Suite & Presets --- */
   bindBarcodeStylingEvents() {
     bindControlInputs();
+    this.sizeMarks = mountSizeMarks({ stage: this.dom.previewStage, button: document.getElementById('btn-toggle-size') });
     this.miniPreview = mountMiniPreview({ stage: this.dom.previewStage, deck: document.querySelector('.options-deck') });
     // "Use black on white" presses the ready-made Black set, which also ends a transparent background.
     document.querySelectorAll('.dark-bg-note button').forEach((btn) => btn.addEventListener('click', () => {

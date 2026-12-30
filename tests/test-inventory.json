@@ -1527,7 +1527,20 @@
    "46-isbn-price.spec.mjs › PRICE-03 isbn page: the typed price is in the downloaded barcode, and the code box is locked",
    "46-isbn-price.spec.mjs › PRICE-04 isbn page: a missing or impossible price stops the barcode",
    "46-isbn-price.spec.mjs › PRICE-05 isbn page: a code typed after the ISBN still works and is the one shown",
-   "46-isbn-price.spec.mjs › PRICE-06 studio: the menu sets the price, and an impossible one is not dropped silently"
+   "46-isbn-price.spec.mjs › PRICE-06 studio: the menu sets the price, and an impossible one is not dropped silently",
+   "47-size-marks.spec.mjs › SIZE-01 code-128: the size shown is the size in the downloaded file",
+   "47-size-marks.spec.mjs › SIZE-01 code-39: the size shown is the size in the downloaded file",
+   "47-size-marks.spec.mjs › SIZE-01 ean-13: the size shown is the size in the downloaded file",
+   "47-size-marks.spec.mjs › SIZE-01 isbn: the size shown is the size in the downloaded file",
+   "47-size-marks.spec.mjs › SIZE-01 itf-14: the size shown is the size in the downloaded file",
+   "47-size-marks.spec.mjs › SIZE-01 upc-a: the size shown is the size in the downloaded file",
+   "47-size-marks.spec.mjs › SIZE-02 aztec: the lines sit around the whole code",
+   "47-size-marks.spec.mjs › SIZE-02 data-matrix: the lines sit around the whole code",
+   "47-size-marks.spec.mjs › SIZE-02 pdf417: the lines sit around the whole code",
+   "47-size-marks.spec.mjs › SIZE-03 the switch, a new bar height, wrong input and QR codes",
+   "47-size-marks.spec.mjs › SIZE-04 any colours give the same size",
+   "47-size-marks.spec.mjs › SIZE-05 lines and buttons stay inside the panel on narrow phones",
+   "47-size-marks.spec.mjs › SIZE-06 the ISBN page shows the size with its price barcode"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2057,7 +2070,20 @@
    "46-isbn-price.spec.mjs › PRICE-03 isbn page: the typed price is in the downloaded barcode, and the code box is locked",
    "46-isbn-price.spec.mjs › PRICE-04 isbn page: a missing or impossible price stops the barcode",
    "46-isbn-price.spec.mjs › PRICE-05 isbn page: a code typed after the ISBN still works and is the one shown",
-   "46-isbn-price.spec.mjs › PRICE-06 studio: the menu sets the price, and an impossible one is not dropped silently"
+   "46-isbn-price.spec.mjs › PRICE-06 studio: the menu sets the price, and an impossible one is not dropped silently",
+   "47-size-marks.spec.mjs › SIZE-01 code-128: the size shown is the size in the downloaded file",
+   "47-size-marks.spec.mjs › SIZE-01 code-39: the size shown is the size in the downloaded file",
+   "47-size-marks.spec.mjs › SIZE-01 ean-13: the size shown is the size in the downloaded file",
+   "47-size-marks.spec.mjs › SIZE-01 isbn: the size shown is the size in the downloaded file",
+   "47-size-marks.spec.mjs › SIZE-01 itf-14: the size shown is the size in the downloaded file",
+   "47-size-marks.spec.mjs › SIZE-01 upc-a: the size shown is the size in the downloaded file",
+   "47-size-marks.spec.mjs › SIZE-02 aztec: the lines sit around the whole code",
+   "47-size-marks.spec.mjs › SIZE-02 data-matrix: the lines sit around the whole code",
+   "47-size-marks.spec.mjs › SIZE-02 pdf417: the lines sit around the whole code",
+   "47-size-marks.spec.mjs › SIZE-03 the switch, a new bar height, wrong input and QR codes",
+   "47-size-marks.spec.mjs › SIZE-04 any colours give the same size",
+   "47-size-marks.spec.mjs › SIZE-05 lines and buttons stay inside the panel on narrow phones",
+   "47-size-marks.spec.mjs › SIZE-06 the ISBN page shows the size with its price barcode"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2338,7 +2364,8 @@
   "e2e/specs/43-scanner-camera.spec.mjs": 33,
   "e2e/specs/44-rectangular-data-matrix.spec.mjs": 30,
   "e2e/specs/45-label-fit.spec.mjs": 26,
-  "e2e/specs/46-isbn-price.spec.mjs": 58
+  "e2e/specs/46-isbn-price.spec.mjs": 58,
+  "e2e/specs/47-size-marks.spec.mjs": 33
  },
  "allowedSkips": [
   {

@@ -3,34 +3,35 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js cb5993d9e41085e4575a1f45ba211fed56f0429217ec3ea4508a4c724af026c8
+// source js/core/engine.js 47d805e586670df36b81617f2adee4904d82eb74a9353e295458288d89ff3e2a
 // source js/core/isbn-price.js 1dcae8f6d1661c6b8a025a53fd63a63c1aa4dd1ea6a75e5dfaa10f9b1ecf4103
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 7aac881d8feb30f34efadeb1a9ef884f395929255357b67e56967c5ee0094903
+// source js/core/mini-preview.js 7c11375dfa98268a7ccdc0485ed780ccf6b2d17886a7ca090376edfa38aca649
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
-// source js/export/batch-exporter.js 21b59168115d713b4f5a828a67bdb23543078f38ed148e3c83b1373b1ed8ae8a
+// source js/core/size-marks.js d8c9d30d1d37f6a46ed36b1fd0a98d2d788c0b3646f07fa3d8471e0f907b9850
+// source js/export/batch-exporter.js e229fb9fb1be5068ac335b2e5a59879f7111972cd782788f87cad32efd02b7f8
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 3860c5f1b78a42e6f80579251a2147df0dfb396adf7d442319512e6798b94550
-// source js/export/label-maker.js 057366c053331c8136ef614aafbefdaedec18861372d8b6ac45dd27853992bb5
-// source js/export/pdf-exporter.js 90bc93664e585cc2bf70f51a1287a65d2a8fd3fbbfcd3ff8bbe8f2d9702443ca
+// source js/export/image-exporter.js c1a207da6146a05b1c63af24947001d988b85ddd6aa7f2f868ef0c7ec8219b49
+// source js/export/label-maker.js 148eb526bd2a6f41395b718e496e53ef0234ab5b3f28476e29747035610766fd
+// source js/export/pdf-exporter.js f9efe2cfe2650c7a15a938b6c6b537e1832a14ff4ac406f953361ff6d9075f76
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 200fbc62aadc1853b917a69b7ba2d0713307c6552c25ccb251df0b4f942c8be8
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 50d8987a2e44f1830f900dec8b60051dc3474ae80146401f9e0a9630743d0d5c
 // source js/generators/logistics/code-39.js d92363cc9331907b5fe51402e1503dbb7fabccd2db5bd6cb64c319ed20ffabcb
-// source js/generators/logistics/itf-14.js f94ac5cd56e3978657db159d421c99987a27fffcc2d5509d2e9065fe343253ae
-// source js/generators/registry.js c9115f4d2606dbab3967ba2f4e54ec2271e7e533b6e397e3be9315f78073d4b7
-// source js/generators/retail/ean-13.js 8d71e937dbb254e681473034bb20d22f35f8fa0ac88164fc7e71bea37f68ea26
-// source js/generators/retail/isbn.js 654c985503be93379eb13201fe91360945166fe4e954a6d282206d8eb7c5f523
-// source js/generators/retail/upc-a.js 2b3a17dfb5ee3a7e78e3a12c581a1a829fd971edde97dbaaf30f79562827f8cf
+// source js/generators/logistics/itf-14.js 6cda80820cb18c9945097cdff1bf0b58ba347047a542e92a089064728928cc97
+// source js/generators/registry.js 65de58e710e162d33f2de03d500602abf73c21f8f09124253d507fe0bace817e
+// source js/generators/retail/ean-13.js ef1b12c57f18889c5c158cb9043a504faefd265e70800f5bc298f1cf5e59c556
+// source js/generators/retail/isbn.js 6484bef73d67a811f22a26e3cd7c583642b3f66902dbcfd4df7605e7ab176b8f
+// source js/generators/retail/upc-a.js 226501875e4d52fc6dda45eeff090a76a69db3b95d2cc583ec737deeaa7a69a9
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js a900da48ffc4a6d57e2dc456698b456c77b0a568027326ae0f0accfb1fad7d12
-// source js/v2-studio.js 104fe75d79f17dc9fd830b7513268d784cb50c42fb45bf3d468b137981ab5abe
+// source js/reader/scan-check.js f3e5c6694084b9b9274ff358ae9dabbed9a753e3ab30d655a18b7a53a8a4ffb9
+// source js/v2-studio.js 194270ebfe8b91d604a5e183e1b9cc23991c690d31639387514e8739e578363d
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code 77ad2cf57d2eef762b983704f3ae1986c36572689b38008d595a0a59cfaa4023
+// code 892c50985c3da71fee9260ef3151751f25b6f4b4597c12163a74b45251a6bb3c
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -1059,8 +1060,8 @@ var POINT_MM = 25.4 / 72;
 function moduleMmOf(generator) {
   return Number(generator?.moduleMm) || POINT_MM;
 }
-function bwipHeightMm(mm, moduleMm) {
-  return Number(mm) * POINT_MM / (Number(moduleMm) || POINT_MM);
+function bwipHeightMm(mm2, moduleMm) {
+  return Number(mm2) * POINT_MM / (Number(moduleMm) || POINT_MM);
 }
 function pngDpiFor(generator, scale) {
   return 25.4 * (Number(scale) || 3) / moduleMmOf(generator);
@@ -2474,6 +2475,157 @@ function mountMiniPreview({ stage, deck }) {
       latest++;
       text.textContent = "Check what you typed";
       bar.classList.add("mini-preview-stale");
+    }
+  };
+}
+
+// js/core/size-marks.js
+var SVG = "http://www.w3.org/2000/svg";
+var LINE = "#d92335";
+var FLAT = ["data-matrix", "aztec", "pdf417"];
+function inkBox(canvas, { flat = false, bar = "#000000" } = {}) {
+  const { width, height } = canvas;
+  if (!width || !height) return null;
+  const px = new Uint32Array(canvas.getContext("2d").getImageData(0, 0, width, height).data.buffer);
+  const probe = document.createElement("canvas").getContext("2d");
+  probe.fillStyle = bar;
+  probe.fillRect(0, 0, 1, 1);
+  const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+  const ink = (x, y) => {
+    const v = px[y * width + x];
+    return v >>> 24 > 127 && Math.abs((v & 255) - r) + Math.abs((v >>> 8 & 255) - g) + Math.abs((v >>> 16 & 255) - b) < 60;
+  };
+  if (flat) {
+    const box = { left: width, right: 0, top: height, bottom: 0 };
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if (!ink(x, y)) continue;
+        box.left = Math.min(box.left, x);
+        box.right = Math.max(box.right, x + 1);
+        box.top = Math.min(box.top, y);
+        box.bottom = y + 1;
+      }
+    }
+    return box.right ? box : null;
+  }
+  let best = { from: 0, length: 0 };
+  let from = 0;
+  const hasInk = (y) => {
+    for (let x = 0; x < width; x++) if (ink(x, y)) return true;
+    return false;
+  };
+  const sameAsAbove = (y) => {
+    for (let x = 0; x < width; x++) if (ink(x, y) !== ink(x, y - 1)) return false;
+    return true;
+  };
+  for (let y = 1; y <= height; y++) {
+    if (y < height && sameAsAbove(y)) continue;
+    if (y - from > best.length && hasInk(from)) best = { from, length: y - from };
+    from = y;
+  }
+  if (!best.length) return null;
+  const row = best.from + (best.length >> 1);
+  const spans = /* @__PURE__ */ new Map();
+  let left = -1;
+  let right = 0;
+  for (let x = 0; x < width; x++) {
+    if (!ink(x, row)) continue;
+    if (left < 0) left = x;
+    right = x + 1;
+    let top2 = row;
+    let bottom2 = row + 1;
+    while (top2 > 0 && ink(x, top2 - 1)) top2--;
+    while (bottom2 < height && ink(x, bottom2)) bottom2++;
+    const key = `${top2} ${bottom2}`;
+    spans.set(key, (spans.get(key) || 0) + 1);
+  }
+  const [top, bottom] = [...spans].sort((a, b2) => b2[1] - a[1])[0][0].split(" ").map(Number);
+  return { left, right, top, bottom };
+}
+var mm = (value) => `${value.toFixed(1)} mm`;
+var inch = (value) => `${(value / 25.4).toFixed(2)} in`;
+function mountSizeMarks({ stage, button }) {
+  if (!stage || !button) return { draw() {
+  }, clear() {
+  } };
+  let on = false;
+  let shown2 = null;
+  const layer = document.createElementNS(SVG, "svg");
+  layer.setAttribute("class", "size-marks");
+  layer.setAttribute("aria-hidden", "true");
+  layer.setAttribute("pointer-events", "none");
+  const note = document.createElement("p");
+  note.className = "size-marks-note";
+  const add = (name, attributes, text) => {
+    const node = document.createElementNS(SVG, name);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    if (text) node.textContent = text;
+    layer.append(node);
+  };
+  const line = (x1, y1, x2, y2, faint) => add("line", { x1, y1, x2, y2, stroke: LINE, "stroke-width": faint ? 1 : 1.5, ...faint ? { "stroke-dasharray": "3 3" } : {} });
+  const words = (x, y, text) => add("text", { x, y, "text-anchor": "middle", fill: "currentColor", "font-size": 12, "font-weight": 700 }, text);
+  function paint() {
+    layer.replaceChildren();
+    layer.remove();
+    note.remove();
+    stage.classList.toggle("size-marks-on", Boolean(on && shown2));
+    if (!on || !shown2) return;
+    const { canvas, box, wide, tall, words: caption } = shown2;
+    note.textContent = caption;
+    stage.append(layer, note);
+    const k = canvas.clientWidth / canvas.width;
+    const x0 = canvas.offsetLeft;
+    const y0 = canvas.offsetTop;
+    const [left, right, top, bottom] = [x0 + box.left * k, x0 + box.right * k, y0 + box.top * k, y0 + box.bottom * k];
+    const y = y0 - 9;
+    const x = x0 - 9;
+    line(left, y - 5, left, top, true);
+    line(right, y - 5, right, top, true);
+    line(x - 5, top, left, top, true);
+    line(x - 5, bottom, left, bottom, true);
+    line(left, y, right, y);
+    line(x, top, x, bottom);
+    for (const end of [left, right]) line(end, y - 5, end, y + 5);
+    for (const end of [top, bottom]) line(x - 5, end, x + 5, end);
+    words((left + right) / 2, y - 9, `${mm(wide)} (${inch(wide)})`);
+    words(x - 33, (top + bottom) / 2 - 3, mm(tall));
+    words(x - 33, (top + bottom) / 2 + 12, inch(tall));
+  }
+  new ResizeObserver(() => {
+    if (on && shown2) paint();
+  }).observe(stage);
+  button.addEventListener("click", () => {
+    on = !on;
+    button.setAttribute("aria-pressed", String(on));
+    button.classList.toggle("active", on);
+    paint();
+  });
+  return {
+    /** Measure the barcode that `canvas` shows now. */
+    draw(canvas, generator, { scale, height, barcolor = "#000000" }) {
+      const flat = FLAT.includes(generator.id);
+      const box = inkBox(canvas, { flat, bar: `#${String(barcolor).replace("#", "")}` });
+      button.hidden = false;
+      button.disabled = false;
+      if (!box) {
+        shown2 = null;
+        paint();
+        return;
+      }
+      const perPixel = moduleMmOf(generator) / (Number(scale) || 3);
+      const wide = (box.right - box.left) * perPixel;
+      const drawn = (box.bottom - box.top) * perPixel;
+      const tall = Math.abs(drawn - Number(height)) < 2.5 * perPixel && !flat ? Number(height) : drawn;
+      const what = flat ? "code" : generator.id === "itf-14" ? "black frame" : "bars";
+      shown2 = { canvas, box, wide, tall, words: `Size when printed at 100%. Measure the ${what}, not the white space.` };
+      paint();
+    },
+    /** Nothing to measure: no preview yet, or a QR code (`hideButton`), which has no set size. */
+    clear(hideButton = false) {
+      shown2 = null;
+      button.hidden = hideButton;
+      button.disabled = true;
+      paint();
     }
   };
 }
@@ -4391,8 +4543,8 @@ function renderLabelSheetPreview(sheetCanvas, labelCanvas, presetId) {
   ctx.lineWidth = 1;
   for (const p of positions) {
     const at = placeLabel(p, preset);
-    ctx.drawImage(labelCanvas, ...[at.x, at.y, at.width, at.height].map((mm) => mm * PX_PER_MM));
-    ctx.strokeRect(...[p.x, p.y, p.width, p.height].map((mm) => mm * PX_PER_MM));
+    ctx.drawImage(labelCanvas, ...[at.x, at.y, at.width, at.height].map((mm2) => mm2 * PX_PER_MM));
+    ctx.strokeRect(...[p.x, p.y, p.width, p.height].map((mm2) => mm2 * PX_PER_MM));
   }
   const { scale, width, height } = placeLabel(positions[0], preset);
   return { template, scale, fills: template.labelWidth - width < 1 && template.labelHeight - height < 1 };
@@ -5505,6 +5657,8 @@ var V2StudioApp = class {
       }
       this.applyControlHints(payload, options);
       this.miniPreview?.draw(isQR ? this.dom.qrStyledContainer.querySelector("canvas") : this.dom.previewCanvas, this.currentGenerator.name, this.cornerRadius);
+      if (isQR) this.sizeMarks?.clear(true);
+      else this.sizeMarks?.draw(this.dom.previewCanvas, this.currentGenerator, options);
       this.triggerLaserSweep();
       this.updateScanabilityMeter(isQR);
       const restorable = !isQR || this.activeWizardId === "url";
@@ -5664,6 +5818,7 @@ var V2StudioApp = class {
   /* --- Barcode Styling Suite & Presets --- */
   bindBarcodeStylingEvents() {
     bindControlInputs();
+    this.sizeMarks = mountSizeMarks({ stage: this.dom.previewStage, button: document.getElementById("btn-toggle-size") });
     this.miniPreview = mountMiniPreview({ stage: this.dom.previewStage, deck: document.querySelector(".options-deck") });
     document.querySelectorAll(".dark-bg-note button").forEach((btn) => btn.addEventListener("click", () => {
       const isQR = this.currentGenerator?.id === "qr-code";
@@ -6254,8 +6409,8 @@ var V2StudioApp = class {
       if (this.dom.labelDimensionBadge) {
         const sheet = AVERY_TEMPLATES[preset.averyTemplateId];
         const catLabel = preset.category === "thermal" ? "Thermal Roll" : preset.id === "amazon-fnsku-5160" ? "30 per sheet / Roll" : sheet ? `${sheet.perSheet} per sheet` : "Sheet";
-        const inch = (v) => Number(v.toFixed(3));
-        this.dom.labelDimensionBadge.textContent = `${inch(preset.widthIn)}" × ${inch(preset.heightIn)}" • ${preset.widthMm}mm × ${preset.heightMm}mm (${catLabel})`;
+        const inch2 = (v) => Number(v.toFixed(3));
+        this.dom.labelDimensionBadge.textContent = `${inch2(preset.widthIn)}" × ${inch2(preset.heightIn)}" • ${preset.widthMm}mm × ${preset.heightMm}mm (${catLabel})`;
       }
       this.renderLabelPreview();
     });

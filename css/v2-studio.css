@@ -2339,6 +2339,7 @@ h1, h2, h3, h4 {
 }
 
 /* Scan line: a small switch, drawn like the switches in the options, shows on and off. */
+#btn-toggle-size.active,
 #btn-toggle-laser.active {
   border-color: var(--border);
   box-shadow: none;
@@ -2367,14 +2368,73 @@ h1, h2, h3, h4 {
   transition: transform 0.18s ease;
 }
 
+#btn-toggle-size.active .scan-line-switch,
 #btn-toggle-laser.active .scan-line-switch {
   background: var(--sensor-green);
 }
 
+#btn-toggle-size.active .scan-line-switch::before,
 #btn-toggle-laser.active .scan-line-switch::before {
   background: #ffffff;
   transform: translateX(12px);
 }
+
+/* "Show size" (js/core/size-marks.js): room for the lines, inside the same fixed stage */
+.stage-tool-btn[hidden] { display: none; }
+
+.size-word-short { display: none; }
+
+@media (max-width: 420px) {
+  .size-word-long { display: none; }
+  .size-word-short { display: inline; }
+}
+
+/* Three buttons leave no room for the note, and the buttons below say the same. */
+.stage-toolbar:has(#btn-toggle-size:not([hidden])) .stage-toolbar-note { display: none; }
+.stage-toolbar:has(#btn-toggle-size:not([hidden])) .stage-toolbar-buttons { flex: 1; justify-content: flex-end; }
+
+.size-marks-on .preview-grid-texture { display: none; } /* its corners would cross the note */
+
+.preview-stage.size-marks-on {
+  padding: 2.75rem 1.25rem 3.25rem 5.25rem;
+}
+
+.preview-stage.size-marks-on #preview-canvas {
+  max-height: 100% !important;
+  min-height: 0;
+}
+
+.size-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+.size-marks text {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+}
+
+.size-marks-note {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 0.5rem;
+  margin: 0;
+  z-index: 3;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.preview-stale .size-marks,
+.preview-stale .size-marks-note { display: none; }
 
 /* The words "on" and "off", for screen readers */
 .laser-status-tag {
@@ -2389,6 +2449,7 @@ h1, h2, h3, h4 {
 /* Phones: the note says what the buttons below already say, and it wrapped onto two lines. */
 @media (max-width: 600px) {
   .stage-toolbar-note { display: none; }
+  .stage-toolbar-buttons:has(#btn-toggle-size:not([hidden])) .stage-tool-btn > svg { display: none; }
   .stage-toolbar-buttons { flex: 1; }
   .stage-toolbar-buttons .stage-tool-btn {
     flex: 1;
@@ -2397,11 +2458,18 @@ h1, h2, h3, h4 {
   }
 }
 
+/* Three buttons on one row on phones */
+@media (max-width: 420px) {
+  .stage-toolbar-buttons:has(#btn-toggle-size:not([hidden])) { gap: 0.4rem; }
+  .stage-toolbar-buttons:has(#btn-toggle-size:not([hidden])) .stage-tool-btn { gap: 0.3rem; padding-left: 0.3rem; padding-right: 0.3rem; font-size: 0.73rem; }
+}
+
 /* The narrowest phones: both buttons still end inside the toolbar's own margin. */
 @media (max-width: 350px) {
   .stage-toolbar { padding-left: 0.75rem; padding-right: 0.75rem; }
   .stage-toolbar-buttons { gap: 0.4rem; }
   .stage-toolbar-buttons .stage-tool-btn { gap: 0.3rem; padding-left: 0.35rem; padding-right: 0.35rem; }
+  .stage-toolbar-buttons:has(#btn-toggle-size:not([hidden])) .stage-tool-btn { gap: 0.2rem; padding-left: 0.2rem; padding-right: 0.2rem; font-size: 0.7rem; }
 }
 
 

@@ -176,7 +176,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.13">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.36">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.37">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.2">
   <script type="module" src="js/core/site-nav.js?v=1.2"></script>
@@ -821,6 +821,13 @@
                   <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
                 </svg>
                 Preview BG
+              </button>
+              <button type="button" class="stage-tool-btn" id="btn-toggle-size" title="Show or hide the size this barcode prints at" aria-pressed="false" hidden>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 5v14M21 5v14M3 12h18M7 9l-4 3 4 3M17 9l4 3-4 3"/>
+                </svg>
+                <span><span class="size-word-long">Show size</span><span class="size-word-short">Size</span></span>
+                <span class="scan-line-switch" aria-hidden="true"></span>
               </button>
             </div>
           </div>
@@ -1706,6 +1713,6 @@
     };
   })();
   </script>
-  <script type="module" src="js/bundles/studio.js?v=3.66" onerror="ucmStudioFailed(this)"></script>
+  <script type="module" src="js/bundles/studio.js?v=3.67" onerror="ucmStudioFailed(this)"></script>
 </body>
 </html>

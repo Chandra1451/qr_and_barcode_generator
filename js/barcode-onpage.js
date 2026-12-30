@@ -1,11 +1,12 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02). Each <section data-bc-onpage data-generator="…"> on a page becomes
 // a small generator that reuses the studio's format rules, check digits, renderer and exporters.
 // Markup: tools/barcode-onpage-template.mjs. Behaviour matches the original EAN-13 tool (spec 18).
-import { getGenerator } from './generators/registry.js?v=3.66';
-import { engine } from './core/engine.js?v=3.66';
-import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.66';
-import { mountIsbnPrice } from './core/isbn-price.js?v=3.66';
-import { mountScanCheck } from './reader/scan-check.js?v=3.66';
+import { getGenerator } from './generators/registry.js?v=3.67';
+import { engine } from './core/engine.js?v=3.67';
+import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.67';
+import { mountSizeMarks } from './core/size-marks.js?v=3.67';
+import { mountIsbnPrice } from './core/isbn-price.js?v=3.67';
+import { mountScanCheck } from './reader/scan-check.js?v=3.67';
 
 const options = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: '#000000', backgroundcolor: '#ffffff' });
 
@@ -45,6 +46,8 @@ function setup(section) {
     })
     : () => {};
 
+  const sizeMarks = mountSizeMarks({ stage: preview, button: el('size') });
+
   const disableDownloads = () => {
     resetCheck();
     downloads.forEach((button) => { button.disabled = true; });
@@ -53,6 +56,7 @@ function setup(section) {
   const clearPreview = (message = 'Your barcode will appear here.') => {
     const hint = document.createElement('p');
     hint.textContent = message;
+    sizeMarks.clear();
     preview.replaceChildren(hint);
   };
   // The number as it will be printed: with the calculated last digit when one was left off.
@@ -118,6 +122,7 @@ function setup(section) {
       if (current !== revision) return;
       canvas.setAttribute('role', 'img');
       preview.replaceChildren(canvas);
+      sizeMarks.draw(canvas, generator, options);
       readyPayload = payload;
       if (isText) {
         canvas.setAttribute('aria-label', `${name} code`);

@@ -5,7 +5,7 @@
 // The pages load js/bundles/barcode-onpage.js, built from js/barcode-onpage.js by tools/build-bundles.mjs (UCM-LOAD-02).
 import { PRICE_CHOICES } from '../js/core/isbn-price.js';
 
-export const BARCODE_ONPAGE_VERSION = '1.34';
+export const BARCODE_ONPAGE_VERSION = '1.35';
 
 // Print note for the number formats (group 1). Text formats (group 3) give their own `printNote`.
 const NUMBER_PRINT_NOTE = 'Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run.';
@@ -99,6 +99,7 @@ export function barcodeOnpageHtml(slug) {
           </form>
           <div class="bc-result">
             <div id="${p}-preview" class="bc-preview" aria-label="Barcode preview"><p>Your barcode will appear here.</p></div>
+            <button type="button" id="${p}-size" class="bc-size" aria-pressed="false" disabled>Show printed size</button>
             <p id="${p}-status" class="bc-status" role="status" aria-live="polite" aria-atomic="true">${c.startHint}</p>${isText ? `\n            <details class="bc-inside" id="${p}-inside-box" hidden><summary>What's inside this code</summary><code id="${p}-inside"></code></details>` : ''}
             <div class="bc-downloads" aria-label="Barcode downloads"><button type="button" data-bc-export="svg" disabled>Download SVG</button><button type="button" data-bc-export="png2" disabled>PNG 2×</button><button type="button" data-bc-export="png4" disabled>PNG 4×</button></div>
             <div class="bc-check"><button type="button" id="${p}-check" disabled>Check it scans</button><p id="${p}-check-result" class="scan-check-output" role="status" aria-live="polite" hidden></p></div>
