@@ -347,7 +347,7 @@
    "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 data-matrix: \"Size\" changes the preview on first use",
    "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 ean-13: \"Bar Height\" changes the preview on first use",
    "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 gs1-data-matrix: \"Size\" changes the preview on first use",
-   "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 isbn: \"Gap to the price barcode\" changes the preview on first use",
+   "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 isbn: \"Bar Height\" changes the preview on first use",
    "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 itf-14: \"Bar Height\" changes the preview on first use",
    "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 pdf417: \"Size\" changes the preview on first use",
    "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 upc-a: \"Bar Height\" changes the preview on first use",

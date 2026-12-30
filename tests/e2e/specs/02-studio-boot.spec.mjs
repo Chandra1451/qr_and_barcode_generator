@@ -149,7 +149,7 @@ test.describe('BOOT · QR styling bars work right after load', () => {
 
 test.describe('BOOT · every generator reacts to its first slider on a fresh load', () => {
   for (const g of BARCODE_GENERATORS) {
-    const slider = g.controls.find((c) => c.type === 'slider');
+    const slider = g.controls.find((c) => c.type === 'slider' && c.id !== 'addongap'); // the gap slider is hidden until there is a price
     if (!slider) continue;
     test(`BOOT-10 ${g.id}: "${slider.label}" changes the preview on first use`, async ({ studio }) => {
       await studio.open(`?symbology=${g.id}`);
