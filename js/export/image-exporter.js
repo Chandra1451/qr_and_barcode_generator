@@ -8,9 +8,9 @@
  * - Direct 1-click clipboard copy
  */
 
-import { engine, applyCanvasCornerRadius, svgWithRoundedCorners } from '../core/engine.js?v=3.67';
-import { svgToEps } from './eps-exporter.js?v=3.67';
-import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize, epsPtPerUnit } from '../core/print-size.js?v=3.67';
+import { engine, applyCanvasCornerRadius, svgWithRoundedCorners } from '../core/engine.js?v=3.68';
+import { svgToEps } from './eps-exporter.js?v=3.68';
+import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize, epsPtPerUnit } from '../core/print-size.js?v=3.68';
 
 /**
  * Injects a rounded clipPath into an SVG XML string to export lossless rounded corners

@@ -46,6 +46,16 @@ export default {
       unit: "mm"
     },
     {
+      id: "textheight",
+      type: "slider",
+      label: "Text size",
+      min: 2, // GS1's advice for the text next to a barcode: at least 2 mm high (General Specifications 26.0, 4.14)
+      max: 5.5,
+      step: 0.1,
+      default: 3.1,
+      unit: "mm"
+    },
+    {
       id: "scale",
       type: "slider",
       label: "Size",
@@ -74,6 +84,8 @@ export default {
       scale: options.scale || 3,
       height: options.height || 35,
       includetext: options.includetext !== false,
+      textsize: (13 * (options.textheight || 3.1)) / 3.1, // 13 points print 3.1 mm high
+      textyoffset: Math.min(0, (3.1 - (options.textheight || 3.1)) / 2), // larger text moves down, clear of the bars
       includecheck: Boolean(options.includecheck),
       includecheckintext: Boolean(options.includecheck),
       textxalign: "center",

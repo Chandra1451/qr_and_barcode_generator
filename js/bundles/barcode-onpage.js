@@ -1,28 +1,28 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js d0f81775fd06c9ecb1c83653ec7b79c7ece604df8bc97c24cf4106f47494c3a4
+// source js/barcode-onpage.js 785c313722540ca020ce390915919af4e18ca02a788dc8b7ffbae538afbfb214
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 47d805e586670df36b81617f2adee4904d82eb74a9353e295458288d89ff3e2a
+// source js/core/engine.js 732f2568a28b86c1a71258b37af9388b41d158d3bc43c073c7f129161bb96720
 // source js/core/isbn-price.js 1dcae8f6d1661c6b8a025a53fd63a63c1aa4dd1ea6a75e5dfaa10f9b1ecf4103
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/core/size-marks.js d8c9d30d1d37f6a46ed36b1fd0a98d2d788c0b3646f07fa3d8471e0f907b9850
+// source js/core/size-marks.js 66ea132cdf960f436b4c02841f700da173f9ed3d4a2944081e7a4eb5c6f191d2
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js c1a207da6146a05b1c63af24947001d988b85ddd6aa7f2f868ef0c7ec8219b49
+// source js/export/image-exporter.js b425c337b9c8359e775fd282e9303aaefdb4ceb0efae714258827c083aaecf67
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 200fbc62aadc1853b917a69b7ba2d0713307c6552c25ccb251df0b4f942c8be8
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
-// source js/generators/logistics/code-128.js 50d8987a2e44f1830f900dec8b60051dc3474ae80146401f9e0a9630743d0d5c
-// source js/generators/logistics/code-39.js d92363cc9331907b5fe51402e1503dbb7fabccd2db5bd6cb64c319ed20ffabcb
-// source js/generators/logistics/itf-14.js 6cda80820cb18c9945097cdff1bf0b58ba347047a542e92a089064728928cc97
-// source js/generators/registry.js 65de58e710e162d33f2de03d500602abf73c21f8f09124253d507fe0bace817e
-// source js/generators/retail/ean-13.js ef1b12c57f18889c5c158cb9043a504faefd265e70800f5bc298f1cf5e59c556
-// source js/generators/retail/isbn.js 6484bef73d67a811f22a26e3cd7c583642b3f66902dbcfd4df7605e7ab176b8f
-// source js/generators/retail/upc-a.js 226501875e4d52fc6dda45eeff090a76a69db3b95d2cc583ec737deeaa7a69a9
+// source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
+// source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
+// source js/generators/logistics/itf-14.js 580328dcae478c2585b16ea4bf4ed30d7a88a1ddfec630fc9c2ac08596172e0b
+// source js/generators/registry.js 013c9e0830e96968281be6a2cce4e38f068cf925a230b080f81625c0d9dd8345
+// source js/generators/retail/ean-13.js f371be84dd3f9b696c50aa506e139410099ba0af3b7fe635fb6c1557a789a3de
+// source js/generators/retail/isbn.js 2d2d2a54a3f621c2f1523173d842a3f3184810e75d65dfe991983c5d8671af69
+// source js/generators/retail/upc-a.js 564c65bb86a1ddecdc94b304b6108727c7389416290e68fd78e0e5100ad2d44b
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js f3e5c6694084b9b9274ff358ae9dabbed9a753e3ab30d655a18b7a53a8a4ffb9
-// code ce536c98a2809a2b5f8e0dcecec6569825fc72f385aaad893b43b2ddec32e0f0
+// source js/reader/scan-check.js 778923ed4e0d555829f501c17e50cb7ff6c997c44917b9f1dff567d41ad00c0c
+// code baf2621f9a7f6409f09f0c06beb65c2446754f2f2b480a754447ecdc151d8917
 // js/generators/2d/qr-code.js
 var qr_code_default = {
   id: "qr-code",
@@ -901,6 +901,17 @@ var code_128_default = {
       unit: "mm"
     },
     {
+      id: "textheight",
+      type: "slider",
+      label: "Text size",
+      min: 2,
+      // GS1's advice for the text next to a barcode: at least 2 mm high (General Specifications 26.0, 4.14)
+      max: 5.5,
+      step: 0.1,
+      default: 3.1,
+      unit: "mm"
+    },
+    {
       id: "scale",
       type: "slider",
       label: "Size",
@@ -928,6 +939,10 @@ var code_128_default = {
       scale: options2.scale || 3,
       height: options2.height || 35,
       includetext: options2.includetext !== false,
+      textsize: 13 * (options2.textheight || 3.1) / 3.1,
+      // 13 points print 3.1 mm high
+      textyoffset: Math.min(0, (3.1 - (options2.textheight || 3.1)) / 2),
+      // larger text moves down, clear of the bars
       textxalign: "center",
       guardwhitespace: true,
       paddingwidth: options2.padding !== void 0 ? options2.padding : 10,
@@ -979,6 +994,17 @@ var itf_14_default = {
       warnBelow: { value: 31.75, text: "Below GS1's minimum bar height for ITF-14 in general distribution (31.75 mm)." }
     },
     {
+      id: "textheight",
+      type: "slider",
+      label: "Text size",
+      min: 2,
+      // GS1's advice for the text next to a barcode: at least 2 mm high (General Specifications 26.0, 4.14)
+      max: 8,
+      step: 0.1,
+      default: 4.3,
+      unit: "mm"
+    },
+    {
       id: "scale",
       type: "slider",
       label: "Size",
@@ -1011,7 +1037,11 @@ var itf_14_default = {
       height: bwipHeightMm(options2.height || 40, this.moduleMm),
       // bars print this many mm tall
       includetext: options2.includetext !== false,
+      textsize: 13 * (options2.textheight || 4.3) / 4.3,
+      // 13 points print 4.3 mm high
       textxalign: "center",
+      textyoffset: -5,
+      // GS1 5.3.2.2: at least 1.02 mm between the frame and the number
       guardwhitespace: true,
       paddingwidth: options2.padding !== void 0 ? options2.padding : 10,
       paddingheight: options2.padding !== void 0 ? options2.padding : 10
@@ -1058,6 +1088,17 @@ var code_39_default = {
       unit: "mm"
     },
     {
+      id: "textheight",
+      type: "slider",
+      label: "Text size",
+      min: 2,
+      // GS1's advice for the text next to a barcode: at least 2 mm high (General Specifications 26.0, 4.14)
+      max: 5.5,
+      step: 0.1,
+      default: 3.1,
+      unit: "mm"
+    },
+    {
       id: "scale",
       type: "slider",
       label: "Size",
@@ -1085,6 +1126,10 @@ var code_39_default = {
       scale: options2.scale || 3,
       height: options2.height || 35,
       includetext: options2.includetext !== false,
+      textsize: 13 * (options2.textheight || 3.1) / 3.1,
+      // 13 points print 3.1 mm high
+      textyoffset: Math.min(0, (3.1 - (options2.textheight || 3.1)) / 2),
+      // larger text moves down, clear of the bars
       includecheck: Boolean(options2.includecheck),
       includecheckintext: Boolean(options2.includecheck),
       textxalign: "center",
@@ -1759,7 +1804,7 @@ async function exportVectorSvg({ generator, payload, options: options2, logoData
 var SVG = "http://www.w3.org/2000/svg";
 var LINE = "#d92335";
 var FLAT = ["data-matrix", "aztec", "pdf417"];
-function inkBox(canvas, { flat = false, bar = "#000000" } = {}) {
+function inkBox(canvas, { all = false, not = false, bar = "#000000" } = {}) {
   const { width, height } = canvas;
   if (!width || !height) return null;
   const px = new Uint32Array(canvas.getContext("2d").getImageData(0, 0, width, height).data.buffer);
@@ -1769,9 +1814,11 @@ function inkBox(canvas, { flat = false, bar = "#000000" } = {}) {
   const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
   const ink = (x, y) => {
     const v = px[y * width + x];
-    return v >>> 24 > 127 && Math.abs((v & 255) - r) + Math.abs((v >>> 8 & 255) - g) + Math.abs((v >>> 16 & 255) - b) < 60;
+    if (v >>> 24 < 128) return false;
+    const same = Math.abs((v & 255) - r) + Math.abs((v >>> 8 & 255) - g) + Math.abs((v >>> 16 & 255) - b) < 60;
+    return same !== not;
   };
-  if (flat) {
+  if (all) {
     const box = { left: width, right: 0, top: height, bottom: 0 };
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
@@ -1818,8 +1865,8 @@ function inkBox(canvas, { flat = false, bar = "#000000" } = {}) {
   const [top, bottom] = [...spans].sort((a, b2) => b2[1] - a[1])[0][0].split(" ").map(Number);
   return { left, right, top, bottom };
 }
-var mm = (value) => `${value.toFixed(1)} mm`;
-var inch = (value) => `${(value / 25.4).toFixed(2)} in`;
+var mm = (value) => value.toFixed(1);
+var inch = (value) => (value / 25.4).toFixed(2);
 function mountSizeMarks({ stage, button }) {
   if (!stage || !button) return { draw() {
   }, clear() {
@@ -1830,42 +1877,81 @@ function mountSizeMarks({ stage, button }) {
   layer.setAttribute("class", "size-marks");
   layer.setAttribute("aria-hidden", "true");
   layer.setAttribute("pointer-events", "none");
-  const note = document.createElement("p");
-  note.className = "size-marks-note";
+  const list = document.createElement("div");
+  list.className = "size-list";
+  list.hidden = true;
+  stage.after(list);
   const add = (name, attributes, text) => {
     const node = document.createElementNS(SVG, name);
     for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
     if (text) node.textContent = text;
     layer.append(node);
   };
-  const line = (x1, y1, x2, y2, faint) => add("line", { x1, y1, x2, y2, stroke: LINE, "stroke-width": faint ? 1 : 1.5, ...faint ? { "stroke-dasharray": "3 3" } : {} });
-  const words = (x, y, text) => add("text", { x, y, "text-anchor": "middle", fill: "currentColor", "font-size": 12, "font-weight": 700 }, text);
+  const line = (x1, y1, x2, y2, stroke, faint) => add("line", { x1, y1, x2, y2, stroke, "stroke-width": faint ? 1 : 1.5, ...faint ? { "stroke-dasharray": "3 3" } : {} });
+  const words = (x, y, text, upright) => add("text", {
+    x,
+    y,
+    "text-anchor": "middle",
+    fill: "currentColor",
+    "font-size": 12,
+    "font-weight": 700,
+    ...upright ? { transform: `rotate(-90 ${x} ${y})` } : {}
+  }, text);
+  const across = (left, right, y, to, size, stroke, below) => {
+    for (const x of [left, right]) {
+      line(x, y, x, to, stroke, true);
+      line(x, y - 5, x, y + 5, stroke);
+    }
+    line(left, y, right, y, stroke);
+    words((left + right) / 2, below ? y + 18 : y - 9, `${mm(size)} mm`);
+  };
+  const down = (top, bottom, x, to, size, stroke, after) => {
+    for (const y of [top, bottom]) {
+      line(x, y, to, y, stroke, true);
+      line(x - 5, y, x + 5, y, stroke);
+    }
+    line(x, top, x, bottom, stroke);
+    words(after ? x + 18 : x - 9, (top + bottom) / 2, `${mm(size)} mm`, true);
+  };
   function paint() {
     layer.replaceChildren();
     layer.remove();
-    note.remove();
-    stage.classList.toggle("size-marks-on", Boolean(on && shown2));
-    if (!on || !shown2) return;
-    const { canvas, box, wide, tall, words: caption } = shown2;
-    note.textContent = caption;
-    stage.append(layer, note);
+    const visible = Boolean(on && shown2);
+    stage.classList.toggle("size-marks-on", visible);
+    list.hidden = !visible;
+    if (!visible) return;
+    const { canvas, box, sizes } = shown2;
+    stage.append(layer);
     const k = canvas.clientWidth / canvas.width;
     const x0 = canvas.offsetLeft;
     const y0 = canvas.offsetTop;
+    const x1 = x0 + canvas.clientWidth;
+    const y1 = y0 + canvas.clientHeight;
     const [left, right, top, bottom] = [x0 + box.left * k, x0 + box.right * k, y0 + box.top * k, y0 + box.bottom * k];
-    const y = y0 - 9;
-    const x = x0 - 9;
-    line(left, y - 5, left, top, true);
-    line(right, y - 5, right, top, true);
-    line(x - 5, top, left, top, true);
-    line(x - 5, bottom, left, bottom, true);
-    line(left, y, right, y);
-    line(x, top, x, bottom);
-    for (const end of [left, right]) line(end, y - 5, end, y + 5);
-    for (const end of [top, bottom]) line(x - 5, end, x + 5, end);
-    words((left + right) / 2, y - 9, `${mm(wide)} (${inch(wide)})`);
-    words(x - 33, (top + bottom) / 2 - 3, mm(tall));
-    words(x - 33, (top + bottom) / 2 + 12, inch(tall));
+    const [code] = sizes;
+    const whole = sizes.at(-1);
+    across(left, right, y0 - 9, top, code.wide, LINE);
+    down(top, bottom, x0 - 9, left, code.tall, LINE);
+    across(x0, x1, y1 + 9, y1, whole.wide, "currentColor", true);
+    down(y0, y1, x1 + 9, x1, whole.tall, "currentColor", true);
+  }
+  function describe(sizes) {
+    const title = document.createElement("p");
+    title.textContent = "Size when printed at 100%, width × height";
+    const rows = document.createElement("dl");
+    for (const { name, wide, tall } of sizes) {
+      const row = document.createElement("div");
+      const term = document.createElement("dt");
+      const value = document.createElement("dd");
+      const inches = document.createElement("span");
+      term.textContent = name;
+      value.textContent = `${mm(wide)} × ${mm(tall)} mm `;
+      inches.textContent = `(${inch(wide)} × ${inch(tall)} in)`;
+      value.append(inches);
+      row.append(term, value);
+      rows.append(row);
+    }
+    list.replaceChildren(title, rows);
   }
   new ResizeObserver(() => {
     if (on && shown2) paint();
@@ -1878,22 +1964,27 @@ function mountSizeMarks({ stage, button }) {
   });
   return {
     /** Measure the barcode that `canvas` shows now. */
-    draw(canvas, generator, { scale, height, barcolor = "#000000" }) {
+    draw(canvas, generator, { scale, height, includetext, barcolor = "#000000", backgroundcolor }) {
+      const hex = (colour) => `#${String(colour).replace("#", "")}`;
       const flat = FLAT.includes(generator.id);
-      const box = inkBox(canvas, { flat, bar: `#${String(barcolor).replace("#", "")}` });
+      const box = inkBox(canvas, { all: flat, bar: hex(barcolor) });
       button.hidden = false;
       button.disabled = false;
-      if (!box) {
-        shown2 = null;
-        paint();
-        return;
+      shown2 = null;
+      if (box) {
+        const perPixel = moduleMmOf(generator) / (Number(scale) || 3);
+        const sizeOf = (name, b) => ({ name, wide: (b.right - b.left) * perPixel, tall: (b.bottom - b.top) * perPixel });
+        const code = sizeOf(flat ? "Code" : generator.id === "itf-14" ? "Black frame" : "Bars", box);
+        if (!flat && Math.abs(code.tall - Number(height)) < 2.5 * perPixel) code.tall = Number(height);
+        const sizes = [code];
+        if (!flat && includetext !== false) {
+          const clear = !backgroundcolor || backgroundcolor === "transparent";
+          sizes.push(sizeOf(["code-128", "code-39"].includes(generator.id) ? "With the text" : "With the numbers", inkBox(canvas, { all: true, not: true, bar: clear ? "#01fe02" : hex(backgroundcolor) })));
+        }
+        sizes.push(sizeOf("Whole image", { left: 0, top: 0, right: canvas.width, bottom: canvas.height }));
+        shown2 = { canvas, box, sizes };
+        describe(sizes);
       }
-      const perPixel = moduleMmOf(generator) / (Number(scale) || 3);
-      const wide = (box.right - box.left) * perPixel;
-      const drawn = (box.bottom - box.top) * perPixel;
-      const tall = Math.abs(drawn - Number(height)) < 2.5 * perPixel && !flat ? Number(height) : drawn;
-      const what = flat ? "code" : generator.id === "itf-14" ? "black frame" : "bars";
-      shown2 = { canvas, box, wide, tall, words: `Size when printed at 100%. Measure the ${what}, not the white space.` };
       paint();
     },
     /** Nothing to measure: no preview yet, or a QR code (`hideButton`), which has no set size. */

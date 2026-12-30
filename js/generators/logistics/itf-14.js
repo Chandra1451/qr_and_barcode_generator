@@ -5,8 +5,8 @@
  * Powered by bwip-js (bcid: itf14). Heavy-duty packaging code with bearer bars.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.67';
-import { computeItf14 } from '../../core/checksums.js?v=3.67';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.68';
+import { computeItf14 } from '../../core/checksums.js?v=3.68';
 
 export default {
   id: "itf-14",
@@ -51,6 +51,16 @@ export default {
       warnBelow: { value: 31.75, text: "Below GS1's minimum bar height for ITF-14 in general distribution (31.75 mm)." }
     },
     {
+      id: "textheight",
+      type: "slider",
+      label: "Text size",
+      min: 2, // GS1's advice for the text next to a barcode: at least 2 mm high (General Specifications 26.0, 4.14)
+      max: 8,
+      step: 0.1,
+      default: 4.3,
+      unit: "mm"
+    },
+    {
       id: "scale",
       type: "slider",
       label: "Size",
@@ -84,7 +94,9 @@ export default {
       scale: options.scale || 3,
       height: bwipHeightMm(options.height || 40, this.moduleMm), // bars print this many mm tall
       includetext: options.includetext !== false,
+      textsize: (13 * (options.textheight || 4.3)) / 4.3, // 13 points print 4.3 mm high
       textxalign: "center",
+      textyoffset: -5, // GS1 5.3.2.2: at least 1.02 mm between the frame and the number
       guardwhitespace: true,
       paddingwidth: options.padding !== undefined ? options.padding : 10,
       paddingheight: options.padding !== undefined ? options.padding : 10

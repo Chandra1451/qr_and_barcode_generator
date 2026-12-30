@@ -3,7 +3,8 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-30', items: [
-    'Barcodes: "Show size" above the <a href="index.html?symbology=ean-13">studio</a> preview draws measuring lines with the printed size in mm and inches, so you can check a printout with a ruler. The barcode pages have it too, under the preview.',
+    'Barcodes: "Show size" above the <a href="index.html?symbology=ean-13">studio</a> preview draws measuring lines and lists the printed size of the bars, the bars with their numbers and the whole image, in mm and inches. Use it to check a printout with a ruler. The barcode pages have it too, under the preview.',
+    'Code 128, Code 39 and ITF-14: you can set how big the text under the bars prints. The number under an ITF-14 frame now sits a little lower, because the GS1 rules ask for a gap of at least 1.02 mm. It was about 0.5 mm.',
     'ISBN barcodes: choose US or Canadian dollars and type the price on the cover. The <a href="pages/isbn-book-barcode-generator.html">ISBN page</a> and the studio work out the 5-digit price code for you.',
     'Barcodes: the numbers now take the colour of the bars. Before, they stayed black and could not be seen on a black background. In the studio you can also give the numbers their own colour.',
     'The studio warns you next to the colour settings when a light code sits on a dark background, and can switch it to black on white. The <a href="pages/how-to-get-a-barcode-for-your-product.html">product barcode guide</a> says what to do on dark packaging.',
