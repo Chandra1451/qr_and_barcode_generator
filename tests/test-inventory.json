@@ -1512,6 +1512,8 @@
    "45-label-fit.spec.mjs › FIT-03 long text (oneWord) stays inside every label size and layout, and a cut is reported",
    "45-label-fit.spec.mjs › FIT-03 long text (words) stays inside every label size and layout, and a cut is reported",
    "45-label-fit.spec.mjs › FIT-04 text that is cut gets a warning naming the field, also after a download; short text does not",
+   "46-isbn-price.spec.mjs › DARKBG-01 ean-13: a light code on a dark background gets a warning with a way back to black on white",
+   "46-isbn-price.spec.mjs › DARKBG-01 qr-code: a light code on a dark background gets a warning with a way back to black on white",
    "46-isbn-price.spec.mjs › NUMCOL-01 code-128: the numbers and frame follow the bars, or take their own colour",
    "46-isbn-price.spec.mjs › NUMCOL-01 code-39: the numbers and frame follow the bars, or take their own colour",
    "46-isbn-price.spec.mjs › NUMCOL-01 ean-13: the numbers and frame follow the bars, or take their own colour",
@@ -2040,6 +2042,8 @@
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-02 a front camera that is still closing is tried again",
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-03 a front camera that never opens: the back camera returns and the page says so",
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-04 phones get the button and no list; one camera gets neither",
+   "46-isbn-price.spec.mjs › DARKBG-01 ean-13: a light code on a dark background gets a warning with a way back to black on white",
+   "46-isbn-price.spec.mjs › DARKBG-01 qr-code: a light code on a dark background gets a warning with a way back to black on white",
    "46-isbn-price.spec.mjs › NUMCOL-01 code-128: the numbers and frame follow the bars, or take their own colour",
    "46-isbn-price.spec.mjs › NUMCOL-01 code-39: the numbers and frame follow the bars, or take their own colour",
    "46-isbn-price.spec.mjs › NUMCOL-01 ean-13: the numbers and frame follow the bars, or take their own colour",
@@ -2334,7 +2338,7 @@
   "e2e/specs/43-scanner-camera.spec.mjs": 33,
   "e2e/specs/44-rectangular-data-matrix.spec.mjs": 30,
   "e2e/specs/45-label-fit.spec.mjs": 26,
-  "e2e/specs/46-isbn-price.spec.mjs": 45
+  "e2e/specs/46-isbn-price.spec.mjs": 58
  },
  "allowedSkips": [
   {

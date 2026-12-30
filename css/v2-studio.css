@@ -960,6 +960,15 @@ h1, h2, h3, h4 {
   gap: 0.6rem;
 }
 
+.dark-bg-note {
+  margin: 0.75rem 0;
+}
+
+.dark-bg-note .look-undo {
+  display: block;
+  padding-left: 0;
+}
+
 .control-note.isbn-price-error {
   color: var(--laser-text);
 }

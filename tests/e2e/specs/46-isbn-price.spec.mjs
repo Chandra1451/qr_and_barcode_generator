@@ -159,9 +159,9 @@ test('PRICE-06 studio: the menu sets the price, and an impossible one is not dro
 
 const NUMBER_FORMATS = ['ean-13', 'upc-a', 'isbn', 'code-128', 'code-39', 'itf-14'];
 // On phones the colour settings start folded away.
-const openColours = async (page) => {
-  if (!(await page.locator('#ctrl-barcodeColor').isVisible())) await page.locator('#styling-accordion .accordion-toggle').first().click();
-  await expect(page.locator('#ctrl-barcodeColor')).toBeVisible();
+const openColours = async (page, picker = 'barcodeColor') => {
+  if (!(await page.locator(`#ctrl-${picker}`).isVisible())) await page.locator('#styling-accordion .accordion-toggle').first().click();
+  await expect(page.locator(`#ctrl-${picker}`)).toBeVisible();
 };
 const svgColours = async (studio, page) => {
   const svg = (await studio.download(page.locator('#btn-download-svg'))).buffer.toString();
@@ -202,6 +202,36 @@ test('NUMCOL-02 a ready-made colour set colours the numbers too, and 2D codes ha
   await studio.selectGenerator('data-matrix');
   await expect(page.locator('#barcode-text-settings')).toBeHidden();
 });
+
+for (const [id, code, back, clear, box] of [
+  ['ean-13', 'barcodeColor', 'barcodeBgColor', 'barcodeTransparentBg', '#barcode-styling-panel'],
+  ['qr-code', 'dotsColor', 'backgroundColor', 'transparentBg', '#qr-styling-panel'],
+]) {
+  test(`DARKBG-01 ${id}: a light code on a dark background gets a warning with a way back to black on white`, async ({ studio, page }) => {
+    await studio.open(`?symbology=${id}`);
+    await openColours(page, code);
+    const note = page.locator(`${box} .dark-bg-note`);
+    await expect(note).toBeHidden();
+    await studio.setControl(code, '#ffffff');
+    await studio.setControl(back, '#0f1117');
+    await expect(note).toBeVisible();
+    await expect(note).toContainText('use a black code in a white box');
+    await note.getByRole('button', { name: 'Use black on white' }).click();
+    await expect(note).toBeHidden();
+    await expect(studio.control(code)).toHaveValue('#0f1117');
+    await expect(studio.control(back)).toHaveValue('#ffffff');
+    await expect(studio.control(code)).toBeFocused();
+    // A white code without a background is meant for something dark too; a dark one is fine.
+    await studio.setControl(clear, true);
+    await studio.waitForStableRender();
+    await expect(note).toBeHidden();
+    await studio.setControl(code, '#ffffff');
+    await expect(note).toBeVisible();
+    await note.getByRole('button', { name: 'Use black on white' }).click();
+    await expect(studio.control(clear)).not.toBeChecked();
+    await expect(note).toBeHidden();
+  });
+}
 
 test('NUMCOL-03 "Use my last look" brings the number colour back', async ({ studio, page }) => {
   await studio.open('?symbology=ean-13');

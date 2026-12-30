@@ -6,20 +6,20 @@
  */
 
 // Import 2D Matrix Plugins
-import qrCode from './2d/qr-code.js?v=3.65';
-import dataMatrix from './2d/data-matrix.js?v=3.65';
-import aztec from './2d/aztec.js?v=3.65';
-import pdf417 from './2d/pdf417.js?v=3.65';
+import qrCode from './2d/qr-code.js?v=3.66';
+import dataMatrix from './2d/data-matrix.js?v=3.66';
+import aztec from './2d/aztec.js?v=3.66';
+import pdf417 from './2d/pdf417.js?v=3.66';
 
 // Import Retail 1D Plugins
-import ean13 from './retail/ean-13.js?v=3.65';
-import upcA from './retail/upc-a.js?v=3.65';
-import isbn from './retail/isbn.js?v=3.65';
+import ean13 from './retail/ean-13.js?v=3.66';
+import upcA from './retail/upc-a.js?v=3.66';
+import isbn from './retail/isbn.js?v=3.66';
 
 // Import Logistics 1D Plugins
-import code128 from './logistics/code-128.js?v=3.65';
-import itf14 from './logistics/itf-14.js?v=3.65';
-import code39 from './logistics/code-39.js?v=3.65';
+import code128 from './logistics/code-128.js?v=3.66';
+import itf14 from './logistics/itf-14.js?v=3.66';
+import code39 from './logistics/code-39.js?v=3.66';
 
 const registry = new Map();
 

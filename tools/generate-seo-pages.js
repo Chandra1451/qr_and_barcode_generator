@@ -2860,7 +2860,7 @@ const GUIDES = {
       "<strong>Size:</strong> the tool makes the barcode at 100%. The US book industry guidelines (BISG) allow 80% to 200%; offset printing rarely needs more than 100%.",
       "<strong>Full bar height:</strong> do not shorten the bars to fit; BISG says truncation should be avoided. The tool warns if the bars are shorter than full height.",
       "<strong>Position:</strong> bottom of the back cover. The International ISBN Agency recommends the lower right; BISG asks for the bottom of the symbol to sit 1/4 inch above the edge.",
-      "<strong>Colours:</strong> dark bars on a light background, never the reverse. Black or dark blue bars on white work; avoid blue or black backgrounds. No border around the barcode.",
+      "<strong>Colours:</strong> dark bars on a light background, never the reverse. Black or dark blue bars on white work; avoid blue or black backgrounds. On a dark cover, put the barcode in a white box. No border around the barcode.",
       "<strong>ISBN line:</strong> the tool prints \"ISBN 978-…\" with hyphens above the barcode, about 9 point at 100%, as the ISBN manual and BISG ask."
     ],
     "mistakes": [
@@ -3310,7 +3310,7 @@ const ARTICLES = [
     h1: 'How to Get a Barcode for Your Product',
     lead: 'For a retail product, first obtain or confirm the product identifier your retailer requires. Then make the barcode image that carries it. This guide explains the difference between a GTIN and its barcode, how to choose the matching generator, and what to check before printing.',
     datePublished: '2026-10-07',
-    dateModified: '2026-11-23',
+    dateModified: '2026-12-30',
     sources: [
       { name: 'GS1 General Specifications Standard, Release 26.0 (5.2, 5.12.2.2, 7.9.1, symbol table)', url: 'https://ref.gs1.org/standards/genspecs/', checked: '2026-11-23' },
       { name: 'GS1 GTIN Management Standard, Release 1.1', url: 'https://ref.gs1.org/standards/gtin-management/', checked: '2026-11-23' },
@@ -3613,6 +3613,7 @@ ${GS1_FEE_ROWS_US_UK}
         <ul>
           <li><strong>Don't shorten the bars</strong> to fit a small pack. Use a smaller size within the allowed range instead.</li>
           <li><strong>Dark bars on a light background.</strong> GS1 specifies EAN/UPC symbols as dark bars and light spaces (<a href="https://ref.gs1.org/standards/genspecs/" target="_blank" rel="noopener noreferrer">General Specifications</a> section 5.2); black on white gives the most contrast. Check any other colour pair with a printed proof.</li>
+          <li><strong>Dark packaging:</strong> print a white box and put the black barcode inside it, with the blank margins from the table.</li>
         </ul>`
       },
       {
@@ -3658,6 +3659,10 @@ ${GS1_FEE_ROWS_US_UK}
       {
         q: 'Do I need a new barcode if I change the packaging?',
         a: 'Usually not for a minor redesign. GS1\x27s GTIN Management Standard sets which changes need a new number, for example a different quantity, size or variant. Check it before you reprint.'
+      },
+      {
+        q: 'Can I print a white barcode on a black background?',
+        a: 'Better not. Many scanners cannot read light bars on a dark background, and the GS1 rules for EAN and UPC barcodes ask for dark bars with light spaces. If your packaging is dark, print a white box and put a black barcode inside it, with its blank margins. A phone app that reads the inverted version does not prove that a shop scanner will.'
       }
     ]
   },
