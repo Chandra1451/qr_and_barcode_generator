@@ -403,12 +403,12 @@ test.describe('EXP-CONN · connections from the feature map (each test also chec
     };
     await studio.open('?symbology=code-128');
     const black = await labelPng();
-    expect(share(black, '#134e4a'), 'default label should contain no teal').toBeLessThan(0.001);
+    expect(share(black, '#991b1b'), 'default label should contain no red').toBeLessThan(0.001);
 
-    await page.locator('.barcode-preset-chip[data-bar="#134e4a"]').click();
+    await studio.setControl('barcodeColor', '#991b1b');
     await page.waitForTimeout(400);
     const red = await labelPng();
-    expect(share(red, '#134e4a'), 'label barcode ignores the studio bar colour').toBeGreaterThan(0.02);
+    expect(share(red, '#991b1b'), 'label barcode ignores the studio bar colour').toBeGreaterThan(0.02);
   });
 });
 
