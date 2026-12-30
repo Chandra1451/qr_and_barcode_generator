@@ -945,6 +945,30 @@ h1, h2, h3, h4 {
   color: var(--laser-text);
 }
 
+/* ISBN price menu (js/core/isbn-price.js): price and locked code side by side */
+.control-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.isbn-price-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: end;
+  gap: 0.6rem;
+}
+
+.control-note.isbn-price-error {
+  color: var(--laser-text);
+}
+
+#isbn-price-code {
+  background: var(--surface-alt);
+  border-style: dashed;
+}
+
 /* --- Customization Collapsible Accordion --- */
 .accordion-box {
   margin-top: 1.5rem;

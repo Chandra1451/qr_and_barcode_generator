@@ -5,7 +5,7 @@
  * Provides a standardized abstraction over bwip-js and qr-code-styling.
  */
 
-import { loadBwip, loadQRCodeStyling } from './dynamic-loader.js?v=3.63';
+import { loadBwip, loadQRCodeStyling } from './dynamic-loader.js?v=3.64';
 
 /**
  * A code could not be drawn from this text and these settings. The message is written for the visitor;
@@ -403,6 +403,11 @@ export class BarcodeEngine {
     } else {
       config.barcolor = '000000';
     }
+    // The numbers and text follow the bars unless they have their own colour. bwip-js alone prints them black,
+    // which disappears on a dark background (UCM-ISBN-02).
+    // The same goes for the frame around ITF-14.
+    config.bordercolor = config.barcolor;
+    config.textcolor = String(config.textcolor || config.barcolor).replace('#', '');
 
     return config;
   }
@@ -548,6 +553,7 @@ export class BarcodeEngine {
   engineUtilsFor(options) {
     const shared = (opts) => ({
       ...(options.barcolor ? { barcolor: options.barcolor } : {}),
+      ...(options.textcolor ? { textcolor: options.textcolor } : {}),
       ...(options.backgroundcolor !== undefined ? { backgroundcolor: options.backgroundcolor } : {}),
       ...(options.transparentBg !== undefined ? { transparentBg: options.transparentBg } : {}),
       ...(options.cornerRadius !== undefined ? { cornerRadius: options.cornerRadius } : {}),

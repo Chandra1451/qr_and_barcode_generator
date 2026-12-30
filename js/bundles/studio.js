@@ -3,33 +3,34 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 9eabfe0d54d910c1e7543de9db59f1d3e58d4d626c542119380ab338fb6b767d
+// source js/core/engine.js 2447b4ef4d92d2e5fcf95c24352ca2d32d1d08032811e492e87f8ed6c4c5294e
+// source js/core/isbn-price.js 1dcae8f6d1661c6b8a025a53fd63a63c1aa4dd1ea6a75e5dfaa10f9b1ecf4103
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js fba3a6f8f45b52c6f9d877e406682acf09a30bfa162d70bfa7cf9c573de8f3da
+// source js/core/mini-preview.js 281ea2da9b6ae67a75c3d0f53fa090d3feea8f60f6f54db6f0febd7c260662b4
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/core/saved-look.js 6be8063d0decf3b2e754dc8c3be4eb33d4ddd21ef5d5ff7f272f6719dfeceb9e
-// source js/export/batch-exporter.js 8e2d1d8e1a05b68a1e3796fd1b9e1c42877ec74fd1b1088a696d920376d829af
+// source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
+// source js/export/batch-exporter.js a23b630bd4fc3209a42627ebc16efa4f7c46ece3f0c5bdabf4d6695db72e09fa
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 523785f8cf640c99d44995640aaa9756213e1af40533f5b0f91ccb15416b410c
-// source js/export/label-maker.js 36434842579088c435acf5dc27cfd0ccd255c491f3132817184c30866216460a
-// source js/export/pdf-exporter.js 27aa2b91246f9f6990d9adc3a04f7d8e97a0cf69b1ea99b2f7f4205c501ed32a
+// source js/export/image-exporter.js 09e74acfe65f04b11df71ecf631ed1fafc4ccaf395d29dd01a3e4af7ef791a3b
+// source js/export/label-maker.js 59d18f0ab7a608c71bd5a9fa37321475ed90ce503be7ecf6725126258903466e
+// source js/export/pdf-exporter.js 156466b7d1260a5e32c5b684bde0629280be49d8c3e2cfe5daea338350d1301b
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 200fbc62aadc1853b917a69b7ba2d0713307c6552c25ccb251df0b4f942c8be8
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 50d8987a2e44f1830f900dec8b60051dc3474ae80146401f9e0a9630743d0d5c
 // source js/generators/logistics/code-39.js d92363cc9331907b5fe51402e1503dbb7fabccd2db5bd6cb64c319ed20ffabcb
-// source js/generators/logistics/itf-14.js ac2f1bb2b9edbc59aa8f55dd88f692cec01cd1b8f9d73d918c133f4a6b2c2851
-// source js/generators/registry.js 2389d273b94735ae51ddd9996670f3f253b235785555998c39effc2b77da9706
-// source js/generators/retail/ean-13.js a30e049aa1e2cf407aa2474964ff527210d472d5cc243811a8c3b1300963b380
-// source js/generators/retail/isbn.js d3623ca9bc99a61b3dd99bee2a560b3f004aa1d3c4243a38be1dea8ea0779aa0
-// source js/generators/retail/upc-a.js d884ca7e7c775e066aab7a3f1943a1288497f7aa47cd4c01962192cf1313bbe7
+// source js/generators/logistics/itf-14.js 4516cce8461c5f8d5f4a14a605ec167965c929c37e9937ad957034051de5afde
+// source js/generators/registry.js c2300c5303a8a88946c94524085b5710a98c1ea6df8593d272535511b38ff1b7
+// source js/generators/retail/ean-13.js 7a33fbf422a9b2c2ae86f2281388139a08b6bca5fa7fa8776b26d66d766134c1
+// source js/generators/retail/isbn.js 90007fe7d5800add96f7d0e7fcadaa80b3163eb86ae6e5fffde55d403eace76c
+// source js/generators/retail/upc-a.js 25be092cce628087730f2e3601bf00477b80a77cae232c3c9116754727bbf298
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js b02a84b9bc601a821042e5a97bc98f8053efff158087b6432c87ba1ce5b2e13c
-// source js/v2-studio.js db78c1873979331d9f631abda24207436b23682cd99f5f4adb81760869436135
+// source js/reader/scan-check.js b07d71fcbb9514670d1f24a6a1ad0ed54f3112d9224292dd35a90b281326917e
+// source js/v2-studio.js 8090e7387590739a70f55d1c0777833688042f4acd597463fe11e6a3d0c49b3c
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code 0ac180ad9fc9e13e48f4668a892e02027f0e820d2c34881ab07d655f3ed31cdd
+// code 1f1ee2be6902da89686b8894a9bbfbd9e397b8c62cab4b208949a60db41ca783
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -417,8 +418,8 @@ var BarcodeEngine = class {
       };
     }
     if (typeof generator.schema.validate === "function") {
-      const problem = generator.schema.validate(payload);
-      if (problem) return { valid: false, error: problem };
+      const problem2 = generator.schema.validate(payload);
+      if (problem2) return { valid: false, error: problem2 };
     }
     return { valid: true, error: null };
   }
@@ -491,6 +492,8 @@ var BarcodeEngine = class {
     } else {
       config.barcolor = "000000";
     }
+    config.bordercolor = config.barcolor;
+    config.textcolor = String(config.textcolor || config.barcolor).replace("#", "");
     return config;
   }
   /** The QR library works out the size here, so text that does not fit fails here. */
@@ -615,6 +618,7 @@ var BarcodeEngine = class {
   engineUtilsFor(options) {
     const shared = (opts) => ({
       ...options.barcolor ? { barcolor: options.barcolor } : {},
+      ...options.textcolor ? { textcolor: options.textcolor } : {},
       ...options.backgroundcolor !== void 0 ? { backgroundcolor: options.backgroundcolor } : {},
       ...options.transparentBg !== void 0 ? { transparentBg: options.transparentBg } : {},
       ...options.cornerRadius !== void 0 ? { cornerRadius: options.cornerRadius } : {},
@@ -1408,15 +1412,17 @@ var isbn_default = {
       const separators = isbn.typed.match(/[-\s]/g) || [];
       return `${isbn.typed}${separators.length === 3 ? separators[2] : ""}${isbn.check}${isbn.addon ? ` ${isbn.addon}` : ""}`;
     },
+    /** The 5-digit price code typed after the ISBN, or ''. */
+    typedAddon: (val) => readIsbn(val)?.addon || "",
     /** Whether the "ISBN ..." line can be printed above the bars (it needs the agency's hyphens). */
     hasIsbnLine: (val) => Boolean(readIsbn(val)?.hyphenated)
   },
   controls: [
     {
       id: "addon",
-      type: "text",
-      label: "Price Addon (EAN-5)",
-      placeholder: "e.g. 51999 for $19.99 USD",
+      type: "isbn-price",
+      // menu, price box and locked code box: js/core/isbn-price.js
+      label: "Price barcode",
       default: ""
     },
     {
@@ -1461,6 +1467,7 @@ var isbn_default = {
     if (targets.container) targets.container.style.display = "none";
     const isbn = readIsbn(payload);
     if (!isbn) throw new Error(this.schema.errorMessage);
+    if (!isbn.addon && options.addonError) throw new Error(options.addonError);
     const fromControl = /^[0-9]{5}$/.test((options.addon || "").trim()) ? options.addon.trim() : "";
     const addon = isbn.addon || fromControl;
     const unHyphenated = !isbn.hyphenated;
@@ -2491,7 +2498,7 @@ var LOOKS = {
     "cornerDotColor",
     ...SHARED
   ],
-  barcode: ["barcodeColor", "barcodeBgColor", "barcodeTransparentBg", ...SHARED]
+  barcode: ["barcodeColor", "barcodeBgColor", "barcodeTransparentBg", "barcodeTextMatch", "barcodeTextColor", ...SHARED]
 };
 var controlOf2 = (id) => document.getElementById(`ctrl-${id}`);
 var valueOf = (el) => el.type === "checkbox" ? el.checked : el.value;
@@ -2616,6 +2623,70 @@ function mountSavedLook({ kind, takeRest, putRest, resetRest }) {
       refresh();
     }
   };
+}
+
+// js/core/isbn-price.js
+var NO_PRICE_CODE = "90000";
+var PRICE_CHOICES = [
+  { value: "", label: "No price barcode" },
+  { value: "usd", label: "US dollars" },
+  { value: "cad", label: "Canadian dollars" },
+  { value: NO_PRICE_CODE, label: 'Price barcode that says "no price"' }
+];
+var CURRENCIES = {
+  usd: { sign: "US$", prefix: /^(?:US\s*\$|USD|\$)\s*/i, digit: "5", max: 9998 },
+  cad: { sign: "CA$", prefix: /^(?:CA?\s*\$|CAD|\$)\s*/i, digit: "6", max: 9999 }
+};
+var OR_NO_PRICE = 'Choose the "no price" barcode instead.';
+var inMoney = (cents) => `${Math.floor(cents / 100)}.${String(cents % 100).padStart(2, "0")}`;
+var problem = (error) => ({ code: "", note: "", error });
+var needsPrice = (choice) => Object.hasOwn(CURRENCIES, choice);
+function isbnPriceCode(choice, typed = "") {
+  if (choice === NO_PRICE_CODE) return { code: NO_PRICE_CODE, note: "90000 tells shops that the barcode holds no price.", error: "" };
+  if (!needsPrice(choice)) return { code: "", note: "", error: "" };
+  const { sign, prefix, digit, max } = CURRENCIES[choice];
+  const text = String(typed).trim().replace(prefix, "");
+  if (!text) return { code: "", note: "Type the price printed on the cover, for example 19.99.", error: "" };
+  const parts = /^(\d{1,6})(?:[.,](\d{1,2}))?$/.exec(text);
+  if (!parts) return problem("Type the price as a number, for example 19.99.");
+  const cents = Number(parts[1]) * 100 + Number((parts[2] || "").padEnd(2, "0"));
+  if (cents === 0) return problem('Type a price above zero, or choose the "no price" barcode.');
+  if (cents <= max) {
+    const note = `${sign}${inMoney(cents)}: ${digit} stands for ${choice === "usd" ? "US" : "Canadian"} dollars, then the price without the dot.`;
+    return { code: digit + String(cents).padStart(4, "0"), note: choice === "cad" ? `${note} Few Canadian shops use this code, so ask yours first.` : note, error: "" };
+  }
+  if (!parts[2] && /^[569]\d{4}$/.test(parts[1])) return problem("That looks like a finished price code. Type the price itself, for example 19.99.");
+  if (choice === "cad") return problem(`Prices above CA$99.99 have no code. ${OR_NO_PRICE}`);
+  if (cents === 9999) return problem(`US$99.99 has no code: the highest below $100 is $99.98. ${OR_NO_PRICE}`);
+  if (cents > 49999) return problem(`Prices above US$499.99 have no code. ${OR_NO_PRICE}`);
+  return { code: String(cents), note: `US$${inMoney(cents)}: from $100 the code is the price without the dot, with no 5 in front.`, error: "" };
+}
+function mountIsbnPrice({ choice, price, priceRow, code, codeRow, note }, typedCode, onChange) {
+  const read = () => {
+    const typed = typedCode();
+    if (typed) return { code: typed, error: "", missing: false, note: `The code ${typed} typed after the ISBN is used. Remove it there to choose a price here.` };
+    const result = isbnPriceCode(choice.value, price.value);
+    return { ...result, missing: needsPrice(choice.value) && !result.code && !result.error };
+  };
+  const refresh = () => {
+    const result = read();
+    priceRow.hidden = !needsPrice(choice.value);
+    codeRow.hidden = !result.code && !needsPrice(choice.value);
+    code.value = result.code;
+    note.textContent = result.error || result.note;
+    note.hidden = !note.textContent;
+    note.classList.toggle("isbn-price-error", Boolean(result.error));
+    if (result.error) price.setAttribute("aria-invalid", "true");
+    else price.removeAttribute("aria-invalid");
+  };
+  const changed = () => {
+    refresh();
+    onChange();
+  };
+  choice.addEventListener("change", changed);
+  price.addEventListener("input", changed);
+  refresh();
+  return { read, refresh };
 }
 
 // js/reader/decoder.js
@@ -4451,6 +4522,9 @@ var V2StudioApp = class {
     this.barcodeOptions = {
       barColor: "#0f1117",
       bgColor: "#ffffff",
+      textMatch: true,
+      // the numbers follow the bars
+      textColor: "#0f1117",
       transparentBg: false
     };
     const savedLaser = localStorage.getItem("ucm_laser_fx");
@@ -4707,6 +4781,11 @@ var V2StudioApp = class {
       barcodeStylingPanel: document.getElementById("barcode-styling-panel"),
       ctrlBarcodeColor: document.getElementById("ctrl-barcodeColor"),
       ctrlBarcodeBgColor: document.getElementById("ctrl-barcodeBgColor"),
+      ctrlBarcodeTextMatch: document.getElementById("ctrl-barcodeTextMatch"),
+      ctrlBarcodeTextColor: document.getElementById("ctrl-barcodeTextColor"),
+      barcodeTextColorRow: document.getElementById("barcode-text-color-row"),
+      barcodeTextSettings: document.getElementById("barcode-text-settings"),
+      barcodeTextWarning: document.getElementById("warn-barcodeTextColor"),
       ctrlBarcodeTransparentBg: document.getElementById("ctrl-barcodeTransparentBg"),
       barcodePresetGrid: document.getElementById("barcode-preset-grid"),
       // Universal Image Geometry Controls (Corner Radius)
@@ -4867,6 +4946,7 @@ var V2StudioApp = class {
     if (this.dom.barcodeStylingPanel) {
       this.dom.barcodeStylingPanel.style.display = isQR ? "none" : "block";
     }
+    if (this.dom.barcodeTextSettings) this.dom.barcodeTextSettings.hidden = gen.category === "2d";
     if (this.dom.stylingAccordionTitle) {
       this.dom.stylingAccordionTitle.textContent = isQR ? "QR styling, colours and logo" : "Barcode styling and colours";
     }
@@ -4980,6 +5060,28 @@ var V2StudioApp = class {
           </div>
         `;
       }
+      if (ctrl.type === "isbn-price") {
+        const picked = this.currentOptions.addonChoice || "";
+        return `
+          <div class="control-row">
+            <label class="form-label" for="ctrl-${ctrl.id}">${ctrl.label}</label>
+            <select class="symbology-select-box" id="ctrl-${ctrl.id}" style="padding: 0.45rem 0.65rem; font-size: 0.88rem;">
+              ${PRICE_CHOICES.map((c) => `<option value="${c.value}" ${c.value === picked ? "selected" : ""}>${c.label}</option>`).join("")}
+            </select>
+            <div class="isbn-price-fields">
+              <div id="isbn-price-row" hidden>
+                <label class="form-label" for="isbn-price">Price on the cover</label>
+                <input type="text" inputmode="decimal" class="tactile-input" id="isbn-price" placeholder="e.g. 19.99" autocomplete="off" aria-describedby="isbn-price-note">
+              </div>
+              <div id="isbn-price-code-row" hidden>
+                <label class="form-label" for="isbn-price-code">Price code (filled in for you)</label>
+                <input type="text" class="tactile-input" id="isbn-price-code" readonly>
+              </div>
+            </div>
+            <p class="control-note" id="isbn-price-note" role="status" hidden></p>
+          </div>
+        `;
+      }
       if (ctrl.type === "color") {
         return `
           <div class="control-row">
@@ -4994,6 +5096,7 @@ var V2StudioApp = class {
       return "";
     }).join("");
     syncStepButtons(this.dom.dynamicControlsGrid);
+    this.bindIsbnPrice(generator);
     this.dom.dynamicControlsGrid.querySelectorAll(".dynamic-ctrl").forEach((el) => {
       const id = el.dataset.id;
       const type = el.dataset.type;
@@ -5030,6 +5133,24 @@ var V2StudioApp = class {
         this.scheduleRender();
       });
     });
+  }
+  /** The price menu of the ISBN format. The code goes to the generator as its "addon" option. */
+  bindIsbnPrice(generator) {
+    this.isbnPrice = null;
+    if (!generator.controls.some((c) => c.type === "isbn-price")) return;
+    const el = (id) => document.getElementById(id);
+    const choice = el("ctrl-addon");
+    const price = el("isbn-price");
+    price.value = this.currentOptions.addonPrice || "";
+    this.isbnPrice = mountIsbnPrice(
+      { choice, price, priceRow: el("isbn-price-row"), code: el("isbn-price-code"), codeRow: el("isbn-price-code-row"), note: el("isbn-price-note") },
+      () => generator.schema.typedAddon(this.dom.payloadInput.value),
+      () => {
+        const { code, error } = isbnPriceCode(choice.value, price.value);
+        Object.assign(this.currentOptions, { addon: code, addonError: error, addonChoice: choice.value, addonPrice: price.value });
+        this.scheduleRender();
+      }
+    );
   }
   /**
    * Lets a generator fit its sliders to the current payload (e.g. PDF417 columns: only
@@ -5306,6 +5427,7 @@ var V2StudioApp = class {
       backgroundColor: bgHex,
       transparentBg: isTransparent,
       barcolor: (isQR ? this.qrOptions.dotsColor : this.barcodeOptions.barColor).replace("#", "") || "000000",
+      ...isQR || this.barcodeOptions.textMatch ? {} : { textcolor: this.barcodeOptions.textColor },
       backgroundcolor: isTransparent ? "transparent" : bgHex.replace("#", "") || "FFFFFF",
       // Two-color gradient support (QR)
       gradientEnabled: isQR ? Boolean(this.qrOptions.gradientEnabled) : false,
@@ -5338,6 +5460,7 @@ var V2StudioApp = class {
       this.showWizardInside(payload);
     } else {
       payload = (this.dom.payloadInput.value || "").trim();
+      this.isbnPrice?.refresh();
     }
     if (!this.engineReady(isQR)) {
       const seq = ++this.engineSeq;
@@ -5554,6 +5677,17 @@ var V2StudioApp = class {
       this.markPreset(this.dom.barcodePresetGrid, null);
       this.scheduleRender();
     });
+    this.dom.ctrlBarcodeTextMatch?.addEventListener("change", (e) => {
+      this.setTextMatch(e.target.checked);
+      this.markPreset(this.dom.barcodePresetGrid, null);
+      this.scheduleRender();
+    });
+    this.dom.ctrlBarcodeTextColor?.addEventListener("input", (e) => {
+      this.barcodeOptions.textColor = e.target.value;
+      showControlValue("barcodeTextColor", e.target.value);
+      this.markPreset(this.dom.barcodePresetGrid, null);
+      this.scheduleRender();
+    });
     this.dom.ctrlBarcodeTransparentBg?.addEventListener("change", (e) => {
       this.barcodeOptions.transparentBg = e.target.checked;
       this.markPreset(this.dom.barcodePresetGrid, null);
@@ -5572,6 +5706,7 @@ var V2StudioApp = class {
         this.barcodeOptions.barColor = bar;
         if (this.dom.ctrlBarcodeColor) this.dom.ctrlBarcodeColor.value = bar;
         showControlValue("barcodeColor", bar);
+        this.setTextMatch(true);
         if (bg === "transparent") {
           this.barcodeOptions.transparentBg = true;
           if (this.dom.ctrlBarcodeTransparentBg) this.dom.ctrlBarcodeTransparentBg.checked = true;
@@ -5587,6 +5722,12 @@ var V2StudioApp = class {
         this.scheduleRender();
       });
     });
+  }
+  /** Numbers in the colour of the bars, or in their own colour. */
+  setTextMatch(match) {
+    this.barcodeOptions.textMatch = match;
+    if (this.dom.ctrlBarcodeTextMatch) this.dom.ctrlBarcodeTextMatch.checked = match;
+    if (this.dom.barcodeTextColorRow) this.dom.barcodeTextColorRow.hidden = match;
   }
   /** Mark the colour set in use; null when the visitor has moved away from it. */
   markPreset(grid, chosen) {
@@ -5633,7 +5774,7 @@ var V2StudioApp = class {
           setLogo("", "none");
           setErrorCorrection("M");
         } else {
-          (this.currentGenerator.controls || []).filter((c) => c.type !== "text").forEach((c) => {
+          (this.currentGenerator.controls || []).filter((c) => !["text", "isbn-price"].includes(c.type)).forEach((c) => {
             this.currentOptions[c.id] = c.default;
           });
           this.renderDynamicControls(this.currentGenerator);
@@ -5768,9 +5909,11 @@ var V2StudioApp = class {
     };
     const l1 = getLuminance(barHex);
     const l2 = getLuminance(bgHex);
-    const bright = Math.max(l1, l2);
-    const dark = Math.min(l1, l2);
-    const ratio = (bright + 0.05) / (dark + 0.05);
+    const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const ratio = contrast(l1, l2);
+    if (this.dom.barcodeTextWarning) {
+      this.dom.barcodeTextWarning.hidden = isQR || this.barcodeOptions.textMatch || contrast(getLuminance(this.barcodeOptions.textColor), l2) >= 4.5;
+    }
     let badgeClass = "grade-a";
     let gradeLabel;
     if (ratio >= 7) {
@@ -6490,9 +6633,9 @@ var V2StudioApp = class {
   }
   /** Reads a chosen .csv/.tsv/.txt file (max 5 MB) into the list box with FileReader; nothing is uploaded. */
   openBatchCsvFile(file) {
-    const problem = checkCsvFile(file);
-    if (problem) {
-      this.showBatchMessage(problem, true);
+    const problem2 = checkCsvFile(file);
+    if (problem2) {
+      this.showBatchMessage(problem2, true);
       return;
     }
     const reader = new FileReader();

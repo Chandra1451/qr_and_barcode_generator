@@ -42,7 +42,7 @@
 
   <link rel="stylesheet" href="../css/v2-theme.css?v=3.13">
   <link rel="stylesheet" href="../css/v2-pages.css?v=3.13">
-  <link rel="stylesheet" href="../css/barcode-onpage.css?v=1.31">
+  <link rel="stylesheet" href="../css/barcode-onpage.css?v=1.32">
 
   <script>
     (function () {
@@ -93,7 +93,7 @@
       "name": "What is the 5-digit add-on?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "An optional second barcode to the right of the main one. In the US the first digit is the currency (5 for US dollars) and the rest is the price, so 51995 means $19.95. 90000 means no price is encoded."
+        "text": "An optional second barcode to the right of the main one. For US prices below $100 the first digit is 5, for dollars, and the rest is the price, so 51995 means $19.95. 90000 means no price is encoded. Choose the currency and type the price above, and the tool fills in the five digits."
       }
     },
     {
@@ -266,9 +266,18 @@
         <div class="bc-onpage-grid">
           <form id="isbn-form" novalidate>
             <label for="isbn-number">ISBN</label>
-            <p id="isbn-help">Enter a 13-digit ISBN starting with 978 or 979. Hyphens are fine. To add a 5-digit price add-on, type it after a space.</p>
+            <p id="isbn-help">Enter a 13-digit ISBN starting with 978 or 979. Keep the hyphens your ISBN agency gave you.</p>
             <input id="isbn-number" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="isbn-help isbn-format-help isbn-status" placeholder="e.g. 978-0-306-40615-7">
             <p id="isbn-format-help">Publishers get ISBNs from the national ISBN agency of their country.</p>
+            <div class="bc-price">
+              <label for="isbn-price-choice">Price barcode (optional)</label>
+              <select id="isbn-price-choice" autocomplete="off"><option value="">No price barcode</option><option value="usd">US dollars</option><option value="cad">Canadian dollars</option><option value="90000">Price barcode that says "no price"</option></select>
+              <div class="bc-price-fields">
+                <div id="isbn-price-row" hidden><label for="isbn-price">Price on the cover</label><input id="isbn-price" type="text" inputmode="decimal" autocomplete="off" aria-describedby="isbn-price-note" placeholder="e.g. 19.99"></div>
+                <div id="isbn-price-code-row" hidden><label for="isbn-price-code">Price code (filled in for you)</label><input id="isbn-price-code" type="text" readonly></div>
+              </div>
+              <p id="isbn-price-note" role="status" hidden></p>
+            </div>
             <div class="bc-actions"><button id="isbn-generate" class="bc-generate" type="submit" disabled>Generate barcode</button><button id="isbn-example" type="button" disabled>Try an example</button></div>
           </form>
           <div class="bc-result">
@@ -276,12 +285,12 @@
             <p id="isbn-status" class="bc-status" role="status" aria-live="polite" aria-atomic="true">Enter an ISBN to begin.</p>
             <div class="bc-downloads" aria-label="Barcode downloads"><button type="button" data-bc-export="svg" disabled>Download SVG</button><button type="button" data-bc-export="png2" disabled>PNG 2×</button><button type="button" data-bc-export="png4" disabled>PNG 4×</button></div>
             <div class="bc-check"><button type="button" id="isbn-check" disabled>Check it scans</button><p id="isbn-check-result" class="scan-check-output" role="status" aria-live="polite" hidden></p></div>
-            <p class="bc-print-help">Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run.</p>
+            <p class="bc-print-help">Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run. On a dark cover, leave the barcode in its white box: many scanners cannot read white bars on black.</p>
           </div>
         </div>
         <p id="isbn-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=isbn">open the full studio</a>. The printing guide is below.</p>
       </section>
-      <script type="module" src="../js/bundles/barcode-onpage.js?v=1.31"></script>
+      <script type="module" src="../js/bundles/barcode-onpage.js?v=1.32"></script>
       
       <a href="../index.html?symbology=isbn" class="bc-full-studio">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -368,7 +377,7 @@
           <ol>
             <li>Get the ISBN for this exact edition and format from your national ISBN agency. A hardback, a paperback and an e-book each need their own ISBN.</li>
             <li>Type it above <strong>with the hyphens your agency gave you</strong>, so the tool can print the "ISBN …" line above the barcode. The tool checks the last digit and stops if it is wrong.</li>
-            <li>For a price add-on, type a space and the 5 digits after the ISBN, for example <strong>51999</strong> for US$19.99, or <strong>90000</strong> for no price.</li>
+            <li>If your shops want a price barcode, choose the currency and type the price on the cover. The tool fills in the 5-digit code, for example <strong>51999</strong> for US$19.99 or <strong>90000</strong> for no price.</li>
             <li>Download <strong>SVG</strong> for the cover designer (the full studio also exports EPS); PNG is for documents.</li>
             <li>Print a proof of the cover and scan the barcode with a phone app or scanner before the print run.</li>
           </ol>
@@ -399,8 +408,9 @@
 
     <section class="doc-section" id="isbn-barcode-with-price" aria-labelledby="isbn-barcode-with-price-title">
       <h2 id="isbn-barcode-with-price-title">ISBN barcode with price</h2>
-      <p>Type the ISBN, a space, then five digits for the price. In the US the first digit is 5 for dollars and the other four are the price, so 51999 means $19.99. The tool draws the small price barcode to the right of the main one.</p>
-      <p>Use 90000 if you don't want a price in the barcode.</p>
+      <p>Type the ISBN, choose US or Canadian dollars under <strong>Price barcode</strong>, and type the price on the cover. The tool works out the five digits and draws the small price barcode to the right of the main one.</p>
+      <p>US$19.99 becomes 51999: 5 for US dollars, then the price without the dot. From $100 to $499.99 there is no 5 in front, so $125.00 is 12500. The US book industry has no code for exactly $99.99 or for prices above $499.99.</p>
+      <p>Choose the "no price" barcode, 90000, if you don't want a price in it. Other currencies are not in the menu because US shops read their old codes as dollar prices.</p>
     </section>
     <!-- Is this the right format? (batch 5: the page's own questions only, plain section) -->
     
@@ -462,7 +472,7 @@
         <span class="faq-icon">▼</span>
       </summary>
       <div class="faq-answer">
-        <p>An optional second barcode to the right of the main one. In the US the first digit is the currency (5 for US dollars) and the rest is the price, so 51995 means $19.95. 90000 means no price is encoded.</p>
+        <p>An optional second barcode to the right of the main one. For US prices below $100 the first digit is 5, for dollars, and the rest is the price, so 51995 means $19.95. 90000 means no price is encoded. Choose the currency and type the price above, and the tool fills in the five digits.</p>
       </div>
     </details>
   

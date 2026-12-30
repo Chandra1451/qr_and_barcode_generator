@@ -13,7 +13,7 @@ const SHARED = ['cornerRadius'];
 const LOOKS = {
   qr: ['dotsType', 'dotsColor', 'backgroundColor', 'qrPadding', 'transparentBg', 'gradientEnabled', 'gradientColor1',
     'gradientColor2', 'gradientRotation', 'cornerType', 'cornerColor', 'cornerDotType', 'cornerDotColor', ...SHARED],
-  barcode: ['barcodeColor', 'barcodeBgColor', 'barcodeTransparentBg', ...SHARED],
+  barcode: ['barcodeColor', 'barcodeBgColor', 'barcodeTransparentBg', 'barcodeTextMatch', 'barcodeTextColor', ...SHARED],
 };
 
 const controlOf = (id) => document.getElementById(`ctrl-${id}`);

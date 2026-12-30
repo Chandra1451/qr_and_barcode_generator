@@ -3,6 +3,8 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-30', items: [
+    'ISBN barcodes: choose US or Canadian dollars and type the price on the cover. The <a href="pages/isbn-book-barcode-generator.html">ISBN page</a> and the studio work out the 5-digit price code for you.',
+    'Barcodes: the numbers now take the colour of the bars. Before, they stayed black and could not be seen on a black background. In the studio you can also give the numbers their own colour.',
     'The <a href="pages/data-matrix-generator.html#size-chart">Data Matrix page</a> has a size chart: how much each square size holds, and how wide it prints.',
     'New short sections: <a href="pages/crypto-qr-code-generator.html#solana-qr-code">making a Solana QR code</a>, <a href="pages/isbn-book-barcode-generator.html#isbn-barcode-with-price">an ISBN barcode with a price</a> and <a href="pages/shopify-barcode-generator.html#price-tags">price tags for Shopify products</a>. The <a href="pages/barcode-for-products-in-india.html#amazon-in">India guide</a> says more clearly which number Amazon India asks for.',
   ] },

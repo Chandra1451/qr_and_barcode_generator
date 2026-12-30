@@ -1286,7 +1286,7 @@ const SEO_PAGES = [
       },
       {
         q: "What is the 5-digit add-on?",
-        a: "An optional second barcode to the right of the main one. In the US the first digit is the currency (5 for US dollars) and the rest is the price, so 51995 means $19.95. 90000 means no price is encoded."
+        a: "An optional second barcode to the right of the main one. For US prices below $100 the first digit is 5, for dollars, and the rest is the price, so 51995 means $19.95. 90000 means no price is encoded. Choose the currency and type the price above, and the tool fills in the five digits."
       },
       {
         q: "My printer or publishing platform makes a barcode for me. Do I need this?",
@@ -2852,7 +2852,7 @@ const GUIDES = {
     "howTo": [
       "Get the ISBN for this exact edition and format from your national ISBN agency. A hardback, a paperback and an e-book each need their own ISBN.",
       "Type it above <strong>with the hyphens your agency gave you</strong>, so the tool can print the \"ISBN â€¦\" line above the barcode. The tool checks the last digit and stops if it is wrong.",
-      "For a price add-on, type a space and the 5 digits after the ISBN, for example <strong>51999</strong> for US$19.99, or <strong>90000</strong> for no price.",
+      "If your shops want a price barcode, choose the currency and type the price on the cover. The tool fills in the 5-digit code, for example <strong>51999</strong> for US$19.99 or <strong>90000</strong> for no price.",
       "Download <strong>SVG</strong> for the cover designer (the full studio also exports EPS); PNG is for documents.",
       "Print a proof of the cover and scan the barcode with a phone app or scanner before the print run."
     ],
@@ -4853,8 +4853,9 @@ ${DATA_MATRIX_SIZES.map(([n, digits, letters], i) => `            <tr><td>${n} Ã
   'isbn-book-barcode-generator': {
     id: 'isbn-barcode-with-price', title: 'ISBN barcode with price',
     html: `
-      <p>Type the ISBN, a space, then five digits for the price. In the US the first digit is 5 for dollars and the other four are the price, so 51999 means $19.99. The tool draws the small price barcode to the right of the main one.</p>
-      <p>Use 90000 if you don't want a price in the barcode.</p>`
+      <p>Type the ISBN, choose US or Canadian dollars under <strong>Price barcode</strong>, and type the price on the cover. The tool works out the five digits and draws the small price barcode to the right of the main one.</p>
+      <p>US$19.99 becomes 51999: 5 for US dollars, then the price without the dot. From $100 to $499.99 there is no 5 in front, so $125.00 is 12500. The US book industry has no code for exactly $99.99 or for prices above $499.99.</p>
+      <p>Choose the "no price" barcode, 90000, if you don't want a price in it. Other currencies are not in the menu because US shops read their old codes as dollar prices.</p>`
   },
   'shopify-barcode-generator': {
     id: 'price-tags', title: 'Print price tags for Shopify products',

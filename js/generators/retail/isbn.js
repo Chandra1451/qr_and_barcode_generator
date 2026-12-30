@@ -6,8 +6,8 @@
  * compliant with ISO 2108, Amazon KDP, and IngramSpark publishing specifications.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.63';
-import { calculateMod10 } from '../../core/checksums.js?v=3.63';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.64';
+import { calculateMod10 } from '../../core/checksums.js?v=3.64';
 
 /**
  * Splits what was typed into the ISBN and its optional price add-on, by counting digits: "978 0 306 40615"
@@ -63,6 +63,8 @@ export default {
       const separators = isbn.typed.match(/[-\s]/g) || [];
       return `${isbn.typed}${separators.length === 3 ? separators[2] : ''}${isbn.check}${isbn.addon ? ` ${isbn.addon}` : ''}`;
     },
+    /** The 5-digit price code typed after the ISBN, or ''. */
+    typedAddon: (val) => readIsbn(val)?.addon || '',
     /** Whether the "ISBN ..." line can be printed above the bars (it needs the agency's hyphens). */
     hasIsbnLine: (val) => Boolean(readIsbn(val)?.hyphenated)
   },
@@ -70,9 +72,8 @@ export default {
   controls: [
     {
       id: "addon",
-      type: "text",
-      label: "Price Addon (EAN-5)",
-      placeholder: "e.g. 51999 for $19.99 USD",
+      type: "isbn-price", // menu, price box and locked code box: js/core/isbn-price.js
+      label: "Price barcode",
       default: ""
     },
     {
@@ -118,6 +119,7 @@ export default {
     // Format text with optional price addon if provided in controls
     const isbn = readIsbn(payload);
     if (!isbn) throw new Error(this.schema.errorMessage);
+    if (!isbn.addon && options.addonError) throw new Error(options.addonError); // never drop a price without saying so
     const fromControl = /^[0-9]{5}$/.test((options.addon || '').trim()) ? options.addon.trim() : '';
     const addon = isbn.addon || fromControl;
 

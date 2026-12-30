@@ -1,10 +1,11 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02). Each <section data-bc-onpage data-generator="…"> on a page becomes
 // a small generator that reuses the studio's format rules, check digits, renderer and exporters.
 // Markup: tools/barcode-onpage-template.mjs. Behaviour matches the original EAN-13 tool (spec 18).
-import { getGenerator } from './generators/registry.js?v=3.63';
-import { engine } from './core/engine.js?v=3.63';
-import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.63';
-import { mountScanCheck } from './reader/scan-check.js?v=3.63';
+import { getGenerator } from './generators/registry.js?v=3.64';
+import { engine } from './core/engine.js?v=3.64';
+import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.64';
+import { mountIsbnPrice } from './core/isbn-price.js?v=3.64';
+import { mountScanCheck } from './reader/scan-check.js?v=3.64';
 
 const options = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: '#000000', backgroundcolor: '#ffffff' });
 
@@ -76,9 +77,18 @@ function setup(section) {
     preview.removeAttribute('aria-busy');
   }
 
+  // ISBN page: the price menu. Its code goes after the ISBN, as if it had been typed there.
+  const priceChoice = el('price-choice');
+  const priceInput = el('price');
+  const price = priceChoice && mountIsbnPrice(
+    { choice: priceChoice, price: priceInput, priceRow: el('price-row'), code: el('price-code'), codeRow: el('price-code-row'), note: el('price-note') },
+    () => generator.schema.typedAddon(input.value),
+    changed
+  );
+
   async function generate() {
     const current = ++revision;
-    const payload = input.value.trim();
+    let payload = input.value.trim();
     readyPayload = '';
     disableDownloads();
     clearPreview();
@@ -91,6 +101,13 @@ function setup(section) {
       return;
     }
     input.removeAttribute('aria-invalid');
+    const addon = price?.read();
+    if (addon && (addon.error || addon.missing)) {
+      status.textContent = addon.error || 'Type the price on the cover, or choose "No price barcode".';
+      priceInput.focus();
+      return;
+    }
+    if (addon?.code && !generator.schema.typedAddon(payload)) payload = `${payload} ${addon.code}`;
     generateButton.disabled = true;
     preview.setAttribute('aria-busy', 'true');
     status.textContent = 'Generating your barcode…';
@@ -133,10 +150,11 @@ function setup(section) {
     }
   }
 
-  input.addEventListener('input', changed);
+  input.addEventListener('input', () => { price?.refresh(); changed(); });
   form.addEventListener('submit', (event) => { event.preventDefault(); void generate(); });
   exampleButton.addEventListener('click', () => {
     input.value = generator.schema.defaultPayload;
+    price?.refresh();
     changed();
     isExample = true;
     void generate();
@@ -146,7 +164,9 @@ function setup(section) {
     const payload = readyPayload;
     const previousMessage = status.textContent;
     downloads.forEach((item) => { item.disabled = true; });
-    input.disabled = generateButton.disabled = exampleButton.disabled = true;
+    const boxes = [input, priceChoice, priceInput].filter(Boolean);
+    boxes.forEach((box) => { box.disabled = true; });
+    generateButton.disabled = exampleButton.disabled = true;
     status.textContent = 'Preparing your download…';
     try {
       if (button.dataset.bcExport === 'svg') await exportVectorSvg({ generator, payload, options });
@@ -155,7 +175,8 @@ function setup(section) {
     } catch {
       status.textContent = 'Could not prepare the download. Try the download again or open the full studio below.';
     } finally {
-      input.disabled = generateButton.disabled = exampleButton.disabled = false;
+      boxes.forEach((box) => { box.disabled = false; });
+      generateButton.disabled = exampleButton.disabled = false;
       downloads.forEach((item) => { item.disabled = false; });
     }
   }));

@@ -176,7 +176,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.13">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.34">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.35">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.2">
   <script type="module" src="js/core/site-nav.js?v=1.2"></script>
@@ -688,6 +688,24 @@
                         <input type="color" class="color-input-box" id="ctrl-barcodeBgColor" value="#ffffff">
                         <input type="text" class="control-value-input control-color-code" id="val-barcodeBgColor" value="#ffffff" aria-label="Background colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
                       </div>
+                    </div>
+                  </div>
+
+                  <div id="barcode-text-settings">
+                    <div class="control-row toggle-row" style="margin-top: 0.75rem; padding: 0.5rem 0; border-top: 1px dashed var(--dot-grid-color);">
+                      <label class="form-label" for="ctrl-barcodeTextMatch" style="font-size: 0.82rem; margin-bottom: 0;">Numbers in the same colour as the bars</label>
+                      <label class="tactile-toggle-switch">
+                        <input type="checkbox" id="ctrl-barcodeTextMatch" checked>
+                        <span class="tactile-toggle-slider"></span>
+                      </label>
+                    </div>
+                    <div class="form-group" id="barcode-text-color-row" hidden>
+                      <label class="form-label" for="ctrl-barcodeTextColor" style="font-size: 0.82rem;">Number colour</label>
+                      <div class="color-picker-row">
+                        <input type="color" class="color-input-box" id="ctrl-barcodeTextColor" value="#0f1117">
+                        <input type="text" class="control-value-input control-color-code" id="val-barcodeTextColor" value="#0f1117" aria-label="Number colour code" autocomplete="off" autocapitalize="off" spellcheck="false">
+                      </div>
+                      <p class="control-warning" id="warn-barcodeTextColor" role="status" hidden>These numbers will be hard to read on this background.</p>
                     </div>
                   </div>
 
@@ -1678,6 +1696,6 @@
     };
   })();
   </script>
-  <script type="module" src="js/bundles/studio.js?v=3.63" onerror="ucmStudioFailed(this)"></script>
+  <script type="module" src="js/bundles/studio.js?v=3.64" onerror="ucmStudioFailed(this)"></script>
 </body>
 </html>

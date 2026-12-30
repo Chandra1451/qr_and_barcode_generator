@@ -1,8 +1,11 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02): one markup builder and one script for every tool page that has it.
 // Each entry is keyed by the page slug. `prefix` keeps element ids unique and stable (EAN-13 keeps its "ean-" ids).
 // Wording sources: the generators' own input rules; ISBN agency sentence: projects/universalcodemaker/80_growth/sources/isbn-onpage.md.
+// The price menu's choices and rules: js/core/isbn-price.js.
 // The pages load js/bundles/barcode-onpage.js, built from js/barcode-onpage.js by tools/build-bundles.mjs (UCM-LOAD-02).
-export const BARCODE_ONPAGE_VERSION = '1.31';
+import { PRICE_CHOICES } from '../js/core/isbn-price.js';
+
+export const BARCODE_ONPAGE_VERSION = '1.32';
 
 // Print note for the number formats (group 1). Text formats (group 3) give their own `printNote`.
 const NUMBER_PRINT_NOTE = 'Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run.';
@@ -32,11 +35,13 @@ export const BARCODE_ONPAGE = {
     generator: 'isbn', prefix: 'isbn', name: 'ISBN', fullLength: 13,
     title: 'Make your ISBN barcode',
     label: 'ISBN',
-    help: 'Enter a 13-digit ISBN starting with 978 or 979. Hyphens are fine. To add a 5-digit price add-on, type it after a space.',
+    help: 'Enter a 13-digit ISBN starting with 978 or 979. Keep the hyphens your ISBN agency gave you.',
     placeholder: 'e.g. 978-0-306-40615-7',
     inputmode: 'text',
     note: 'Publishers get ISBNs from the national ISBN agency of their country.',
     startHint: 'Enter an ISBN to begin.',
+    priceMenu: true,
+    printNote: `${NUMBER_PRINT_NOTE} On a dark cover, leave the barcode in its white box: many scanners cannot read white bars on black.`,
   },
   // Group 3 (text formats): several lines allowed, no check digit, "What's inside this code" shown.
   // Margins are the generators' own quiet-zone values; examples stay generic (no ID documents, messaging.md).
@@ -62,6 +67,18 @@ export const BARCODE_ONPAGE = {
   },
 };
 
+/** Optional price: a menu, the price, and the finished code in a box that cannot be edited. */
+const priceMenuHtml = (p) => `
+            <div class="bc-price">
+              <label for="${p}-price-choice">Price barcode (optional)</label>
+              <select id="${p}-price-choice" autocomplete="off">${PRICE_CHOICES.map((c) => `<option value="${c.value}">${c.label}</option>`).join('')}</select>
+              <div class="bc-price-fields">
+                <div id="${p}-price-row" hidden><label for="${p}-price">Price on the cover</label><input id="${p}-price" type="text" inputmode="decimal" autocomplete="off" aria-describedby="${p}-price-note" placeholder="e.g. 19.99"></div>
+                <div id="${p}-price-code-row" hidden><label for="${p}-price-code">Price code (filled in for you)</label><input id="${p}-price-code" type="text" readonly></div>
+              </div>
+              <p id="${p}-price-note" role="status" hidden></p>
+            </div>`;
+
 export function barcodeOnpageHtml(slug) {
   const c = BARCODE_ONPAGE[slug];
   if (!c) return '';
@@ -77,7 +94,7 @@ export function barcodeOnpageHtml(slug) {
           <form id="${p}-form" novalidate>
             <label for="${p}-number">${c.label}</label>
             <p id="${p}-help">${c.help}</p>
-            ${field}${c.note ? `\n            <p id="${p}-format-help">${c.note}</p>` : ''}
+            ${field}${c.note ? `\n            <p id="${p}-format-help">${c.note}</p>` : ''}${c.priceMenu ? priceMenuHtml(p) : ''}
             <div class="bc-actions"><button id="${p}-generate" class="bc-generate" type="submit" disabled>Generate barcode</button><button id="${p}-example" type="button" disabled>Try an example</button></div>
           </form>
           <div class="bc-result">

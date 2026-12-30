@@ -1,26 +1,27 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js 923ea69f9635b0d5ca8c11c8a565d636c78c1f9b32e0f5cfdba7218aa7a1df10
+// source js/barcode-onpage.js a76718508873eb347f5e35fc2abf759a2a7f66ac91060c9730296a37d291bfd1
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 9eabfe0d54d910c1e7543de9db59f1d3e58d4d626c542119380ab338fb6b767d
+// source js/core/engine.js 2447b4ef4d92d2e5fcf95c24352ca2d32d1d08032811e492e87f8ed6c4c5294e
+// source js/core/isbn-price.js 1dcae8f6d1661c6b8a025a53fd63a63c1aa4dd1ea6a75e5dfaa10f9b1ecf4103
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 523785f8cf640c99d44995640aaa9756213e1af40533f5b0f91ccb15416b410c
+// source js/export/image-exporter.js 09e74acfe65f04b11df71ecf631ed1fafc4ccaf395d29dd01a3e4af7ef791a3b
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 200fbc62aadc1853b917a69b7ba2d0713307c6552c25ccb251df0b4f942c8be8
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 50d8987a2e44f1830f900dec8b60051dc3474ae80146401f9e0a9630743d0d5c
 // source js/generators/logistics/code-39.js d92363cc9331907b5fe51402e1503dbb7fabccd2db5bd6cb64c319ed20ffabcb
-// source js/generators/logistics/itf-14.js ac2f1bb2b9edbc59aa8f55dd88f692cec01cd1b8f9d73d918c133f4a6b2c2851
-// source js/generators/registry.js 2389d273b94735ae51ddd9996670f3f253b235785555998c39effc2b77da9706
-// source js/generators/retail/ean-13.js a30e049aa1e2cf407aa2474964ff527210d472d5cc243811a8c3b1300963b380
-// source js/generators/retail/isbn.js d3623ca9bc99a61b3dd99bee2a560b3f004aa1d3c4243a38be1dea8ea0779aa0
-// source js/generators/retail/upc-a.js d884ca7e7c775e066aab7a3f1943a1288497f7aa47cd4c01962192cf1313bbe7
+// source js/generators/logistics/itf-14.js 4516cce8461c5f8d5f4a14a605ec167965c929c37e9937ad957034051de5afde
+// source js/generators/registry.js c2300c5303a8a88946c94524085b5710a98c1ea6df8593d272535511b38ff1b7
+// source js/generators/retail/ean-13.js 7a33fbf422a9b2c2ae86f2281388139a08b6bca5fa7fa8776b26d66d766134c1
+// source js/generators/retail/isbn.js 90007fe7d5800add96f7d0e7fcadaa80b3163eb86ae6e5fffde55d403eace76c
+// source js/generators/retail/upc-a.js 25be092cce628087730f2e3601bf00477b80a77cae232c3c9116754727bbf298
 // source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js b02a84b9bc601a821042e5a97bc98f8053efff158087b6432c87ba1ce5b2e13c
-// code 5af229f23c14a3bae848d00c12c3f77dfca8b35fdf58355751be3f3f5011e834
+// source js/reader/scan-check.js b07d71fcbb9514670d1f24a6a1ad0ed54f3112d9224292dd35a90b281326917e
+// code e284862fa83da200d858bebe71edbb5769f82a860b0895c8ced9e045fb0b9d3a
 // js/generators/2d/qr-code.js
 var qr_code_default = {
   id: "qr-code",
@@ -785,15 +786,17 @@ var isbn_default = {
       const separators = isbn.typed.match(/[-\s]/g) || [];
       return `${isbn.typed}${separators.length === 3 ? separators[2] : ""}${isbn.check}${isbn.addon ? ` ${isbn.addon}` : ""}`;
     },
+    /** The 5-digit price code typed after the ISBN, or ''. */
+    typedAddon: (val) => readIsbn(val)?.addon || "",
     /** Whether the "ISBN ..." line can be printed above the bars (it needs the agency's hyphens). */
     hasIsbnLine: (val) => Boolean(readIsbn(val)?.hyphenated)
   },
   controls: [
     {
       id: "addon",
-      type: "text",
-      label: "Price Addon (EAN-5)",
-      placeholder: "e.g. 51999 for $19.99 USD",
+      type: "isbn-price",
+      // menu, price box and locked code box: js/core/isbn-price.js
+      label: "Price barcode",
       default: ""
     },
     {
@@ -838,6 +841,7 @@ var isbn_default = {
     if (targets.container) targets.container.style.display = "none";
     const isbn = readIsbn(payload);
     if (!isbn) throw new Error(this.schema.errorMessage);
+    if (!isbn.addon && options2.addonError) throw new Error(options2.addonError);
     const fromControl = /^[0-9]{5}$/.test((options2.addon || "").trim()) ? options2.addon.trim() : "";
     const addon = isbn.addon || fromControl;
     const unHyphenated = !isbn.hyphenated;
@@ -1447,8 +1451,8 @@ var BarcodeEngine = class {
       };
     }
     if (typeof generator.schema.validate === "function") {
-      const problem = generator.schema.validate(payload);
-      if (problem) return { valid: false, error: problem };
+      const problem2 = generator.schema.validate(payload);
+      if (problem2) return { valid: false, error: problem2 };
     }
     return { valid: true, error: null };
   }
@@ -1521,6 +1525,8 @@ var BarcodeEngine = class {
     } else {
       config.barcolor = "000000";
     }
+    config.bordercolor = config.barcolor;
+    config.textcolor = String(config.textcolor || config.barcolor).replace("#", "");
     return config;
   }
   /** The QR library works out the size here, so text that does not fit fails here. */
@@ -1645,6 +1651,7 @@ var BarcodeEngine = class {
   engineUtilsFor(options2) {
     const shared = (opts) => ({
       ...options2.barcolor ? { barcolor: options2.barcolor } : {},
+      ...options2.textcolor ? { textcolor: options2.textcolor } : {},
       ...options2.backgroundcolor !== void 0 ? { backgroundcolor: options2.backgroundcolor } : {},
       ...options2.transparentBg !== void 0 ? { transparentBg: options2.transparentBg } : {},
       ...options2.cornerRadius !== void 0 ? { cornerRadius: options2.cornerRadius } : {},
@@ -1745,6 +1752,64 @@ async function exportVectorSvg({ generator, payload, options: options2, logoData
   const blob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
   downloadBlob(blob, filename);
   return { success: true, filename };
+}
+
+// js/core/isbn-price.js
+var NO_PRICE_CODE = "90000";
+var CURRENCIES = {
+  usd: { sign: "US$", prefix: /^(?:US\s*\$|USD|\$)\s*/i, digit: "5", max: 9998 },
+  cad: { sign: "CA$", prefix: /^(?:CA?\s*\$|CAD|\$)\s*/i, digit: "6", max: 9999 }
+};
+var OR_NO_PRICE = 'Choose the "no price" barcode instead.';
+var inMoney = (cents) => `${Math.floor(cents / 100)}.${String(cents % 100).padStart(2, "0")}`;
+var problem = (error) => ({ code: "", note: "", error });
+var needsPrice = (choice) => Object.hasOwn(CURRENCIES, choice);
+function isbnPriceCode(choice, typed = "") {
+  if (choice === NO_PRICE_CODE) return { code: NO_PRICE_CODE, note: "90000 tells shops that the barcode holds no price.", error: "" };
+  if (!needsPrice(choice)) return { code: "", note: "", error: "" };
+  const { sign, prefix, digit, max } = CURRENCIES[choice];
+  const text = String(typed).trim().replace(prefix, "");
+  if (!text) return { code: "", note: "Type the price printed on the cover, for example 19.99.", error: "" };
+  const parts = /^(\d{1,6})(?:[.,](\d{1,2}))?$/.exec(text);
+  if (!parts) return problem("Type the price as a number, for example 19.99.");
+  const cents = Number(parts[1]) * 100 + Number((parts[2] || "").padEnd(2, "0"));
+  if (cents === 0) return problem('Type a price above zero, or choose the "no price" barcode.');
+  if (cents <= max) {
+    const note = `${sign}${inMoney(cents)}: ${digit} stands for ${choice === "usd" ? "US" : "Canadian"} dollars, then the price without the dot.`;
+    return { code: digit + String(cents).padStart(4, "0"), note: choice === "cad" ? `${note} Few Canadian shops use this code, so ask yours first.` : note, error: "" };
+  }
+  if (!parts[2] && /^[569]\d{4}$/.test(parts[1])) return problem("That looks like a finished price code. Type the price itself, for example 19.99.");
+  if (choice === "cad") return problem(`Prices above CA$99.99 have no code. ${OR_NO_PRICE}`);
+  if (cents === 9999) return problem(`US$99.99 has no code: the highest below $100 is $99.98. ${OR_NO_PRICE}`);
+  if (cents > 49999) return problem(`Prices above US$499.99 have no code. ${OR_NO_PRICE}`);
+  return { code: String(cents), note: `US$${inMoney(cents)}: from $100 the code is the price without the dot, with no 5 in front.`, error: "" };
+}
+function mountIsbnPrice({ choice, price, priceRow, code, codeRow, note }, typedCode, onChange) {
+  const read = () => {
+    const typed = typedCode();
+    if (typed) return { code: typed, error: "", missing: false, note: `The code ${typed} typed after the ISBN is used. Remove it there to choose a price here.` };
+    const result = isbnPriceCode(choice.value, price.value);
+    return { ...result, missing: needsPrice(choice.value) && !result.code && !result.error };
+  };
+  const refresh = () => {
+    const result = read();
+    priceRow.hidden = !needsPrice(choice.value);
+    codeRow.hidden = !result.code && !needsPrice(choice.value);
+    code.value = result.code;
+    note.textContent = result.error || result.note;
+    note.hidden = !note.textContent;
+    note.classList.toggle("isbn-price-error", Boolean(result.error));
+    if (result.error) price.setAttribute("aria-invalid", "true");
+    else price.removeAttribute("aria-invalid");
+  };
+  const changed = () => {
+    refresh();
+    onChange();
+  };
+  choice.addEventListener("change", changed);
+  price.addEventListener("input", changed);
+  refresh();
+  return { read, refresh };
 }
 
 // js/reader/decoder.js
@@ -1999,9 +2064,16 @@ function setup(section) {
     generateButton.disabled = false;
     preview.removeAttribute("aria-busy");
   }
+  const priceChoice = el("price-choice");
+  const priceInput = el("price");
+  const price = priceChoice && mountIsbnPrice(
+    { choice: priceChoice, price: priceInput, priceRow: el("price-row"), code: el("price-code"), codeRow: el("price-code-row"), note: el("price-note") },
+    () => generator.schema.typedAddon(input.value),
+    changed
+  );
   async function generate() {
     const current = ++revision;
-    const payload = input.value.trim();
+    let payload = input.value.trim();
     readyPayload = "";
     disableDownloads();
     clearPreview();
@@ -2014,6 +2086,13 @@ function setup(section) {
       return;
     }
     input.removeAttribute("aria-invalid");
+    const addon = price?.read();
+    if (addon && (addon.error || addon.missing)) {
+      status.textContent = addon.error || 'Type the price on the cover, or choose "No price barcode".';
+      priceInput.focus();
+      return;
+    }
+    if (addon?.code && !generator.schema.typedAddon(payload)) payload = `${payload} ${addon.code}`;
     generateButton.disabled = true;
     preview.setAttribute("aria-busy", "true");
     status.textContent = "Generating your barcode…";
@@ -2052,13 +2131,17 @@ function setup(section) {
       }
     }
   }
-  input.addEventListener("input", changed);
+  input.addEventListener("input", () => {
+    price?.refresh();
+    changed();
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     void generate();
   });
   exampleButton.addEventListener("click", () => {
     input.value = generator.schema.defaultPayload;
+    price?.refresh();
     changed();
     isExample = true;
     void generate();
@@ -2070,7 +2153,11 @@ function setup(section) {
     downloads.forEach((item) => {
       item.disabled = true;
     });
-    input.disabled = generateButton.disabled = exampleButton.disabled = true;
+    const boxes = [input, priceChoice, priceInput].filter(Boolean);
+    boxes.forEach((box) => {
+      box.disabled = true;
+    });
+    generateButton.disabled = exampleButton.disabled = true;
     status.textContent = "Preparing your download…";
     try {
       if (button.dataset.bcExport === "svg") await exportVectorSvg({ generator, payload, options });
@@ -2079,7 +2166,10 @@ function setup(section) {
     } catch {
       status.textContent = "Could not prepare the download. Try the download again or open the full studio below.";
     } finally {
-      input.disabled = generateButton.disabled = exampleButton.disabled = false;
+      boxes.forEach((box) => {
+        box.disabled = false;
+      });
+      generateButton.disabled = exampleButton.disabled = false;
       downloads.forEach((item) => {
         item.disabled = false;
       });

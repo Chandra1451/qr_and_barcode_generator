@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.63';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.63';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.64';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.64';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,19 +23,20 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.63';
-import { isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.63';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.63';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.63';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.63';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.63';
-import { mountSavedLook } from './core/saved-look.js?v=3.63';
-import { mountScanCheck } from './reader/scan-check.js?v=3.63';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.63';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.63';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.63';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.63';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.63';
+} from './generators/registry.js?v=3.64';
+import { isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.64';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.64';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.64';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.64';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.64';
+import { mountSavedLook } from './core/saved-look.js?v=3.64';
+import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.64';
+import { mountScanCheck } from './reader/scan-check.js?v=3.64';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.64';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.64';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.64';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.64';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.64';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -45,7 +46,7 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.63';
+} from './export/label-maker.js?v=3.64';
 
 class V2StudioApp {
   constructor() {
@@ -89,6 +90,8 @@ class V2StudioApp {
     this.barcodeOptions = {
       barColor: '#0f1117',
       bgColor: '#ffffff',
+      textMatch: true, // the numbers follow the bars
+      textColor: '#0f1117',
       transparentBg: false
     };
 
@@ -391,6 +394,11 @@ class V2StudioApp {
       barcodeStylingPanel: document.getElementById('barcode-styling-panel'),
       ctrlBarcodeColor: document.getElementById('ctrl-barcodeColor'),
       ctrlBarcodeBgColor: document.getElementById('ctrl-barcodeBgColor'),
+      ctrlBarcodeTextMatch: document.getElementById('ctrl-barcodeTextMatch'),
+      ctrlBarcodeTextColor: document.getElementById('ctrl-barcodeTextColor'),
+      barcodeTextColorRow: document.getElementById('barcode-text-color-row'),
+      barcodeTextSettings: document.getElementById('barcode-text-settings'),
+      barcodeTextWarning: document.getElementById('warn-barcodeTextColor'),
       ctrlBarcodeTransparentBg: document.getElementById('ctrl-barcodeTransparentBg'),
       barcodePresetGrid: document.getElementById('barcode-preset-grid'),
 
@@ -581,6 +589,7 @@ class V2StudioApp {
     if (this.dom.barcodeStylingPanel) {
       this.dom.barcodeStylingPanel.style.display = isQR ? 'none' : 'block';
     }
+    if (this.dom.barcodeTextSettings) this.dom.barcodeTextSettings.hidden = gen.category === '2d'; // no numbers to colour
     if (this.dom.stylingAccordionTitle) {
       this.dom.stylingAccordionTitle.textContent = isQR ? 'QR styling, colours and logo' : 'Barcode styling and colours';
     }
@@ -714,6 +723,29 @@ class V2StudioApp {
         `;
       }
 
+      if (ctrl.type === 'isbn-price') {
+        const picked = this.currentOptions.addonChoice || '';
+        return `
+          <div class="control-row">
+            <label class="form-label" for="ctrl-${ctrl.id}">${ctrl.label}</label>
+            <select class="symbology-select-box" id="ctrl-${ctrl.id}" style="padding: 0.45rem 0.65rem; font-size: 0.88rem;">
+              ${PRICE_CHOICES.map((c) => `<option value="${c.value}" ${c.value === picked ? 'selected' : ''}>${c.label}</option>`).join('')}
+            </select>
+            <div class="isbn-price-fields">
+              <div id="isbn-price-row" hidden>
+                <label class="form-label" for="isbn-price">Price on the cover</label>
+                <input type="text" inputmode="decimal" class="tactile-input" id="isbn-price" placeholder="e.g. 19.99" autocomplete="off" aria-describedby="isbn-price-note">
+              </div>
+              <div id="isbn-price-code-row" hidden>
+                <label class="form-label" for="isbn-price-code">Price code (filled in for you)</label>
+                <input type="text" class="tactile-input" id="isbn-price-code" readonly>
+              </div>
+            </div>
+            <p class="control-note" id="isbn-price-note" role="status" hidden></p>
+          </div>
+        `;
+      }
+
       if (ctrl.type === 'color') {
         return `
           <div class="control-row">
@@ -730,6 +762,7 @@ class V2StudioApp {
     }).join('');
 
     syncStepButtons(this.dom.dynamicControlsGrid);
+    this.bindIsbnPrice(generator);
 
     // Bind event listeners for dynamic controls
     this.dom.dynamicControlsGrid.querySelectorAll('.dynamic-ctrl').forEach(el => {
@@ -772,6 +805,25 @@ class V2StudioApp {
         this.scheduleRender();
       });
     });
+  }
+
+  /** The price menu of the ISBN format. The code goes to the generator as its "addon" option. */
+  bindIsbnPrice(generator) {
+    this.isbnPrice = null;
+    if (!generator.controls.some((c) => c.type === 'isbn-price')) return;
+    const el = (id) => document.getElementById(id);
+    const choice = el('ctrl-addon');
+    const price = el('isbn-price');
+    price.value = this.currentOptions.addonPrice || '';
+    this.isbnPrice = mountIsbnPrice(
+      { choice, price, priceRow: el('isbn-price-row'), code: el('isbn-price-code'), codeRow: el('isbn-price-code-row'), note: el('isbn-price-note') },
+      () => generator.schema.typedAddon(this.dom.payloadInput.value),
+      () => {
+        const { code, error } = isbnPriceCode(choice.value, price.value); // the menu's own code, whatever is typed after the ISBN
+        Object.assign(this.currentOptions, { addon: code, addonError: error, addonChoice: choice.value, addonPrice: price.value });
+        this.scheduleRender();
+      }
+    );
   }
 
   /**
@@ -1089,6 +1141,7 @@ class V2StudioApp {
       backgroundColor: bgHex,
       transparentBg: isTransparent,
       barcolor: (isQR ? this.qrOptions.dotsColor : this.barcodeOptions.barColor).replace('#', '') || '000000',
+      ...(isQR || this.barcodeOptions.textMatch ? {} : { textcolor: this.barcodeOptions.textColor }),
       backgroundcolor: isTransparent ? 'transparent' : (bgHex.replace('#', '') || 'FFFFFF'),
       
       // Two-color gradient support (QR)
@@ -1132,6 +1185,7 @@ class V2StudioApp {
       this.showWizardInside(payload);
     } else {
       payload = (this.dom.payloadInput.value || '').trim();
+      this.isbnPrice?.refresh(); // a price code can also be typed after the ISBN
     }
 
     // Engine for this code not loaded yet: say so in the preview, and stop here if it fails.
@@ -1385,6 +1439,19 @@ class V2StudioApp {
       this.scheduleRender();
     });
 
+    this.dom.ctrlBarcodeTextMatch?.addEventListener('change', (e) => {
+      this.setTextMatch(e.target.checked);
+      this.markPreset(this.dom.barcodePresetGrid, null);
+      this.scheduleRender();
+    });
+
+    this.dom.ctrlBarcodeTextColor?.addEventListener('input', (e) => {
+      this.barcodeOptions.textColor = e.target.value;
+      showControlValue('barcodeTextColor', e.target.value);
+      this.markPreset(this.dom.barcodePresetGrid, null);
+      this.scheduleRender();
+    });
+
     this.dom.ctrlBarcodeTransparentBg?.addEventListener('change', (e) => {
       this.barcodeOptions.transparentBg = e.target.checked;
       this.markPreset(this.dom.barcodePresetGrid, null);
@@ -1406,6 +1473,7 @@ class V2StudioApp {
         this.barcodeOptions.barColor = bar;
         if (this.dom.ctrlBarcodeColor) this.dom.ctrlBarcodeColor.value = bar;
         showControlValue('barcodeColor', bar);
+        this.setTextMatch(true); // a ready-made set colours the numbers too
 
         if (bg === 'transparent') {
           this.barcodeOptions.transparentBg = true;
@@ -1424,6 +1492,13 @@ class V2StudioApp {
         this.scheduleRender();
       });
     });
+  }
+
+  /** Numbers in the colour of the bars, or in their own colour. */
+  setTextMatch(match) {
+    this.barcodeOptions.textMatch = match;
+    if (this.dom.ctrlBarcodeTextMatch) this.dom.ctrlBarcodeTextMatch.checked = match;
+    if (this.dom.barcodeTextColorRow) this.dom.barcodeTextColorRow.hidden = match;
   }
 
   /** Mark the colour set in use; null when the visitor has moved away from it. */
@@ -1473,7 +1548,7 @@ class V2StudioApp {
           setLogo('', 'none');
           setErrorCorrection('M');
         } else {
-          (this.currentGenerator.controls || []).filter((c) => c.type !== 'text').forEach((c) => { this.currentOptions[c.id] = c.default; });
+          (this.currentGenerator.controls || []).filter((c) => !['text', 'isbn-price'].includes(c.type)).forEach((c) => { this.currentOptions[c.id] = c.default; });
           this.renderDynamicControls(this.currentGenerator);
         }
         this.scheduleRender();
@@ -1631,9 +1706,13 @@ class V2StudioApp {
 
     const l1 = getLuminance(barHex);
     const l2 = getLuminance(bgHex);
-    const bright = Math.max(l1, l2);
-    const dark = Math.min(l1, l2);
-    const ratio = (bright + 0.05) / (dark + 0.05);
+    const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const ratio = contrast(l1, l2);
+
+    if (this.dom.barcodeTextWarning) {
+      this.dom.barcodeTextWarning.hidden = isQR || this.barcodeOptions.textMatch
+        || contrast(getLuminance(this.barcodeOptions.textColor), l2) >= 4.5;
+    }
 
     // Colour contrast between bars and background (not a print-quality grade, which needs a verifier).
     let badgeClass = 'grade-a';
