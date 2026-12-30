@@ -3,37 +3,38 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js e920d37000f2a6179144ccfe883df59e7fbcc0b04400cd571a36d848f0418da9
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 4e574da6a5a9a9c3ee052986060fe92d697c20d7ca57458676e696ffb549ce7e
-// source js/core/gs1-text.js 70fa1f3066011b39c5157cb68659bf9e0c761f3924b8da3ebab9eef1fbb48294
+// source js/core/engine.js b7e319a9bc6aaf45c602ba53d1f0abd0cf83bc56b669f945007d7e324e695c6e
+// source js/core/gs1-text.js 8725c9eaa7b9e4ddea5f580fc9e116b8bb2e2208505b76baa3aa5a8c8d426218
+// source js/core/guide-links.js 1a3c42661114592957e8167570b77cbe0da7ae04f6caf7c554a44b8ee9cf1c78
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js f2b868ca16ca01c8dfe83b2b5af7a383b8144497b6d517c790cd12dd14b97390
+// source js/core/mini-preview.js 674d84ab5955230fd1155ba16cf5d1e55c601952e04177b3c6d08d2cf8933f85
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
-// source js/core/size-marks.js 9b8d9c4655f1212620c43f39e4733ddb43638482e4d00f141b077a10c7a08494
-// source js/export/batch-exporter.js e0bb6be09770d6515fc4006e7f452bc9ff85a4cb506941b99df9a2b2098e4a56
+// source js/core/size-marks.js 7e8fa8db861f1d53c56aafc96960fa2b32787035f16d947fb46479933dc60bd3
+// source js/export/batch-exporter.js 1a049ce33744d5c89780c7721eed8a17d321d7efb8c754df385c6ef3ebd04865
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 7f763f0cd8570739caf538c7ffe4fa35a5d971b4888f538c1540335709d2efee
-// source js/export/label-maker.js 8b2fa58af4ad8ee9cc00e1b0ae1725b2da4285e381fb2e61c3df6d51a1efed72
-// source js/export/pdf-exporter.js 64e9f51bd53b2e253760a139c59661e0971f75a02b5c3dfb123bfd2dfd21c239
+// source js/export/image-exporter.js e22530bd46b7c53e3a6d4713a43b48319fd42a725c686b165bcfb9f5bc2490d9
+// source js/export/label-maker.js 4b410f2a8a7df18878e51845c8b8e7d2dea33e16cda0155ff13ec7b47a7a403a
+// source js/export/pdf-exporter.js 130f4906f2d3afd0ff49a7a95bc392acb68269d19eff400214337b15a4d45cdb
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js 6764c1b27396078107bd52355562d6330f84ebc30b09f1562a4fd14bc31130c5
+// source js/generators/2d/gs1-data-matrix.js a9e4633a0ad2a96258073a1021150c281232c1ca524df32ee8f1e668309fe3b8
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 2663faff72f52bdff0f042f46b73df7cc99f33819647c7e476a20fb382d56eba
-// source js/generators/registry.js 5b9d08db57dbfdaef904e34a420ccdb30e08407e86f2bf6cbb2388d95ec00e47
-// source js/generators/retail/ean-13.js dfb7f506f6ed1c41e644ef6713d40351fc5166c020d750e018fb771e7d4712ea
-// source js/generators/retail/isbn.js ab86936144f0d92d1e8692792a9197b3c42119715730c58cb7e6da4d8b842a86
-// source js/generators/retail/upc-a.js b4dbae2aa765917e65937745c04a08392ed149a0dc37ef5c3c8a438e0ef0e9f2
+// source js/generators/logistics/itf-14.js 072eea108726995afed783c7e298090ffe3a438fd289487259f6b7a0fba6cdb6
+// source js/generators/registry.js 301a1d8991a636e79373e2e7fd6d920a09b84cf4144c23b8958902723fc905fe
+// source js/generators/retail/ean-13.js 535ae6c6845fc9e1e81695e2b943c284e698aa6bf7ac07e6964ea02404f8dd77
+// source js/generators/retail/isbn.js 6e30a0b84339e13019ff70232b09a96ca496718cb07125efc156c78746b57de2
+// source js/generators/retail/upc-a.js d7ee5b444dac8e5f548bf4d7559089278985a913bbe3f624d158ed2df8252fa1
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js cce54510c20444b0b705d2748ac7de28970afb959a8cc1462aa4a7659f5aab98
-// source js/v2-studio.js ef3d07cd529bd8074dbfc0f685725e125bdd7f22197174bb55adc5ad55508af7
+// source js/reader/scan-check.js cf5e1296a445f6a71bc0ab778a05d77688278496bfd20830ae67f505a16e6d70
+// source js/v2-studio.js 9f4f871cc5c8894a627ae03f97c59425b595b14a603aef66231854e25b5baf96
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code 471fa91e6847e8798d1de37e8aced9488cf89be5cc1c6957d5783934cd4f61f9
+// code 8de6b58f14b85ea16b4ba85d66e9f5cbdf6638b1b33b46069ff375aafb543e23
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -2839,6 +2840,41 @@ function mountSizeMarks({ stage, button }) {
   };
 }
 
+// js/core/guide-links.js
+var GUIDES = {
+  "ean-13": ["EAN-13", "pages/ean-13-barcode-generator.html#what-the-13-digits-mean"],
+  "upc-a": ["UPC-A", "pages/upc-a-barcode-generator.html#guide-title"],
+  isbn: ["ISBN", "pages/isbn-book-barcode-generator.html#guide-title"],
+  "itf-14": ["ITF-14", "pages/itf-14-barcode-generator.html"],
+  "code-128": ["Code 128", "pages/code-128-barcode-generator.html"],
+  "code-39": ["Code 39", "pages/code-39-barcode-generator.html"],
+  "data-matrix": ["Data Matrix", "pages/data-matrix-generator.html#guide-title"],
+  "gs1-data-matrix": ["GS1 Data Matrix", "pages/gs1-data-matrix-generator.html#guide-title"],
+  aztec: ["Aztec", "pages/aztec-code-generator.html"],
+  pdf417: ["PDF417", "pages/pdf417-barcode-generator.html#guide-title"]
+};
+var QR_GUIDES = {
+  wifi: ["Wi-Fi QR", "pages/wifi-qr-code-generator.html#guide-title"],
+  vcard: ["vCard QR", "pages/vcard-qr-code-generator.html"],
+  email: ["email QR", "pages/email-qr-code-generator.html"],
+  sms: ["SMS QR", "pages/sms-qr-code-generator.html"],
+  phone: ["phone call QR", "pages/phone-call-qr-code-generator.html"],
+  crypto: ["crypto QR", "pages/crypto-qr-code-generator.html"],
+  event: ["calendar QR", "pages/calendar-event-qr-code-generator.html"],
+  location: ["Google Maps QR", "pages/google-maps-location-qr-code-generator.html#guide-title"],
+  text: ["plain text QR", "pages/plain-text-qr-code-generator.html"],
+  google_review: ["Google reviews QR", "pages/google-reviews-qr-code-generator.html"],
+  whatsapp: ["WhatsApp QR", "pages/whatsapp-qr-code-generator.html#guide"],
+  upi: ["UPI QR", "pages/upi-qr-code-generator.html#guide-title"]
+};
+function showGuide(link, guide) {
+  if (!link) return;
+  link.hidden = !guide;
+  if (!guide) return;
+  link.textContent = `Read the ${guide[0]} guide`;
+  link.href = guide[1];
+}
+
 // js/core/saved-look.js
 var KEY = "ucm_last_look";
 var SHARED = ["cornerRadius"];
@@ -5294,6 +5330,7 @@ var V2StudioApp = class {
     this.updateBatchTypeUi?.();
     this.dom.symbologySelect.value = gen.id;
     this.dom.symbologyDesc.textContent = gen.description;
+    showGuide(document.getElementById("code-guide"), GUIDES[gen.id]);
     if (this.activeCategory !== "all" && this.activeCategory !== gen.category) {
       this.activeCategory = gen.category;
       this.dom.categoryPills.querySelectorAll(".cat-pill").forEach((b) => {
@@ -5570,6 +5607,7 @@ var V2StudioApp = class {
   selectWizard(wizardId) {
     wizardId = getWizard(wizardId).id;
     this.activeWizardId = wizardId;
+    showGuide(document.getElementById("qr-guide"), QR_GUIDES[wizardId]);
     this.dom.qrWizardNav.querySelectorAll(".wiz-tab-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.wizard === wizardId);
     });

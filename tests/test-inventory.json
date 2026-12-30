@@ -1600,7 +1600,14 @@
    "49-price-gap-and-colours.spec.mjs › ADDON-05 price codes in words follow the book trade rules",
    "49-price-gap-and-colours.spec.mjs › COLOUR-01 ean-13: one press on a basic colour sets the picker, its box and the code",
    "49-price-gap-and-colours.spec.mjs › COLOUR-01 qr-code: one press on a basic colour sets the picker, its box and the code",
-   "49-price-gap-and-colours.spec.mjs › COLOUR-02 every colour picker has basic colours, each pair scans well, and nothing breaks at 360 px"
+   "49-price-gap-and-colours.spec.mjs › COLOUR-02 every colour picker has basic colours, each pair scans well, and nothing breaks at 360 px",
+   "50-guides-and-menu-search.spec.mjs › GUIDE-01 every code type has a guide button to a real place on its own page, except a plain website QR code",
+   "50-guides-and-menu-search.spec.mjs › GUIDE-02 the guide opens in a new tab at the guide, and the studio keeps the code",
+   "50-guides-and-menu-search.spec.mjs › NAV-20 the menu search finds pages by name and by related words",
+   "50-guides-and-menu-search.spec.mjs › NAV-21 Enter opens the first match; Esc empties the box first and then closes; a reopened menu is whole again",
+   "50-guides-and-menu-search.spec.mjs › NAV-22 related words are given for real menu pages only, and nothing typed is sent",
+   "50-guides-and-menu-search.spec.mjs › NAV-23 dark: search and guide button fit narrow screens and have no serious accessibility problems",
+   "50-guides-and-menu-search.spec.mjs › NAV-23 light: search and guide button fit narrow screens and have no serious accessibility problems"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2171,7 +2178,14 @@
    "49-price-gap-and-colours.spec.mjs › ADDON-05 price codes in words follow the book trade rules",
    "49-price-gap-and-colours.spec.mjs › COLOUR-01 ean-13: one press on a basic colour sets the picker, its box and the code",
    "49-price-gap-and-colours.spec.mjs › COLOUR-01 qr-code: one press on a basic colour sets the picker, its box and the code",
-   "49-price-gap-and-colours.spec.mjs › COLOUR-02 every colour picker has basic colours, each pair scans well, and nothing breaks at 360 px"
+   "49-price-gap-and-colours.spec.mjs › COLOUR-02 every colour picker has basic colours, each pair scans well, and nothing breaks at 360 px",
+   "50-guides-and-menu-search.spec.mjs › GUIDE-01 every code type has a guide button to a real place on its own page, except a plain website QR code",
+   "50-guides-and-menu-search.spec.mjs › GUIDE-02 the guide opens in a new tab at the guide, and the studio keeps the code",
+   "50-guides-and-menu-search.spec.mjs › NAV-20 the menu search finds pages by name and by related words",
+   "50-guides-and-menu-search.spec.mjs › NAV-21 Enter opens the first match; Esc empties the box first and then closes; a reopened menu is whole again",
+   "50-guides-and-menu-search.spec.mjs › NAV-22 related words are given for real menu pages only, and nothing typed is sent",
+   "50-guides-and-menu-search.spec.mjs › NAV-23 dark: search and guide button fit narrow screens and have no serious accessibility problems",
+   "50-guides-and-menu-search.spec.mjs › NAV-23 light: search and guide button fit narrow screens and have no serious accessibility problems"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2461,7 +2475,8 @@
   "e2e/specs/46-isbn-price.spec.mjs": 58,
   "e2e/specs/47-size-marks.spec.mjs": 38,
   "e2e/specs/48-gs1-data-matrix.spec.mjs": 40,
-  "e2e/specs/49-price-gap-and-colours.spec.mjs": 34
+  "e2e/specs/49-price-gap-and-colours.spec.mjs": 34,
+  "e2e/specs/50-guides-and-menu-search.spec.mjs": 39
  },
  "allowedSkips": [
   {

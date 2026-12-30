@@ -6,9 +6,9 @@
  * at 300 DPI for thermal label printers, and lays them out on multi-label sheets.
  */
 
-import { loadJsPdf } from '../core/dynamic-loader.js?v=3.71';
-import { AVERY_TEMPLATES, calculateLabelPositions } from './pdf-exporter.js?v=3.71';
-import { pngBlobWithDpi } from '../core/print-size.js?v=3.71';
+import { loadJsPdf } from '../core/dynamic-loader.js?v=3.72';
+import { AVERY_TEMPLATES, calculateLabelPositions } from './pdf-exporter.js?v=3.72';
+import { pngBlobWithDpi } from '../core/print-size.js?v=3.72';
 
 export const LABEL_PRESETS = {
   'retail-225-125': {

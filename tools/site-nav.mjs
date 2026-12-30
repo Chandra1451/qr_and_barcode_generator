@@ -1,7 +1,7 @@
 // Site menu (UCM-NAV-01): the one list of links for the header menu and the footer Guides column.
 // Paths are relative to the site root; `prefix` is '' for root pages and '../' for pages/*.html.
 
-export const SITE_NAV_VERSION = '1.2';
+export const SITE_NAV_VERSION = '1.3';
 
 export const START_LINKS = [
   { href: 'index.html', label: 'Studio (every code type)' },
@@ -95,7 +95,12 @@ export function siteNavDialogHtml(prefix, current) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
         </button>
       </div>
-      <nav aria-label="All tools and guides">
+      <div class="site-nav-search" role="search">
+        <label for="site-nav-find">Find a tool or guide</label>
+        <input type="search" id="site-nav-find" placeholder="e.g. book or Amazon" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-controls="site-nav-list">
+        <p class="site-nav-found" id="site-nav-found" role="status"></p>
+      </div>
+      <nav aria-label="All tools and guides" id="site-nav-list">
         <div class="site-nav-phone">
           <a class="site-nav-studio" href="${prefix}index.html#studio">Open the studio</a>
           <p class="site-nav-label" id="site-nav-display">Display</p>

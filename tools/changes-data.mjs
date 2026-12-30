@@ -3,6 +3,8 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-30', items: [
+    'Menu: a search box finds a tool or guide by name or by a related word, such as "book" for ISBN.',
+    'Studio: a button under the code type opens the guide for that code in a new tab.',
     'New: <a href="pages/gs1-data-matrix-generator.html">GS1 Data Matrix</a>, for packs that need the GTIN, expiry date, batch and serial number in one code. The <a href="index.html?symbology=gs1-data-matrix">studio</a> takes other GS1 numbers too, and can make a list of codes at once.',
     'Scanner: "Create a copy in Studio" now keeps a GS1 Data Matrix as GS1. Before, the copy was a plain code without the GS1 marker. The button is no longer shown for GS1 codes the studio can\'t make, such as GS1-128.',
     'Studio: a row of basic colours under every colour picker, dark ones for the code and light ones for the background. For barcodes, the ready-made Dark red set is now Dark teal, because checkout scanners use red light and can\'t see red bars.',

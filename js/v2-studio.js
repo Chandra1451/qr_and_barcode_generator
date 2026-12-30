@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.71';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.71';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.72';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.72';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,21 +23,22 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.71';
-import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.71';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.71';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.71';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.71';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.71';
-import { mountSizeMarks } from './core/size-marks.js?v=3.71';
-import { mountSavedLook } from './core/saved-look.js?v=3.71';
-import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.71';
-import { mountScanCheck } from './reader/scan-check.js?v=3.71';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.71';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.71';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.71';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.71';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.71';
+} from './generators/registry.js?v=3.72';
+import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.72';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.72';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.72';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.72';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.72';
+import { mountSizeMarks } from './core/size-marks.js?v=3.72';
+import { GUIDES, QR_GUIDES, showGuide } from './core/guide-links.js?v=3.72';
+import { mountSavedLook } from './core/saved-look.js?v=3.72';
+import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.72';
+import { mountScanCheck } from './reader/scan-check.js?v=3.72';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.72';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.72';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.72';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.72';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.72';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -47,7 +48,7 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.71';
+} from './export/label-maker.js?v=3.72';
 
 /** Is a slider past the point where its warning shows? */
 const outsideLimit = ({ warnBelow, warnAbove }, value) => (warnBelow ? value < warnBelow.value : value > warnAbove?.value);
@@ -560,6 +561,7 @@ class V2StudioApp {
     this.updateBatchTypeUi?.();
     this.dom.symbologySelect.value = gen.id;
     this.dom.symbologyDesc.textContent = gen.description;
+    showGuide(document.getElementById('code-guide'), GUIDES[gen.id]);
 
     // Sync active category pill if switching from 'all' or another category
     if (this.activeCategory !== 'all' && this.activeCategory !== gen.category) {
@@ -879,6 +881,7 @@ class V2StudioApp {
   selectWizard(wizardId) {
     wizardId = getWizard(wizardId).id; // unknown ids fall back to the URL wizard
     this.activeWizardId = wizardId;
+    showGuide(document.getElementById('qr-guide'), QR_GUIDES[wizardId]);
     this.dom.qrWizardNav.querySelectorAll('.wiz-tab-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.wizard === wizardId);
     });

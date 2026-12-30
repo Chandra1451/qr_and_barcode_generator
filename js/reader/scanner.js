@@ -15,11 +15,11 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
-import { validateMod10 } from '../core/checksums.js?v=3.71';
-import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.71';
-import { priceFromCode } from '../core/isbn-price.js?v=3.71';
-import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.71';
-import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.71';
+import { validateMod10 } from '../core/checksums.js?v=3.72';
+import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.72';
+import { priceFromCode } from '../core/isbn-price.js?v=3.72';
+import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.72';
+import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.72';
 
 export { normaliseFormat };
 

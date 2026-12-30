@@ -711,6 +711,25 @@ h1, h2, h3, h4 {
   line-height: 1.45;
 }
 
+.guide-link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  padding: 0.45rem 0.8rem;
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.guide-link[hidden] { display: none; }
+.guide-link:hover { background: var(--surface-alt); text-decoration: underline; }
+.guide-link:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+#qr-guide { margin: 0 0 0.9rem; }
+@media (max-width: 768px) { .guide-link { padding: 0.7rem 0.9rem; } }
+
 /* --- Dynamic Controls Panel --- */
 .dynamic-controls-grid {
   display: grid;

@@ -50,8 +50,8 @@
   }
   </script>
 <!-- site-nav:head -->
-  <link rel="stylesheet" href="css/site-nav.css?v=1.2">
-  <script type="module" src="js/core/site-nav.js?v=1.2"></script>
+  <link rel="stylesheet" href="css/site-nav.css?v=1.3">
+  <script type="module" src="js/core/site-nav.js?v=1.3"></script>
   <!-- /site-nav:head --></head>
 <body>
 
@@ -105,7 +105,12 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
         </button>
       </div>
-      <nav aria-label="All tools and guides">
+      <div class="site-nav-search" role="search">
+        <label for="site-nav-find">Find a tool or guide</label>
+        <input type="search" id="site-nav-find" placeholder="e.g. book or Amazon" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-controls="site-nav-list">
+        <p class="site-nav-found" id="site-nav-found" role="status"></p>
+      </div>
+      <nav aria-label="All tools and guides" id="site-nav-list">
         <div class="site-nav-phone">
           <a class="site-nav-studio" href="index.html#studio">Open the studio</a>
           <p class="site-nav-label" id="site-nav-display">Display</p>
@@ -165,6 +170,8 @@
       <section class="doc-section changes-entry">
         <h2><time datetime="2026-12-30">30 December 2026</time></h2>
         <ul>
+          <li>Menu: a search box finds a tool or guide by name or by a related word, such as "book" for ISBN.</li>
+          <li>Studio: a button under the code type opens the guide for that code in a new tab.</li>
           <li>New: <a href="pages/gs1-data-matrix-generator.html">GS1 Data Matrix</a>, for packs that need the GTIN, expiry date, batch and serial number in one code. The <a href="index.html?symbology=gs1-data-matrix">studio</a> takes other GS1 numbers too, and can make a list of codes at once.</li>
           <li>Scanner: "Create a copy in Studio" now keeps a GS1 Data Matrix as GS1. Before, the copy was a plain code without the GS1 marker. The button is no longer shown for GS1 codes the studio can't make, such as GS1-128.</li>
           <li>Studio: a row of basic colours under every colour picker, dark ones for the code and light ones for the background. For barcodes, the ready-made Dark red set is now Dark teal, because checkout scanners use red light and can't see red bars.</li>

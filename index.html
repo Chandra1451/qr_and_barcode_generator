@@ -176,10 +176,10 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.13">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.39">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.40">
 <!-- site-nav:head -->
-  <link rel="stylesheet" href="css/site-nav.css?v=1.2">
-  <script type="module" src="js/core/site-nav.js?v=1.2"></script>
+  <link rel="stylesheet" href="css/site-nav.css?v=1.3">
+  <script type="module" src="js/core/site-nav.js?v=1.3"></script>
   <!-- /site-nav:head --></head>
 <body>
 
@@ -231,7 +231,12 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
         </button>
       </div>
-      <nav aria-label="All tools and guides">
+      <div class="site-nav-search" role="search">
+        <label for="site-nav-find">Find a tool or guide</label>
+        <input type="search" id="site-nav-find" placeholder="e.g. book or Amazon" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-controls="site-nav-list">
+        <p class="site-nav-found" id="site-nav-found" role="status"></p>
+      </div>
+      <nav aria-label="All tools and guides" id="site-nav-list">
         <div class="site-nav-phone">
           <a class="site-nav-studio" href="index.html#studio">Open the studio</a>
           <p class="site-nav-label" id="site-nav-display">Display</p>
@@ -368,6 +373,7 @@
               </label>
               <select class="symbology-select-box" id="symbology-select"></select>
               <p class="symbology-meta-desc" id="symbology-desc"></p>
+              <a class="guide-link" id="code-guide" target="_blank" rel="noopener" title="Opens in a new tab" hidden></a>
             </div>
 
             <!-- Recent Code Recall Drawer -->
@@ -388,6 +394,7 @@
                 <span>QR code type</span>
               </label>
               <div class="qr-wizard-nav" id="qr-wizard-nav"></div>
+              <a class="guide-link" id="qr-guide" target="_blank" rel="noopener" title="Opens in a new tab" hidden></a>
               <div id="wizard-form-container"></div>
               <details class="wizard-inside" id="wizard-inside">
                 <summary>What's inside this code (copy the text or link)</summary>
@@ -1715,6 +1722,6 @@
     };
   })();
   </script>
-  <script type="module" src="js/bundles/studio.js?v=3.71" onerror="ucmStudioFailed(this)"></script>
+  <script type="module" src="js/bundles/studio.js?v=3.72" onerror="ucmStudioFailed(this)"></script>
 </body>
 </html>

@@ -5184,7 +5184,7 @@ ${siteHeaderHtml(page.queryParam, `pages/${page.slug}.html`)}
     </section>${page.slug === 'ean-13-barcode-generator' ? '\n' + ean13DigitsHtml() + '\n' + eanPackagingHtml() : ''}
 
     <!-- Technical Specs & Use Cases Grid -->
-    <section class="content-grid">
+    <section class="content-grid" id="guide">
       <div class="info-card">
         <h2 class="info-card-title">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg>

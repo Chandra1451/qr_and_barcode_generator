@@ -71,6 +71,19 @@ html:has(.site-nav[open]) { overflow: hidden; }
 .site-nav-count { margin-left: auto; margin-right: .75rem; color: var(--text-secondary); font-weight: 600; }
 .site-nav-group ul { padding-bottom: .6rem; }
 
+/* Search (UCM-NAV-03) */
+.site-nav-search { margin-bottom: 1rem; }
+.site-nav-search label { display: block; margin-bottom: .4rem; font: 700 .92rem var(--font-display); }
+.site-nav-search input {
+  width: 100%; box-sizing: border-box; min-height: 44px; padding: .5rem .75rem; font: 400 1rem var(--font-body);
+  color: var(--text-primary); background: var(--surface); border: var(--border-ink); border-radius: var(--radius-sm);
+}
+.site-nav-search input:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+.site-nav-search input::placeholder { color: var(--text-secondary); opacity: 1; }
+.site-nav-found { margin: .4rem 0 0; font-size: .9rem; color: var(--text-secondary); }
+.site-nav-found:empty { display: none; }
+.site-nav [hidden] { display: none; }
+
 /* Phones: the panel takes the full width. */
 @media (max-width: 640px) {
   .site-nav { width: 100vw; border-left: 0; box-shadow: none; }
@@ -115,3 +128,4 @@ html:has(.site-nav[open]) { overflow: hidden; }
   .site-nav-btn { padding: .45rem; }
   .site-nav-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+.site-nav-searching .site-nav-phone, .site-nav-searching .site-nav-label, .site-nav-searching .site-nav-count { display: none; }
