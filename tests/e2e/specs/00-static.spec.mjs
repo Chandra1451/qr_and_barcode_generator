@@ -865,12 +865,12 @@ test('STATIC-B5-01 tool pages use the lighter template: no "Why use" block, gene
   }
 });
 
-test('STATIC-PDF417-01 the PDF417 page has its guide, six FAQs in page and structured data, and the Microscan source (UCM-IMP-05 phase 2)', () => {
+test('STATIC-PDF417-01 the PDF417 page has its guide, seven FAQs (the seventh: does it expire, UCM-KW-05) in page and structured data, and the Microscan source (UCM-IMP-05 phase 2)', () => {
   const html = readSiteFile('pages/pdf417-barcode-generator.html');
   expect(html).toContain('class="guide-card"');
   for (const h of ['Step by step', 'Printing &amp; size', 'Common mistakes']) expect(html, h).toContain(`<h3>${h}</h3>`);
-  expect((html.match(/class="faq-item"/g) || []).length).toBe(6);
-  expect((html.match(/"@type": "Question"/g) || []).length).toBe(6);
+  expect((html.match(/class="faq-item"/g) || []).length).toBe(7);
+  expect((html.match(/"@type": "Question"/g) || []).length).toBe(7);
   expect(html).toContain('Fundamentals-of-PDF417-Symbology.pdf');
 });
 
@@ -884,11 +884,11 @@ test('STATIC-ISBN-01 ISBN line about 9 point at 100%, ISBN guide with six FAQs a
   expect(html).toContain('https://www.bisg.org/barcoding-guidelines-for-the-us-book-industry');
 });
 
-test('STATIC-DM-01 the Data Matrix page has its guide, seven FAQs in page and structured data (the seventh: Data Matrix vs QR, UCM-IDEAS-02), and the KEYENCE source (UCM-IMP-05 phase 2, page 3)', () => {
+test('STATIC-DM-01 the Data Matrix page has its guide, eight FAQs in page and structured data (Data Matrix vs QR, UCM-IDEAS-02; DMC code, UCM-KW-05), and the KEYENCE source (UCM-IMP-05 phase 2, page 3)', () => {
   const html = readSiteFile('pages/data-matrix-generator.html');
   expect(html).toContain('class="guide-card"');
-  expect((html.match(/class="faq-item"/g) || []).length).toBe(7);
-  expect((html.match(/"@type": "Question"/g) || []).length).toBe(7);
+  expect((html.match(/class="faq-item"/g) || []).length).toBe(8);
+  expect((html.match(/"@type": "Question"/g) || []).length).toBe(8);
   expect(html).toContain('codereader/basic_2d/datamatrix.jsp');
 });
 
