@@ -403,12 +403,12 @@ test.describe('EXP-CONN · connections from the feature map (each test also chec
     };
     await studio.open('?symbology=code-128');
     const black = await labelPng();
-    expect(share(black, '#991b1b'), 'default label should contain no red').toBeLessThan(0.001);
+    expect(share(black, '#134e4a'), 'default label should contain no teal').toBeLessThan(0.001);
 
-    await page.locator('.barcode-preset-chip[data-bar="#991b1b"]').click();
+    await page.locator('.barcode-preset-chip[data-bar="#134e4a"]').click();
     await page.waitForTimeout(400);
     const red = await labelPng();
-    expect(share(red, '#991b1b'), 'label barcode ignores the studio bar colour').toBeGreaterThan(0.02);
+    expect(share(red, '#134e4a'), 'label barcode ignores the studio bar colour').toBeGreaterThan(0.02);
   });
 });
 
@@ -520,7 +520,7 @@ test.describe('EXP-AVL · Avery sheet with a different code per label (batch)', 
   // it did before, so both routes must put the same pixels in the PDF.
   const LOOKS = [
     { name: 'plain barcode', query: '?symbology=code-128', values: ['ASSET-1', 'ASSET-2', 'ASSET-1'], transparent: false },
-    { name: 'coloured barcode with rounded corners', query: '?symbology=code-128', values: ['ASSET-1', 'ASSET-2'], chip: '#991b1b', corners: true, transparent: true },
+    { name: 'coloured barcode with rounded corners', query: '?symbology=code-128', values: ['ASSET-1', 'ASSET-2'], chip: '#134e4a', corners: true, transparent: true },
     { name: 'barcode on a transparent background', query: '?symbology=data-matrix', values: ['ASSET-1', 'ASSET-2'], controls: { barcodeTransparentBg: true }, transparent: true },
     { name: 'QR with gradient and rounded corners', query: '', values: ['https://qa.example.com/a', 'https://qa.example.com/b'], controls: { gradientEnabled: true, gradientColor1: '#dc2626', gradientColor2: '#2563eb', backgroundColor: '#fef9c3' }, corners: true, transparent: true },
   ];
@@ -631,14 +631,14 @@ test.describe('EXP-PDF · Avery / sign PDFs', () => {
         return orig.call(this, img, ...rest);
       };
     });
-    await page.locator('.barcode-preset-chip[data-bar="#991b1b"]').click();
+    await page.locator('.barcode-preset-chip[data-bar="#134e4a"]').click();
     await page.waitForTimeout(300);
     await page.locator('#btn-open-pdf-modal').click();
     await studio.download(page.locator('#btn-generate-pdf'));
     const first = await page.evaluate(() => window.__pdfImages.find((s) => s.startsWith('data:image/png')));
     expect(first, 'could not capture the embedded label image').toBeTruthy();
     const stats = colorStats(readPng(Buffer.from(first.split(',')[1], 'base64')));
-    expect(colorDistance(stats.ink, hexToRgb('#991b1b')), `PDF bar colour ${JSON.stringify(stats.ink)} ≠ studio colour #991b1b`).toBeLessThan(25);
+    expect(colorDistance(stats.ink, hexToRgb('#134e4a')), `PDF bar colour ${JSON.stringify(stats.ink)} ≠ studio colour #134e4a`).toBeLessThan(25);
   });
 });
 

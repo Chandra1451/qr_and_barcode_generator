@@ -27,8 +27,9 @@ export function parseColorCode(text) {
 }
 
 // Basic colours under each colour picker (UCM-COLOUR-01). Dark for the code and its numbers, light for the
-// background, so any pair keeps the contrast scanners need.
-const DARK_COLOURS = [['Black', '#0f1117'], ['Navy', '#003366'], ['Dark green', '#14532d'], ['Dark red', '#991b1b'], ['Purple', '#4c1d95'], ['Brown', '#5b3410']];
+// background, so any pair keeps the contrast scanners need. Checkout scanners use red light and see red as white,
+// so none of the dark ones has much red in it (GS1: black, dark blue or dark green bars; no red ones).
+const DARK_COLOURS = [['Black', '#0f1117'], ['Dark grey', '#1f2937'], ['Navy', '#003366'], ['Dark blue', '#1e3a8a'], ['Dark green', '#14532d'], ['Dark teal', '#134e4a']];
 const LIGHT_COLOURS = [['White', '#ffffff'], ['Pale blue', '#f0f7ff'], ['Pale green', '#f0fdf4'], ['Pale pink', '#fef2f2'], ['Pale yellow', '#fefce8'], ['Light grey', '#f3f4f6']];
 
 /** Mark the basic colour a picker is on. */

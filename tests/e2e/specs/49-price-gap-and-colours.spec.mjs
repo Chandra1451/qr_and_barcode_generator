@@ -140,7 +140,11 @@ test('COLOUR-02 every colour picker has basic colours, each pair scans well, and
   const colours = (picker) => page.locator('.form-group').filter({ has: page.locator(`#ctrl-${picker}`) }).last().locator('.basic-colour').evaluateAll((b) => b.map((x) => x.dataset.colour));
   for (const dark of await colours('barcodeColor')) {
     for (const light of await colours('barcodeBgColor')) expect((luminance(light) + 0.05) / (luminance(dark) + 0.05), `${dark} on ${light}`).toBeGreaterThan(7);
+    // Checkout scanners use red light: dark colours must have little red in them, light ones a lot.
+    expect(parseInt(dark.slice(1, 3), 16), `${dark} under red light`).toBeLessThan(0x33);
   }
+  const bars = await page.locator('.barcode-preset-chip:not([data-bar="#ffffff"])').evaluateAll((b) => b.map((x) => x.dataset.bar));
+  for (const bar of bars) expect(parseInt(bar.slice(1, 3), 16), `${bar} under red light`).toBeLessThan(0x33);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).include('#barcode-styling-panel').analyze()).violations).toEqual([]);
 });

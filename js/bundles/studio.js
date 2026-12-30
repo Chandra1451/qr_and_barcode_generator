@@ -1,39 +1,39 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/v2-studio.js
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
-// source js/core/control-inputs.js 6ee8aab1f3a65f367c15d9ad910d3004f6b0fe24fdc8809e52a0fc877ecd8abf
+// source js/core/control-inputs.js e920d37000f2a6179144ccfe883df59e7fbcc0b04400cd571a36d848f0418da9
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 1e3666e1c3d78936b7c5b55a3253279c71817d99908c835efcd208329c2c79ae
-// source js/core/gs1-text.js 46503439c95900978b700df2dee1e71ac8073ab308856f80e66b0870b24d8222
+// source js/core/engine.js 4e574da6a5a9a9c3ee052986060fe92d697c20d7ca57458676e696ffb549ce7e
+// source js/core/gs1-text.js 70fa1f3066011b39c5157cb68659bf9e0c761f3924b8da3ebab9eef1fbb48294
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js b2e12222b0079ddace08577d56bff528dd2a30755e36cd52cd01977764251953
+// source js/core/mini-preview.js f2b868ca16ca01c8dfe83b2b5af7a383b8144497b6d517c790cd12dd14b97390
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
-// source js/core/size-marks.js 05ec965b3565e9ddabcbf3079e9a9f0a4106e76f80fe29c4a78a9529e3c8382d
-// source js/export/batch-exporter.js 463925bcfc3ecbfad35a2cc4856741eec60c6c5c6b31e5172f5be5a8a046aac4
+// source js/core/size-marks.js 9b8d9c4655f1212620c43f39e4733ddb43638482e4d00f141b077a10c7a08494
+// source js/export/batch-exporter.js e0bb6be09770d6515fc4006e7f452bc9ff85a4cb506941b99df9a2b2098e4a56
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 2e83a34cde1c2e4dbf4fc881f9df68300821c0841bf1d7dbd63f5114af7d7130
-// source js/export/label-maker.js f3a54ea5f9dbdf847464c69957a2fcb880d8a9f73566bee7806191ffa71b5659
-// source js/export/pdf-exporter.js b8eeb8ac633da5ce3b9d6eb8e7eda8d8442bb3a010f18f6ee8c25b0a1800e110
+// source js/export/image-exporter.js 7f763f0cd8570739caf538c7ffe4fa35a5d971b4888f538c1540335709d2efee
+// source js/export/label-maker.js 8b2fa58af4ad8ee9cc00e1b0ae1725b2da4285e381fb2e61c3df6d51a1efed72
+// source js/export/pdf-exporter.js 64e9f51bd53b2e253760a139c59661e0971f75a02b5c3dfb123bfd2dfd21c239
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js 1708951d832ab46d91b3f27a9131716fc099a16e79faf8d7244e6e2df6e9b298
+// source js/generators/2d/gs1-data-matrix.js 6764c1b27396078107bd52355562d6330f84ebc30b09f1562a4fd14bc31130c5
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 6d9787e8a1646a987d2668c5f7f8f7dc4afe8ea9feaf66f99717eb745661052d
-// source js/generators/registry.js 6c5193e4004e9d94caa6cef1b7d0cec6685179598d48ef7e5a388f6e4a94a4ec
-// source js/generators/retail/ean-13.js a350c727bc8a3a7ea7f44ae7f3f76ac90b375ab86674b9128f08551399cced99
-// source js/generators/retail/isbn.js 1911e0f16e543d4d0415a3591385da4b28aa8781fe5682c3d3c50a057920dd4e
-// source js/generators/retail/upc-a.js a3afbac8888f05106c1920cd705bb1a360b35ef9574302e6c0a7145fc8e317ac
+// source js/generators/logistics/itf-14.js 2663faff72f52bdff0f042f46b73df7cc99f33819647c7e476a20fb382d56eba
+// source js/generators/registry.js 5b9d08db57dbfdaef904e34a420ccdb30e08407e86f2bf6cbb2388d95ec00e47
+// source js/generators/retail/ean-13.js dfb7f506f6ed1c41e644ef6713d40351fc5166c020d750e018fb771e7d4712ea
+// source js/generators/retail/isbn.js ab86936144f0d92d1e8692792a9197b3c42119715730c58cb7e6da4d8b842a86
+// source js/generators/retail/upc-a.js b4dbae2aa765917e65937745c04a08392ed149a0dc37ef5c3c8a438e0ef0e9f2
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js 58189a78ac0e7528eb812aaf07dcd13c65effb56ff17171954f7d8aa93ecb9a3
-// source js/v2-studio.js c1ddfc0fbb12146ab0d49e29d14324ea2ea7059876ae7961d1f2e56f634fa988
+// source js/reader/scan-check.js cce54510c20444b0b705d2748ac7de28970afb959a8cc1462aa4a7659f5aab98
+// source js/v2-studio.js ef3d07cd529bd8074dbfc0f685725e125bdd7f22197174bb55adc5ad55508af7
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code b21d305bbccf6915991747d0c142ee7e2bf5784d36cae928d039a486bf84ab6c
+// code 471fa91e6847e8798d1de37e8aced9488cf89be5cc1c6957d5783934cd4f61f9
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -2419,7 +2419,7 @@ function parseColorCode(text) {
   if (a !== 255) return null;
   return `#${[r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
 }
-var DARK_COLOURS = [["Black", "#0f1117"], ["Navy", "#003366"], ["Dark green", "#14532d"], ["Dark red", "#991b1b"], ["Purple", "#4c1d95"], ["Brown", "#5b3410"]];
+var DARK_COLOURS = [["Black", "#0f1117"], ["Dark grey", "#1f2937"], ["Navy", "#003366"], ["Dark blue", "#1e3a8a"], ["Dark green", "#14532d"], ["Dark teal", "#134e4a"]];
 var LIGHT_COLOURS = [["White", "#ffffff"], ["Pale blue", "#f0f7ff"], ["Pale green", "#f0fdf4"], ["Pale pink", "#fef2f2"], ["Pale yellow", "#fefce8"], ["Light grey", "#f3f4f6"]];
 function markBasicColour(picker) {
   picker.closest(".color-picker-row")?.parentElement.querySelectorAll(".basic-colour").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.colour === picker.value.toLowerCase())));

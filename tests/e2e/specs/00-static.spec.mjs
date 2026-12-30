@@ -829,7 +829,7 @@ test('STATIC-REV3B-01 calmer studio and prose pages: flat sections, no heading i
   const home = readSiteFile('index.html');
   expect(home, 'panel headings without icons').not.toMatch(/class="tactile-title"[^>]*>\s*<svg/);
   const presets = [...home.matchAll(/class="barcode-preset-chip"[\s\S]*?<span>([^<]+)<\/span>/g)].map((m) => m[1]);
-  expect(presets).toEqual(['Black', 'Navy', 'Dark green', 'Dark red', 'White on black']);
+  expect(presets).toEqual(['Black', 'Navy', 'Dark green', 'Dark teal', 'White on black']);
   const studio = readSiteFile('js/v2-studio.js');
   expect(studio).toContain("gradientColor1: '#0f1117'");
   expect(studio).toContain("gradientColor2: '#1e3a8a'");
