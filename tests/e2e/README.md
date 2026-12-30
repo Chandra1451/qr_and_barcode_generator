@@ -1,6 +1,6 @@
 # UniversalCodeMaker — E2E & Output-Quality Test Suite
 
-Automated tests that open the real site in Chromium (the engine of Google Chrome; the smoke tests also run in Microsoft Edge), click every button, move every slider, and **scan every generated code with an independent decoder** to prove the output is correct. The full list of test cases, with the reason for each one, is in [TEST_PLAN.md](TEST_PLAN.md).
+Automated tests that open the real site in Chromium (the engine of Google Chrome; the smoke tests also run in Microsoft Edge), click every button, move every slider, and **scan every generated code with an independent decoder** to prove the output is correct. The full list of tests is in [../test-inventory.json](../test-inventory.json); each spec file starts with a comment on what it covers.
 
 The suite lives in `tests/e2e/`. `.htaccess` already returns 404 for `/tests/`, so it is never public.
 
@@ -8,7 +8,7 @@ The suite lives in `tests/e2e/`. `.htaccess` already returns 404 for `/tests/`, 
 
 ## 1. One-time setup
 
-Requirements: Node.js **22.12 or newer** (you have 24), Playwright's Chromium (`npx playwright install chromium`, already installed) and Microsoft Edge for the `edge-smoke` project (already installed).
+Requirements: Node.js **22.12 or newer**, Playwright's Chromium (`npx playwright install chromium`, already installed) and Microsoft Edge for the `edge-smoke` project (already installed).
 
 Why Chromium by default (2026-10-12): in automation, Edge opens its downloads panel after a page's first download and then delays or swallows the next download, which made download tests fail at random.
 
@@ -29,8 +29,9 @@ All commands run from `tests/e2e/`. The local server (port 8099) starts and stop
 
 | What | Command | Time (approx.) |
 |---|---|---|
-| Everything except visual baselines | `npx playwright test --project=static --project=desktop --project=phone` | 15–30 min |
-| Fast static checks (no browser) | `npm run test:static` | < 10 s |
+| Everything except visual baselines | `npx playwright test --project=static --project=desktop --project=phone` | about 20 min |
+| Test list unchanged, no weakened tests | `npm run test:integrity` | under 1 min |
+| Fast static checks (no browser) | `npm run test:static` | about 15 s |
 | Smoke test | `npm run test:smoke` | 1 min |
 | "Controls don't update after load" | `npm run test:boot` | 3–5 min |
 | All controls + PDF417 geometry | `npm run test:controls` | 5–10 min |
@@ -97,8 +98,6 @@ Every assertion message says what was expected in plain words, for example:
 
 Before "fixing" a test, decide whether the **site** or the **test** is wrong. Intentional differences between generators go in `consistency-allowlist.json`, with a reason.
 
-**Expect failures on the first run.** Reading the code while writing the suite turned up likely problems. They are listed in TEST_PLAN.md §4. Each one is a real finding to fix or a decision to record, not a broken test.
-
 ---
 
 ## 4. Visual baselines
@@ -116,7 +115,8 @@ Baselines depend on the OS, browser and fonts. Create and compare them on the sa
 
 ## 5. Keeping the suite useful
 
-- **New generator, control or wizard?** No test changes are needed. The suite reads `js/generators/registry.js` and `js/wizards/qr-wizards.js`, so new items are tested automatically, including decoding.
+- **New generator, control or wizard?** No test changes are needed. The suite reads `js/generators/registry.js` and `js/wizards/qr-wizards.js`, so new items are tested automatically, including decoding. A new format or QR type with its own page also needs a line in `js/core/guide-links.js` (GUIDE-01 fails until it has one).
+- **Added or renamed a test?** Run `npm run test:integrity -- --update`. For a rename, also delete the old name from `../test-inventory.json`; the check fails on purpose until you do.
 - **New root page?** Add it to `ROOT_PAGES` in `support/catalog.mjs` (`STATIC-ROOT-01` reminds you). Landing pages in `pages/` are picked up automatically.
 - **New button?** `BTN-01` already fails if it has no handler. Add a behaviour test to `specs/07-buttons.spec.mjs`.
 - **Fixed a bug?** Add a test that reproduces it before the fix, so it can't come back quietly.
@@ -128,7 +128,6 @@ Baselines depend on the OS, browser and fonts. Create and compare them on the sa
 tests/e2e/
 ├── package.json, playwright.config.mjs
 ├── consistency-allowlist.json     intentional differences (with reasons)
-├── TEST_PLAN.md                   every test case: ID, purpose, expected result
 ├── support/
 │   ├── static-server.mjs          local server (mirrors the .htaccess 404 rules)
 │   ├── catalog.mjs                reads the site's registry/wizards/pages + independent oracles
@@ -136,7 +135,7 @@ tests/e2e/
 │   ├── decode.mjs                 ZXing reference decoder
 │   ├── images.mjs                 PNG/SVG/PDF inspection helpers
 │   └── fixtures.mjs               ad/font stubs, console-error guard, network log
-├── specs/                         00-static … 12-visual
+├── specs/                         00-static to 50-guides-and-menu-search
 ├── baselines/                     approved screenshots (created by you)
 └── reports/                       output (git-ignored)
 ```

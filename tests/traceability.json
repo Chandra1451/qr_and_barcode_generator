@@ -1,6 +1,6 @@
 {
   "_about": "Draft owner acceptance checks for the 13 feature specs. Wording remains draft until the owner approves it; test IDs are enforced by TRACE-01.",
-  "updated": "2026-10-19",
+  "updated": "2026-12-30",
   "features": [
     {
       "feature": "avery-sheet-per-label",
@@ -27,6 +27,27 @@
           "when": "the studio renders the code",
           "then": "the registry is valid and an independent decoder returns the intended value",
           "testIds": ["STATIC-REG-01", "STATIC-REG-02", "DEC-01", "DEC-02"]
+        },
+        {
+          "id": "AC-FORMAT-02",
+          "given": "GS1 details such as a product number, expiry date and batch",
+          "when": "the visitor makes a GS1 Data Matrix on its page or in the studio",
+          "then": "every file reads back as a GS1 code with the same details, and wrong input gets a plain message",
+          "testIds": ["GS1DM-01", "GS1DM-02", "GS1DM-03", "GS1DM-05", "GS1DM-06", "GS1DM-07"]
+        },
+        {
+          "id": "AC-FORMAT-03",
+          "given": "A book number with a price",
+          "when": "the visitor adds a price barcode",
+          "then": "the price code follows the book trade rules, reads back at every offered gap, and an impossible price is refused",
+          "testIds": ["PRICE-01", "PRICE-02", "PRICE-03", "PRICE-06", "ADDON-01", "ADDON-02"]
+        },
+        {
+          "id": "AC-FORMAT-04",
+          "given": "A code type that has its own page",
+          "when": "the visitor picks it in the studio",
+          "then": "a button opens that guide in a new tab and the code stays as it was",
+          "testIds": ["GUIDE-01", "GUIDE-02"]
         }
       ]
     },
@@ -41,6 +62,13 @@
           "when": "the user changes colour, padding, scale, height, text, or corners",
           "then": "the preview changes and supported exports preserve the chosen styling",
           "testIds": ["CTRL-02", "CTRL-06", "CTRL-07", "EXP-02", "EXP-11"]
+        },
+        {
+          "id": "AC-BSTYLE-02",
+          "given": "A barcode with numbers under the bars",
+          "when": "the visitor changes colours or text size",
+          "then": "the numbers follow or take their own colour, the text prints at the size set, and light-on-dark codes get a warning",
+          "testIds": ["NUMCOL-01", "NUMCOL-02", "DARKBG-01", "TEXTSIZE-01", "COLOUR-01", "COLOUR-02", "DEC-QRS-04"]
         }
       ]
     },
@@ -139,6 +167,13 @@
           "when": "the user exports PNG, SVG or EPS",
           "then": "the file carries matching physical dimensions and required quiet zones",
           "testIds": ["EXP-SIZE-01", "EXP-SIZE-02", "EXP-SIZE-03", "EXP-SIZE-04", "EXP-SIZE-05", "EXP-SIZE-06"]
+        },
+        {
+          "id": "AC-SIZE-02",
+          "given": "A barcode in the preview",
+          "when": "the visitor turns on Show size",
+          "then": "the sizes shown are the sizes in the downloaded file",
+          "testIds": ["SIZE-01", "SIZE-02", "SIZE-03", "SIZE-06"]
         }
       ]
     },
@@ -181,6 +216,13 @@
           "when": "the visitor scans it",
           "then": "the reader returns the value locally, handles unsafe content as text, and can hand safe data to the studio",
           "testIds": ["SCAN-01", "SCAN-02", "SCAN-10", "SCAN-11", "SCAN-20", "SCAN-31", "SCAN-40"]
+        },
+        {
+          "id": "AC-SCAN-02",
+          "given": "A scanned GS1 code or a book barcode with a price",
+          "when": "the scanner shows the result",
+          "then": "the details or the price are named, and a copy in the studio keeps them",
+          "testIds": ["TOOLS-01", "GS1DM-08", "ADDON-03", "ADDON-04"]
         }
       ]
     }

@@ -582,7 +582,16 @@
    "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-01 transparent background: still scans",
    "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-02 every logo preset keeps the code scannable and locks ECC to H",
    "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-03 colour contrast readout matches the real WCAG contrast of the chosen colours",
-   "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-04 palette presets keep barcodes scannable; inverted colours show a warning",
+   "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-04 aztec: colour sets stay scannable; inverted colours show a warning",
+   "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-04 code-128: colour sets stay scannable; inverted colours show a warning",
+   "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-04 code-39: colour sets stay scannable; inverted colours show a warning",
+   "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-04 data-matrix: colour sets stay scannable; inverted colours show a warning",
+   "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-04 ean-13: colour sets stay scannable; inverted colours show a warning",
+   "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-04 gs1-data-matrix: colour sets stay scannable; inverted colours show a warning",
+   "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-04 isbn: colour sets stay scannable; inverted colours show a warning",
+   "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-04 itf-14: colour sets stay scannable; inverted colours show a warning",
+   "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-04 pdf417: colour sets stay scannable; inverted colours show a warning",
+   "05-decode.spec.mjs › DEC-QRS · styled QR codes stay scannable › DEC-QRS-04 upc-a: colour sets stay scannable; inverted colours show a warning",
    "06-qr-controls.spec.mjs › QRC · logo studio › QRC-09 uploading a PNG logo draws it, locks ECC to H, and still scans",
    "06-qr-controls.spec.mjs › QRC · logo studio › QRC-10 removing the logo restores the plain code and unlocks ECC",
    "06-qr-controls.spec.mjs › QRC · logo studio › QRC-11 non-image and oversized files are rejected with a message",
@@ -2423,7 +2432,7 @@
   "e2e/specs/02-studio-boot.spec.mjs": 5,
   "e2e/specs/03-controls.spec.mjs": 41,
   "e2e/specs/04-geometry.spec.mjs": 34,
-  "e2e/specs/05-decode.spec.mjs": 39,
+  "e2e/specs/05-decode.spec.mjs": 40,
   "e2e/specs/06-qr-controls.spec.mjs": 38,
   "e2e/specs/07-buttons.spec.mjs": 100,
   "e2e/specs/08-exports.spec.mjs": 179,
@@ -2526,18 +2535,6 @@
    "code": "test.skip(!gitAvailable(), 'not a git checkout');",
    "count": 1,
    "reason": "The stale-cache history check is intentionally inapplicable when the suite is copied outside a Git checkout."
-  },
-  {
-   "file": "e2e/specs/36-studio-in-view.spec.mjs",
-   "code": "test.beforeEach(({}, info) => { test.skip(isPhone(info), 'two-column layout'); });",
-   "count": 1,
-   "reason": "The example filled in for visitors: GS1's own sample number and a sample date, not a branch for tests (UCM-GS1DM-01)."
-  },
-  {
-   "file": "e2e/specs/36-studio-in-view.spec.mjs",
-   "code": "test.beforeEach(({}, info) => { test.skip(!isPhone(info), 'one-column layout'); });",
-   "count": 1,
-   "reason": "The example filled in for visitors: GS1's own sample number and a sample date, not a branch for tests (UCM-GS1DM-01)."
   }
  ],
  "productScan": {
