@@ -2039,7 +2039,21 @@
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-01 on a phone with several lenses it changes between back and front only",
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-02 a front camera that is still closing is tried again",
    "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-03 a front camera that never opens: the back camera returns and the page says so",
-   "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-04 phones get the button and no list; one camera gets neither"
+   "43-scanner-camera.spec.mjs › CAM · switch camera (UCM-SCAN-03) › CAM-04 phones get the button and no list; one camera gets neither",
+   "46-isbn-price.spec.mjs › NUMCOL-01 code-128: the numbers and frame follow the bars, or take their own colour",
+   "46-isbn-price.spec.mjs › NUMCOL-01 code-39: the numbers and frame follow the bars, or take their own colour",
+   "46-isbn-price.spec.mjs › NUMCOL-01 ean-13: the numbers and frame follow the bars, or take their own colour",
+   "46-isbn-price.spec.mjs › NUMCOL-01 isbn: the numbers and frame follow the bars, or take their own colour",
+   "46-isbn-price.spec.mjs › NUMCOL-01 itf-14: the numbers and frame follow the bars, or take their own colour",
+   "46-isbn-price.spec.mjs › NUMCOL-01 upc-a: the numbers and frame follow the bars, or take their own colour",
+   "46-isbn-price.spec.mjs › NUMCOL-02 a ready-made colour set colours the numbers too, and 2D codes have no number colour",
+   "46-isbn-price.spec.mjs › NUMCOL-03 \"Use my last look\" brings the number colour back",
+   "46-isbn-price.spec.mjs › PRICE-01 each price gives the code in the US book industry guidelines",
+   "46-isbn-price.spec.mjs › PRICE-02 a price without a code is refused with a reason",
+   "46-isbn-price.spec.mjs › PRICE-03 isbn page: the typed price is in the downloaded barcode, and the code box is locked",
+   "46-isbn-price.spec.mjs › PRICE-04 isbn page: a missing or impossible price stops the barcode",
+   "46-isbn-price.spec.mjs › PRICE-05 isbn page: a code typed after the ISBN still works and is the one shown",
+   "46-isbn-price.spec.mjs › PRICE-06 studio: the menu sets the price, and an impossible one is not dropped silently"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
