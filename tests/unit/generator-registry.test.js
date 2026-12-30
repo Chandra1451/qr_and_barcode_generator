@@ -38,7 +38,7 @@ export async function runRegistryTests(assert) {
 
   // Category filtering
   const twoD = getGeneratorsByCategory('2d');
-  assert.equal(twoD.length, 4, 'Category 2d returns 4 matrix plugins');
+  assert.equal(twoD.length, 5, 'Category 2d returns 5 matrix plugins');
 
   const retail = getGeneratorsByCategory('retail');
   assert.equal(retail.length, 3, 'Category retail returns 3 POS/publishing plugins');

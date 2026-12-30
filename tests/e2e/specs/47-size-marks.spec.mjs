@@ -49,7 +49,7 @@ for (const [id, bars] of [
   ['ean-13', [31.35, 22.85]], // 95 modules of 0.33 mm (GS1 100% size)
   ['upc-a', [31.35, 22.85]],
   ['isbn', [31.35, 22.85]],
-  ['itf-14'], ['code-128'], ['code-39'], ['data-matrix'], ['aztec'], ['pdf417'],
+  ['itf-14'], ['code-128'], ['code-39'], ['data-matrix'], ['gs1-data-matrix'], ['aztec'], ['pdf417'],
 ]) {
   test(`SIZE-01 ${id}: the sizes shown are the sizes in the downloaded file`, async ({ studio, page }) => {
     await studio.open(`?symbology=${id}`);
