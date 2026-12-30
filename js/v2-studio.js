@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.64';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.64';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.65';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.65';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,20 +23,20 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.64';
-import { isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.64';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.64';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.64';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.64';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.64';
-import { mountSavedLook } from './core/saved-look.js?v=3.64';
-import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.64';
-import { mountScanCheck } from './reader/scan-check.js?v=3.64';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.64';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.64';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.64';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.64';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.64';
+} from './generators/registry.js?v=3.65';
+import { isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.65';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.65';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.65';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.65';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.65';
+import { mountSavedLook } from './core/saved-look.js?v=3.65';
+import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.65';
+import { mountScanCheck } from './reader/scan-check.js?v=3.65';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.65';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.65';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.65';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.65';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.65';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -46,7 +46,7 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.64';
+} from './export/label-maker.js?v=3.65';
 
 class V2StudioApp {
   constructor() {
@@ -1441,6 +1441,11 @@ class V2StudioApp {
 
     this.dom.ctrlBarcodeTextMatch?.addEventListener('change', (e) => {
       this.setTextMatch(e.target.checked);
+      if (!e.target.checked) { // start from the bars, so the numbers never vanish into the background
+        this.barcodeOptions.textColor = this.barcodeOptions.barColor;
+        if (this.dom.ctrlBarcodeTextColor) this.dom.ctrlBarcodeTextColor.value = this.barcodeOptions.barColor;
+        showControlValue('barcodeTextColor', this.barcodeOptions.barColor);
+      }
       this.markPreset(this.dom.barcodePresetGrid, null);
       this.scheduleRender();
     });

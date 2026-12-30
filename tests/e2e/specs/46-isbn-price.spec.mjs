@@ -178,6 +178,7 @@ for (const id of NUMBER_FORMATS) {
     expect(await svgColours(studio, page)).toEqual(['#14532d', '#ffffff']);
     await expect(page.locator('#barcode-text-color-row')).toBeHidden();
     await studio.setControl('barcodeTextMatch', false);
+    await expect(studio.control('barcodeTextColor'), 'starts from the bar colour').toHaveValue('#ffffff');
     await studio.setControl('barcodeTextColor', '#fde047');
     await studio.waitForStableRender();
     expect(await svgColours(studio, page)).toEqual(['#14532d', '#fde047', '#ffffff']);

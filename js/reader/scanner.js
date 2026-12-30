@@ -15,10 +15,10 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
-import { validateMod10 } from '../core/checksums.js?v=3.64';
-import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.64';
-import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.64';
-import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.64';
+import { validateMod10 } from '../core/checksums.js?v=3.65';
+import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.65';
+import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.65';
+import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.65';
 
 export { normaliseFormat };
 
