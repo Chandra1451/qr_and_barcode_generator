@@ -1,31 +1,31 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js 9ce687b1981d25f224501e0f8dfcfa78c6f75e871269941cf8f14aa1c0bf6047
+// source js/barcode-onpage.js bdc98cff78f12f7c0c08daa1236730080ac14c1691bfbaed61fdfe4a42219648
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js b7e319a9bc6aaf45c602ba53d1f0abd0cf83bc56b669f945007d7e324e695c6e
-// source js/core/gs1-fields.js e582a2acfd591824be1dd397f7a513e06769ad0526a99f8d97172b247ac0baee
-// source js/core/gs1-text.js 8725c9eaa7b9e4ddea5f580fc9e116b8bb2e2208505b76baa3aa5a8c8d426218
+// source js/core/engine.js 1ca5d873b68708731c09e4420a96d910c5d5f25ae09bb2580774f6963824d6e7
+// source js/core/gs1-fields.js 62878938b497291bfda0357a8c680fc06b26597e051bd3a868b0bd03d8a3c6eb
+// source js/core/gs1-text.js 39b6e9fe01e1a72dc0f76531bf2f3060271c0ac42dca1f67c615c34eb4e20961
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/core/size-marks.js 7e8fa8db861f1d53c56aafc96960fa2b32787035f16d947fb46479933dc60bd3
+// source js/core/size-marks.js 64878a49cc27223eae012afb216313d080d7113f9a600fdb25c77e066ff8ec83
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js e22530bd46b7c53e3a6d4713a43b48319fd42a725c686b165bcfb9f5bc2490d9
+// source js/export/image-exporter.js 095364ccb1cc76d4d3bc01b222699173d7cea1cea615681789deca9f0a194c6b
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js a9e4633a0ad2a96258073a1021150c281232c1ca524df32ee8f1e668309fe3b8
+// source js/generators/2d/gs1-data-matrix.js 69b3691ceefec85720276957f23d38325c1a7bf955b5233355f4099292b92023
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 072eea108726995afed783c7e298090ffe3a438fd289487259f6b7a0fba6cdb6
-// source js/generators/registry.js 301a1d8991a636e79373e2e7fd6d920a09b84cf4144c23b8958902723fc905fe
-// source js/generators/retail/ean-13.js 535ae6c6845fc9e1e81695e2b943c284e698aa6bf7ac07e6964ea02404f8dd77
-// source js/generators/retail/isbn.js 6e30a0b84339e13019ff70232b09a96ca496718cb07125efc156c78746b57de2
-// source js/generators/retail/upc-a.js d7ee5b444dac8e5f548bf4d7559089278985a913bbe3f624d158ed2df8252fa1
+// source js/generators/logistics/itf-14.js 633072fdbbf86cd7cdc427f7dabcdabbc535cc186f41a7d9b6fec55b0af67fd4
+// source js/generators/registry.js bea1c5e5d8f6b21cc5ed0eae871616dc8d78bc480c90c3e61c8debb924c5b09a
+// source js/generators/retail/ean-13.js 41344563883e578e56ea7c57e219cdd440df81f7a8f89fab4be0a3728b64fe66
+// source js/generators/retail/isbn.js a844050c70fa6cc57ff03c4098f4983de8b97bc8c6cb0a0be6463424a817990b
+// source js/generators/retail/upc-a.js 3c8d61112ccbdfe8f15c372e05507a4f064f67d866b65ff13c9c4946a09e3bd2
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js cf5e1296a445f6a71bc0ab778a05d77688278496bfd20830ae67f505a16e6d70
-// code e4be79c94e190c6b127b1883025c7bca042b4e0aab98e91c5e22fd1c9f916fa8
+// source js/reader/scan-check.js 9c06dd7160fac621ae014f26170704fcdc7df9573a00f40c143e247d458eb5d6
+// code 218ade45d6ef2a52d5e6aa72a145a78cce11dc7fe53e7ba69941a3c7567d93f6
 // js/generators/2d/qr-code.js
 var qr_code_default = {
   id: "qr-code",
@@ -965,6 +965,8 @@ var gs1_data_matrix_default = {
     autoChecksum: false,
     validate: gs1TextProblem
   },
+  // Batch window (js/v2-studio.js).
+  batch: { list: ["(01)09506000134352(21)0001", "(01)09506000134352(21)0002", "(01)09506000134352(21)0003"] },
   controls: dataMatrixControls,
   async render(targets, payload, options2, engineUtils) {
     try {
@@ -1250,6 +1252,8 @@ var ean_13_default = {
       return correct === val ? null : `Wrong check digit: the 13th digit should be ${correct.slice(-1)}, not ${val.slice(-1)}.`;
     }
   },
+  // Batch window (js/v2-studio.js).
+  batch: { digits: 12, hint: "The number GS1 gave your company." },
   controls: [
     {
       id: "includetext",
@@ -1338,6 +1342,8 @@ var upc_a_default = {
       return correct === val ? null : `Wrong check digit: the 12th digit should be ${correct.slice(-1)}, not ${val.slice(-1)}.`;
     }
   },
+  // Batch window (js/v2-studio.js).
+  batch: { digits: 11, hint: "The company number GS1 gave you for UPC barcodes." },
   controls: [
     {
       id: "includetext",
@@ -1455,6 +1461,8 @@ var isbn_default = {
     /** Whether the "ISBN ..." line can be printed above the bars (it needs the agency's hyphens). */
     hasIsbnLine: (val) => Boolean(readIsbn(val)?.hyphenated)
   },
+  // Batch window (js/v2-studio.js).
+  batch: { list: ["978-3-16-148410-0", "978-0-306-40615-7"], listOnly: true },
   controls: [
     {
       id: "addon",
@@ -1652,6 +1660,8 @@ var itf_14_default = {
       return correct === val ? null : `Wrong check digit: the 14th digit should be ${correct.slice(-1)}, not ${val.slice(-1)}.`;
     }
   },
+  // Batch window (js/v2-studio.js).
+  batch: { digits: 13, hint: "A packaging digit from 1 to 8, then the number GS1 gave your company." },
   controls: [
     {
       id: "includetext",

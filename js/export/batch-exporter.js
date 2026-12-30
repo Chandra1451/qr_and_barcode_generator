@@ -7,11 +7,11 @@
  * Zero server communication, zero data leakage.
  */
 
-import { engine } from '../core/engine.js?v=3.72';
-import { loadJsZip } from '../core/dynamic-loader.js?v=3.72';
-import { downloadBlob, applySvgCornerRadius } from './image-exporter.js?v=3.72';
-import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize } from '../core/print-size.js?v=3.72';
-import { parseDelimited, pickColumn } from './csv-reader.js?v=3.72';
+import { engine } from '../core/engine.js?v=3.73';
+import { loadJsZip } from '../core/dynamic-loader.js?v=3.73';
+import { downloadBlob, applySvgCornerRadius } from './image-exporter.js?v=3.73';
+import { pngDpiFor, pngDataUrlWithDpi, svgWithPrintSize } from '../core/print-size.js?v=3.73';
+import { parseDelimited, pickColumn } from './csv-reader.js?v=3.73';
 
 /**
  * Generates an array of sequenced alphanumeric string payloads
@@ -30,7 +30,8 @@ export function generateSequenceList({
   padLength = 3,
   suffix = ''
 } = {}) {
-  const safeStart = Math.max(0, parseInt(start, 10) || 1);
+  const first = parseInt(start, 10);
+  const safeStart = Number.isNaN(first) ? 1 : Math.max(0, first);
   const safeCount = Math.min(200, Math.max(1, parseInt(count, 10) || 10));
   const safePad = Math.max(0, Math.min(10, parseInt(padLength, 10) || 0));
 
@@ -41,6 +42,29 @@ export function generateSequenceList({
     items.push(`${prefix}${numStr}${suffix}`);
   }
   return items;
+}
+
+/**
+ * Codes that hold only digits (ITF-14, EAN-13, UPC-A): the visitor's own starting digits, a running number that
+ * fills the rest, and the check digit worked out by the code type.
+ * @param {object} generator - with `batch.digits`, the length before the check digit
+ * @param {{lead: string, start?: number, count?: number}} params
+ * @returns {{values: string[], error: string}} error is a sentence for the visitor, and then there are no values
+ */
+export function generateDigitSequence(generator, { lead, start = 1, count = 10 }) {
+  const { digits } = generator.batch;
+  const stop = (error) => ({ values: [], error });
+  const own = String(lead || '').replace(/[\s-]/g, '');
+  if (!own) return stop('Type your starting digits to see the codes.');
+  if (!/^[0-9]+$/.test(own)) return stop('Starting digits can only be numbers.');
+  const room = digits - own.length;
+  if (room < 1) return stop(`Use at most ${digits - 1} starting digits, so there is room for the number that counts up.`);
+  const highest = 10 ** room - 1;
+  if (start + count - 1 > highest) {
+    return stop(`With ${own.length} starting digits, the numbers can only go up to ${highest}. Use a lower start number, fewer codes or fewer starting digits.`);
+  }
+  const values = Array.from({ length: count }, (_, i) => generator.schema.computeChecksum(own + String(start + i).padStart(room, '0')));
+  return { values, error: '' };
 }
 
 /** Most values one batch (ZIP or Avery sheet) takes, for browser stability (~7 sheets of Avery 5160). */

@@ -3,6 +3,7 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-30', items: [
+    'Making many codes at once: ITF-14, EAN-13 and UPC-A now ask for your starting digits, fill in the running number and work out the last digit. Before, every code type started with "SKU-", which these can\'t hold.',
     'Menu: a search box finds a tool or guide by name or by a related word, such as "book" for ISBN.',
     'Studio: a button under the code type opens the guide for that code in a new tab.',
     'New: <a href="pages/gs1-data-matrix-generator.html">GS1 Data Matrix</a>, for packs that need the GTIN, expiry date, batch and serial number in one code. The <a href="index.html?symbology=gs1-data-matrix">studio</a> takes other GS1 numbers too, and can make a list of codes at once.',

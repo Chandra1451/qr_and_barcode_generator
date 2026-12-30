@@ -6,8 +6,8 @@
  * compliant with ISO 2108, Amazon KDP, and IngramSpark publishing specifications.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.72';
-import { calculateMod10 } from '../../core/checksums.js?v=3.72';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.73';
+import { calculateMod10 } from '../../core/checksums.js?v=3.73';
 
 /**
  * Splits what was typed into the ISBN and its optional price add-on, by counting digits: "978 0 306 40615"
@@ -68,6 +68,9 @@ export default {
     /** Whether the "ISBN ..." line can be printed above the bars (it needs the agency's hyphens). */
     hasIsbnLine: (val) => Boolean(readIsbn(val)?.hyphenated)
   },
+
+  // Batch window (js/v2-studio.js).
+  batch: { list: ['978-3-16-148410-0', '978-0-306-40615-7'], listOnly: true },
 
   controls: [
     {

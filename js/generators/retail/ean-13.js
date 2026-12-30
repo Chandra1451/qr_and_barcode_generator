@@ -5,8 +5,8 @@
  * Powered by bwip-js (bcid: ean13). Standard global retail product barcode.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.72';
-import { computeEan13 } from '../../core/checksums.js?v=3.72';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.73';
+import { computeEan13 } from '../../core/checksums.js?v=3.73';
 
 export default {
   id: "ean-13",
@@ -32,6 +32,9 @@ export default {
       return correct === val ? null : `Wrong check digit: the 13th digit should be ${correct.slice(-1)}, not ${val.slice(-1)}.`;
     }
   },
+
+  // Batch window (js/v2-studio.js).
+  batch: { digits: 12, hint: "The number GS1 gave your company." },
 
   controls: [
     {

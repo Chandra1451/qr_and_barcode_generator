@@ -176,7 +176,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.13">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.40">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.41">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.3">
   <script type="module" src="js/core/site-nav.js?v=1.3"></script>
@@ -1223,7 +1223,11 @@
         <!-- Mode 1: Sequence Form -->
         <div id="batch-seq-panel" class="batch-panel">
           <div class="style-grid-2">
-            <div class="form-group">
+            <div class="form-group" id="batch-lead-group" hidden>
+              <label for="batch-lead" class="form-label" style="font-size: 0.82rem;">Your starting digits</label>
+              <input type="text" id="batch-lead" class="tactile-input" inputmode="numeric" autocomplete="off" aria-describedby="batch-lead-hint">
+            </div>
+            <div class="form-group" id="batch-prefix-group">
               <label for="batch-prefix" class="form-label" style="font-size: 0.82rem;">Prefix</label>
               <input type="text" id="batch-prefix" class="tactile-input" value="SKU-" placeholder="e.g. INV-">
             </div>
@@ -1238,20 +1242,22 @@
               <label for="batch-count" class="form-label" style="font-size: 0.82rem;">Quantity (1-100)</label>
               <input type="number" id="batch-count" class="tactile-input" value="10" min="1" max="100">
             </div>
-            <div class="form-group">
+            <div class="form-group" id="batch-pad-group">
               <label for="batch-pad" class="form-label" style="font-size: 0.82rem;">Zero Padding</label>
               <input type="number" id="batch-pad" class="tactile-input" value="3" min="0" max="8" title="e.g. 3 turns 1 into 001">
             </div>
           </div>
 
-          <div class="form-group" style="margin-top: 0.65rem;">
+          <p class="batch-lead-hint" id="batch-lead-hint" hidden></p>
+
+          <div class="form-group" id="batch-suffix-group" style="margin-top: 0.65rem;">
             <label for="batch-suffix" class="form-label" style="font-size: 0.82rem;">Suffix (Optional)</label>
             <input type="text" id="batch-suffix" class="tactile-input" value="" placeholder="e.g. -2026">
           </div>
 
           <!-- Live Sample Preview -->
           <div class="batch-sample-box">
-            <span>Range Preview:</span>
+            <span>Your codes:</span>
             <code id="batch-seq-preview" class="batch-sample-code">SKU-001 ... SKU-010 (10 codes)</code>
           </div>
         </div>
@@ -1722,6 +1728,6 @@
     };
   })();
   </script>
-  <script type="module" src="js/bundles/studio.js?v=3.72" onerror="ucmStudioFailed(this)"></script>
+  <script type="module" src="js/bundles/studio.js?v=3.73" onerror="ucmStudioFailed(this)"></script>
 </body>
 </html>

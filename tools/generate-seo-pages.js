@@ -1408,7 +1408,7 @@ const SEO_PAGES = [
     lead: "Make up to 200 barcodes or QR codes at once. Paste a column from Excel or Google Sheets, open a CSV file and choose the column to use, or generate a numbered series. Download them as a ZIP of image files or as Avery label sheets.",
     technicalSpec: {
       input: "Pasted lines, a column you choose from a CSV file or pasted spreadsheet columns, or a numbered series",
-      series: "Prefix, start number, count, zero-padding and suffix (e.g. SKU-001 to SKU-200)",
+      series: "Up to 100 codes: prefix, start number, zero-padding and suffix (e.g. SKU-001 to SKU-100). For ITF-14, EAN-13 and UPC-A: your starting digits, and the rest is filled in",
       limit: "200 values per batch",
       outputs: "ZIP of SVG or PNG files, or Avery 5160, 5163 or L7160 PDF sheets",
       fileNames: "Numbered in order, e.g. 001_SKU-A101.svg",

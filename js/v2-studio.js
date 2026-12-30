@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.72';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.72';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.73';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.73';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,22 +23,22 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.72';
-import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.72';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.72';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.72';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.72';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.72';
-import { mountSizeMarks } from './core/size-marks.js?v=3.72';
-import { GUIDES, QR_GUIDES, showGuide } from './core/guide-links.js?v=3.72';
-import { mountSavedLook } from './core/saved-look.js?v=3.72';
-import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.72';
-import { mountScanCheck } from './reader/scan-check.js?v=3.72';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.72';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.72';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.72';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.72';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.72';
+} from './generators/registry.js?v=3.73';
+import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.73';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.73';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.73';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.73';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.73';
+import { mountSizeMarks } from './core/size-marks.js?v=3.73';
+import { GUIDES, QR_GUIDES, showGuide } from './core/guide-links.js?v=3.73';
+import { mountSavedLook } from './core/saved-look.js?v=3.73';
+import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.73';
+import { mountScanCheck } from './reader/scan-check.js?v=3.73';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.73';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.73';
+import { generateSequenceList, generateDigitSequence, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.73';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.73';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.73';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -48,10 +48,19 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.72';
+} from './export/label-maker.js?v=3.73';
 
 /** Is a slider past the point where its warning shows? */
 const outsideLimit = ({ warnBelow, warnAbove }, value) => (warnBelow ? value < warnBelow.value : value > warnAbove?.value);
+
+/** Example lines for the batch list box: values the chosen code type accepts. */
+function batchListExample(gen) {
+  if (gen?.batch?.list) return gen.batch.list.join('\n');
+  if (gen?.batch?.digits) return generateDigitSequence(gen, { lead: gen.schema.defaultPayload.slice(0, -1), start: 1, count: 3 }).values.join('\n');
+  return gen?.id === 'qr-code'
+    ? 'https://example.com/menu\nhttps://example.com/booking\nhttps://example.com/reviews'
+    : 'SKU-1001\nSKU-1002\nSKU-1003';
+}
 
 class V2StudioApp {
   constructor() {
@@ -335,6 +344,7 @@ class V2StudioApp {
       batchSeqPanel: document.getElementById('batch-seq-panel'),
       batchCsvPanel: document.getElementById('batch-csv-panel'),
       batchPrefix: document.getElementById('batch-prefix'),
+      batchLead: document.getElementById('batch-lead'),
       batchStart: document.getElementById('batch-start'),
       batchCount: document.getElementById('batch-count'),
       batchPad: document.getElementById('batch-pad'),
@@ -2507,7 +2517,7 @@ class V2StudioApp {
     this.dom.tabBatchCsv?.addEventListener('click', () => this.setBatchMode('csv'));
 
     // Sequence Inputs Live Update
-    [this.dom.batchPrefix, this.dom.batchStart, this.dom.batchCount, this.dom.batchPad, this.dom.batchSuffix].forEach(input => {
+    [this.dom.batchLead, this.dom.batchPrefix, this.dom.batchStart, this.dom.batchCount, this.dom.batchPad, this.dom.batchSuffix].forEach(input => {
       input?.addEventListener('input', () => this.updateBatchSeqPreview());
     });
 
@@ -2540,17 +2550,28 @@ class V2StudioApp {
       this.dom.batchFormatSelect?.value === 'avery-pdf' ? 'Preparing PDF…' : 'Preparing ZIP…', () => this.generateBatch()));
   }
 
+  /** The codes the running-number tab makes for the chosen code type: {values, error}. */
+  readBatchSequence() {
+    const number = (input, fallback) => {
+      const n = parseInt(input?.value, 10);
+      return Number.isNaN(n) ? fallback : Math.max(0, n);
+    };
+    const start = number(this.dom.batchStart, 1);
+    const count = Math.min(100, Math.max(1, number(this.dom.batchCount, 10)));
+    if (this.currentGenerator?.batch?.digits) {
+      return generateDigitSequence(this.currentGenerator, { lead: this.dom.batchLead?.value, start, count });
+    }
+    const prefix = this.dom.batchPrefix?.value || '';
+    const suffix = this.dom.batchSuffix?.value || '';
+    return { values: generateSequenceList({ prefix, start, count, padLength: number(this.dom.batchPad, 3), suffix }), error: '' };
+  }
+
   updateBatchSeqPreview() {
     if (!this.dom.batchSeqPreview) return;
-    const prefix = this.dom.batchPrefix?.value || '';
-    const start = parseInt(this.dom.batchStart?.value, 10) || 1;
-    const count = Math.min(100, Math.max(1, parseInt(this.dom.batchCount?.value, 10) || 10));
-    const pad = Math.max(0, parseInt(this.dom.batchPad?.value, 10) || 3);
-    const suffix = this.dom.batchSuffix?.value || '';
-
-    const first = prefix + String(start).padStart(pad, '0') + suffix;
-    const last = prefix + String(start + count - 1).padStart(pad, '0') + suffix;
-    this.dom.batchSeqPreview.textContent = `${first} ... ${last} (${count} codes)`;
+    const { values, error } = this.readBatchSequence();
+    const total = `(${values.length} code${values.length === 1 ? '' : 's'})`;
+    this.dom.batchSeqPreview.textContent = error
+      || (values.length === 1 ? `${values[0]} ${total}` : `${values[0]} ... ${values.at(-1)} ${total}`);
   }
 
   /** Shows the Avery options only for the Avery PDF format, and names the action. */
@@ -2658,15 +2679,35 @@ class V2StudioApp {
   }
 
   /** The batch window names the code type it will make; QR codes get web-address examples. */
+  /** Shows the fields that fit the code type, and opens the tab that suits it when the type has changed. */
+  updateBatchFields() {
+    const gen = this.currentGenerator;
+    if (!gen || this.batchFieldsFor === gen.id) return;
+    this.batchFieldsFor = gen.id;
+    const { digits, hint = '', list, listOnly = false } = gen.batch || {};
+    const show = (id, on) => { const el = document.getElementById(id); if (el) el.hidden = !on; };
+    show('batch-lead-group', digits);
+    show('batch-lead-hint', digits);
+    show('batch-prefix-group', !digits);
+    show('batch-pad-group', !digits);
+    show('batch-suffix-group', !digits);
+    show('tab-batch-seq', !listOnly);
+    if (this.dom.batchLead) this.dom.batchLead.value = ''; // digits for one code type are wrong for the next
+    const note = document.getElementById('batch-lead-hint');
+    if (note && digits) note.textContent = `${hint} The number that counts up fills the rest, and the last digit is worked out for you.`;
+    this.showBatchMessage('');
+    this.updateBatchSeqPreview();
+    this.setBatchMode(list || this.dom.batchCsvInput?.value ? 'csv' : 'seq');
+  }
+
   updateBatchTypeUi() {
     const gen = this.currentGenerator;
     const name = document.getElementById('batch-type-name');
     if (name && gen) name.textContent = gen.name;
     if (this.dom.batchCsvInput) {
-      this.dom.batchCsvInput.placeholder = gen?.id === 'qr-code'
-        ? 'https://example.com/menu\nhttps://example.com/booking\nhttps://example.com/reviews'
-        : 'SKU-1001\nSKU-1002\nSKU-1003';
+      this.dom.batchCsvInput.placeholder = batchListExample(gen);
     }
+    this.updateBatchFields();
     this.refreshBatchCsv(); // the default column depends on the code type
   }
 
@@ -2693,12 +2734,12 @@ class V2StudioApp {
       let entries = [];
       let leftOut = 0;
       if (this.activeBatchMode === 'seq') {
-        const prefix = this.dom.batchPrefix?.value || '';
-        const start = parseInt(this.dom.batchStart?.value, 10) || 1;
-        const count = Math.min(100, Math.max(1, parseInt(this.dom.batchCount?.value, 10) || 10));
-        const pad = Math.max(0, parseInt(this.dom.batchPad?.value, 10) || 3);
-        const suffix = this.dom.batchSuffix?.value || '';
-        entries = generateSequenceList({ prefix, start, count, padLength: pad, suffix }).map((value, i) => ({ value, line: i + 1 }));
+        const { values, error } = this.readBatchSequence();
+        if (error) {
+          this.showBatchMessage(`Nothing was made. ${error}`, true);
+          return;
+        }
+        entries = values.map((value, i) => ({ value, line: i + 1 }));
       } else {
         const choice = this.refreshBatchCsv();
         const read = parseCsvOrLinesDetailed(this.dom.batchCsvInput?.value || '', BATCH_LIMIT, choice);

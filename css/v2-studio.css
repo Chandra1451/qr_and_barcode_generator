@@ -2187,7 +2187,16 @@ h1, h2, h3, h4 {
 }
 
 /* Batch Progress Indicator */
+/* Batch: what to type for codes that hold only digits */
+.batch-lead-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
 /* Batch: Avery-sheet options only show for that format ([hidden] loses to display rules) */
+#batch-seq-panel [hidden],
+#tab-batch-seq[hidden],
 #batch-scale-group[hidden],
 #batch-avery-template-group[hidden],
 #batch-avery-caption-row[hidden],

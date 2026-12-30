@@ -5,8 +5,8 @@
  * Powered by bwip-js (bcid: upca). Standard retail barcode in North America (USA & Canada).
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.72';
-import { computeUpcA } from '../../core/checksums.js?v=3.72';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.73';
+import { computeUpcA } from '../../core/checksums.js?v=3.73';
 
 export default {
   id: "upc-a",
@@ -32,6 +32,9 @@ export default {
       return correct === val ? null : `Wrong check digit: the 12th digit should be ${correct.slice(-1)}, not ${val.slice(-1)}.`;
     }
   },
+
+  // Batch window (js/v2-studio.js).
+  batch: { digits: 11, hint: "The company number GS1 gave you for UPC barcodes." },
 
   controls: [
     {

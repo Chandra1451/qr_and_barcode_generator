@@ -5,8 +5,8 @@
  * Powered by bwip-js (bcid: itf14). Heavy-duty packaging code with bearer bars.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.72';
-import { computeItf14 } from '../../core/checksums.js?v=3.72';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.73';
+import { computeItf14 } from '../../core/checksums.js?v=3.73';
 
 export default {
   id: "itf-14",
@@ -32,6 +32,9 @@ export default {
       return correct === val ? null : `Wrong check digit: the 14th digit should be ${correct.slice(-1)}, not ${val.slice(-1)}.`;
     }
   },
+
+  // Batch window (js/v2-studio.js).
+  batch: { digits: 13, hint: "A packaging digit from 1 to 8, then the number GS1 gave your company." },
 
   controls: [
     {
