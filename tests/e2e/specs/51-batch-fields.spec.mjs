@@ -8,7 +8,7 @@ import { decodeFirst } from '../support/decode.mjs';
 import { GENERATORS, normaliseScan } from '../support/catalog.mjs';
 
 const DIGITS = [
-  { id: 'itf-14', lead: '1001234', first: '10012340000014', last: '10012340000038' },
+  { id: 'itf-14', lead: '1001234', first: '10012340000012', last: '10012340000036' },
   { id: 'ean-13', lead: '5901234', first: '5901234000017', last: '5901234000031' },
   { id: 'upc-a', lead: '012345', first: '012345000010', last: '012345000034' },
 ];
