@@ -58,15 +58,25 @@ export function isbnPriceCode(choice, typed = '') {
   return { code: String(cents), note: `US$${inMoney(cents)}: from $100 the code is the price without the dot, with no 5 in front.`, error: '' };
 }
 
+/** What a scanned price code says: "US$12.99", "no price", or '' when it follows none of the rules above. */
+export function priceFromCode(code) {
+  if (code === NO_PRICE_CODE) return 'no price';
+  const value = Number(code.slice(1));
+  if (/^[1-4]\d{4}$/.test(code)) return `US$${inMoney(Number(code))}`;
+  if (/^5\d{4}$/.test(code) && value > 0 && value <= CURRENCIES.usd.max) return `US$${inMoney(value)}`;
+  if (/^6\d{4}$/.test(code) && value > 0) return `CA$${inMoney(value)}`;
+  return '';
+}
+
 /**
  * Connects the menu, the price box and the locked code box. The page tool and the studio draw their own
  * markup with the same four parts.
- * @param {object} parts - { choice, price, priceRow, code, codeRow, note } elements
+ * @param {object} parts - { choice, price, priceRow, code, codeRow, note } elements, and gapRow where the gap can be set
  * @param {() => string} typedCode - a price code typed after the ISBN itself; it is the one that gets printed
  * @param {() => void} onChange - called after a visitor changes the menu or the price
  * @returns {{ read: () => { code: string, error: string, missing: boolean }, refresh: () => void }}
  */
-export function mountIsbnPrice({ choice, price, priceRow, code, codeRow, note }, typedCode, onChange) {
+export function mountIsbnPrice({ choice, price, priceRow, code, codeRow, note, gapRow }, typedCode, onChange) {
   const read = () => {
     const typed = typedCode();
     if (typed) return { code: typed, error: '', missing: false, note: `The code ${typed} typed after the ISBN is used. Remove it there to choose a price here.` };
@@ -77,6 +87,7 @@ export function mountIsbnPrice({ choice, price, priceRow, code, codeRow, note },
     const result = read();
     priceRow.hidden = !needsPrice(choice.value);
     codeRow.hidden = !result.code && !needsPrice(choice.value);
+    if (gapRow) gapRow.hidden = !result.code;
     code.value = result.code;
     note.textContent = result.error || result.note;
     note.hidden = !note.textContent;

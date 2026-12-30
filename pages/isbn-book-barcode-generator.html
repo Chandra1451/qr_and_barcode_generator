@@ -42,7 +42,7 @@
 
   <link rel="stylesheet" href="../css/v2-theme.css?v=3.13">
   <link rel="stylesheet" href="../css/v2-pages.css?v=3.13">
-  <link rel="stylesheet" href="../css/barcode-onpage.css?v=1.37">
+  <link rel="stylesheet" href="../css/barcode-onpage.css?v=1.38">
 
   <script>
     (function () {
@@ -291,7 +291,7 @@
         </div>
         <p id="isbn-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=isbn">open the full studio</a>. The printing guide is below.</p>
       </section>
-      <script type="module" src="../js/bundles/barcode-onpage.js?v=1.37"></script>
+      <script type="module" src="../js/bundles/barcode-onpage.js?v=1.38"></script>
       
       <a href="../index.html?symbology=isbn" class="bc-full-studio">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -409,7 +409,7 @@
 
     <section class="doc-section" id="isbn-barcode-with-price" aria-labelledby="isbn-barcode-with-price-title">
       <h2 id="isbn-barcode-with-price-title">ISBN barcode with price</h2>
-      <p>Type the ISBN, choose US or Canadian dollars under <strong>Price barcode</strong>, and type the price on the cover. The tool works out the five digits and draws the small price barcode to the right of the main one.</p>
+      <p>Type the ISBN, choose US or Canadian dollars under <strong>Price barcode</strong>, and type the price on the cover. The tool works out the five digits and draws the small price barcode to the right of the main one. The gap between them prints at 9 bar widths. GS1 allows 7 to 12, and the studio has a slider for it.</p>
       <p>US$19.99 becomes 51999: 5 for US dollars, then the price without the dot. From $100 to $499.99 there is no 5 in front, so $125.00 is 12500. The US book industry has no code for exactly $99.99 or for prices above $499.99.</p>
       <p>Choose the "no price" barcode, 90000, if you don't want a price in it. Other currencies are not in the menu because US shops read their old codes as dollar prices.</p>
     </section>

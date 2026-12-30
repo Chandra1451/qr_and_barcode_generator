@@ -6,8 +6,8 @@
  * compliant with ISO 2108, Amazon KDP, and IngramSpark publishing specifications.
  */
 
-import { bwipHeightMm } from '../../core/print-size.js?v=3.69';
-import { calculateMod10 } from '../../core/checksums.js?v=3.69';
+import { bwipHeightMm } from '../../core/print-size.js?v=3.70';
+import { calculateMod10 } from '../../core/checksums.js?v=3.70';
 
 /**
  * Splits what was typed into the ISBN and its optional price add-on, by counting digits: "978 0 306 40615"
@@ -77,6 +77,17 @@ export default {
       default: ""
     },
     {
+      // GS1 General Specifications: the add-on stays out of the 7-module margin and no more than 12 modules away.
+      id: "addongap", // shown only while there is a price barcode (js/core/isbn-price.js)
+      type: "slider",
+      label: "Gap to the price barcode",
+      min: 7,
+      max: 12,
+      default: 9,
+      unit: "x",
+      warnAbove: { value: 10, text: "Some scanners, including the one on this site, miss the price barcode when the gap is wider than 10." }
+    },
+    {
       id: "includetext",
       type: "toggle",
       label: "Show the text under the bars",
@@ -135,6 +146,7 @@ export default {
       scale: options.scale || 3,
       height: bwipHeightMm(options.height || 22.85, this.moduleMm), // bars print this many mm tall
       includetext: options.includetext !== false,
+      ...(addon ? { addongap: options.addongap || 9 } : {}),
       // "ISBN 978-…" line above the barcode: 9 point or larger (BISG Barcoding Guidelines, updated Aug 2025).
       // bwip-js sizes text in points of a 1-point module; our module is 0.330 mm (0.935 pt), so the default
       // 8.5 printed at about 7.9 pt. 9.7 gives about 9.07 pt at 100% (owner option 1, 2026-12-01).

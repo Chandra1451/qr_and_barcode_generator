@@ -347,7 +347,7 @@
    "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 data-matrix: \"Size\" changes the preview on first use",
    "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 ean-13: \"Bar Height\" changes the preview on first use",
    "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 gs1-data-matrix: \"Size\" changes the preview on first use",
-   "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 isbn: \"Bar Height\" changes the preview on first use",
+   "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 isbn: \"Gap to the price barcode\" changes the preview on first use",
    "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 itf-14: \"Bar Height\" changes the preview on first use",
    "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 pdf417: \"Size\" changes the preview on first use",
    "02-studio-boot.spec.mjs › BOOT · every generator reacts to its first slider on a fresh load › BOOT-10 upc-a: \"Bar Height\" changes the preview on first use",
@@ -416,6 +416,7 @@
    "03-controls.spec.mjs › CTRL · gs1-data-matrix › CTRL-05 gs1-data-matrix: switching away and back resets controls to defaults consistently",
    "03-controls.spec.mjs › CTRL · isbn › CTRL-01 isbn: every registry control is rendered with correct attributes",
    "03-controls.spec.mjs › CTRL · isbn › CTRL-02 isbn: \"Bar Height\" changes the preview for every value",
+   "03-controls.spec.mjs › CTRL · isbn › CTRL-02 isbn: \"Gap to the price barcode\" changes the preview for every value",
    "03-controls.spec.mjs › CTRL · isbn › CTRL-02 isbn: \"Price barcode\" changes the preview for every value",
    "03-controls.spec.mjs › CTRL · isbn › CTRL-02 isbn: \"Show the text under the bars\" changes the preview for every value",
    "03-controls.spec.mjs › CTRL · isbn › CTRL-02 isbn: \"Size\" changes the preview for every value",
@@ -1591,7 +1592,15 @@
    "48-gs1-data-matrix.spec.mjs › GS1DM-05 \"Check it scans\" does not pass a plain Data Matrix that shows the same text",
    "48-gs1-data-matrix.spec.mjs › GS1DM-06 studio: PNG, SVG, rectangle, label sheet, label and bulk files all hold a GS1 code at the right size",
    "48-gs1-data-matrix.spec.mjs › GS1DM-07 studio: wrong text gets a plain message that names the part",
-   "48-gs1-data-matrix.spec.mjs › GS1DM-08 scanner: a copy of a GS1 Data Matrix stays GS1; codes the studio cannot make as GS1 get no copy button"
+   "48-gs1-data-matrix.spec.mjs › GS1DM-08 scanner: a copy of a GS1 Data Matrix stays GS1; codes the studio cannot make as GS1 get no copy button",
+   "49-price-gap-and-colours.spec.mjs › ADDON-01 the gap slider shows only with a price barcode, starts at 9 and warns above 10",
+   "49-price-gap-and-colours.spec.mjs › ADDON-02 the site reads the price barcode at every gap up to 10",
+   "49-price-gap-and-colours.spec.mjs › ADDON-03 the scanner page shows the price, and a copy in the studio keeps it",
+   "49-price-gap-and-colours.spec.mjs › ADDON-04 other numbers keep their own digits, with or without a small barcode",
+   "49-price-gap-and-colours.spec.mjs › ADDON-05 price codes in words follow the book trade rules",
+   "49-price-gap-and-colours.spec.mjs › COLOUR-01 ean-13: one press on a basic colour sets the picker, its box and the code",
+   "49-price-gap-and-colours.spec.mjs › COLOUR-01 qr-code: one press on a basic colour sets the picker, its box and the code",
+   "49-price-gap-and-colours.spec.mjs › COLOUR-02 every colour picker has basic colours, each pair scans well, and nothing breaks at 360 px"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2154,7 +2163,15 @@
    "48-gs1-data-matrix.spec.mjs › GS1DM-05 \"Check it scans\" does not pass a plain Data Matrix that shows the same text",
    "48-gs1-data-matrix.spec.mjs › GS1DM-06 studio: PNG, SVG, rectangle, label sheet, label and bulk files all hold a GS1 code at the right size",
    "48-gs1-data-matrix.spec.mjs › GS1DM-07 studio: wrong text gets a plain message that names the part",
-   "48-gs1-data-matrix.spec.mjs › GS1DM-08 scanner: a copy of a GS1 Data Matrix stays GS1; codes the studio cannot make as GS1 get no copy button"
+   "48-gs1-data-matrix.spec.mjs › GS1DM-08 scanner: a copy of a GS1 Data Matrix stays GS1; codes the studio cannot make as GS1 get no copy button",
+   "49-price-gap-and-colours.spec.mjs › ADDON-01 the gap slider shows only with a price barcode, starts at 9 and warns above 10",
+   "49-price-gap-and-colours.spec.mjs › ADDON-02 the site reads the price barcode at every gap up to 10",
+   "49-price-gap-and-colours.spec.mjs › ADDON-03 the scanner page shows the price, and a copy in the studio keeps it",
+   "49-price-gap-and-colours.spec.mjs › ADDON-04 other numbers keep their own digits, with or without a small barcode",
+   "49-price-gap-and-colours.spec.mjs › ADDON-05 price codes in words follow the book trade rules",
+   "49-price-gap-and-colours.spec.mjs › COLOUR-01 ean-13: one press on a basic colour sets the picker, its box and the code",
+   "49-price-gap-and-colours.spec.mjs › COLOUR-01 qr-code: one press on a basic colour sets the picker, its box and the code",
+   "49-price-gap-and-colours.spec.mjs › COLOUR-02 every colour picker has basic colours, each pair scans well, and nothing breaks at 360 px"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2443,7 +2460,8 @@
   "e2e/specs/45-label-fit.spec.mjs": 26,
   "e2e/specs/46-isbn-price.spec.mjs": 58,
   "e2e/specs/47-size-marks.spec.mjs": 38,
-  "e2e/specs/48-gs1-data-matrix.spec.mjs": 40
+  "e2e/specs/48-gs1-data-matrix.spec.mjs": 40,
+  "e2e/specs/49-price-gap-and-colours.spec.mjs": 32
  },
  "allowedSkips": [
   {

@@ -15,10 +15,11 @@
  *    never in the URL, so it can't end up in server logs or analytics page URLs.
  */
 
-import { validateMod10 } from '../core/checksums.js?v=3.69';
-import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.69';
-import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.69';
-import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.69';
+import { validateMod10 } from '../core/checksums.js?v=3.70';
+import { READER_OPTIONS, normaliseFormat, isDecoderReady, loadDecoder, decodeImageData, toImageData } from './decoder.js?v=3.70';
+import { priceFromCode } from '../core/isbn-price.js?v=3.70';
+import { createScanList, createRepeatFilter, MAX_ROWS } from './scan-list.js?v=3.70';
+import { gs1Parts, itf14Check, matchesExpected, createFeedback } from './scan-tools.js?v=3.70';
 
 export { normaliseFormat };
 
@@ -833,6 +834,14 @@ class ScannerPage {
       card.appendChild(p);
     }
 
+    // The small barcode beside an ISBN, magazine or book barcode.
+    if (result.addOn) {
+      const price = /^97[89]/.test(text) && result.addOn.length === 5 ? priceFromCode(result.addOn) : '';
+      card.appendChild(el('p', 'scan-result-check scan-addon', price
+        ? `Price barcode: ${result.addOn} (${price})`
+        : `Small barcode beside it: ${result.addOn}`));
+    }
+
     // A 14-digit ITF barcode reads whatever its last digit is, so say when that digit is wrong.
     const itf = check === null ? itf14Check(result.format, text) : null;
     if (itf) {
@@ -918,7 +927,7 @@ class ScannerPage {
       edit.type = 'button';
       edit.addEventListener('click', () => {
         try {
-          sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({ generatorId: genId, text, at: Date.now() }));
+          sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({ generatorId: genId, text: genId === 'isbn' && result.addOn?.length === 5 ? `${text} ${result.addOn}` : text, at: Date.now() }));
         } catch {
           this.setStatus('Your browser blocked storage, so the text can’t be passed to the Studio. Copy it instead.', 'error');
           return;

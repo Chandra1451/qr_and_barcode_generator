@@ -192,6 +192,6 @@ test('SIZE-06 the ISBN page shows the size with its price barcode', async ({ pag
   await page.locator('#isbn-price').fill('19.99');
   await expect(text).toHaveCount(0);
   await page.locator('#isbn-generate').click();
-  await expect(text.first()).toHaveText('50.8 mm');
+  await expect(text.first()).toHaveText('49.8 mm');
   await expect(text.nth(1)).toHaveText('22.9 mm');
 });

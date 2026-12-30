@@ -4989,7 +4989,7 @@ ${DATA_MATRIX_SIZES.map(([n, digits, letters], i) => `            <tr><td>${n} Ã
   'isbn-book-barcode-generator': {
     id: 'isbn-barcode-with-price', title: 'ISBN barcode with price',
     html: `
-      <p>Type the ISBN, choose US or Canadian dollars under <strong>Price barcode</strong>, and type the price on the cover. The tool works out the five digits and draws the small price barcode to the right of the main one.</p>
+      <p>Type the ISBN, choose US or Canadian dollars under <strong>Price barcode</strong>, and type the price on the cover. The tool works out the five digits and draws the small price barcode to the right of the main one. The gap between them prints at 9 bar widths. GS1 allows 7 to 12, and the studio has a slider for it.</p>
       <p>US$19.99 becomes 51999: 5 for US dollars, then the price without the dot. From $100 to $499.99 there is no 5 in front, so $125.00 is 12500. The US book industry has no code for exactly $99.99 or for prices above $499.99.</p>
       <p>Choose the "no price" barcode, 90000, if you don't want a price in it. Other currencies are not in the menu because US shops read their old codes as dollar prices.</p>`
   },

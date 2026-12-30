@@ -26,6 +26,42 @@ export function parseColorCode(text) {
   return `#${[r, g, b].map((n) => n.toString(16).padStart(2, '0')).join('')}`;
 }
 
+// Basic colours under each colour picker (UCM-COLOUR-01). Dark for the code and its numbers, light for the
+// background, so any pair keeps the contrast scanners need.
+const DARK_COLOURS = [['Black', '#0f1117'], ['Navy', '#003366'], ['Dark green', '#14532d'], ['Dark red', '#991b1b'], ['Purple', '#4c1d95'], ['Brown', '#5b3410']];
+const LIGHT_COLOURS = [['White', '#ffffff'], ['Pale blue', '#f0f7ff'], ['Pale green', '#f0fdf4'], ['Pale pink', '#fef2f2'], ['Pale yellow', '#fefce8'], ['Light grey', '#f3f4f6']];
+
+/** Mark the basic colour a picker is on. */
+function markBasicColour(picker) {
+  picker.closest('.color-picker-row')?.parentElement.querySelectorAll('.basic-colour')
+    .forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.colour === picker.value.toLowerCase())));
+}
+
+/** Add the row of basic colours under every colour picker that has none yet. */
+export function addBasicColours(root = document) {
+  for (const picker of root.querySelectorAll('.color-picker-row input[type="color"]')) {
+    const row = picker.closest('.color-picker-row');
+    if (row.parentElement.querySelector('.basic-colours')) continue;
+    const list = document.createElement('div');
+    list.className = 'basic-colours';
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-label', `Basic colours: ${document.querySelector(`label[for="${picker.id}"]`)?.textContent || 'colour'}`);
+    for (const [name, colour] of /background|bgcolor/i.test(picker.id) ? LIGHT_COLOURS : DARK_COLOURS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'basic-colour';
+      btn.dataset.colour = colour;
+      btn.style.backgroundColor = colour;
+      btn.title = name;
+      btn.setAttribute('aria-label', name);
+      btn.addEventListener('click', () => apply(picker, colour));
+      list.append(btn);
+    }
+    row.after(list);
+    markBasicColour(picker);
+  }
+}
+
 /** Show a control's value in its box, unless someone is typing there. */
 export function showControlValue(id, text) {
   const box = document.getElementById(`val-${id}`);
@@ -35,6 +71,8 @@ export function showControlValue(id, text) {
     box.value = text;
     setColorError(box, '');
   }
+  const control = controlOf(box);
+  if (control?.type === 'color') markBasicColour(control);
   syncStepButtons();
 }
 
@@ -122,6 +160,7 @@ function commit(box) {
 /** One set of listeners for every value box, including those drawn later. */
 export function bindControlInputs(root = document) {
   syncStepButtons(root);
+  addBasicColours(root);
   const isBox = (el) => el.classList?.contains('control-value-input');
   root.addEventListener('focusin', (e) => {
     if (isBox(e.target)) e.target.select();

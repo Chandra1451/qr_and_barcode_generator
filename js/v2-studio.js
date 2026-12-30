@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.69';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.69';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.70';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.70';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,21 +23,21 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.69';
-import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.69';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.69';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.69';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.69';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.69';
-import { mountSizeMarks } from './core/size-marks.js?v=3.69';
-import { mountSavedLook } from './core/saved-look.js?v=3.69';
-import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.69';
-import { mountScanCheck } from './reader/scan-check.js?v=3.69';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.69';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.69';
-import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.69';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.69';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.69';
+} from './generators/registry.js?v=3.70';
+import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.70';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.70';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.70';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.70';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.70';
+import { mountSizeMarks } from './core/size-marks.js?v=3.70';
+import { mountSavedLook } from './core/saved-look.js?v=3.70';
+import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.70';
+import { mountScanCheck } from './reader/scan-check.js?v=3.70';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.70';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.70';
+import { generateSequenceList, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.70';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.70';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.70';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -47,7 +47,10 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.69';
+} from './export/label-maker.js?v=3.70';
+
+/** Is a slider past the point where its warning shows? */
+const outsideLimit = ({ warnBelow, warnAbove }, value) => (warnBelow ? value < warnBelow.value : value > warnAbove?.value);
 
 class V2StudioApp {
   constructor() {
@@ -671,6 +674,7 @@ class V2StudioApp {
         // then moves the thumb to the value Auto picked (see applyControlHints).
         const hasAuto = ctrl.autoValue !== undefined;
         const isAuto = hasAuto && val === ctrl.autoValue;
+        const warning = ctrl.warnBelow || ctrl.warnAbove;
         return `
           <div class="control-row">
             <div class="control-label-row">
@@ -681,7 +685,7 @@ class V2StudioApp {
               </span>
             </div>
             ${sliderRow(ctrl.id, ctrl.label.toLowerCase(), `<input type="range" class="tactile-slider dynamic-ctrl" id="ctrl-${ctrl.id}" data-id="${ctrl.id}" data-type="slider" data-unit="${unit}" min="${ctrl.min}" max="${ctrl.max}" value="${val}" step="${ctrl.step || 1}">`)}
-            ${ctrl.warnBelow ? `<p class="control-warning" id="warn-${ctrl.id}" role="status" ${Number(val) < ctrl.warnBelow.value ? '' : 'hidden'}>${ctrl.warnBelow.text}</p>` : ''}
+            ${warning ? `<p class="control-warning" id="warn-${ctrl.id}" role="status" ${outsideLimit(ctrl, Number(val)) ? '' : 'hidden'}>${warning.text}</p>` : ''}
           </div>
         `;
       }
@@ -779,8 +783,7 @@ class V2StudioApp {
           showControlValue(id, el.value + (el.dataset.unit || ''));
           // GS1 minimums (e.g. bar height) warn instead of blocking: users with tiny packs may need less.
           const warning = document.getElementById(`warn-${id}`);
-          const limit = generator.controls.find((c) => c.id === id)?.warnBelow;
-          if (warning && limit) warning.hidden = !(numVal < limit.value);
+          if (warning) warning.hidden = !outsideLimit(generator.controls.find((c) => c.id === id), numVal);
         } else if (type === 'toggle') {
           this.currentOptions[id] = el.checked;
         } else if (type === 'select') {
@@ -819,7 +822,7 @@ class V2StudioApp {
     const price = el('isbn-price');
     price.value = this.currentOptions.addonPrice || '';
     this.isbnPrice = mountIsbnPrice(
-      { choice, price, priceRow: el('isbn-price-row'), code: el('isbn-price-code'), codeRow: el('isbn-price-code-row'), note: el('isbn-price-note') },
+      { choice, price, priceRow: el('isbn-price-row'), code: el('isbn-price-code'), codeRow: el('isbn-price-code-row'), note: el('isbn-price-note'), gapRow: el('ctrl-addongap').closest('.control-row') },
       () => generator.schema.typedAddon(this.dom.payloadInput.value),
       () => {
         const { code, error } = isbnPriceCode(choice.value, price.value); // the menu's own code, whatever is typed after the ISBN

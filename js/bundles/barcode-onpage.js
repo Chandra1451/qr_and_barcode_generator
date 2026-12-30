@@ -1,31 +1,31 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js 1925c29f7d8401c13e88c99776aac8d2560155b2deaa63fbc82c978f89000802
+// source js/barcode-onpage.js 77402f08c2383991679e4b407ca2193280b5a500dc0960d8cde7b3754c693fc9
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 1376e7fbfbcfa6cc7b34e169ea44196709066790304674661eda90060ba1cb28
-// source js/core/gs1-fields.js fe24cc069ae2b2fbb6c5059ac43f23cfe2f926437b14c959321b17c2dea67f98
-// source js/core/gs1-text.js 48aca56ff047657b3bcecf35c4bfadde462fbd4c310d53358a91ce6dd70a65ee
-// source js/core/isbn-price.js 1dcae8f6d1661c6b8a025a53fd63a63c1aa4dd1ea6a75e5dfaa10f9b1ecf4103
+// source js/core/engine.js 1e3666e1c3d78936b7c5b55a3253279c71817d99908c835efcd208329c2c79ae
+// source js/core/gs1-fields.js 135eebeeaaaae06ea680b20477989afa3d63a1c0414b2319664fe471b38fc1dc
+// source js/core/gs1-text.js 46503439c95900978b700df2dee1e71ac8073ab308856f80e66b0870b24d8222
+// source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/core/size-marks.js 1ac83467439650fcede060cdf66a0d992d566d734babbc741db1eaaa5d05819e
+// source js/core/size-marks.js 05ec965b3565e9ddabcbf3079e9a9f0a4106e76f80fe29c4a78a9529e3c8382d
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js ff777a605e9d73c1673ed614b461de6c3bbd272bc36ec3be1c8ec5f80f5bd15c
+// source js/export/image-exporter.js 2e83a34cde1c2e4dbf4fc881f9df68300821c0841bf1d7dbd63f5114af7d7130
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js f3fe25c52290e786a362f1e16ef98cf0d532bae9ea86dc7df811c769e37fe7e0
+// source js/generators/2d/gs1-data-matrix.js 1708951d832ab46d91b3f27a9131716fc099a16e79faf8d7244e6e2df6e9b298
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js a7a560559e98b47e475359c20bb94c2bd313c0b06ffc89b4375e6d83155566e6
-// source js/generators/registry.js 1dfdb70839668df375d5a03f52b1e4f875f847e9e35b33db95e41b816baaa7ee
-// source js/generators/retail/ean-13.js 0ba2148729fc1691460c5a710381bf3242b981976cadf3275d393434016eb4a8
-// source js/generators/retail/isbn.js dbe13ab0292b905ff412e48d4d7c1c2fdcd8afcea429ae24c3c5b1caef497a90
-// source js/generators/retail/upc-a.js fb71ba889f0afee6adccca0421f35281d30348cd707ae92953a635fe038ea0c6
-// source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js f4a6b6c55aba2a2e4a99c79611808bf477ae942488f45ca9ef508f1e6389b11f
-// code e63dee823abd14f70ee0a2e9d3be78d3fb3b9bac582eedc379afa1d949a8a63b
+// source js/generators/logistics/itf-14.js 6d9787e8a1646a987d2668c5f7f8f7dc4afe8ea9feaf66f99717eb745661052d
+// source js/generators/registry.js 6c5193e4004e9d94caa6cef1b7d0cec6685179598d48ef7e5a388f6e4a94a4ec
+// source js/generators/retail/ean-13.js a350c727bc8a3a7ea7f44ae7f3f76ac90b375ab86674b9128f08551399cced99
+// source js/generators/retail/isbn.js 1911e0f16e543d4d0415a3591385da4b28aa8781fe5682c3d3c50a057920dd4e
+// source js/generators/retail/upc-a.js a3afbac8888f05106c1920cd705bb1a360b35ef9574302e6c0a7145fc8e317ac
+// source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
+// source js/reader/scan-check.js 58189a78ac0e7528eb812aaf07dcd13c65effb56ff17171954f7d8aa93ecb9a3
+// code e4be79c94e190c6b127b1883025c7bca042b4e0aab98e91c5e22fd1c9f916fa8
 // js/generators/2d/qr-code.js
 var qr_code_default = {
   id: "qr-code",
@@ -1464,6 +1464,18 @@ var isbn_default = {
       default: ""
     },
     {
+      // GS1 General Specifications: the add-on stays out of the 7-module margin and no more than 12 modules away.
+      id: "addongap",
+      // shown only while there is a price barcode (js/core/isbn-price.js)
+      type: "slider",
+      label: "Gap to the price barcode",
+      min: 7,
+      max: 12,
+      default: 9,
+      unit: "x",
+      warnAbove: { value: 10, text: "Some scanners, including the one on this site, miss the price barcode when the gap is wider than 10." }
+    },
+    {
       id: "includetext",
       type: "toggle",
       label: "Show the text under the bars",
@@ -1519,6 +1531,7 @@ var isbn_default = {
       height: bwipHeightMm(options2.height || 22.85, this.moduleMm),
       // bars print this many mm tall
       includetext: options2.includetext !== false,
+      ...addon ? { addongap: options2.addongap || 9 } : {},
       // "ISBN 978-…" line above the barcode: 9 point or larger (BISG Barcoding Guidelines, updated Aug 2025).
       // bwip-js sizes text in points of a 1-point module; our module is 0.330 mm (0.935 pt), so the default
       // 8.5 printed at about 7.9 pt. 9.7 gives about 9.07 pt at 100% (owner option 1, 2026-12-01).
@@ -2132,7 +2145,7 @@ function isbnPriceCode(choice, typed = "") {
   if (cents > 49999) return problem(`Prices above US$499.99 have no code. ${OR_NO_PRICE}`);
   return { code: String(cents), note: `US$${inMoney(cents)}: from $100 the code is the price without the dot, with no 5 in front.`, error: "" };
 }
-function mountIsbnPrice({ choice, price, priceRow, code, codeRow, note }, typedCode, onChange) {
+function mountIsbnPrice({ choice, price, priceRow, code, codeRow, note, gapRow }, typedCode, onChange) {
   const read = () => {
     const typed = typedCode();
     if (typed) return { code: typed, error: "", missing: false, note: `The code ${typed} typed after the ISBN is used. Remove it there to choose a price here.` };
@@ -2143,6 +2156,7 @@ function mountIsbnPrice({ choice, price, priceRow, code, codeRow, note }, typedC
     const result = read();
     priceRow.hidden = !needsPrice(choice.value);
     codeRow.hidden = !result.code && !needsPrice(choice.value);
+    if (gapRow) gapRow.hidden = !result.code;
     code.value = result.code;
     note.textContent = result.error || result.note;
     note.hidden = !note.textContent;
@@ -2227,6 +2241,8 @@ var READER_OPTIONS = Object.freeze({
   tryRotate: true,
   tryInvert: true,
   tryDownscale: true,
+  eanAddOnSymbol: "Read",
+  // the small price barcode beside an ISBN
   maxNumberOfSymbols: 8
 });
 var LEGACY_FORMAT_NAMES = {
@@ -2266,6 +2282,13 @@ function loadDecoder() {
   });
   return decoderPromise;
 }
+function withoutAddOn(r) {
+  const format = normaliseFormat(r.format);
+  const main = { EAN13: 13, ISBN: 13, UPCA: 12, EAN8: 8, UPCE: 8 }[format];
+  const extra = main && /^\d+$/.test(r.text) ? r.text.length - main : 0;
+  if (extra !== 2 && extra !== 5) return r;
+  return { ...r, isValid: r.isValid, format: r.format, text: r.text.slice(0, main), addOn: r.text.slice(main) };
+}
 function asUpcA(r) {
   if (normaliseFormat(r.format) === "EAN13" && /^0\d{12}$/.test(r.text)) {
     return { ...r, isValid: r.isValid, format: "UPCA", text: r.text.slice(1) };
@@ -2274,7 +2297,7 @@ function asUpcA(r) {
 }
 async function decodeImageData(imageData, options2 = READER_OPTIONS) {
   const zx = await loadDecoder();
-  const results = (await zx.readBarcodes(imageData, options2)).map(asUpcA);
+  const results = (await zx.readBarcodes(imageData, options2)).map(withoutAddOn).map(asUpcA).sort((a, b) => Boolean(b.addOn) - Boolean(a.addOn));
   const seen = /* @__PURE__ */ new Set();
   return results.filter((r) => {
     if (!r.isValid) return false;

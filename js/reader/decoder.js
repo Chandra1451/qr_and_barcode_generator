@@ -16,6 +16,7 @@ export const READER_OPTIONS = Object.freeze({
   tryRotate: true,
   tryInvert: true,
   tryDownscale: true,
+  eanAddOnSymbol: 'Read', // the small price barcode beside an ISBN
   maxNumberOfSymbols: 8
 });
 
@@ -62,6 +63,18 @@ export function loadDecoder() {
 }
 
 /**
+ * The reader joins a small add-on barcode (2 or 5 digits) to the main number: "978030640615751299". Keep the main
+ * number as the text and the add-on apart, so check digits and comparisons still work.
+ */
+function withoutAddOn(r) {
+  const format = normaliseFormat(r.format);
+  const main = { EAN13: 13, ISBN: 13, UPCA: 12, EAN8: 8, UPCE: 8 }[format];
+  const extra = main && /^\d+$/.test(r.text) ? r.text.length - main : 0;
+  if (extra !== 2 && extra !== 5) return r;
+  return { ...r, isValid: r.isValid, format: r.format, text: r.text.slice(0, main), addOn: r.text.slice(main) };
+}
+
+/**
  * zxing-wasm 3.x reports a UPC-A symbol as EAN-13 with a leading zero ("0012345678905");
  * 2.x reported UPC-A ("012345678905"). The bars are identical (a UPC-A is an EAN-13 whose
  * first digit is 0), so report it as UPC-A, as shoppers and the studio know it.
@@ -76,7 +89,8 @@ function asUpcA(r) {
 /** Read every code in the pixels; invalid reads and duplicates are dropped. */
 export async function decodeImageData(imageData, options = READER_OPTIONS) {
   const zx = await loadDecoder();
-  const results = (await zx.readBarcodes(imageData, options)).map(asUpcA);
+  const results = (await zx.readBarcodes(imageData, options)).map(withoutAddOn).map(asUpcA)
+    .sort((a, b) => Boolean(b.addOn) - Boolean(a.addOn)); // the same barcode can come back with and without its add-on
   // Same symbol can be reported twice (e.g. rotated pass); keep one of each.
   const seen = new Set();
   return results.filter((r) => {

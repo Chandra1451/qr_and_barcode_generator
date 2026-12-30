@@ -3337,3 +3337,42 @@ h1, h2, h3, h4 {
   font-size: 0.85rem;
   color: var(--text-secondary);
 }
+
+/* Basic colours under each colour picker (js/core/control-inputs.js) */
+.basic-colours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.basic-colour {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1.5px solid var(--text-muted);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.basic-colour[aria-pressed="true"] {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 1px;
+}
+
+.basic-colour:focus-visible {
+  outline: 3px solid var(--scanner-laser);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .basic-colour {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* The gap slider is hidden until there is a price barcode; .control-row sets its own display. */
+.control-row[hidden] {
+  display: none;
+}

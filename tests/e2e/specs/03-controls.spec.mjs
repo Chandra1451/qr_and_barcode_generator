@@ -33,6 +33,7 @@ const GROWS_WITH = {
   padding: ['width', 'height'],
   scale: ['width', 'height'],
   height: ['height'],
+  addongap: ['width'],
 };
 
 for (const g of BARCODE_GENERATORS) {
@@ -41,6 +42,7 @@ for (const g of BARCODE_GENERATORS) {
       await studio.open(`?symbology=${g.id}`);
       for (const c of g.controls) {
         const el = studio.control(c.id);
+        if (c.id === 'addongap') await studio.setControl('addon', '90000'); // shown only with a price barcode
         await expect(el, `control "${c.label}" (${c.type}) is defined for ${g.id} but not shown in the studio`).toHaveCount(1);
         // Toggles hide the real checkbox behind a custom switch; the switch is what must be visible.
         const visiblePart = c.type === 'toggle' ? el.locator('xpath=ancestor::label[contains(@class,"tactile-toggle-switch")]') : el;
@@ -73,7 +75,9 @@ for (const g of BARCODE_GENERATORS) {
       if (!values.length) continue;
 
       test(`CTRL-02 ${g.id}: "${c.label}" changes the preview for every value`, async ({ studio, context }) => {
-        await studio.open(`?symbology=${g.id}`);
+        // The gap needs a price barcode beside the ISBN.
+        const query = `?symbology=${g.id}${c.id === 'addongap' ? '&data=978-0-306-40615-7%2051999' : ''}`;
+        await studio.open(query);
         const original = await studio.waitForStableRender();
         let previous = original;
         let previousValue = c.default;
@@ -112,7 +116,7 @@ for (const g of BARCODE_GENERATORS) {
 
         // No stale state: the result equals a clean render of the final value.
         const last = sweep[sweep.length - 1];
-        const ref = await referenceFingerprint(context, { query: `?symbology=${g.id}`, controls: { [c.id]: last } });
+        const ref = await referenceFingerprint(context, { query, controls: { [c.id]: last } });
         expect(sameImage(previous, ref), `UI result for ${c.id}=${last} differs from a clean render`).toBe(true);
 
         // Reversibility: back to default (Auto, for auto sliders) gives the original image.

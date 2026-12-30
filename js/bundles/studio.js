@@ -1,39 +1,39 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/v2-studio.js
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
-// source js/core/control-inputs.js 2908c5d51a1073e9a39656b3a22157d66c4afe613d79084b52af150de9794b90
+// source js/core/control-inputs.js 6ee8aab1f3a65f367c15d9ad910d3004f6b0fe24fdc8809e52a0fc877ecd8abf
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 1376e7fbfbcfa6cc7b34e169ea44196709066790304674661eda90060ba1cb28
-// source js/core/gs1-text.js 48aca56ff047657b3bcecf35c4bfadde462fbd4c310d53358a91ce6dd70a65ee
-// source js/core/isbn-price.js 1dcae8f6d1661c6b8a025a53fd63a63c1aa4dd1ea6a75e5dfaa10f9b1ecf4103
+// source js/core/engine.js 1e3666e1c3d78936b7c5b55a3253279c71817d99908c835efcd208329c2c79ae
+// source js/core/gs1-text.js 46503439c95900978b700df2dee1e71ac8073ab308856f80e66b0870b24d8222
+// source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js c58dbf6fd0b71b2f3aef99f93462d77ab2976aa627507cb0eb9e17521e91e26a
+// source js/core/mini-preview.js b2e12222b0079ddace08577d56bff528dd2a30755e36cd52cd01977764251953
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
-// source js/core/size-marks.js 1ac83467439650fcede060cdf66a0d992d566d734babbc741db1eaaa5d05819e
-// source js/export/batch-exporter.js e8faad2f168b058f02921de8204a2405fb4759d7b3cfb353d0d62547005b978b
+// source js/core/size-marks.js 05ec965b3565e9ddabcbf3079e9a9f0a4106e76f80fe29c4a78a9529e3c8382d
+// source js/export/batch-exporter.js 463925bcfc3ecbfad35a2cc4856741eec60c6c5c6b31e5172f5be5a8a046aac4
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js ff777a605e9d73c1673ed614b461de6c3bbd272bc36ec3be1c8ec5f80f5bd15c
-// source js/export/label-maker.js 483e8b4608221e75df97e18f754c293357f9c086de1c36ddea0afabf2398fdd5
-// source js/export/pdf-exporter.js 6b9002d89dbca3b8b56a15d1a7e5a0619eb928f19c65cff0b79d566d5ff57411
+// source js/export/image-exporter.js 2e83a34cde1c2e4dbf4fc881f9df68300821c0841bf1d7dbd63f5114af7d7130
+// source js/export/label-maker.js f3a54ea5f9dbdf847464c69957a2fcb880d8a9f73566bee7806191ffa71b5659
+// source js/export/pdf-exporter.js b8eeb8ac633da5ce3b9d6eb8e7eda8d8442bb3a010f18f6ee8c25b0a1800e110
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js f3fe25c52290e786a362f1e16ef98cf0d532bae9ea86dc7df811c769e37fe7e0
+// source js/generators/2d/gs1-data-matrix.js 1708951d832ab46d91b3f27a9131716fc099a16e79faf8d7244e6e2df6e9b298
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js a7a560559e98b47e475359c20bb94c2bd313c0b06ffc89b4375e6d83155566e6
-// source js/generators/registry.js 1dfdb70839668df375d5a03f52b1e4f875f847e9e35b33db95e41b816baaa7ee
-// source js/generators/retail/ean-13.js 0ba2148729fc1691460c5a710381bf3242b981976cadf3275d393434016eb4a8
-// source js/generators/retail/isbn.js dbe13ab0292b905ff412e48d4d7c1c2fdcd8afcea429ae24c3c5b1caef497a90
-// source js/generators/retail/upc-a.js fb71ba889f0afee6adccca0421f35281d30348cd707ae92953a635fe038ea0c6
-// source js/reader/decoder.js 4bd907911359e1019c29c90f0e091f95ca8dbd83641050122ee359a50912fdb2
-// source js/reader/scan-check.js f4a6b6c55aba2a2e4a99c79611808bf477ae942488f45ca9ef508f1e6389b11f
-// source js/v2-studio.js 55383d74d3c8f1386cd89dda0f8ccc4288cbd40900a77080d243a29cdf383d3d
+// source js/generators/logistics/itf-14.js 6d9787e8a1646a987d2668c5f7f8f7dc4afe8ea9feaf66f99717eb745661052d
+// source js/generators/registry.js 6c5193e4004e9d94caa6cef1b7d0cec6685179598d48ef7e5a388f6e4a94a4ec
+// source js/generators/retail/ean-13.js a350c727bc8a3a7ea7f44ae7f3f76ac90b375ab86674b9128f08551399cced99
+// source js/generators/retail/isbn.js 1911e0f16e543d4d0415a3591385da4b28aa8781fe5682c3d3c50a057920dd4e
+// source js/generators/retail/upc-a.js a3afbac8888f05106c1920cd705bb1a360b35ef9574302e6c0a7145fc8e317ac
+// source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
+// source js/reader/scan-check.js 58189a78ac0e7528eb812aaf07dcd13c65effb56ff17171954f7d8aa93ecb9a3
+// source js/v2-studio.js c1ddfc0fbb12146ab0d49e29d14324ea2ea7059876ae7961d1f2e56f634fa988
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code 02f395a28aa40a6dfd2be0733eba08cbdb15ea02a196b1b1a9adb2bfea6ad7b6
+// code b21d305bbccf6915991747d0c142ee7e2bf5784d36cae928d039a486bf84ab6c
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -1501,6 +1501,18 @@ var isbn_default = {
       default: ""
     },
     {
+      // GS1 General Specifications: the add-on stays out of the 7-module margin and no more than 12 modules away.
+      id: "addongap",
+      // shown only while there is a price barcode (js/core/isbn-price.js)
+      type: "slider",
+      label: "Gap to the price barcode",
+      min: 7,
+      max: 12,
+      default: 9,
+      unit: "x",
+      warnAbove: { value: 10, text: "Some scanners, including the one on this site, miss the price barcode when the gap is wider than 10." }
+    },
+    {
       id: "includetext",
       type: "toggle",
       label: "Show the text under the bars",
@@ -1556,6 +1568,7 @@ var isbn_default = {
       height: bwipHeightMm(options.height || 22.85, this.moduleMm),
       // bars print this many mm tall
       includetext: options.includetext !== false,
+      ...addon ? { addongap: options.addongap || 9 } : {},
       // "ISBN 978-…" line above the barcode: 9 point or larger (BISG Barcoding Guidelines, updated Aug 2025).
       // bwip-js sizes text in points of a 1-point module; our module is 0.330 mm (0.935 pt), so the default
       // 8.5 printed at about 7.9 pt. 9.7 gives about 9.07 pt at 100% (owner option 1, 2026-12-01).
@@ -2406,6 +2419,34 @@ function parseColorCode(text) {
   if (a !== 255) return null;
   return `#${[r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
 }
+var DARK_COLOURS = [["Black", "#0f1117"], ["Navy", "#003366"], ["Dark green", "#14532d"], ["Dark red", "#991b1b"], ["Purple", "#4c1d95"], ["Brown", "#5b3410"]];
+var LIGHT_COLOURS = [["White", "#ffffff"], ["Pale blue", "#f0f7ff"], ["Pale green", "#f0fdf4"], ["Pale pink", "#fef2f2"], ["Pale yellow", "#fefce8"], ["Light grey", "#f3f4f6"]];
+function markBasicColour(picker) {
+  picker.closest(".color-picker-row")?.parentElement.querySelectorAll(".basic-colour").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.colour === picker.value.toLowerCase())));
+}
+function addBasicColours(root = document) {
+  for (const picker of root.querySelectorAll('.color-picker-row input[type="color"]')) {
+    const row = picker.closest(".color-picker-row");
+    if (row.parentElement.querySelector(".basic-colours")) continue;
+    const list = document.createElement("div");
+    list.className = "basic-colours";
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", `Basic colours: ${document.querySelector(`label[for="${picker.id}"]`)?.textContent || "colour"}`);
+    for (const [name, colour] of /background|bgcolor/i.test(picker.id) ? LIGHT_COLOURS : DARK_COLOURS) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "basic-colour";
+      btn.dataset.colour = colour;
+      btn.style.backgroundColor = colour;
+      btn.title = name;
+      btn.setAttribute("aria-label", name);
+      btn.addEventListener("click", () => apply(picker, colour));
+      list.append(btn);
+    }
+    row.after(list);
+    markBasicColour(picker);
+  }
+}
 function showControlValue(id, text) {
   const box = document.getElementById(`val-${id}`);
   if (!box) return;
@@ -2414,6 +2455,8 @@ function showControlValue(id, text) {
     box.value = text;
     setColorError(box, "");
   }
+  const control = controlOf(box);
+  if (control?.type === "color") markBasicColour(control);
   syncStepButtons();
 }
 function syncStepButtons(root = document) {
@@ -2487,6 +2530,7 @@ function commit(box) {
 }
 function bindControlInputs(root = document) {
   syncStepButtons(root);
+  addBasicColours(root);
   const isBox = (el) => el.classList?.contains("control-value-input");
   root.addEventListener("focusin", (e) => {
     if (isBox(e.target)) e.target.select();
@@ -2978,7 +3022,7 @@ function isbnPriceCode(choice, typed = "") {
   if (cents > 49999) return problem(`Prices above US$499.99 have no code. ${OR_NO_PRICE}`);
   return { code: String(cents), note: `US$${inMoney(cents)}: from $100 the code is the price without the dot, with no 5 in front.`, error: "" };
 }
-function mountIsbnPrice({ choice, price, priceRow, code, codeRow, note }, typedCode, onChange) {
+function mountIsbnPrice({ choice, price, priceRow, code, codeRow, note, gapRow }, typedCode, onChange) {
   const read = () => {
     const typed = typedCode();
     if (typed) return { code: typed, error: "", missing: false, note: `The code ${typed} typed after the ISBN is used. Remove it there to choose a price here.` };
@@ -2989,6 +3033,7 @@ function mountIsbnPrice({ choice, price, priceRow, code, codeRow, note }, typedC
     const result = read();
     priceRow.hidden = !needsPrice(choice.value);
     codeRow.hidden = !result.code && !needsPrice(choice.value);
+    if (gapRow) gapRow.hidden = !result.code;
     code.value = result.code;
     note.textContent = result.error || result.note;
     note.hidden = !note.textContent;
@@ -3014,6 +3059,8 @@ var READER_OPTIONS = Object.freeze({
   tryRotate: true,
   tryInvert: true,
   tryDownscale: true,
+  eanAddOnSymbol: "Read",
+  // the small price barcode beside an ISBN
   maxNumberOfSymbols: 8
 });
 var LEGACY_FORMAT_NAMES = {
@@ -3053,6 +3100,13 @@ function loadDecoder() {
   });
   return decoderPromise;
 }
+function withoutAddOn(r) {
+  const format = normaliseFormat(r.format);
+  const main = { EAN13: 13, ISBN: 13, UPCA: 12, EAN8: 8, UPCE: 8 }[format];
+  const extra = main && /^\d+$/.test(r.text) ? r.text.length - main : 0;
+  if (extra !== 2 && extra !== 5) return r;
+  return { ...r, isValid: r.isValid, format: r.format, text: r.text.slice(0, main), addOn: r.text.slice(main) };
+}
 function asUpcA(r) {
   if (normaliseFormat(r.format) === "EAN13" && /^0\d{12}$/.test(r.text)) {
     return { ...r, isValid: r.isValid, format: "UPCA", text: r.text.slice(1) };
@@ -3061,7 +3115,7 @@ function asUpcA(r) {
 }
 async function decodeImageData(imageData, options = READER_OPTIONS) {
   const zx = await loadDecoder();
-  const results = (await zx.readBarcodes(imageData, options)).map(asUpcA);
+  const results = (await zx.readBarcodes(imageData, options)).map(withoutAddOn).map(asUpcA).sort((a, b) => Boolean(b.addOn) - Boolean(a.addOn));
   const seen = /* @__PURE__ */ new Set();
   return results.filter((r) => {
     if (!r.isValid) return false;
@@ -4804,6 +4858,7 @@ function loadFailureMessage(err) {
   if (typeof navigator !== "undefined" && navigator.onLine === false) return "You appear to be offline. Connect, then try again.";
   return `The ${ENGINE_NAMES[err.engine] || "tool"} didn't load. Check your connection, then try again.`;
 }
+var outsideLimit = ({ warnBelow, warnAbove }, value) => warnBelow ? value < warnBelow.value : value > warnAbove?.value;
 var V2StudioApp = class {
   constructor() {
     this.engine = engine;
@@ -5329,6 +5384,7 @@ var V2StudioApp = class {
         const unit = ctrl.unit || "";
         const hasAuto = ctrl.autoValue !== void 0;
         const isAuto = hasAuto && val === ctrl.autoValue;
+        const warning = ctrl.warnBelow || ctrl.warnAbove;
         return `
           <div class="control-row">
             <div class="control-label-row">
@@ -5339,7 +5395,7 @@ var V2StudioApp = class {
               </span>
             </div>
             ${sliderRow(ctrl.id, ctrl.label.toLowerCase(), `<input type="range" class="tactile-slider dynamic-ctrl" id="ctrl-${ctrl.id}" data-id="${ctrl.id}" data-type="slider" data-unit="${unit}" min="${ctrl.min}" max="${ctrl.max}" value="${val}" step="${ctrl.step || 1}">`)}
-            ${ctrl.warnBelow ? `<p class="control-warning" id="warn-${ctrl.id}" role="status" ${Number(val) < ctrl.warnBelow.value ? "" : "hidden"}>${ctrl.warnBelow.text}</p>` : ""}
+            ${warning ? `<p class="control-warning" id="warn-${ctrl.id}" role="status" ${outsideLimit(ctrl, Number(val)) ? "" : "hidden"}>${warning.text}</p>` : ""}
           </div>
         `;
       }
@@ -5426,8 +5482,7 @@ var V2StudioApp = class {
           this.currentOptions[id] = numVal;
           showControlValue(id, el.value + (el.dataset.unit || ""));
           const warning = document.getElementById(`warn-${id}`);
-          const limit = generator.controls.find((c) => c.id === id)?.warnBelow;
-          if (warning && limit) warning.hidden = !(numVal < limit.value);
+          if (warning) warning.hidden = !outsideLimit(generator.controls.find((c) => c.id === id), numVal);
         } else if (type === "toggle") {
           this.currentOptions[id] = el.checked;
         } else if (type === "select") {
@@ -5463,7 +5518,7 @@ var V2StudioApp = class {
     const price = el("isbn-price");
     price.value = this.currentOptions.addonPrice || "";
     this.isbnPrice = mountIsbnPrice(
-      { choice, price, priceRow: el("isbn-price-row"), code: el("isbn-price-code"), codeRow: el("isbn-price-code-row"), note: el("isbn-price-note") },
+      { choice, price, priceRow: el("isbn-price-row"), code: el("isbn-price-code"), codeRow: el("isbn-price-code-row"), note: el("isbn-price-note"), gapRow: el("ctrl-addongap").closest(".control-row") },
       () => generator.schema.typedAddon(this.dom.payloadInput.value),
       () => {
         const { code, error } = isbnPriceCode(choice.value, price.value);

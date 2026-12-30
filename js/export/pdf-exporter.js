@@ -6,8 +6,8 @@
  * directly in client-side browser memory using jsPDF.
  */
 
-import { loadJsPdf } from '../core/dynamic-loader.js?v=3.69';
-import { engine } from '../core/engine.js?v=3.69';
+import { loadJsPdf } from '../core/dynamic-loader.js?v=3.70';
+import { engine } from '../core/engine.js?v=3.70';
 
 export const AVERY_TEMPLATES = {
   'avery-5160': {
