@@ -9,7 +9,7 @@ const shown = (page) => page.locator('#site-nav li a').evaluateAll((links) => li
 test('GUIDE-01 every code type has a guide button to a real place on its own page, except a plain website QR code', async ({ studio, page }) => {
   await studio.open('?symbology=ean-13');
   const codes = await page.locator('#symbology-select option').evaluateAll((o) => o.map((x) => x.value));
-  const types = await page.evaluate(() => [...document.querySelectorAll('[data-wizard]')].map((b) => b.dataset.wizard));
+  const types = await page.evaluate(() => [...document.querySelectorAll('#qr-wizard-nav [data-wizard]')].map((b) => b.dataset.wizard));
   expect(codes.length).toBe(11);
   expect(types.length).toBe(13);
   const goes = [];
@@ -24,12 +24,12 @@ test('GUIDE-01 every code type has a guide button to a real place on its own pag
   await expect(page.locator('#code-guide')).toBeHidden();
   await expect(page.locator('#qr-guide'), 'website link').toBeHidden();
   for (const type of types.filter((t) => t !== 'url')) {
-    await page.locator(`[data-wizard="${type}"]`).click();
+    await page.locator(`#qr-wizard-nav [data-wizard="${type}"]`).click();
     const link = page.locator('#qr-guide');
     await expect(link, type).toBeVisible();
     goes.push([type, await link.textContent(), await link.getAttribute('href')]);
   }
-  await page.locator('[data-wizard="url"]').click();
+  await page.locator('#qr-wizard-nav [data-wizard="url"]').click();
   await expect(page.locator('#qr-guide')).toBeHidden();
   expect(new Set(goes.map((g) => g[2])).size, 'each has its own page').toBe(goes.length);
   expect(goes.find((g) => g[0] === 'isbn')[1]).toBe('Read the ISBN guide');

@@ -851,7 +851,7 @@ test('STATIC-OG-01 every page links the current link-preview card, which is 1200
 
 test('STATIC-B5-01 tool pages use the lighter template: no "Why use" block, generic decision sentence or supply chips; one "Before you print" section (UCM-IMP-05)', () => {
   // Tool pages have the specs card; the guide pages (India, check digit, Amazon, how-to, UPC vs EAN-13) do not.
-  const tools = ALL_PAGES.filter((p) => p.startsWith('pages/') && readSiteFile(p).includes('<section class="content-grid">'));
+  const tools = ALL_PAGES.filter((p) => p.startsWith('pages/') && readSiteFile(p).includes('<section class="content-grid" id="guide">'));
   expect(tools.length, 'tool pages found').toBeGreaterThanOrEqual(24);
   for (const p of tools) {
     const full = readSiteFile(p);
