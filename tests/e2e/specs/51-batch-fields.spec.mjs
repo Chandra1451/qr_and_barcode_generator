@@ -2,6 +2,7 @@
 // (ITF-14, EAN-13, UPC-A) take the visitor's starting digits and fill in the rest; ISBN and GS1 Data Matrix start on
 // the list tab; text codes keep prefix, zero padding and suffix.
 import JSZip from 'jszip';
+import { PNG } from 'pngjs';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '../support/fixtures.mjs';
 import { decodeFirst } from '../support/decode.mjs';
@@ -111,6 +112,21 @@ test('BATCH-05 changing the code type changes the fields; a pasted list is kept'
   await pick('code-128');
   await expect(list).toBeVisible();
   await expect(page.locator('#batch-csv-input')).toHaveValue('A-1\nA-2');
+});
+
+test('BATCH-07 the window says the studio settings are used, and an ISBN line can carry its own price', async ({ studio, page }) => {
+  await openBatch(studio, page, 'isbn');
+  await expect(page.locator('#batch-type-line')).toContainText('Every code uses the colours and other settings you chose in the studio.');
+  const sizes = [];
+  for (const line of ['978-0-306-40615-7', '978-0-306-40615-7 51999']) {
+    await page.locator('#btn-open-batch-modal').evaluate((b) => b.click());
+    await page.locator('#batch-csv-input').fill(line);
+    const { buffer } = await studio.download(page.locator('#btn-generate-batch'));
+    const zip = await JSZip.loadAsync(buffer);
+    const png = PNG.sync.read(await Object.values(zip.files).find((f) => !f.dir).async('nodebuffer'));
+    sizes.push(png.width);
+  }
+  expect(sizes[1], 'the price barcode makes the image wider').toBeGreaterThan(sizes[0] * 1.2);
 });
 
 for (const theme of ['light', 'dark']) {

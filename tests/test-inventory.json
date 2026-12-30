@@ -1625,7 +1625,8 @@
    "51-batch-fields.spec.mjs › BATCH-04 every code type: the example in the list box is accepted as it stands",
    "51-batch-fields.spec.mjs › BATCH-05 changing the code type changes the fields; a pasted list is kept",
    "51-batch-fields.spec.mjs › BATCH-06 dark: the digit fields fit narrow screens and have no serious accessibility problems",
-   "51-batch-fields.spec.mjs › BATCH-06 light: the digit fields fit narrow screens and have no serious accessibility problems"
+   "51-batch-fields.spec.mjs › BATCH-06 light: the digit fields fit narrow screens and have no serious accessibility problems",
+   "51-batch-fields.spec.mjs › BATCH-07 the window says the studio settings are used, and an ISBN line can carry its own price"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2212,7 +2213,8 @@
    "51-batch-fields.spec.mjs › BATCH-04 every code type: the example in the list box is accepted as it stands",
    "51-batch-fields.spec.mjs › BATCH-05 changing the code type changes the fields; a pasted list is kept",
    "51-batch-fields.spec.mjs › BATCH-06 dark: the digit fields fit narrow screens and have no serious accessibility problems",
-   "51-batch-fields.spec.mjs › BATCH-06 light: the digit fields fit narrow screens and have no serious accessibility problems"
+   "51-batch-fields.spec.mjs › BATCH-06 light: the digit fields fit narrow screens and have no serious accessibility problems",
+   "51-batch-fields.spec.mjs › BATCH-07 the window says the studio settings are used, and an ISBN line can carry its own price"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2504,7 +2506,7 @@
   "e2e/specs/48-gs1-data-matrix.spec.mjs": 40,
   "e2e/specs/49-price-gap-and-colours.spec.mjs": 34,
   "e2e/specs/50-guides-and-menu-search.spec.mjs": 39,
-  "e2e/specs/51-batch-fields.spec.mjs": 26
+  "e2e/specs/51-batch-fields.spec.mjs": 28
  },
  "allowedSkips": [
   {
