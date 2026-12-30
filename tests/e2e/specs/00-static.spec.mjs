@@ -962,6 +962,34 @@ test('STATIC-WORD-02 static vs dynamic guide and keyword wording: homepage quest
   expect(readSiteFile('pages/check-digit-calculator.html')).toContain('This GTIN calculator works out the last digit');
 });
 
+test('STATIC-WORD-03 the Data Matrix size chart matches what the site draws, and the new keyword sections are on their pages (UCM-KW-05)', () => {
+  const page = readSiteFile('pages/data-matrix-generator.html');
+  const rows = [...page.matchAll(/<tr><td>(\d+) × (\d+)<\/td><td>(\d+) digits or (\d+) capital letters<\/td><td>([\d.]+) mm<\/td><td>([\d.]+) mm<\/td><\/tr>/g)]
+    .map((m) => m.slice(1).map(Number));
+  expect(rows.map((r) => r[0])).toEqual([10, 12, 14, 16, 18, 20, 22, 24, 26]);
+
+  const lib = { exports: {} };
+  new Function('module', 'exports', readSiteFile('js/vendor/bwip-js-min.js'))(lib, lib.exports);
+  const modules = (text) => lib.exports.raw({ bcid: 'datamatrix', text })[0].pixx;
+  for (const [across, down, digits, letters, quarter, half] of rows) {
+    expect(down).toBe(across);
+    expect(modules('1'.repeat(digits)), `${digits} digits`).toBe(across);
+    expect(modules('1'.repeat(digits + 1)), `${digits + 1} digits need more room`).toBeGreaterThan(across);
+    expect(modules('A'.repeat(letters)), `${letters} letters`).toBe(across);
+    expect(modules('A'.repeat(letters + 1)), `${letters + 1} letters need more room`).toBeGreaterThan(across);
+    expect([quarter, half], `printed width of ${across} modules`).toEqual([across * 0.25, across * 0.5]);
+  }
+
+  for (const [file, id, title] of [
+    ['data-matrix-generator', 'size-chart', 'Data Matrix size chart'],
+    ['crypto-qr-code-generator', 'solana-qr-code', 'Make a Solana QR code'],
+    ['isbn-book-barcode-generator', 'isbn-barcode-with-price', 'ISBN barcode with price'],
+    ['shopify-barcode-generator', 'price-tags', 'Print price tags for Shopify products'],
+  ]) expect(readSiteFile(`pages/${file}.html`), file).toContain(`id="${id}" aria-labelledby="${id}-title">\n      <h2 id="${id}-title">${title}</h2>`);
+  expect(page, 'the page says it does not make GS1 DataMatrix').toContain('not GS1 DataMatrix codes');
+  expect(readSiteFile('pages/barcode-for-products-in-india.html')).toContain('<h2 id="amazon-in-title">Barcodes and UPC codes for Amazon India</h2>');
+});
+
 test('STATIC-EANQP-01 the EAN-13 page answers what the 13 digits mean (GS1-sourced) and the UPC vs EAN-13 guide links to it, not repeating it (UCM-EAN-QP-01)', () => {
   const ean = readSiteFile('pages/ean-13-barcode-generator.html');
   expect(ean).toContain('<title>EAN-13 Barcode Generator: Make a 13-Digit Product Barcode</title>');

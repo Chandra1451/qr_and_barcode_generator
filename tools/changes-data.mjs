@@ -2,6 +2,10 @@
 // Add an entry at each release that visitors would notice, and list corrections too. Source: 70_delivery/releases.md.
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
+  { date: '2026-12-30', items: [
+    'The <a href="pages/data-matrix-generator.html#size-chart">Data Matrix page</a> has a size chart: how much each square size holds, and how wide it prints.',
+    'New short sections: <a href="pages/crypto-qr-code-generator.html#solana-qr-code">making a Solana QR code</a>, <a href="pages/isbn-book-barcode-generator.html#isbn-barcode-with-price">an ISBN barcode with a price</a> and <a href="pages/shopify-barcode-generator.html#price-tags">price tags for Shopify products</a>. The <a href="pages/barcode-for-products-in-india.html#amazon-in">India guide</a> says more clearly which number Amazon India asks for.',
+  ] },
   { date: '2026-12-29', items: [
     'New guide: <a href="pages/static-vs-dynamic-qr-codes.html">static and dynamic QR codes</a>. It covers whether codes expire, whether you can change a printed one, and how to tell which kind you have.',
     'The <a href="index.html#how-it-works">homepage questions</a> now cover customizing a QR code, and why many scanners can\'t read white-on-black codes.',

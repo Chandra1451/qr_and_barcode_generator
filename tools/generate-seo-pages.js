@@ -246,7 +246,7 @@ const SEO_PAGES = [
     metaTitle: 'Free UPC-A Barcode Generator (Universal Product Code)',
     metaDescription: 'Free UPC barcode generator for 12-digit product numbers. Type 11 digits and the check digit is added for you. Download SVG, PNG or EPS, or print label sheets.',
     h1: 'Free UPC-A Barcode Generator',
-    lead: "Make a UPC-A (Universal Product Code) barcode, the 12-digit code on products sold in the US and Canada. Type the first 11 digits and the check digit is added for you, or type all 12 and the generator checks it. You still need the number itself from GS1.",
+    lead: "Make a UPC-A (Universal Product Code) barcode, the 12-digit code on products sold in the US and Canada. The number is also called a GTIN-12. Type the first 11 digits and the check digit is added for you, or type all 12 and the generator checks it. You still need the number itself from GS1.",
     technicalSpec: {
       digits: "12 (GTIN-12): type 11 for an automatic check digit, or 12 to have it checked",
       standard: "ISO/IEC 15420 and the GS1 General Specifications",
@@ -493,7 +493,7 @@ const SEO_PAGES = [
     queryParam: 'symbology=pdf417',
     category: '2D Stacked',
     metaTitle: 'Free PDF417 Barcode Generator: SVG, PNG & EPS',
-    metaDescription: 'Free PDF417 generator for shipping papers, labels and documents. Encodes exactly the text you enter, with adjustable data columns. SVG, PNG or EPS.',
+    metaDescription: 'Free PDF417 barcode generator with no sign-up and nothing to install. Type your text, check what the code holds, then download SVG, PNG or EPS.',
     h1: 'Free PDF417 Stacked 2D Barcode Generator',
     lead: "Make a PDF417 barcode, the stacked 2D barcode used on shipping papers, labels and documents. It encodes exactly the text you enter, and you can set how many data columns it uses to make it wider or taller.",
     technicalSpec: {
@@ -525,6 +525,10 @@ const SEO_PAGES = [
       {
         q: "Do I need to download or install anything?",
         a: "No. It runs in your web browser, with no sign-up. When the barcode is ready, download it as SVG, PNG or EPS."
+      },
+      {
+        q: "Does the barcode expire?",
+        a: "No. Your text is stored in the barcode itself, so nothing on our side can switch it off."
       }
     ],
     relatedSlugs: ['data-matrix-generator', 'aztec-code-generator', 'code-128-barcode-generator']
@@ -594,7 +598,7 @@ const SEO_PAGES = [
     metaTitle: 'Free vCard QR Code Generator: Digital Business Card VCF',
     metaDescription: 'Free vCard QR code generator. People scan your business card code and save your name, phone, email and website to their contacts without typing.',
     h1: 'Free vCard Digital Business Card QR Code Generator',
-    lead: "Make a QR code that saves your contact details to someone's phone. They scan it, tap Add to Contacts, and your name, number and email are saved without any typing.",
+    lead: "Make a QR code for your business card or visiting card that saves your contact details to someone's phone. They scan it, tap Add to Contacts, and your name, number and email are saved without any typing.",
     technicalSpec: {
       format: "vCard 3.0 (RFC 2426), stored as text inside the code",
       fields: "First and last name, company, job title, one phone number, email, website, address",
@@ -889,7 +893,7 @@ const SEO_PAGES = [
     metaTitle: 'Free Google Maps Location QR Code Generator (GPS & Address)',
     metaDescription: 'Make a free QR code that opens a place in Google Maps from an address, a place name or GPS coordinates. Static code, no sign-up. Download SVG or PNG.',
     h1: 'Free Google Maps Location QR Code Generator',
-    lead: 'Make a QR code that opens a place in Google Maps: your shop, a wedding venue, the gate of a car park. Type an address or a place name, or use GPS coordinates for a spot that has no address. People scan it, see the pin and tap Directions.',
+    lead: 'Make a location or address QR code that opens a place in Google Maps: your shop, a wedding venue, the gate of a car park. Type an address or a place name, or use GPS coordinates for a spot that has no address. People scan it, see the pin and tap Directions.',
     technicalSpec: {
       link: 'https://www.google.com/maps/search/?api=1&query=... (Google\'s documented Maps URL; no API key)',
       whatYouEnter: 'A place name, an address, or latitude and longitude. If both are filled in, the coordinates are used',
@@ -2825,6 +2829,10 @@ const GUIDES = {
     ],
     "moreFaqs": [
       {
+        "q": "What is a DMC code?",
+        "a": "DMC is short for Data Matrix code. ECC 200 is the version in use today, and it is the one this page makes. It makes plain Data Matrix codes, not GS1 DataMatrix codes for medicines or other regulated packaging."
+      },
+      {
         "q": "How much text fits in a Data Matrix?",
         "a": "Up to 3,116 digits, 2,335 letters and digits, or 1,556 bytes in the largest square symbol (144 × 144 modules). Labels usually hold far less, and less data gives a smaller code."
       },
@@ -3087,8 +3095,8 @@ const GUIDES = {
         "a": "Yes. Every product variant that is sold separately, such as each size, colour, flavour or pack count, needs its own number, so stores and marketplaces can tell them apart."
       },
       {
-        "q": "Is a UPC-A number the same as a GTIN-12?",
-        "a": "Yes. UPC-A encodes a GTIN-12. Systems that expect 13 digits store it with a leading zero, and systems that expect 14 digits add two leading zeros. It is still the same product number."
+        "q": "Is a GTIN-12 the same as a UPC?",
+        "a": "The GTIN-12 is the 12-digit number. UPC-A is the barcode that carries it. People often say \"UPC\" for both. Systems that expect 13 digits store the number with a leading zero, and systems that expect 14 digits add two leading zeros. It is still the same product number."
       },
       {
         "q": "Can I make a UPC-E barcode here?",
@@ -3198,7 +3206,7 @@ const ARTICLES = [
     "queryParam": "symbology=ean-13",
     "metaTitle": "How to Get a Barcode for Products in India: GS1 India Guide",
     "metaDescription": "How to get GS1 barcodes for products in India: documents, fees, the MSME refund for micro-manufacturers, Amazon.in rules, and how to make the barcode.",
-    "dateModified": "2026-11-23",
+    "dateModified": "2026-12-30",
     "h1": "How to Get a Barcode for Products in India",
     "lead": "To sell packaged products through shops and online marketplaces in India, you usually need a barcode number from GS1 India, the only body that issues numbers starting with 890. This guide covers the documents, what it costs, the MSME refund, Amazon.in, and how to make the barcode once you have your number.",
     "datePublished": "2026-11-23",
@@ -3260,8 +3268,8 @@ const ARTICLES = [
       },
       {
         "id": "amazon-in",
-        "h2": "Selling on Amazon.in",
-        "html": "\n        <ul>\n          <li><strong>Listing:</strong> you need a product ID to add a product that isn't already sold on Amazon.in. If another seller already sells it, you can add your offer without one.</li>\n          <li><strong>FBA stock:</strong> Amazon.in labels units with FNSKUs by default, so put an FNSKU label on each unit you send to its warehouses (books in the stickerless programme are the exception). You can make them with our <a href=\"./amazon-fba-fnsku-barcode-generator.html\">FNSKU label generator</a>.</li>\n          <li><strong>Shipping yourself:</strong> Amazon.in asks for FNSKU labels on units you send to its fulfilment centres; a new listing still needs its product ID either way.</li>\n        </ul>\n        <p>Details and sources: <a href=\"./do-i-need-a-barcode-to-sell-on-amazon.html\">Do I need a barcode to sell on Amazon?</a> and <a href=\"https://sellercentral.amazon.in/help/hub/reference/external/G201100910\" target=\"_blank\" rel=\"noopener noreferrer\">Amazon.in’s FBA barcode requirements</a> and <a href=\"https://sellercentral.amazon.in/help/hub/reference/external/G200317470\" target=\"_blank\" rel=\"noopener noreferrer\">product ID requirements</a>.</p>"
+        "h2": "Barcodes and UPC codes for Amazon India",
+        "html": "\n        <p>Amazon India (Amazon.in) asks for a product ID, such as an EAN or UPC, when you add a product that nobody sells there yet. Amazon.in says it checks UPCs against the GS1 database, so get your number from GS1 and not from a reseller.</p>\n        <ul>\n          <li><strong>Listing:</strong> if another seller already sells the product on Amazon.in, you can add your offer without a product ID.</li>\n          <li><strong>FBA stock:</strong> Amazon.in labels units with FNSKUs by default, so put an FNSKU label on each unit you send to its warehouses (books in the stickerless programme are the exception). You can make them with our <a href=\"./amazon-fba-fnsku-barcode-generator.html\">FNSKU label generator</a>.</li>\n          <li><strong>Shipping yourself:</strong> Amazon.in asks for FNSKU labels on units you send to its fulfilment centres; a new listing still needs its product ID either way.</li>\n        </ul>\n        <p>Details and sources: <a href=\"./do-i-need-a-barcode-to-sell-on-amazon.html\">Do I need a barcode to sell on Amazon?</a> and <a href=\"https://sellercentral.amazon.in/help/hub/reference/external/G201100910\" target=\"_blank\" rel=\"noopener noreferrer\">Amazon.in’s FBA barcode requirements</a> and <a href=\"https://sellercentral.amazon.in/help/hub/reference/external/G200317470\" target=\"_blank\" rel=\"noopener noreferrer\">product ID requirements</a>.</p>"
       },
       {
         "id": "make",
@@ -3661,7 +3669,7 @@ ${GS1_FEE_ROWS_US_UK}
     queryParam: 'symbology=upc-a',
     metaTitle: 'Amazon Barcode Requirements (2026): UPC, GTIN & FNSKU Guide',
     metaDescription: 'Complete 2026 Amazon barcode requirements: when you need a GS1 GTIN/UPC to list vs FNSKU labels for FBA, exact label sizes, exemptions, and official costs.',
-    dateModified: '2026-11-23',
+    dateModified: '2026-12-30',
     sources: [
       { name: 'Amazon: Listing requirements, Product IDs (GTINs)', url: 'https://sellercentral.amazon.com/help/hub/reference/external/G200317470', checked: '2026-11-23' },
       { name: 'Amazon: Guidelines for UPC and GTIN', url: 'https://sellercentral.amazon.com/help/hub/reference/external/G5JQC6VY6BVYWDPT', checked: '2026-11-23' },
@@ -3865,7 +3873,7 @@ ${GS1_FEE_ROWS_US_UK}
       },
       {
         q: 'Do I need a barcode to sell on Amazon India?',
-        a: 'To add a product that isn\'t already on Amazon.in, yes, or a GTIN exemption. To sell something already listed, no. For FBA, each unit needs an FNSKU label unless it\'s a book in the stickerless programme.'
+        a: 'To add a product that isn\'t already on Amazon.in, yes, or a GTIN exemption. To sell something already listed, no. For FBA, each unit needs an FNSKU label unless it\'s a book in the stickerless programme. More in our India guide: <a href="./barcode-for-products-in-india.html#amazon-in">Barcodes and UPC codes for Amazon India</a>.'
       },
       {
         q: 'What is the exact barcode label size required for Amazon FBA?',
@@ -4817,6 +4825,54 @@ const KEEP_BENEFITS = {
   'wifi-qr-code-generator': ['No password to spell out', "Uses the phone's own camera", 'Nothing to keep paying for'],
 };
 
+// Extra sections on tool pages, after the how-to guide (UCM-KW-05, 2026-12-30): searches the page already answers,
+// in the words people use. Size limits: ISO/IEC 16022 square sizes; STATIC-WORD-03 checks them against bwip-js.
+const DATA_MATRIX_SIZES = [[10, 6, 3], [12, 10, 6], [14, 16, 10], [16, 24, 16], [18, 36, 25], [20, 44, 31], [22, 60, 43], [24, 72, 52], [26, 88, 64]];
+const PAGE_SECTIONS = {
+  'data-matrix-generator': {
+    id: 'size-chart', title: 'Data Matrix size chart',
+    html: `
+      <p>A Data Matrix code grows with the text you put in it. To work out the printed size, multiply the number of modules (the small squares) by the size of one module. A 16 × 16 code with 0.25 mm modules is 4 mm wide, plus a blank margin of at least one module on each side.</p>
+      <div class="article-table-wrap" tabindex="0" role="region" aria-label="Data Matrix size chart">
+        <table class="article-table">
+          <thead><tr><th scope="col">Size in modules</th><th scope="col">Holds up to</th><th scope="col">Width at 0.25 mm modules</th><th scope="col">Width at 0.5 mm modules</th></tr></thead>
+          <tbody>
+${DATA_MATRIX_SIZES.map(([n, digits, letters]) => `            <tr><td>${n} × ${n}</td><td>${digits} digits or ${letters} capital letters</td><td>${n * 0.25} mm</td><td>${n * 0.5} mm</td></tr>`).join('\n')}
+          </tbody>
+        </table>
+      </div>
+      <p>Mixed text and symbols can need a larger size. Your scanner's manual gives the smallest module it can read.</p>`
+  },
+  'crypto-qr-code-generator': {
+    id: 'solana-qr-code', title: 'Make a Solana QR code',
+    html: `
+      <p>Choose Solana in the crypto tool and paste your public wallet address. Add an amount in SOL if you want to ask for a fixed sum, or leave it blank and let the payer decide.</p>
+      <p>The code holds a Solana Pay link. Wallet apps that support those links fill in the address, and usually the amount, for the payer. It works for SOL only, not for tokens such as USDC.</p>
+      <p>Before you print it, scan it with your own wallet and compare the address with the one on your receive screen.</p>`
+  },
+  'isbn-book-barcode-generator': {
+    id: 'isbn-barcode-with-price', title: 'ISBN barcode with price',
+    html: `
+      <p>Type the ISBN, a space, then five digits for the price. In the US the first digit is 5 for dollars and the other four are the price, so 51999 means $19.99. The tool draws the small price barcode to the right of the main one.</p>
+      <p>Use 90000 if you don't want a price in the barcode.</p>`
+  },
+  'shopify-barcode-generator': {
+    id: 'price-tags', title: 'Print price tags for Shopify products',
+    html: `
+      <p>Use the <a href="../index.html?symbology=upc-a&amp;preset=retail-225-125">label maker in the studio</a> as a Shopify tag generator for one product at a time. Type the product name, the price and its barcode number or SKU, and print them together on a 2.25 × 1.25 inch tag.</p>
+      <p>For a lot of products, export them from Shopify as a CSV and open the file in the <a href="./bulk-barcode-generator-excel.html">bulk tool</a>. It prints barcode labels on Avery sheets. Those labels show the barcode but not the price.</p>`
+  }
+};
+
+function pageSectionHtml(slug) {
+  const section = PAGE_SECTIONS[slug];
+  return section ? `
+    <section class="doc-section" id="${section.id}" aria-labelledby="${section.id}-title">
+      <h2 id="${section.id}-title">${section.title}</h2>${section.html}
+    </section>
+` : '';
+}
+
 function generatePageHtml(page) {
   const pageUrl = `${SITE_URL}/pages/${page.slug}.html`;
   const enrichment = ENRICHMENTS[page.slug] || {};
@@ -5044,7 +5100,7 @@ ${siteHeaderHtml(page.queryParam, `pages/${page.slug}.html`)}
       </div>
     </section>
     ` : ''}
-    <!-- Is this the right format? (batch 5: the page's own questions only, plain section) -->
+${pageSectionHtml(page.slug)}    <!-- Is this the right format? (batch 5: the page's own questions only, plain section) -->
     ${decisionGuide.length > 0 ? `
     <section class="doc-section page-fit" aria-labelledby="fit-title">
       <h2 id="fit-title">Is this the right format?</h2>${decisionGuideHtml}

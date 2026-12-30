@@ -260,6 +260,7 @@
    "00-static.spec.mjs › STATIC-WIZ · QR wizards › STATIC-WIZ-02 wifi: default values compile to a non-empty payload",
    "00-static.spec.mjs › STATIC-WORD-01 keyword wording: check digit \"checker\", bulk \"QR code\", Code 128 plain title, UPC-A \"Universal Product Code\" (UCM-WORD-01)",
    "00-static.spec.mjs › STATIC-WORD-02 static vs dynamic guide and keyword wording: homepage questions match their structured data, ISBN to barcode, GTIN calculator",
+   "00-static.spec.mjs › STATIC-WORD-03 the Data Matrix size chart matches what the site draws, and the new keyword sections are on their pages (UCM-KW-05)",
    "00-static.spec.mjs › TRACE-01 every feature has draft acceptance checks that point to existing test IDs"
   ],
   "desktop": [
@@ -2251,7 +2252,7 @@
   ]
  },
  "assertions": {
-  "e2e/specs/00-static.spec.mjs": 198,
+  "e2e/specs/00-static.spec.mjs": 208,
   "e2e/specs/01-smoke.spec.mjs": 13,
   "e2e/specs/02-studio-boot.spec.mjs": 5,
   "e2e/specs/03-controls.spec.mjs": 41,
@@ -2497,5 +2498,5 @@
   ]
  },
  "_about": "Test inventory for test-integrity.mjs (kit core 05, D2). Every change to this file is shown to the owner: removed tests, new skips and allowed hits need a reason.",
- "updated": "2026-12-29"
+ "updated": "2026-12-30"
 }

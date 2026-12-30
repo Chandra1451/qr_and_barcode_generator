@@ -114,6 +114,14 @@
     },
     {
       "@type": "Question",
+      "name": "What is a DMC code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DMC is short for Data Matrix code. ECC 200 is the version in use today, and it is the one this page makes. It makes plain Data Matrix codes, not GS1 DataMatrix codes for medicines or other regulated packaging."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "How much text fits in a Data Matrix?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -408,6 +416,28 @@
       </div>
     </section>
     
+
+    <section class="doc-section" id="size-chart" aria-labelledby="size-chart-title">
+      <h2 id="size-chart-title">Data Matrix size chart</h2>
+      <p>A Data Matrix code grows with the text you put in it. To work out the printed size, multiply the number of modules (the small squares) by the size of one module. A 16 × 16 code with 0.25 mm modules is 4 mm wide, plus a blank margin of at least one module on each side.</p>
+      <div class="article-table-wrap" tabindex="0" role="region" aria-label="Data Matrix size chart">
+        <table class="article-table">
+          <thead><tr><th scope="col">Size in modules</th><th scope="col">Holds up to</th><th scope="col">Width at 0.25 mm modules</th><th scope="col">Width at 0.5 mm modules</th></tr></thead>
+          <tbody>
+            <tr><td>10 × 10</td><td>6 digits or 3 capital letters</td><td>2.5 mm</td><td>5 mm</td></tr>
+            <tr><td>12 × 12</td><td>10 digits or 6 capital letters</td><td>3 mm</td><td>6 mm</td></tr>
+            <tr><td>14 × 14</td><td>16 digits or 10 capital letters</td><td>3.5 mm</td><td>7 mm</td></tr>
+            <tr><td>16 × 16</td><td>24 digits or 16 capital letters</td><td>4 mm</td><td>8 mm</td></tr>
+            <tr><td>18 × 18</td><td>36 digits or 25 capital letters</td><td>4.5 mm</td><td>9 mm</td></tr>
+            <tr><td>20 × 20</td><td>44 digits or 31 capital letters</td><td>5 mm</td><td>10 mm</td></tr>
+            <tr><td>22 × 22</td><td>60 digits or 43 capital letters</td><td>5.5 mm</td><td>11 mm</td></tr>
+            <tr><td>24 × 24</td><td>72 digits or 52 capital letters</td><td>6 mm</td><td>12 mm</td></tr>
+            <tr><td>26 × 26</td><td>88 digits or 64 capital letters</td><td>6.5 mm</td><td>13 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Mixed text and symbols can need a larger size. Your scanner's manual gives the smallest module it can read.</p>
+    </section>
     <!-- Is this the right format? (batch 5: the page's own questions only, plain section) -->
     
     <section class="doc-section page-fit" aria-labelledby="fit-title">
@@ -490,6 +520,16 @@
       </summary>
       <div class="faq-answer">
         <p>Many phone scanner apps and most 2D barcode scanners read Data Matrix, but the iPhone and Android camera apps may not. Test with the device your users have.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>What is a DMC code?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>DMC is short for Data Matrix code. ECC 200 is the version in use today, and it is the one this page makes. It makes plain Data Matrix codes, not GS1 DataMatrix codes for medicines or other regulated packaging.</p>
       </div>
     </details>
   
@@ -700,7 +740,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator. <a class="footer-updated" href="../changes.html">Site last updated 29 December 2026</a></p>
+        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator. <a class="footer-updated" href="../changes.html">Site last updated 30 December 2026</a></p>
         <ul class="v2-footer-legal-links">
           <li><a href="../terms.html">Terms of Service</a></li>
           <li><a href="../privacy-policy.html">Privacy Policy</a></li>
