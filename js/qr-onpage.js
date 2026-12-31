@@ -2,16 +2,25 @@
 // QR maker that turns its fields into the code's text with the studio's own compile() (js/wizards/qr-wizards.js),
 // so the page and the studio always make the same code. Markup: tools/qr-onpage-template.mjs.
 // What is typed here stays in this browser: the code is made here and the fields are not saved (spec 25 checks both).
-import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.79';
-import { engine } from './core/engine.js?v=3.79';
-import { downloadBlob } from './export/image-exporter.js?v=3.79';
-import { mountScanCheck } from './reader/scan-check.js?v=3.79';
+import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.80';
+import { engine } from './core/engine.js?v=3.80';
+import { downloadBlob } from './export/image-exporter.js?v=3.80';
+import { mountScanCheck } from './reader/scan-check.js?v=3.80';
 
 const STYLE = Object.freeze({
   dotsType: 'square', dotsColor: '#000000', cornerType: 'square', cornerColor: '#000000',
   cornerDotType: 'square', cornerDotColor: '#000000', backgroundColor: '#ffffff',
   padding: 16, errorCorrectionLevel: 'M',
 });
+
+// tel: and smsto: keep digits only, so letters or an extension would silently become a different number.
+const phoneProblem = (value) => {
+  const v = (value || '').trim();
+  if (/[^\d\s+().\/-]/.test(v)) return 'Use digits only. Letters and extensions can\'t go into this code.';
+  if (v.lastIndexOf('+') > 0) return 'Enter one phone number, with the + only at the start.';
+  return v.replace(/\D/g, '').length >= 3 ? '' : 'Enter the phone number, with the country code first.';
+};
+const EMAIL = /^[^\s@?&#%,;]+@[^\s@?&#%,;]+\.[^\s@?&#%,;]+$/;
 
 const isCoord = (v, max) => /^-?\d{1,3}(\.\d+)?$/.test(v) && Math.abs(Number(v)) <= max;
 
@@ -42,6 +51,17 @@ const CHECKS = {
     if (has('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(has('email'))) return ['Check the email address. It should look like name@example.com.', ['email']];
     return '';
   },
+  email(d) {
+    const to = (d.email || '').trim();
+    if (!to) return ['Enter the email address.', ['email']];
+    return EMAIL.test(to) ? '' : ['Check the email address. It should be one address, like name@example.com.', ['email']];
+  },
+  sms(d) {
+    const problem = phoneProblem(d.phone);
+    return problem ? [problem, ['phone']] : '';
+  },
+  phone(d) { return phoneProblem(d.phone); },
+  text(d) { return (d.text || '').trim() ? '' : 'Enter the text for the code.'; },
   whatsapp(d) {
     return (d.phone || '').replace(/\D/g, '').length >= 8 ? '' : 'Enter the phone number with country code (at least 8 digits).';
   },

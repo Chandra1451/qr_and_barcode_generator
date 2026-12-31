@@ -1,4 +1,4 @@
-// Shared on-page QR tool (UCM-ONPAGE-02 group 2, 2026-11-29): Google Maps, Wi-Fi, WhatsApp and vCard QR pages.
+// Shared on-page QR tool (UCM-ONPAGE-02 group 2, 2026-11-29): Google Maps, Wi-Fi, WhatsApp, vCard, email, SMS, phone and plain text QR pages.
 // The code must contain exactly what "What's inside this code" shows, downloads must read back the same,
 // and nothing typed may be sent anywhere or saved. Desktop and phone.
 import { test, expect } from '../support/fixtures.mjs';
@@ -48,6 +48,42 @@ const PAGES = [
     bad: async (page) => { await page.getByLabel('First name').fill('Asha'); },
     badMessage: 'Add a phone number, email, website or address.',
     secret: 'asha@example.org',
+  },
+  {
+    wizard: 'email', prefix: 'email', url: '/pages/email-qr-code-generator.html',
+    fill: async (page) => {
+      await page.getByLabel('Send to').fill('help@example.org');
+      await page.getByLabel('Subject (optional)').fill('Fault & repair');
+      await page.getByLabel('Message (optional)').fill('Room 5?');
+    },
+    expected: 'mailto:help@example.org?subject=Fault%20%26%20repair&body=Room%205%3F',
+    bad: async (page) => { await page.getByLabel('Send to').fill('one@example.org, two@example.org'); },
+    badMessage: 'Check the email address. It should be one address, like name@example.com.',
+    secret: 'help@example.org',
+  },
+  {
+    wizard: 'sms', prefix: 'sms', url: '/pages/sms-qr-code-generator.html',
+    fill: async (page) => { await page.getByLabel('Phone number with country code').fill('+44 (7700) 900-123'); await page.getByLabel('Message (optional)').fill('JOIN: yes'); },
+    expected: 'smsto:+447700900123:JOIN: yes',
+    bad: async (page) => { await page.getByLabel('Phone number with country code').fill('+44 7700 900123 ext 12'); },
+    badMessage: "Use digits only. Letters and extensions can't go into this code.",
+    secret: '7700900123',
+  },
+  {
+    wizard: 'phone', prefix: 'phone', url: '/pages/phone-call-qr-code-generator.html',
+    fill: async (page) => { await page.getByLabel('Phone number with country code').fill('+1 800 555 0199'); },
+    expected: 'tel:+18005550199',
+    bad: async (page) => { await page.getByLabel('Phone number with country code').fill('1 800 FLOWERS'); },
+    badMessage: "Use digits only. Letters and extensions can't go into this code.",
+    secret: '8005550199',
+  },
+  {
+    wizard: 'text', prefix: 'text', url: '/pages/plain-text-qr-code-generator.html',
+    fill: async (page) => { await page.getByLabel('Your text').fill('Asset 0042\nCafé, 2nd floor'); },
+    expected: 'Asset 0042\nCafé, 2nd floor',
+    bad: async (page) => { await page.getByLabel('Your text').fill('   '); },
+    badMessage: 'Enter the text for the code.',
+    secret: 'Asset 0042',
   },
 ];
 
@@ -155,4 +191,12 @@ test('QRP-06 location: coordinates are used when both are filled in', async ({ p
   await page.getByLabel('Longitude (optional)').fill('2.294481');
   await make(page);
   await expect(page.locator('#maps-inside')).toHaveText('https://www.google.com/maps/search/?api=1&query=48.858370%2C2.294481');
+});
+
+test('QRP-08 text: "Check it scans" does not add a second full stop', async ({ page }) => {
+  await page.goto('/pages/plain-text-qr-code-generator.html');
+  await page.getByLabel('Your text').fill('Close the valve.');
+  await make(page);
+  await page.getByRole('button', { name: 'Check it scans' }).click();
+  await expect(page.locator('#text-check-result')).toContainText('Read back: Close the valve. It matches', { timeout: 20_000 });
 });

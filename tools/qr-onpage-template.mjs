@@ -1,7 +1,7 @@
-// Shared on-page QR tool (UCM-ONPAGE-02 group 2): markup for the Maps, Wi-Fi, WhatsApp and vCard QR pages.
+// Shared on-page QR tool (UCM-ONPAGE-02 group 2): markup for the Maps, Wi-Fi, WhatsApp, vCard, email, SMS, phone and plain text QR pages.
 // Fields mirror the QR types in js/wizards/qr-wizards.js (same ids); labels here are the plain on-page wording.
 // The script (js/qr-onpage.js) turns the fields into the code's text with the studio's own compile().
-export const QR_ONPAGE_VERSION = '1.47';
+export const QR_ONPAGE_VERSION = '1.48';
 
 export const QR_ONPAGE = {
   'google-maps-location-qr-code-generator': {
@@ -56,6 +56,45 @@ export const QR_ONPAGE = {
     ],
     moreLabel: 'Add company, job title, website or address',
     note: 'Anyone who scans the code can save these details. What you type stays in your browser.',
+  },
+  'email-qr-code-generator': {
+    wizard: 'email', prefix: 'email', name: 'Email',
+    title: 'Make your email QR code',
+    help: 'Enter the address people should write to. A subject makes the messages easier to sort.',
+    fields: [
+      { id: 'email', label: 'Send to', type: 'text', placeholder: 'e.g. support@example.com', inputmode: 'email' },
+      { id: 'subject', label: 'Subject (optional)', type: 'text', placeholder: 'e.g. Warranty for model X200' },
+      { id: 'body', label: 'Message (optional)', type: 'textarea', placeholder: 'e.g. My order number is' },
+    ],
+    note: 'The code opens a draft; nothing is sent until the person taps Send. What you type stays in your browser.',
+  },
+  'sms-qr-code-generator': {
+    wizard: 'sms', prefix: 'sms', name: 'SMS',
+    title: 'Make your SMS QR code',
+    help: 'Enter the number that should get the text, with the country code first.',
+    fields: [
+      { id: 'phone', label: 'Phone number with country code', type: 'text', placeholder: 'e.g. +44 7700 900123', inputmode: 'tel' },
+      { id: 'message', label: 'Message (optional)', type: 'textarea', placeholder: 'e.g. JOIN' },
+    ],
+    note: 'The code opens a text message; nothing is sent until the person taps Send. What you type stays in your browser.',
+  },
+  'phone-call-qr-code-generator': {
+    wizard: 'phone', prefix: 'phone', name: 'Phone call',
+    title: 'Make your phone call QR code',
+    help: 'Enter the number people should call, with the country code first.',
+    fields: [
+      { id: 'phone', label: 'Phone number with country code', type: 'text', placeholder: 'e.g. +1 800 555 0199', inputmode: 'tel' },
+    ],
+    note: 'The phone shows the number and asks before calling. What you type stays in your browser.',
+  },
+  'plain-text-qr-code-generator': {
+    wizard: 'text', prefix: 'text', name: 'Plain text',
+    title: 'Make your plain text QR code',
+    help: 'Type or paste the text. Line breaks are kept. Short text gives a code that is easier to scan.',
+    fields: [
+      { id: 'text', label: 'Your text', type: 'textarea', placeholder: 'e.g. Pump 4. Close the valve before cleaning.' },
+    ],
+    note: 'Anyone who scans the code can read the text, so leave out passwords. What you type stays in your browser.',
   },
 };
 

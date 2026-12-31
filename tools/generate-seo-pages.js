@@ -873,7 +873,7 @@ const SEO_PAGES = [
       },
       {
         q: "Can I add an extension?",
-        a: "Not at the moment. The generator keeps only digits and the +, so extensions are left out. Point the code at a direct line if you have one."
+        a: "Not at the moment. Enter the main number on its own, because the digits of an extension would be read as part of the phone number. Point the code at a direct line if you have one."
       },
       {
         q: "How big should I print it?",

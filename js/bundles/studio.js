@@ -3,38 +3,38 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js e920d37000f2a6179144ccfe883df59e7fbcc0b04400cd571a36d848f0418da9
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 0de3d2a3405db238657219377524b343fb54d5f3cc8d8688d5440becd57f10e8
-// source js/core/gs1-text.js a350085159af6fc511d20c0a1f7bd88405d637e61f0c5aae8b1a362db666de61
-// source js/core/guide-links.js a719eca130ace71a00cf95284a521e9662352d567420f0621293f2edfe4d4485
+// source js/core/engine.js ff35f58b9acd7af511776c271adebae0f4582c9f2766e8a2c9f9b171f321787e
+// source js/core/gs1-text.js c4cb254ad6bd9d3670177f06bb2fd940e38b18daf94146a4fe9fcc738315f821
+// source js/core/guide-links.js d8dd25ce321e45e4b888b50e55ee34d86641b0e7ef2ba8ab7b72cbc6474bd835
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 075d8e4dc2127c332fb2e29e3f68c451cf56fd9922bd29d4e3f3f5ab06d46b5a
+// source js/core/mini-preview.js d4ef4e0417e4e708db9405a09abf6fd937b5cab82c242a1aa7e66510902b5de2
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
-// source js/core/size-marks.js 77c4320148dff8ab1972cfa2c176b76d94d3f4e8d6886e47b214166cf5d6f9a9
-// source js/export/batch-exporter.js 8cff444e4dc65c74542b33f18f3a2dd522a42575c301b2b260cb92b9399338ad
+// source js/core/size-marks.js 919d3392df769fd94e4a2797b371a8eb7142b54566c812181ed65905db216455
+// source js/export/batch-exporter.js 00b3c8fc40e1735f75b150621efdd4c0759a32066ade8fbb13996ee1ddb72a65
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 60b68b1e0ef6681b79635e05cdaa65b031a74eb41e8e6d8c4d90b880840d0316
-// source js/export/label-maker.js d43957e46c81fad0e5ef8c50e61494934359f9848a2f0ca88289a51db2c5e168
-// source js/export/pdf-exporter.js 2e9a4f03089f59a722b2f284515406ef16b0b42a1c522d4f9ad89bdff41dee52
+// source js/export/image-exporter.js fe962f0ed7d05bc230146a010a00b9a8666b5203539df555d597cef7dc569052
+// source js/export/label-maker.js b483c711602fb6874442f53757a1492f37db615945bd03de08e7f30c661f7f30
+// source js/export/pdf-exporter.js 950ac27f2020535d71bb036e7a8163dd9e9c21c4da14b3a2894255c239a5982f
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js 34c05d196eaa1a156f3ad588bc8279a8c509c60f0a17a4aa8b8430ea3ea5ff1e
+// source js/generators/2d/gs1-data-matrix.js 858142a9be3437ae969e900a9aa5911616f6467209da531b56d8018e5c8c664c
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 2e20ffaca81041b13413f0ed3c14b4951914351012d655e6395394b8f11b688d
-// source js/generators/registry.js 20e6f409c0eb4a796e610f8922cfaa88600803f567a55bb8ebddf748a8908514
-// source js/generators/retail/ean-13.js 84ce3138a807c3dc8417b77346e1a73d3e0c7140d6eb806c12392a5e944a5320
-// source js/generators/retail/isbn.js 0511aad44c3723b54546a745a736fe06a61d1e6827d2d66f4bda54d19f9a43cd
-// source js/generators/retail/upc-a.js b75c6b3b84af2db2ad462a5868aed4977c0f84948d9996f139b22362719f57d5
+// source js/generators/logistics/itf-14.js c5121632085d1c36d78e0e4b187bcf316553c092defae667e5d2bde284118da3
+// source js/generators/registry.js ced9970a2eba6d967441171fc2c0ee8432504f34279fbe0b902ae605ea277fed
+// source js/generators/retail/ean-13.js 19026e85dbb37ffbb3b5b96759f5fa2faf3897720fe9f19f8e6905ac049467fb
+// source js/generators/retail/isbn.js 42cee789638c8667b3382e975ba0b627cfa2e4b8971677ea5ad3f7df724e5832
+// source js/generators/retail/upc-a.js 3f7f925d14913940f3d997031268e65f706be90e8772f119b779eeefa0937d2e
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js 6fc8c3bdfdb609ac9b942aaf8213b84373c63feab632dbf3f76d739992d1a76c
-// source js/v2-studio.js 597a1b2bba2f293a772a137e03e3833f168992cdccc6d6a9ae4678467fb1a92e
-// source js/wizards/qr-wizards.js cf896a333625effe76fb717578e12e041cab66bc276c78120455ebb98f7b0587
-// code 08f42e764abdba6ef230cafc09696d879dbb69f2490003e2d7a829b14ad0bad0
+// source js/reader/scan-check.js 2cd5af84202053fa8a812cd239b987866771bf0149827e957d3a1229cd3f7c7d
+// source js/v2-studio.js 28031f7b26bd6041d16b099a2fc8a921906a85640575412a570a79c7dae8f854
+// source js/wizards/qr-wizards.js ff8f2c82e941870e9bafa67e60dbbb80c3a486cc0e29055f6c1dba61417553fb
+// code 7d875d08b90eeaf43c9862189f619030b8413e8efa83bec42f62bfc00d9fd422
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -2040,7 +2040,7 @@ var QR_WIZARDS = {
     icon: "✉️",
     description: "Pre-addressed email draft with subject line and body text.",
     fields: [
-      { id: "email", label: "Recipient Email", type: "email", placeholder: "support@example.com", default: "hello@company.com", required: true },
+      { id: "email", label: "Recipient Email", type: "email", placeholder: "support@example.com", default: "hello@example.com", required: true },
       { id: "subject", label: "Subject Line", type: "text", placeholder: "Project Inquiry", default: "Inquiry from QR Code" },
       { id: "body", label: "Message Body", type: "textarea", placeholder: "Write message...", default: "Hello,\n\nI scanned your QR code and would like to learn more." }
     ],
@@ -2058,7 +2058,7 @@ var QR_WIZARDS = {
     icon: "💬",
     description: "Pre-filled text message to a specific mobile number.",
     fields: [
-      { id: "phone", label: "Phone Number", type: "tel", placeholder: "+1 (555) 234-5678", default: "+15552345678", required: true },
+      { id: "phone", label: "Phone Number", type: "tel", placeholder: "+1 555 019 2834", default: "+15550192834", required: true },
       { id: "message", label: "Text Message", type: "textarea", placeholder: "Pre-filled message...", default: "YES RSVP" }
     ],
     compile(data) {
@@ -2178,7 +2178,7 @@ var QR_WIZARDS = {
     icon: "📝",
     description: "Raw unformatted text, notes, serial numbers, or code snippets.",
     fields: [
-      { id: "text", label: "Text Content", type: "textarea", placeholder: "Type or paste any text here...", default: "Scan verified: Universal Barcode Suite 2026", required: true }
+      { id: "text", label: "Text Content", type: "textarea", placeholder: "Type or paste any text here...", default: "Pump 4. Close the valve before cleaning.", required: true }
     ],
     compile(data) {
       return data.text || "";
@@ -2870,13 +2870,13 @@ var GUIDES = {
 var QR_GUIDES = {
   wifi: ["Wi-Fi QR", "pages/wifi-qr-code-generator.html#guide-title"],
   vcard: ["vCard QR", "pages/vcard-qr-code-generator.html#guide-title"],
-  email: ["email QR", "pages/email-qr-code-generator.html"],
-  sms: ["SMS QR", "pages/sms-qr-code-generator.html"],
-  phone: ["phone call QR", "pages/phone-call-qr-code-generator.html"],
+  email: ["email QR", "pages/email-qr-code-generator.html#fit-title"],
+  sms: ["SMS QR", "pages/sms-qr-code-generator.html#fit-title"],
+  phone: ["phone call QR", "pages/phone-call-qr-code-generator.html#fit-title"],
   crypto: ["crypto QR", "pages/crypto-qr-code-generator.html"],
   event: ["calendar QR", "pages/calendar-event-qr-code-generator.html"],
   location: ["Google Maps QR", "pages/google-maps-location-qr-code-generator.html#guide-title"],
-  text: ["plain text QR", "pages/plain-text-qr-code-generator.html"],
+  text: ["plain text QR", "pages/plain-text-qr-code-generator.html#fit-title"],
   google_review: ["Google reviews QR", "pages/google-reviews-qr-code-generator.html"],
   whatsapp: ["WhatsApp QR", "pages/whatsapp-qr-code-generator.html#guide"],
   upi: ["UPI QR", "pages/upi-qr-code-generator.html#guide-title"]
@@ -3285,7 +3285,7 @@ function mountScanCheck({ button, output, getSubject }) {
       const { status, text } = await checkScan(subject.source, subject.generatorId, subject.payload);
       if (current !== run) return;
       if (status === "unreadable") show(MESSAGES.unreadable, "error");
-      else show(`Read back: ${shown(text)}. ${status === "match" ? MESSAGES.match : MESSAGES.different}`, status === "match" ? "ok" : "error");
+      else show(`Read back: ${shown(text).replace(/[.\u2026]?$/, (end) => end || ".")} ${status === "match" ? MESSAGES.match : MESSAGES.different}`, status === "match" ? "ok" : "error");
     } catch {
       if (current !== run) return;
       output.textContent = MESSAGES.failed;

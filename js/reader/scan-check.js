@@ -6,8 +6,8 @@
  * Wording follows 10_brief/verified-brand-and-claims.md: one reader in one browser, never a promise
  * that every phone, printer or scanner will read the code.
  */
-import { calculateMod10 } from '../core/checksums.js?v=3.79';
-import { READER_OPTIONS, isDecoderReady, decodeImageData, toImageData } from './decoder.js?v=3.79';
+import { calculateMod10 } from '../core/checksums.js?v=3.80';
+import { READER_OPTIONS, isDecoderReady, decodeImageData, toImageData } from './decoder.js?v=3.80';
 
 const MAX_SIDE = 2400;
 const SHOWN_CHARS = 120;
@@ -119,7 +119,7 @@ export function mountScanCheck({ button, output, getSubject }) {
       const { status, text } = await checkScan(subject.source, subject.generatorId, subject.payload);
       if (current !== run) return;
       if (status === 'unreadable') show(MESSAGES.unreadable, 'error');
-      else show(`Read back: ${shown(text)}. ${status === 'match' ? MESSAGES.match : MESSAGES.different}`, status === 'match' ? 'ok' : 'error');
+      else show(`Read back: ${shown(text).replace(/[.\u2026]?$/, (end) => end || '.')} ${status === 'match' ? MESSAGES.match : MESSAGES.different}`, status === 'match' ? 'ok' : 'error');
     } catch {
       if (current !== run) return;
       output.textContent = MESSAGES.failed;

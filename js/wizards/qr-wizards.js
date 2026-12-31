@@ -170,7 +170,7 @@ export const QR_WIZARDS = {
     icon: '✉️',
     description: 'Pre-addressed email draft with subject line and body text.',
     fields: [
-      { id: 'email', label: 'Recipient Email', type: 'email', placeholder: 'support@example.com', default: 'hello@company.com', required: true },
+      { id: 'email', label: 'Recipient Email', type: 'email', placeholder: 'support@example.com', default: 'hello@example.com', required: true },
       { id: 'subject', label: 'Subject Line', type: 'text', placeholder: 'Project Inquiry', default: 'Inquiry from QR Code' },
       { id: 'body', label: 'Message Body', type: 'textarea', placeholder: 'Write message...', default: 'Hello,\n\nI scanned your QR code and would like to learn more.' }
     ],
@@ -189,7 +189,7 @@ export const QR_WIZARDS = {
     icon: '💬',
     description: 'Pre-filled text message to a specific mobile number.',
     fields: [
-      { id: 'phone', label: 'Phone Number', type: 'tel', placeholder: '+1 (555) 234-5678', default: '+15552345678', required: true },
+      { id: 'phone', label: 'Phone Number', type: 'tel', placeholder: '+1 555 019 2834', default: '+15550192834', required: true },
       { id: 'message', label: 'Text Message', type: 'textarea', placeholder: 'Pre-filled message...', default: 'YES RSVP' }
     ],
     compile(data) {
@@ -319,7 +319,7 @@ export const QR_WIZARDS = {
     icon: '📝',
     description: 'Raw unformatted text, notes, serial numbers, or code snippets.',
     fields: [
-      { id: 'text', label: 'Text Content', type: 'textarea', placeholder: 'Type or paste any text here...', default: 'Scan verified: Universal Barcode Suite 2026', required: true }
+      { id: 'text', label: 'Text Content', type: 'textarea', placeholder: 'Type or paste any text here...', default: 'Pump 4. Close the valve before cleaning.', required: true }
     ],
     compile(data) {
       return data.text || '';

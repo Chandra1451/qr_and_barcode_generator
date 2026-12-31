@@ -1,31 +1,31 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js 18409d7cf75a00f2a16faab1ce30c1e582149d09efca0228df088dd3ae860ccd
+// source js/barcode-onpage.js 1503977ccf43a8c88cfc79c57f4a3fc700057a0c9b88eb19031bd9748c395228
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 0de3d2a3405db238657219377524b343fb54d5f3cc8d8688d5440becd57f10e8
-// source js/core/gs1-fields.js 4a9766780e8c3c8aa077887465ca10e1f9702d38f041b45a10e0b448a5906ed3
-// source js/core/gs1-text.js a350085159af6fc511d20c0a1f7bd88405d637e61f0c5aae8b1a362db666de61
+// source js/core/engine.js ff35f58b9acd7af511776c271adebae0f4582c9f2766e8a2c9f9b171f321787e
+// source js/core/gs1-fields.js c1e491d0d0e2acfd5ae81347d46d48aa02fcbf46106f4f8387aa6a869d23afe6
+// source js/core/gs1-text.js c4cb254ad6bd9d3670177f06bb2fd940e38b18daf94146a4fe9fcc738315f821
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/core/size-marks.js 77c4320148dff8ab1972cfa2c176b76d94d3f4e8d6886e47b214166cf5d6f9a9
+// source js/core/size-marks.js 919d3392df769fd94e4a2797b371a8eb7142b54566c812181ed65905db216455
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 60b68b1e0ef6681b79635e05cdaa65b031a74eb41e8e6d8c4d90b880840d0316
+// source js/export/image-exporter.js fe962f0ed7d05bc230146a010a00b9a8666b5203539df555d597cef7dc569052
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js 34c05d196eaa1a156f3ad588bc8279a8c509c60f0a17a4aa8b8430ea3ea5ff1e
+// source js/generators/2d/gs1-data-matrix.js 858142a9be3437ae969e900a9aa5911616f6467209da531b56d8018e5c8c664c
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 2e20ffaca81041b13413f0ed3c14b4951914351012d655e6395394b8f11b688d
-// source js/generators/registry.js 20e6f409c0eb4a796e610f8922cfaa88600803f567a55bb8ebddf748a8908514
-// source js/generators/retail/ean-13.js 84ce3138a807c3dc8417b77346e1a73d3e0c7140d6eb806c12392a5e944a5320
-// source js/generators/retail/isbn.js 0511aad44c3723b54546a745a736fe06a61d1e6827d2d66f4bda54d19f9a43cd
-// source js/generators/retail/upc-a.js b75c6b3b84af2db2ad462a5868aed4977c0f84948d9996f139b22362719f57d5
+// source js/generators/logistics/itf-14.js c5121632085d1c36d78e0e4b187bcf316553c092defae667e5d2bde284118da3
+// source js/generators/registry.js ced9970a2eba6d967441171fc2c0ee8432504f34279fbe0b902ae605ea277fed
+// source js/generators/retail/ean-13.js 19026e85dbb37ffbb3b5b96759f5fa2faf3897720fe9f19f8e6905ac049467fb
+// source js/generators/retail/isbn.js 42cee789638c8667b3382e975ba0b627cfa2e4b8971677ea5ad3f7df724e5832
+// source js/generators/retail/upc-a.js 3f7f925d14913940f3d997031268e65f706be90e8772f119b779eeefa0937d2e
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js 6fc8c3bdfdb609ac9b942aaf8213b84373c63feab632dbf3f76d739992d1a76c
-// code d01a35daa60a0bb883b2e7eed18a58f764b5e51c3498da2d6c978baf7bf91321
+// source js/reader/scan-check.js 2cd5af84202053fa8a812cd239b987866771bf0149827e957d3a1229cd3f7c7d
+// code 31e9e132aaba857d2ce803d50314da6ecc4e24d4bfb669057baec9c3aa460327
 // js/generators/2d/qr-code.js
 var qr_code_default = {
   id: "qr-code",
@@ -2431,7 +2431,7 @@ function mountScanCheck({ button, output, getSubject }) {
       const { status, text } = await checkScan(subject.source, subject.generatorId, subject.payload);
       if (current !== run) return;
       if (status === "unreadable") show(MESSAGES.unreadable, "error");
-      else show(`Read back: ${shown(text)}. ${status === "match" ? MESSAGES.match : MESSAGES.different}`, status === "match" ? "ok" : "error");
+      else show(`Read back: ${shown(text).replace(/[.\u2026]?$/, (end) => end || ".")} ${status === "match" ? MESSAGES.match : MESSAGES.different}`, status === "match" ? "ok" : "error");
     } catch {
       if (current !== run) return;
       output.textContent = MESSAGES.failed;

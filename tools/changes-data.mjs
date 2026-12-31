@@ -4,6 +4,7 @@
 export const CHANGES = [
   { date: '2027-01-01', items: [
     'The <a href="pages/vcard-qr-code-generator.html">vCard page</a> now has its own QR maker for business cards, with PNG and SVG downloads. A name with a comma in it, such as "Lee, Jr.", is now written the way the vCard standard asks.',
+    'The <a href="pages/email-qr-code-generator.html">email</a>, <a href="pages/sms-qr-code-generator.html">SMS</a>, <a href="pages/phone-call-qr-code-generator.html">phone call</a> and <a href="pages/plain-text-qr-code-generator.html">plain text</a> pages have their own QR makers too.',
   ] },
   { date: '2026-12-31', items: [
     'The <a href="pages/itf-14-barcode-generator.html">ITF-14</a>, <a href="pages/code-39-barcode-generator.html">Code 39</a> and <a href="pages/aztec-code-generator.html">Aztec</a> pages now have their own barcode maker too, with SVG and PNG downloads.',
