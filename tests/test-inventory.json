@@ -1626,7 +1626,9 @@
    "51-batch-fields.spec.mjs › BATCH-05 changing the code type changes the fields; a pasted list is kept",
    "51-batch-fields.spec.mjs › BATCH-06 dark: the digit fields fit narrow screens and have no serious accessibility problems",
    "51-batch-fields.spec.mjs › BATCH-06 light: the digit fields fit narrow screens and have no serious accessibility problems",
-   "51-batch-fields.spec.mjs › BATCH-07 the window says the studio settings are used, and an ISBN line can carry its own price"
+   "51-batch-fields.spec.mjs › BATCH-07 the window says the studio settings are used, and an ISBN line can carry its own price",
+   "51-batch-fields.spec.mjs › BATCH-08 GS1 Data Matrix: the numbers tab starts with a GS1 prefix, and a wrong one gets a reason",
+   "51-batch-fields.spec.mjs › BATCH-09 the prefix follows the code type, and text codes keep the one typed"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2214,7 +2216,9 @@
    "51-batch-fields.spec.mjs › BATCH-05 changing the code type changes the fields; a pasted list is kept",
    "51-batch-fields.spec.mjs › BATCH-06 dark: the digit fields fit narrow screens and have no serious accessibility problems",
    "51-batch-fields.spec.mjs › BATCH-06 light: the digit fields fit narrow screens and have no serious accessibility problems",
-   "51-batch-fields.spec.mjs › BATCH-07 the window says the studio settings are used, and an ISBN line can carry its own price"
+   "51-batch-fields.spec.mjs › BATCH-07 the window says the studio settings are used, and an ISBN line can carry its own price",
+   "51-batch-fields.spec.mjs › BATCH-08 GS1 Data Matrix: the numbers tab starts with a GS1 prefix, and a wrong one gets a reason",
+   "51-batch-fields.spec.mjs › BATCH-09 the prefix follows the code type, and text codes keep the one typed"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2506,7 +2510,7 @@
   "e2e/specs/48-gs1-data-matrix.spec.mjs": 40,
   "e2e/specs/49-price-gap-and-colours.spec.mjs": 34,
   "e2e/specs/50-guides-and-menu-search.spec.mjs": 39,
-  "e2e/specs/51-batch-fields.spec.mjs": 28
+  "e2e/specs/51-batch-fields.spec.mjs": 41
  },
  "allowedSkips": [
   {
@@ -2718,9 +2722,24 @@
     "file": "../js/generators/2d/gs1-data-matrix.js",
     "match": "09506000134352",
     "reason": "The example filled in for visitors: GS1's own sample number and a sample date, not a branch for tests (UCM-GS1DM-01)."
+   },
+   {
+    "file": "../js/bundles/barcode-onpage.js",
+    "match": "(01)09506000134352(21)",
+    "reason": "The prefix filled in for visitors on the batch numbers tab: GS1's own sample number, not a branch for tests (UCM-BATCH-04)."
+   },
+   {
+    "file": "../js/bundles/studio.js",
+    "match": "(01)09506000134352(21)",
+    "reason": "The prefix filled in for visitors on the batch numbers tab: GS1's own sample number, not a branch for tests (UCM-BATCH-04)."
+   },
+   {
+    "file": "../js/generators/2d/gs1-data-matrix.js",
+    "match": "(01)09506000134352(21)",
+    "reason": "The prefix filled in for visitors on the batch numbers tab: GS1's own sample number, not a branch for tests (UCM-BATCH-04)."
    }
   ]
  },
  "_about": "Test inventory for test-integrity.mjs (kit core 05, D2). Every change to this file is shown to the owner: removed tests, new skips and allowed hits need a reason.",
- "updated": "2026-12-30"
+ "updated": "2026-12-31"
 }
