@@ -1363,12 +1363,12 @@ const SEO_PAGES = [
     metaTitle: 'Free Code 39 Barcode Generator: Asset Tags & Mod-43 SVG',
     metaDescription: 'Free Code 39 barcode generator for asset tags and inventory labels. Uppercase letters, digits and a few symbols, optional Mod-43 check digit. SVG, PNG, EPS.',
     h1: 'Free Code 39 Asset & Industrial Barcode Generator',
-    lead: "Make a Code 39 barcode for asset tags, inventory and older systems that expect it. It takes uppercase letters, digits and a few symbols, and can add an optional Mod-43 check digit.",
+    lead: "Make a Code 39 barcode for asset tags, inventory and older systems that expect it. It takes uppercase letters, digits and a few symbols. The studio can add an optional Mod-43 check digit.",
     technicalSpec: {
       standard: "ISO/IEC 16388",
       characters: "0–9, A–Z (uppercase), space and - . $ / + %",
       startStop: "The * start and stop characters are added for you",
-      checkDigit: "Optional Mod-43 (tick Include Mod-43 Check Digit)",
+      checkDigit: "Optional Mod-43, in the studio (tick Include Mod-43 Check Digit)",
       quietZone: "At least 10 narrow-bar widths on each side",
       downloads: "SVG, PNG and EPS downloads, plus Avery 5160, 5163 and L7160 label sheets",
       privacy: "Built in your browser; the generator does not upload your asset numbers"
@@ -2718,7 +2718,8 @@ const ENRICHMENTS = {
       "title": "Before you print",
       "points": [
         "Check whether your system expects the Mod-43 check digit before printing a batch.",
-        "Code 39 gets wide quickly; keep values short for small tags."
+        "Code 39 gets wide quickly; keep values short for small tags.",
+        "Avoid / $ % or + right before a letter. A scanner set to Full ASCII reads the pair as another character, so 42/A comes out as 42!."
       ]
     },
     "authorityLinks": [
@@ -2844,13 +2845,13 @@ const GUIDES = {
     "title": "How to make, print and test an ITF-14 carton barcode",
     "howTo": [
       "Use the GTIN-14 assigned to this carton from your GS1 company prefix (see the questions below).",
-      "Open the full studio from this page and type 13 digits to have the 14th calculated, or all 14 to have it checked.",
-      "Download <strong>SVG</strong> or <strong>EPS</strong> for carton artwork (bar widths stay exact), <strong>PNG</strong> for documents, or print <strong>label sheets</strong> from the studio.",
+      "In the tool above, type 13 digits to have the 14th calculated, or all 14 to have it checked. Then choose <strong>Generate barcode</strong>.",
+      "Download <strong>SVG</strong> for carton artwork (bar widths stay exact) or <strong>PNG</strong> for documents. For <strong>EPS</strong>, <strong>label sheets</strong> or a different bar height, open the full studio from this page.",
       "Print a proof on the real board or label and scan it before the production run."
     ],
     "print": [
       "<strong>Bar width:</strong> the tool uses 0.495 mm, the smallest GS1 allows, which suits labels and high-quality print. For printing directly on corrugated board, enlarge the barcode so the narrowest bar is at least 0.635 mm (about 128%); GS1's range goes up to 1.016 mm. Larger barcodes have more tolerance.",
-      "<strong>Height:</strong> the bars should be 31.75 mm tall, not counting the bearer bars; the tool starts at 40 mm.",
+      "<strong>Height:</strong> the bars should be 31.75 mm tall, not counting the bearer bars. The tool above uses that height; the studio starts at 40 mm.",
       "<strong>Bearer bars:</strong> the tool draws a full frame about 2 mm thick at its default size. GS1 UK asks for at least 1 mm, and with on-demand printers top and bottom bars are enough; GS1 Sweden asks for 4.8 mm. Follow your customer's labelling rules.",
       "<strong>Quiet zone:</strong> the tool keeps 10 narrow-bar widths of space inside the frame on both sides; do not let artwork cut into it.",
       "<strong>Scaling:</strong> enlarge the SVG or EPS with width and height locked together."

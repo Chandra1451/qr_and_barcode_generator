@@ -1,15 +1,15 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02). Each <section data-bc-onpage data-generator="…"> on a page becomes
 // a small generator that reuses the studio's format rules, check digits, renderer and exporters.
 // Markup: tools/barcode-onpage-template.mjs. Behaviour matches the original EAN-13 tool (spec 18).
-import { getGenerator } from './generators/registry.js?v=3.77';
-import { engine } from './core/engine.js?v=3.77';
-import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.77';
-import { mountSizeMarks } from './core/size-marks.js?v=3.77';
-import { mountIsbnPrice } from './core/isbn-price.js?v=3.77';
-import { mountGs1Fields } from './core/gs1-fields.js?v=3.77';
-import { mountScanCheck } from './reader/scan-check.js?v=3.77';
+import { getGenerator } from './generators/registry.js?v=3.78';
+import { engine } from './core/engine.js?v=3.78';
+import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.78';
+import { mountSizeMarks } from './core/size-marks.js?v=3.78';
+import { mountIsbnPrice } from './core/isbn-price.js?v=3.78';
+import { mountGs1Fields } from './core/gs1-fields.js?v=3.78';
+import { mountScanCheck } from './reader/scan-check.js?v=3.78';
 
-const options = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: '#000000', backgroundcolor: '#ffffff' });
+const DEFAULTS = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: '#000000', backgroundcolor: '#ffffff' });
 
 function setup(section) {
   const generator = getGenerator(section.dataset.generator);
@@ -18,9 +18,11 @@ function setup(section) {
   const name = section.dataset.name;
   const fullLength = Number(section.dataset.fullLength);
   const startHint = section.dataset.startHint;
-  // Text formats (PDF417, Data Matrix): several lines, no check digit, "What's inside this code" shown.
+  // ITF-14 has its own bar height (tools/barcode-onpage-template.mjs).
+  const options = section.dataset.height ? { ...DEFAULTS, height: Number(section.dataset.height) } : DEFAULTS;
+  // Text formats (PDF417, Data Matrix, Aztec): several lines, no check digit, "What's inside this code" shown.
   const isText = section.dataset.kind === 'text';
-  // Code 128: one line of text. The text is printed under the bars, so there is no "What's inside this code".
+  // Code 128 and Code 39: one line of text. The text is printed under the bars, so there is no "What's inside this code".
   const isLine = section.dataset.kind === 'line';
   const insideBox = section.querySelector(`#${p}-inside-box`);
   const inside = section.querySelector(`#${p}-inside`);
@@ -178,7 +180,7 @@ function setup(section) {
   form.addEventListener('submit', (event) => { event.preventDefault(); void generate(); });
   exampleButton.addEventListener('click', () => {
     if (gs1) gs1.example();
-    else input.value = generator.schema.defaultPayload;
+    else input.value = section.dataset.example || generator.schema.defaultPayload;
     price?.refresh();
     changed();
     isExample = true;

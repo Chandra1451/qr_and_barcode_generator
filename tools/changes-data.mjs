@@ -3,6 +3,8 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-31', items: [
+    'The <a href="pages/itf-14-barcode-generator.html">ITF-14</a>, <a href="pages/code-39-barcode-generator.html">Code 39</a> and <a href="pages/aztec-code-generator.html">Aztec</a> pages now have their own barcode maker too, with SVG and PNG downloads.',
+    'Code 39: "Check it scans" called some correct barcodes different, when the text had / $ % or + right before a letter. That is fixed.',
     'The <a href="pages/code-128-barcode-generator.html">Code 128 page</a> now has its own barcode maker, with SVG and PNG downloads. It also answers how to turn text or a link into a barcode. The page said our tool takes all 128 ASCII characters; it takes the ones you can type and print, so we corrected that.',
     'The <a href="index.html#how-it-works">homepage questions</a> now cover turning a link into a QR code, and QR codes with a transparent background.',
     'Studio: the link to each guide now looks like a small booklet and says that it opens in a new tab.',

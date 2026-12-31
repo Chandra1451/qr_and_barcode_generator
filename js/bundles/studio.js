@@ -3,38 +3,38 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js e920d37000f2a6179144ccfe883df59e7fbcc0b04400cd571a36d848f0418da9
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js f0328ef0b626e7eff8972627a805e495541e39986ca589d960fd357963e87ede
-// source js/core/gs1-text.js 056bd555af7bcc973e729e02bcfc4e005b0daaa202b8ecf6168c7df4c6b45141
-// source js/core/guide-links.js a12d87ff0105ce79f02f9255a473f4cf6a32032cf909d99237592050495daa7d
+// source js/core/engine.js db4b30c142e69fe2620df61059229e74df1f2588dbf16c55ecf394f57eae7615
+// source js/core/gs1-text.js 51324ffda5b25ae7fe57ed1f9f0b659f71a7cf7e267881face2ecaceb762c7d4
+// source js/core/guide-links.js 7df837540f986f50cbe0d9acc2c7fa4db37639e1d62a11c957cd9c495482f3f0
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 1548e525be2dea6a4715b8831533753ca20c4233df6eb9cf543e8f6f2b293933
+// source js/core/mini-preview.js 8efd377e2dff47e9324906823bb0cf5eb0756a722ad8813f1899890cea11dae6
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
-// source js/core/size-marks.js 3acae5389e20d7da21886bb1b8e11b73e5331291223f687947f31ee0ba460a0d
-// source js/export/batch-exporter.js f7672a78f6ad75a0ea4298bc75fad758dc012960e839a784920c451299dca0a4
+// source js/core/size-marks.js c8304ba6e5c052bec9090a2478e5fe6741aebce7f660a257900428ad8ba36ab2
+// source js/export/batch-exporter.js da28362fcd2bfb3da33286f426e9877b5a4ae0ecbfc0f39594bf088ab9f72ade
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js a3a9c5e6747085bb60af948e2b45453169b95ac98623d20652cf6bb5eb3d92f1
-// source js/export/label-maker.js dfa3b62d95376e019b43d64f6001331a7a1965aefe5c13c4d5f90b942fa977c4
-// source js/export/pdf-exporter.js 883f8145aced7feaaee50a40428d0166362514c79347036d5c42e185ce536a58
+// source js/export/image-exporter.js 198458f50939603bfcfce7432b0562de6b69b0c2122b4604767c19d5765fab03
+// source js/export/label-maker.js ec53ad25b779957facf370ef8974f54d3428696727f48833c420175d21750e7f
+// source js/export/pdf-exporter.js fb8d6e96e508b7d5e291a98849e303854ea3790d0c3fced1ed8e6eefa27a545b
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js 175133c8225b57030d3cc0157623b129b8380b9869ffd73624eb431b4b060039
+// source js/generators/2d/gs1-data-matrix.js f8d1faf7cba93af7731e5ef76cabef2a5cee7d1fcb55b06c38b5f3acc3c88fc5
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js d483b11e6d1ed0c47339f6e5d9ca534b73b23e76bbed4921602d283421971bd3
-// source js/generators/registry.js 75f28f648eb0c0b5a722187e3aea6b88afdb536a775574cd50c72c11f13ee1d6
-// source js/generators/retail/ean-13.js 7fb025e3fdbd053d622e99aaa0210848263486f45b2647d55be83533c2cd5382
-// source js/generators/retail/isbn.js 28a38342b7a2dc5ad72ff0e2295040972030e111709c247151d4fa5e4d3e780b
-// source js/generators/retail/upc-a.js e1a3832a10a09e604a290d2666e8291c08aa979878334f4dfaa0eab41ce9e96b
+// source js/generators/logistics/itf-14.js 8bbc8b4fe40c846980b685a3fb58a5def69addbec756f4ba84e902f9137ba75c
+// source js/generators/registry.js d857f4cf867af4929367c9af3065ca3921cf08c193cdb9dbea72dc7d00ae6b5f
+// source js/generators/retail/ean-13.js f60b1791401656b9bb3fbaac76b8cf0b1ac64d7f469ca7aa7e8de2e028a9c61f
+// source js/generators/retail/isbn.js 269ff9c2e499a833649a8340d1d3b9047c82e8bbee12fc7c513265efe39450c4
+// source js/generators/retail/upc-a.js f4e28a20a250471dc784c9b781166906bd4475189d474591e6341a9500a90c6e
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js 161f0dea03a73bf1ef577cf47ec959e668e585efd762780211eb5339e086482a
-// source js/v2-studio.js 96c0814b2cde783a0352c4db39c3397d0d5cf43242a8cd5ac377536499120dab
+// source js/reader/scan-check.js 487c172d11e2e6f561370e02df2c592b52085571aa65eff0e7514bd9ff1117da
+// source js/v2-studio.js 0f8252b78a5abdb6233b9aca18c9486f38ea714def01dcf28f00a632f0d1042f
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code d4a6fc450d49978438aff9eef7d54a60d65b3851d3c3792d732bf520d99d88a1
+// code 926c611e52e63d8b1aa51714cc76550f7052ac0093ecf0e3e9f468ce87cec933
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -2859,12 +2859,12 @@ var GUIDES = {
   "ean-13": ["EAN-13", "pages/ean-13-barcode-generator.html#what-the-13-digits-mean"],
   "upc-a": ["UPC-A", "pages/upc-a-barcode-generator.html#guide-title"],
   isbn: ["ISBN", "pages/isbn-book-barcode-generator.html#guide-title"],
-  "itf-14": ["ITF-14", "pages/itf-14-barcode-generator.html"],
+  "itf-14": ["ITF-14", "pages/itf-14-barcode-generator.html#guide-title"],
   "code-128": ["Code 128", "pages/code-128-barcode-generator.html#guide-title"],
-  "code-39": ["Code 39", "pages/code-39-barcode-generator.html"],
+  "code-39": ["Code 39", "pages/code-39-barcode-generator.html#fit-title"],
   "data-matrix": ["Data Matrix", "pages/data-matrix-generator.html#guide-title"],
   "gs1-data-matrix": ["GS1 Data Matrix", "pages/gs1-data-matrix-generator.html#guide-title"],
-  aztec: ["Aztec", "pages/aztec-code-generator.html"],
+  aztec: ["Aztec", "pages/aztec-code-generator.html#fit-title"],
   pdf417: ["PDF417", "pages/pdf417-barcode-generator.html#guide-title"]
 };
 var QR_GUIDES = {
@@ -3239,7 +3239,8 @@ function readMatches(generatorId, read, expected) {
 async function checkScan(source, generatorId, payload) {
   const width = source.naturalWidth || source.width;
   const height = source.naturalHeight || source.height;
-  const results = await decodeImageData(toImageData(source, width, height, MAX_SIDE));
+  const readerOptions = generatorId === "code-39" ? { ...READER_OPTIONS, formats: ["Code39Std"] } : READER_OPTIONS;
+  const results = await decodeImageData(toImageData(source, width, height, MAX_SIDE), readerOptions);
   if (!results.length) return { status: "unreadable", text: "" };
   const expected = normaliseRead(generatorId, expectedScanText(generatorId, payload));
   const isGs1 = generatorId === "gs1-data-matrix";

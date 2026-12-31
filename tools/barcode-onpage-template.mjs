@@ -5,7 +5,7 @@
 // The pages load js/bundles/barcode-onpage.js, built from js/barcode-onpage.js by tools/build-bundles.mjs (UCM-LOAD-02).
 import { PRICE_CHOICES } from '../js/core/isbn-price.js';
 
-export const BARCODE_ONPAGE_VERSION = '1.45';
+export const BARCODE_ONPAGE_VERSION = '1.46';
 
 // Print note for the number formats (group 1). Text formats (group 3) give their own `printNote`.
 const NUMBER_PRINT_NOTE = 'Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run.';
@@ -77,6 +77,40 @@ export const BARCODE_ONPAGE = {
     note: '',
     startHint: 'Enter some text to begin.',
   },
+  // `height`: bar height in mm where the shared 22.85 mm is wrong. GS1 asks for 31.75 mm on cartons (GS1 UK, ITF-14 page sources).
+  'itf-14-barcode-generator': {
+    generator: 'itf-14', prefix: 'itf14', name: 'ITF-14', fullLength: 14, height: 31.75,
+    title: 'Make your ITF-14 barcode',
+    label: 'Carton number',
+    help: 'Enter all 14 digits, or the first 13 to calculate the last digit.',
+    placeholder: 'Your assigned GTIN-14',
+    inputmode: 'numeric',
+    note: 'For a single product sold in shops, use the <a href="./ean-13-barcode-generator.html">EAN-13</a> or <a href="./upc-a-barcode-generator.html">UPC-A generator</a>.',
+    startHint: 'Enter a carton number to begin.',
+    printNote: 'Black bars on white, in a full frame. Bar height: 31.75 mm. Narrowest bar: 0.495 mm, for labels and high-quality print. To print straight onto corrugated board, enlarge the SVG to at least 128%. PNG includes print-resolution metadata. Scan a proof on the real board or label before a production run.',
+  },
+  'code-39-barcode-generator': {
+    generator: 'code-39', prefix: 'c39', name: 'Code 39', kind: 'line', capitals: true,
+    title: 'Make your Code 39 barcode',
+    label: 'Text or number',
+    help: 'Capital letters, numbers, spaces and - . $ / + %. The start and stop characters are added for you.',
+    placeholder: 'e.g. ASSET-100294',
+    inputmode: 'text',
+    wrongCharacters: 'Use capital letters A to Z, numbers, spaces and - . $ / + %. Code 39 has no lowercase letters.',
+    note: 'Need a Mod-43 check digit? Turn it on in the <a href="../index.html?symbology=code-39">full studio</a>.',
+    startHint: 'Enter some text to begin.',
+  },
+  'aztec-code-generator': {
+    generator: 'aztec', prefix: 'aztec', name: 'Aztec Code', kind: 'text',
+    title: 'Make your Aztec Code',
+    label: 'Text to encode',
+    help: 'Type or paste text or a link; several lines are fine.',
+    placeholder: 'e.g. TICKET 0042\nROW C, SEAT 7',
+    example: 'TICKET 0042, ROW C, SEAT 7',
+    note: '',
+    startHint: 'Enter some text to begin.',
+    printNote: 'Black on white. SVG keeps physical dimensions. The picture has a white margin, but the code can be read without one. Scan a printed sample before a production run.',
+  },
   // Four boxes instead of one (js/core/gs1-fields.js). Sources: projects/universalcodemaker/80_growth/sources/gs1-data-matrix.md.
   'gs1-data-matrix-generator': {
     generator: 'gs1-data-matrix', prefix: 'gs1dm', name: 'GS1 Data Matrix', kind: 'gs1',
@@ -122,8 +156,8 @@ export function barcodeOnpageHtml(slug) {
   const describedBy = [`${p}-help`, c.note ? `${p}-format-help` : '', `${p}-status`].filter(Boolean).join(' ');
   const field = isText
     ? `<textarea id="${p}-number" rows="4" autocomplete="off" spellcheck="false" aria-describedby="${describedBy}" placeholder="${c.placeholder}"></textarea>`
-    : `<input id="${p}-number" type="text" inputmode="${c.inputmode}" autocomplete="off"${c.kind === 'line' ? ' autocapitalize="none"' : ''} spellcheck="false" aria-describedby="${describedBy}" placeholder="${c.placeholder}">`;
-  return `<section id="${p}-onpage" class="bc-onpage" data-bc-onpage data-generator="${c.generator}" data-prefix="${p}" data-name="${c.name}" data-kind="${c.kind || 'number'}" data-full-length="${c.fullLength || 0}" data-start-hint="${c.startHint}"${c.wrongCharacters ? ` data-wrong-characters="${c.wrongCharacters}"` : ''} aria-labelledby="${p}-tool-title">
+    : `<input id="${p}-number" type="text" inputmode="${c.inputmode}" autocomplete="off"${c.kind === 'line' ? ` autocapitalize="${c.capitals ? 'characters' : 'none'}"` : ''} spellcheck="false" aria-describedby="${describedBy}" placeholder="${c.placeholder}">`;
+  return `<section id="${p}-onpage" class="bc-onpage" data-bc-onpage data-generator="${c.generator}" data-prefix="${p}" data-name="${c.name}" data-kind="${c.kind || 'number'}" data-full-length="${c.fullLength || 0}" data-start-hint="${c.startHint}"${c.height ? ` data-height="${c.height}"` : ''}${c.example ? ` data-example="${c.example}"` : ''}${c.wrongCharacters ? ` data-wrong-characters="${c.wrongCharacters}"` : ''} aria-labelledby="${p}-tool-title">
         <div class="bc-onpage-heading"><h2 id="${p}-tool-title">${c.title}</h2><span>SVG &amp; PNG downloads</span></div>
         <div class="bc-onpage-grid">
           <form id="${p}-form" novalidate>

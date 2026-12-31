@@ -1,31 +1,31 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js e25781998627765408e71d0caa85ce53ae577c4ac3995069af3659429097da9f
+// source js/barcode-onpage.js c6fefba76390d25ed9285c89a2ec3407109f836e93f251ab732b8d77e5337e09
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js f0328ef0b626e7eff8972627a805e495541e39986ca589d960fd357963e87ede
-// source js/core/gs1-fields.js 7c1939898ac1b60d7dc02994c04952aed67e6fa7a65682da7817a2e920b21503
-// source js/core/gs1-text.js 056bd555af7bcc973e729e02bcfc4e005b0daaa202b8ecf6168c7df4c6b45141
+// source js/core/engine.js db4b30c142e69fe2620df61059229e74df1f2588dbf16c55ecf394f57eae7615
+// source js/core/gs1-fields.js 4eb09d6eef5b65df2345d55405cc687d6a239c19663148a345232189b6c416fc
+// source js/core/gs1-text.js 51324ffda5b25ae7fe57ed1f9f0b659f71a7cf7e267881face2ecaceb762c7d4
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/core/size-marks.js 3acae5389e20d7da21886bb1b8e11b73e5331291223f687947f31ee0ba460a0d
+// source js/core/size-marks.js c8304ba6e5c052bec9090a2478e5fe6741aebce7f660a257900428ad8ba36ab2
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js a3a9c5e6747085bb60af948e2b45453169b95ac98623d20652cf6bb5eb3d92f1
+// source js/export/image-exporter.js 198458f50939603bfcfce7432b0562de6b69b0c2122b4604767c19d5765fab03
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js 175133c8225b57030d3cc0157623b129b8380b9869ffd73624eb431b4b060039
+// source js/generators/2d/gs1-data-matrix.js f8d1faf7cba93af7731e5ef76cabef2a5cee7d1fcb55b06c38b5f3acc3c88fc5
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js d483b11e6d1ed0c47339f6e5d9ca534b73b23e76bbed4921602d283421971bd3
-// source js/generators/registry.js 75f28f648eb0c0b5a722187e3aea6b88afdb536a775574cd50c72c11f13ee1d6
-// source js/generators/retail/ean-13.js 7fb025e3fdbd053d622e99aaa0210848263486f45b2647d55be83533c2cd5382
-// source js/generators/retail/isbn.js 28a38342b7a2dc5ad72ff0e2295040972030e111709c247151d4fa5e4d3e780b
-// source js/generators/retail/upc-a.js e1a3832a10a09e604a290d2666e8291c08aa979878334f4dfaa0eab41ce9e96b
+// source js/generators/logistics/itf-14.js 8bbc8b4fe40c846980b685a3fb58a5def69addbec756f4ba84e902f9137ba75c
+// source js/generators/registry.js d857f4cf867af4929367c9af3065ca3921cf08c193cdb9dbea72dc7d00ae6b5f
+// source js/generators/retail/ean-13.js f60b1791401656b9bb3fbaac76b8cf0b1ac64d7f469ca7aa7e8de2e028a9c61f
+// source js/generators/retail/isbn.js 269ff9c2e499a833649a8340d1d3b9047c82e8bbee12fc7c513265efe39450c4
+// source js/generators/retail/upc-a.js f4e28a20a250471dc784c9b781166906bd4475189d474591e6341a9500a90c6e
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js 161f0dea03a73bf1ef577cf47ec959e668e585efd762780211eb5339e086482a
-// code 543f5679d9eabf479ce1bb8e298a5e1892658199ac072a3c0dfdbfc953440bf2
+// source js/reader/scan-check.js 487c172d11e2e6f561370e02df2c592b52085571aa65eff0e7514bd9ff1117da
+// code d01a35daa60a0bb883b2e7eed18a58f764b5e51c3498da2d6c978baf7bf91321
 // js/generators/2d/qr-code.js
 var qr_code_default = {
   id: "qr-code",
@@ -158,29 +158,29 @@ var qr_code_default = {
       default: false
     }
   ],
-  async render(targets, payload, options2, engineUtils) {
+  async render(targets, payload, options, engineUtils) {
     if (targets.canvas) targets.canvas.style.display = "none";
     if (targets.container) targets.container.style.display = "flex";
     return engineUtils.renderQRCode(targets.container, {
       data: payload,
-      errorCorrectionLevel: options2.errorCorrectionLevel || "M",
-      dotsColor: options2.dotsColor || "#0f172a",
-      dotsType: options2.dotsType || "rounded",
-      gradientEnabled: Boolean(options2.gradientEnabled),
-      gradientType: options2.gradientType || "linear",
-      gradientColor1: options2.gradientColor1 || "#06b6d4",
-      gradientColor2: options2.gradientColor2 || "#3b82f6",
-      gradientRotation: options2.gradientRotation !== void 0 ? options2.gradientRotation : 45,
-      cornerType: options2.cornerType || "extra-rounded",
-      cornerColor: options2.cornerColor || "#0f172a",
-      cornerDotType: options2.cornerDotType || "dot",
-      cornerDotColor: options2.cornerDotColor || "#06b6d4",
-      backgroundColor: options2.backgroundColor || "#ffffff",
-      transparentBg: Boolean(options2.transparentBg),
-      image: options2.image || "",
-      imageSize: options2.imageSize || 0.28,
-      imageMargin: options2.imageMargin !== void 0 ? options2.imageMargin : 4,
-      padding: options2.padding !== void 0 ? Number(options2.padding) : 10
+      errorCorrectionLevel: options.errorCorrectionLevel || "M",
+      dotsColor: options.dotsColor || "#0f172a",
+      dotsType: options.dotsType || "rounded",
+      gradientEnabled: Boolean(options.gradientEnabled),
+      gradientType: options.gradientType || "linear",
+      gradientColor1: options.gradientColor1 || "#06b6d4",
+      gradientColor2: options.gradientColor2 || "#3b82f6",
+      gradientRotation: options.gradientRotation !== void 0 ? options.gradientRotation : 45,
+      cornerType: options.cornerType || "extra-rounded",
+      cornerColor: options.cornerColor || "#0f172a",
+      cornerDotType: options.cornerDotType || "dot",
+      cornerDotColor: options.cornerDotColor || "#06b6d4",
+      backgroundColor: options.backgroundColor || "#ffffff",
+      transparentBg: Boolean(options.transparentBg),
+      image: options.image || "",
+      imageSize: options.imageSize || 0.28,
+      imageMargin: options.imageMargin !== void 0 ? options.imageMargin : 4,
+      padding: options.padding !== void 0 ? Number(options.padding) : 10
     });
   }
 };
@@ -226,18 +226,18 @@ var dataMatrixControls = [
     // modules; js/core/engine.js converts to bwip-js units (2 per module for this format)
   }
 ];
-async function drawDataMatrix(bcid, targets, payload, options2, engineUtils) {
+async function drawDataMatrix(bcid, targets, payload, options, engineUtils) {
   if (targets.canvas) targets.canvas.style.display = "block";
   if (targets.container) targets.container.style.display = "none";
-  const rectangle = isRectangularDataMatrix(options2.symbolSize);
-  const size = /^(\d+)x(\d+)$/.exec(String(options2.symbolSize || ""));
+  const rectangle = isRectangularDataMatrix(options.symbolSize);
+  const size = /^(\d+)x(\d+)$/.exec(String(options.symbolSize || ""));
   try {
     return await engineUtils.renderBwip(targets.canvas, {
       bcid,
       text: payload,
-      scale: options2.scale || 4,
-      paddingwidth: options2.padding !== void 0 ? options2.padding : 5,
-      paddingheight: options2.padding !== void 0 ? options2.padding : 5,
+      scale: options.scale || 4,
+      paddingwidth: options.padding !== void 0 ? options.padding : 5,
+      paddingheight: options.padding !== void 0 ? options.padding : 5,
       ...rectangle ? { format: "rectangle" } : {},
       ...size ? { rows: Number(size[1]), columns: Number(size[2]) } : {}
     });
@@ -269,7 +269,7 @@ var data_matrix_default = {
     autoChecksum: false
   },
   controls: dataMatrixControls,
-  render: (targets, payload, options2, engineUtils) => drawDataMatrix("datamatrix", targets, payload, options2, engineUtils)
+  render: (targets, payload, options, engineUtils) => drawDataMatrix("datamatrix", targets, payload, options, engineUtils)
 };
 
 // js/core/dynamic-loader.js
@@ -709,12 +709,12 @@ var BarcodeEngine = class {
       this.QRCodeStyling = await loadQRCodeStyling();
     }
     const cornerRadius = Number(stylingOptions.cornerRadius) || 0;
-    const { config: options2, margin: qrMargin } = qrStylingConfig(stylingOptions, {
+    const { config: options, margin: qrMargin } = qrStylingConfig(stylingOptions, {
       data: stylingOptions.data,
       image: stylingOptions.image
     });
     container.innerHTML = "";
-    this.currentQrInstance = this.newQr(options2);
+    this.currentQrInstance = this.newQr(options);
     snapQrToMargin(this.currentQrInstance, qrMargin, 300);
     this.currentQrInstance.append(container);
     container.style.overflow = "visible";
@@ -767,7 +767,7 @@ var BarcodeEngine = class {
    * @param {object} options - UI control options
    * @param {object} targets - { canvas: HTMLCanvasElement, container: HTMLElement }
    */
-  async render(generator, payload, options2, targets) {
+  async render(generator, payload, options, targets) {
     if (!generator) {
       throw new Error("No generator specified.");
     }
@@ -775,7 +775,7 @@ var BarcodeEngine = class {
     if (!validation.valid) {
       throw new Error(validation.error);
     }
-    return generator.render(targets, payload, options2, this.engineUtilsFor(options2));
+    return generator.render(targets, payload, options, this.engineUtilsFor(options));
   }
   /**
    * Renders a 1D/2D barcode to an SVG string through the generator's own render()
@@ -784,34 +784,34 @@ var BarcodeEngine = class {
    * so exports can't drift from the preview.
    * @returns {Promise<string>} SVG markup
    */
-  async renderSVG(generator, payload, options2 = {}) {
+  async renderSVG(generator, payload, options = {}) {
     if (!generator) throw new Error("No generator specified.");
     if (generator.id === "qr-code") throw new Error("Use the QR instance for QR SVG export.");
     const validation = this.validate(generator, payload);
     if (!validation.valid) throw new Error(validation.error);
-    const utils = this.engineUtilsFor(options2);
+    const utils = this.engineUtilsFor(options);
     utils.renderBwip = (_canvas, opts) => utils.renderBwipSVG(opts);
-    return generator.render({}, payload, options2, utils);
+    return generator.render({}, payload, options, utils);
   }
   /** Like renderSVG, but returns { svg, scale } for exports that need the drawing scale (EPS). */
-  async renderVector(generator, payload, options2 = {}) {
+  async renderVector(generator, payload, options = {}) {
     if (!generator) throw new Error("No generator specified.");
     if (generator.id === "qr-code") throw new Error("Vector EPS is available for barcodes; use SVG for QR codes.");
     const validation = this.validate(generator, payload);
     if (!validation.valid) throw new Error(validation.error);
-    const utils = this.engineUtilsFor(options2);
+    const utils = this.engineUtilsFor(options);
     utils.renderBwip = (_canvas, opts) => utils.renderBwipVector(opts);
-    return generator.render({}, payload, options2, utils);
+    return generator.render({}, payload, options, utils);
   }
   /** Helpers passed to generator.render(); studio-wide options (colours, padding, corners) are merged in. */
-  engineUtilsFor(options2) {
+  engineUtilsFor(options) {
     const shared = (opts) => ({
-      ...options2.barcolor ? { barcolor: options2.barcolor } : {},
-      ...options2.textcolor ? { textcolor: options2.textcolor } : {},
-      ...options2.backgroundcolor !== void 0 ? { backgroundcolor: options2.backgroundcolor } : {},
-      ...options2.transparentBg !== void 0 ? { transparentBg: options2.transparentBg } : {},
-      ...options2.cornerRadius !== void 0 ? { cornerRadius: options2.cornerRadius } : {},
-      ...options2.padding !== void 0 ? { padding: options2.padding } : {},
+      ...options.barcolor ? { barcolor: options.barcolor } : {},
+      ...options.textcolor ? { textcolor: options.textcolor } : {},
+      ...options.backgroundcolor !== void 0 ? { backgroundcolor: options.backgroundcolor } : {},
+      ...options.transparentBg !== void 0 ? { transparentBg: options.transparentBg } : {},
+      ...options.cornerRadius !== void 0 ? { cornerRadius: options.cornerRadius } : {},
+      ...options.padding !== void 0 ? { padding: options.padding } : {},
       ...opts
     });
     return {
@@ -819,8 +819,8 @@ var BarcodeEngine = class {
       renderBwipSVG: (opts) => this.renderBwipSVG(shared(opts)),
       renderBwipVector: (opts) => this.renderBwipVector(shared(opts)),
       renderQRCode: (container, opts) => this.renderQRCode(container, {
-        ...options2.cornerRadius !== void 0 ? { cornerRadius: options2.cornerRadius } : {},
-        ...options2.padding !== void 0 ? { padding: options2.padding } : {},
+        ...options.cornerRadius !== void 0 ? { cornerRadius: options.cornerRadius } : {},
+        ...options.padding !== void 0 ? { padding: options.padding } : {},
         ...opts
       }),
       bwip: this.bwip,
@@ -972,9 +972,9 @@ var gs1_data_matrix_default = {
     hint: "The 14 digits after (01) are a sample product number (GTIN), so put yours there. The number that counts up becomes the serial number, (21)."
   },
   controls: dataMatrixControls,
-  async render(targets, payload, options2, engineUtils) {
+  async render(targets, payload, options, engineUtils) {
     try {
-      return await drawDataMatrix("gs1datamatrix", targets, payload, options2, engineUtils);
+      return await drawDataMatrix("gs1datamatrix", targets, payload, options, engineUtils);
     } catch (err) {
       const problem2 = gs1DrawProblem(err?.cause);
       throw problem2 ? new CodeDrawError(problem2, { cause: err.cause }) : err;
@@ -1020,15 +1020,15 @@ var aztec_default = {
       // modules; js/core/engine.js converts to bwip-js units (2 per module for this format)
     }
   ],
-  async render(targets, payload, options2, engineUtils) {
+  async render(targets, payload, options, engineUtils) {
     if (targets.canvas) targets.canvas.style.display = "block";
     if (targets.container) targets.container.style.display = "none";
     return engineUtils.renderBwip(targets.canvas, {
       bcid: "azteccode",
       text: payload,
-      scale: options2.scale || 4,
-      paddingwidth: options2.padding !== void 0 ? options2.padding : 5,
-      paddingheight: options2.padding !== void 0 ? options2.padding : 5
+      scale: options.scale || 4,
+      paddingwidth: options.padding !== void 0 ? options.padding : 5,
+      paddingheight: options.padding !== void 0 ? options.padding : 5
     });
   }
 };
@@ -1127,24 +1127,24 @@ var pdf417_default = {
     return layout;
   },
   /** Slider range and Auto value for the studio (see renderDynamicControls / applyControlHints). */
-  controlHints(payload, options2, bwip) {
+  controlHints(payload, options, bwip) {
     const layout = this.columnLayout(payload, bwip);
     if (!layout) return null;
     return { columns: { min: layout.min, max: layout.max, autoValue: layout.auto } };
   },
-  async render(targets, payload, options2, engineUtils) {
+  async render(targets, payload, options, engineUtils) {
     if (targets.canvas) targets.canvas.style.display = "block";
     if (targets.container) targets.container.style.display = "none";
     const renderOpts = {
       bcid: "pdf417",
       text: payload,
-      scale: options2.scale || 3,
-      paddingwidth: options2.padding !== void 0 ? options2.padding : 10,
-      paddingheight: options2.padding !== void 0 ? options2.padding : 10
+      scale: options.scale || 3,
+      paddingwidth: options.padding !== void 0 ? options.padding : 10,
+      paddingheight: options.padding !== void 0 ? options.padding : 10
     };
-    if (options2.columns && Number(options2.columns) > 0) {
+    if (options.columns && Number(options.columns) > 0) {
       const layout = this.columnLayout(payload, engineUtils.bwip);
-      const wanted = Number(options2.columns);
+      const wanted = Number(options.columns);
       renderOpts.columns = layout ? Math.min(Math.max(wanted, layout.min), layout.max) : wanted;
     }
     return engineUtils.renderBwip(targets.canvas, renderOpts);
@@ -1296,7 +1296,7 @@ var ean_13_default = {
       // modules (bar widths): bwip-js padding is in points = modules
     }
   ],
-  async render(targets, payload, options2, engineUtils) {
+  async render(targets, payload, options, engineUtils) {
     if (targets.canvas) targets.canvas.style.display = "block";
     if (targets.container) targets.container.style.display = "none";
     let finalPayload = payload;
@@ -1306,17 +1306,17 @@ var ean_13_default = {
     return engineUtils.renderBwip(targets.canvas, {
       bcid: "ean13",
       text: finalPayload,
-      scale: options2.scale || 3,
-      height: bwipHeightMm(options2.height || 22.85, this.moduleMm),
+      scale: options.scale || 3,
+      height: bwipHeightMm(options.height || 22.85, this.moduleMm),
       // bars print this many mm tall
-      includetext: options2.includetext !== false,
-      guardwhitespace: options2.includetext !== false,
+      includetext: options.includetext !== false,
+      guardwhitespace: options.includetext !== false,
       // ">" quiet-zone marker only alongside the digits
-      barcolor: options2.barcolor,
-      backgroundcolor: options2.backgroundcolor,
-      transparentBg: options2.transparentBg,
-      paddingwidth: options2.padding !== void 0 ? options2.padding : 10,
-      paddingheight: options2.padding !== void 0 ? options2.padding : 10
+      barcolor: options.barcolor,
+      backgroundcolor: options.backgroundcolor,
+      transparentBg: options.transparentBg,
+      paddingwidth: options.padding !== void 0 ? options.padding : 10,
+      paddingheight: options.padding !== void 0 ? options.padding : 10
     });
   }
 };
@@ -1386,7 +1386,7 @@ var upc_a_default = {
       // modules (bar widths): bwip-js padding is in points = modules
     }
   ],
-  async render(targets, payload, options2, engineUtils) {
+  async render(targets, payload, options, engineUtils) {
     if (targets.canvas) targets.canvas.style.display = "block";
     if (targets.container) targets.container.style.display = "none";
     let finalPayload = payload;
@@ -1396,18 +1396,18 @@ var upc_a_default = {
     return engineUtils.renderBwip(targets.canvas, {
       bcid: "upca",
       text: finalPayload,
-      scale: options2.scale || 3,
-      height: bwipHeightMm(options2.height || 22.85, this.moduleMm),
+      scale: options.scale || 3,
+      height: bwipHeightMm(options.height || 22.85, this.moduleMm),
       // bars print this many mm tall
-      includetext: options2.includetext !== false,
+      includetext: options.includetext !== false,
       // No ">" quiet-zone marker: UPC-A prints its check digit outside the right guard, exactly where
       // bwip-js draws the marker, so the two overlapped (owner phone test 2026-12-11).
       guardwhitespace: false,
-      barcolor: options2.barcolor,
-      backgroundcolor: options2.backgroundcolor,
-      transparentBg: options2.transparentBg,
-      paddingwidth: options2.padding !== void 0 ? options2.padding : 10,
-      paddingheight: options2.padding !== void 0 ? options2.padding : 10
+      barcolor: options.barcolor,
+      backgroundcolor: options.backgroundcolor,
+      transparentBg: options.transparentBg,
+      paddingwidth: options.padding !== void 0 ? options.padding : 10,
+      paddingheight: options.padding !== void 0 ? options.padding : 10
     });
   }
 };
@@ -1524,13 +1524,13 @@ var isbn_default = {
       // modules (bar widths): bwip-js padding is in points = modules
     }
   ],
-  async render(targets, payload, options2, engineUtils) {
+  async render(targets, payload, options, engineUtils) {
     if (targets.canvas) targets.canvas.style.display = "block";
     if (targets.container) targets.container.style.display = "none";
     const isbn = readIsbn(payload);
     if (!isbn) throw new Error(this.schema.errorMessage);
-    if (!isbn.addon && options2.addonError) throw new Error(options2.addonError);
-    const fromControl = /^[0-9]{5}$/.test((options2.addon || "").trim()) ? options2.addon.trim() : "";
+    if (!isbn.addon && options.addonError) throw new Error(options.addonError);
+    const fromControl = /^[0-9]{5}$/.test((options.addon || "").trim()) ? options.addon.trim() : "";
     const addon = isbn.addon || fromControl;
     const unHyphenated = !isbn.hyphenated;
     const number = unHyphenated ? isbn.digits.slice(0, 12) + isbn.check : isbn.typed;
@@ -1539,19 +1539,19 @@ var isbn_default = {
       bcid: unHyphenated ? "ean13" : "isbn",
       text: cleanText,
       // "ISBN [addon]" — both bcids take the add-on after a space
-      scale: options2.scale || 3,
-      height: bwipHeightMm(options2.height || 22.85, this.moduleMm),
+      scale: options.scale || 3,
+      height: bwipHeightMm(options.height || 22.85, this.moduleMm),
       // bars print this many mm tall
-      includetext: options2.includetext !== false,
-      ...addon ? { addongap: options2.addongap || 9 } : {},
+      includetext: options.includetext !== false,
+      ...addon ? { addongap: options.addongap || 9 } : {},
       // "ISBN 978-…" line above the barcode: 9 point or larger (BISG Barcoding Guidelines, updated Aug 2025).
       // bwip-js sizes text in points of a 1-point module; our module is 0.330 mm (0.935 pt), so the default
       // 8.5 printed at about 7.9 pt. 9.7 gives about 9.07 pt at 100% (owner option 1, 2026-12-01).
       ...unHyphenated ? {} : { isbntextsize: 9.7 },
-      guardwhitespace: options2.includetext !== false,
+      guardwhitespace: options.includetext !== false,
       // ">" quiet-zone marker only alongside the digits
-      paddingwidth: options2.padding !== void 0 ? options2.padding : 10,
-      paddingheight: options2.padding !== void 0 ? options2.padding : 10
+      paddingwidth: options.padding !== void 0 ? options.padding : 10,
+      paddingheight: options.padding !== void 0 ? options.padding : 10
     });
   }
 };
@@ -1618,23 +1618,23 @@ var code_128_default = {
       // modules (bar widths): bwip-js padding is in points = modules
     }
   ],
-  async render(targets, payload, options2, engineUtils) {
+  async render(targets, payload, options, engineUtils) {
     if (targets.canvas) targets.canvas.style.display = "block";
     if (targets.container) targets.container.style.display = "none";
     return engineUtils.renderBwip(targets.canvas, {
       bcid: "code128",
       text: payload,
-      scale: options2.scale || 3,
-      height: options2.height || 35,
-      includetext: options2.includetext !== false,
-      textsize: 13 * (options2.textheight || 3.1) / 3.1,
+      scale: options.scale || 3,
+      height: options.height || 35,
+      includetext: options.includetext !== false,
+      textsize: 13 * (options.textheight || 3.1) / 3.1,
       // 13 points print 3.1 mm high
-      textyoffset: Math.min(0, (3.1 - (options2.textheight || 3.1)) / 2),
+      textyoffset: Math.min(0, (3.1 - (options.textheight || 3.1)) / 2),
       // larger text moves down, clear of the bars
       textxalign: "center",
       guardwhitespace: true,
-      paddingwidth: options2.padding !== void 0 ? options2.padding : 10,
-      paddingheight: options2.padding !== void 0 ? options2.padding : 10
+      paddingwidth: options.padding !== void 0 ? options.padding : 10,
+      paddingheight: options.padding !== void 0 ? options.padding : 10
     });
   }
 };
@@ -1713,7 +1713,7 @@ var itf_14_default = {
       // modules (bar widths): bwip-js padding is in points = modules
     }
   ],
-  async render(targets, payload, options2, engineUtils) {
+  async render(targets, payload, options, engineUtils) {
     if (targets.canvas) targets.canvas.style.display = "block";
     if (targets.container) targets.container.style.display = "none";
     let finalPayload = payload;
@@ -1723,18 +1723,18 @@ var itf_14_default = {
     return engineUtils.renderBwip(targets.canvas, {
       bcid: "itf14",
       text: finalPayload,
-      scale: options2.scale || 3,
-      height: bwipHeightMm(options2.height || 40, this.moduleMm),
+      scale: options.scale || 3,
+      height: bwipHeightMm(options.height || 40, this.moduleMm),
       // bars print this many mm tall
-      includetext: options2.includetext !== false,
-      textsize: 13 * (options2.textheight || 4.3) / 4.3,
+      includetext: options.includetext !== false,
+      textsize: 13 * (options.textheight || 4.3) / 4.3,
       // 13 points print 4.3 mm high
       textxalign: "center",
       textyoffset: -5,
       // GS1 5.3.2.2: at least 1.02 mm between the frame and the number
       guardwhitespace: true,
-      paddingwidth: options2.padding !== void 0 ? options2.padding : 10,
-      paddingheight: options2.padding !== void 0 ? options2.padding : 10
+      paddingwidth: options.padding !== void 0 ? options.padding : 10,
+      paddingheight: options.padding !== void 0 ? options.padding : 10
     });
   }
 };
@@ -1807,25 +1807,25 @@ var code_39_default = {
       // modules (bar widths): bwip-js padding is in points = modules
     }
   ],
-  async render(targets, payload, options2, engineUtils) {
+  async render(targets, payload, options, engineUtils) {
     if (targets.canvas) targets.canvas.style.display = "block";
     if (targets.container) targets.container.style.display = "none";
     return engineUtils.renderBwip(targets.canvas, {
       bcid: "code39",
       text: payload.toUpperCase(),
-      scale: options2.scale || 3,
-      height: options2.height || 35,
-      includetext: options2.includetext !== false,
-      textsize: 13 * (options2.textheight || 3.1) / 3.1,
+      scale: options.scale || 3,
+      height: options.height || 35,
+      includetext: options.includetext !== false,
+      textsize: 13 * (options.textheight || 3.1) / 3.1,
       // 13 points print 3.1 mm high
-      textyoffset: Math.min(0, (3.1 - (options2.textheight || 3.1)) / 2),
+      textyoffset: Math.min(0, (3.1 - (options.textheight || 3.1)) / 2),
       // larger text moves down, clear of the bars
-      includecheck: Boolean(options2.includecheck),
-      includecheckintext: Boolean(options2.includecheck),
+      includecheck: Boolean(options.includecheck),
+      includecheckintext: Boolean(options.includecheck),
       textxalign: "center",
       guardwhitespace: true,
-      paddingwidth: options2.padding !== void 0 ? options2.padding : 10,
-      paddingheight: options2.padding !== void 0 ? options2.padding : 10
+      paddingwidth: options.padding !== void 0 ? options.padding : 10,
+      paddingheight: options.padding !== void 0 ? options.padding : 10
     });
   }
 };
@@ -1876,39 +1876,39 @@ function downloadDataUrl(dataUrl, filename) {
   a.click();
   document.body.removeChild(a);
 }
-async function exportHighResPng({ generator, payload, options: options2, scaleFactor = 1, logoDataUrl = "" }) {
+async function exportHighResPng({ generator, payload, options, scaleFactor = 1, logoDataUrl = "" }) {
   if (!generator || !payload) {
     throw new Error("Generator and payload are required for export.");
   }
   const filename = `${generator.id}-${scaleFactor}x-${Date.now()}.png`;
-  const cornerRadius = Number(options2.cornerRadius) || 0;
+  const cornerRadius = Number(options.cornerRadius) || 0;
   if (generator.id === "qr-code") {
-    const blob = await engine.renderStyledQr(options2, { data: payload, image: logoDataUrl, scale: scaleFactor });
+    const blob = await engine.renderStyledQr(options, { data: payload, image: logoDataUrl, scale: scaleFactor });
     downloadBlob(blob, filename);
     return { success: true, filename };
   }
   const offscreenCanvas = document.createElement("canvas");
-  const baseScale = Number(options2.scale) || 3;
+  const baseScale = Number(options.scale) || 3;
   const is2DCode = generator.category === "2d";
   const scaledOptions = {
-    ...options2,
+    ...options,
     scale: baseScale * scaleFactor,
     cornerRadius: cornerRadius * scaleFactor
   };
-  if (!is2DCode && options2.height !== void 0) {
-    scaledOptions.height = Number(options2.height);
+  if (!is2DCode && options.height !== void 0) {
+    scaledOptions.height = Number(options.height);
   }
   await engine.render(generator, payload, scaledOptions, { canvas: offscreenCanvas });
   const dataUrl = pngDataUrlWithDpi(offscreenCanvas.toDataURL("image/png"), pngDpiFor(generator, scaledOptions.scale));
   downloadDataUrl(dataUrl, filename);
   return { success: true, filename };
 }
-async function exportVectorSvg({ generator, payload, options: options2, logoDataUrl = "" }) {
+async function exportVectorSvg({ generator, payload, options, logoDataUrl = "" }) {
   if (!generator || !payload) {
     throw new Error("Generator and payload are required for SVG export.");
   }
   const filename = `${generator.id}-${Date.now()}.svg`;
-  const cornerRadius = Number(options2.cornerRadius) || 0;
+  const cornerRadius = Number(options.cornerRadius) || 0;
   if (generator.id === "qr-code") {
     if (engine.currentQrInstance) {
       const blob2 = await engine.currentQrInstance.getRawData("svg");
@@ -1923,11 +1923,11 @@ async function exportVectorSvg({ generator, payload, options: options2, logoData
       return { success: true, filename };
     }
   }
-  let svgString = await engine.renderSVG(generator, payload, options2);
+  let svgString = await engine.renderSVG(generator, payload, options);
   if (cornerRadius > 0) {
     svgString = applySvgCornerRadius(svgString, cornerRadius);
   }
-  svgString = svgWithPrintSize(svgString, generator, Number(options2.scale) || 3);
+  svgString = svgWithPrintSize(svgString, generator, Number(options.scale) || 3);
   const blob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
   downloadBlob(blob, filename);
   return { success: true, filename };
@@ -2309,9 +2309,9 @@ function asUpcA(r) {
   }
   return r;
 }
-async function decodeImageData(imageData, options2 = READER_OPTIONS) {
+async function decodeImageData(imageData, options = READER_OPTIONS) {
   const zx = await loadDecoder();
-  const results = (await zx.readBarcodes(imageData, options2)).map(withoutAddOn).map(asUpcA).sort((a, b) => Boolean(b.addOn) - Boolean(a.addOn));
+  const results = (await zx.readBarcodes(imageData, options)).map(withoutAddOn).map(asUpcA).sort((a, b) => Boolean(b.addOn) - Boolean(a.addOn));
   const seen = /* @__PURE__ */ new Set();
   return results.filter((r) => {
     if (!r.isValid) return false;
@@ -2385,7 +2385,8 @@ function readMatches(generatorId, read, expected) {
 async function checkScan(source, generatorId, payload) {
   const width = source.naturalWidth || source.width;
   const height = source.naturalHeight || source.height;
-  const results = await decodeImageData(toImageData(source, width, height, MAX_SIDE));
+  const readerOptions = generatorId === "code-39" ? { ...READER_OPTIONS, formats: ["Code39Std"] } : READER_OPTIONS;
+  const results = await decodeImageData(toImageData(source, width, height, MAX_SIDE), readerOptions);
   if (!results.length) return { status: "unreadable", text: "" };
   const expected = normaliseRead(generatorId, expectedScanText(generatorId, payload));
   const isGs1 = generatorId === "gs1-data-matrix";
@@ -2447,7 +2448,7 @@ function mountScanCheck({ button, output, getSubject }) {
 }
 
 // js/barcode-onpage.js
-var options = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: "#000000", backgroundcolor: "#ffffff" });
+var DEFAULTS = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: "#000000", backgroundcolor: "#ffffff" });
 function setup(section) {
   const generator = getGenerator(section.dataset.generator);
   if (!generator) return;
@@ -2455,6 +2456,7 @@ function setup(section) {
   const name = section.dataset.name;
   const fullLength = Number(section.dataset.fullLength);
   const startHint = section.dataset.startHint;
+  const options = section.dataset.height ? { ...DEFAULTS, height: Number(section.dataset.height) } : DEFAULTS;
   const isText = section.dataset.kind === "text";
   const isLine = section.dataset.kind === "line";
   const insideBox = section.querySelector(`#${p}-inside-box`);
@@ -2604,7 +2606,7 @@ function setup(section) {
   });
   exampleButton.addEventListener("click", () => {
     if (gs1) gs1.example();
-    else input.value = generator.schema.defaultPayload;
+    else input.value = section.dataset.example || generator.schema.defaultPayload;
     price?.refresh();
     changed();
     isExample = true;

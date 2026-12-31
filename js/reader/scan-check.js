@@ -6,8 +6,8 @@
  * Wording follows 10_brief/verified-brand-and-claims.md: one reader in one browser, never a promise
  * that every phone, printer or scanner will read the code.
  */
-import { calculateMod10 } from '../core/checksums.js?v=3.77';
-import { isDecoderReady, decodeImageData, toImageData } from './decoder.js?v=3.77';
+import { calculateMod10 } from '../core/checksums.js?v=3.78';
+import { READER_OPTIONS, isDecoderReady, decodeImageData, toImageData } from './decoder.js?v=3.78';
 
 const MAX_SIDE = 2400;
 const SHOWN_CHARS = 120;
@@ -63,7 +63,9 @@ function readMatches(generatorId, read, expected) {
 export async function checkScan(source, generatorId, payload) {
   const width = source.naturalWidth || source.width;
   const height = source.naturalHeight || source.height;
-  const results = await decodeImageData(toImageData(source, width, height, MAX_SIDE));
+  // Read Code 39 as it is drawn. By default the reader takes "/A" as Full ASCII shorthand for "!", so "42/A" looked wrong.
+  const readerOptions = generatorId === 'code-39' ? { ...READER_OPTIONS, formats: ['Code39Std'] } : READER_OPTIONS;
+  const results = await decodeImageData(toImageData(source, width, height, MAX_SIDE), readerOptions);
   if (!results.length) return { status: 'unreadable', text: '' };
   const expected = normaliseRead(generatorId, expectedScanText(generatorId, payload));
   // A plain Data Matrix with the same brackets typed in it reads as the same text, but is not a GS1 code.

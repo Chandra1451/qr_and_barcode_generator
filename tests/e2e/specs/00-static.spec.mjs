@@ -701,11 +701,11 @@ test.describe('STATIC-BUNDLE · combined scripts match their sources', () => {
     expect(ALL_PAGES.filter((p) => p !== 'index.html' && scriptsOf(p).includes(STUDIO_BUNDLE))).toEqual([]);
   });
 
-  test('STATIC-BUNDLE-02 the seven barcode pages load the combined file once and none of its source files', () => {
+  test('STATIC-BUNDLE-02 the ten barcode pages load the combined file once and none of its source files', () => {
     const sources = [...sourcesOf(ENTRY)];
     const pages = ALL_PAGES.filter((p) => htmlOf[p].includes('data-bc-onpage '));
     expect(pages.map((p) => path.posix.basename(p, '.html')).sort()).toEqual([
-      'code-128-barcode-generator', 'data-matrix-generator', 'ean-13-barcode-generator', 'gs1-data-matrix-generator', 'isbn-book-barcode-generator', 'pdf417-barcode-generator', 'upc-a-barcode-generator',
+      'aztec-code-generator', 'code-128-barcode-generator', 'code-39-barcode-generator', 'data-matrix-generator', 'ean-13-barcode-generator', 'gs1-data-matrix-generator', 'isbn-book-barcode-generator', 'itf-14-barcode-generator', 'pdf417-barcode-generator', 'upc-a-barcode-generator',
     ]);
     for (const p of pages) {
       const scripts = scriptsOf(p);

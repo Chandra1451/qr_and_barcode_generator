@@ -65,6 +65,8 @@ const LONG_ON_PAGES = [
   ['data-matrix', 'dm', '/pages/data-matrix-generator.html', [2400, 3000, 5400]],
   ['pdf417', 'pdf417', '/pages/pdf417-barcode-generator.html', [1900, 3000]],
   ['code-128', 'c128', '/pages/code-128-barcode-generator.html', [3000]],
+  ['code-39', 'c39', '/pages/code-39-barcode-generator.html', [3000]],
+  ['aztec', 'aztec', '/pages/aztec-code-generator.html', [4000]],
 ];
 for (const [id, prefix, url, lengths] of LONG_ON_PAGES) {
   test(`ERR-04 ${id} page: text that does not fit is called too long at every length`, async ({ page }) => {
