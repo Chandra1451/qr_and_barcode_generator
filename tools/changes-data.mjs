@@ -2,6 +2,9 @@
 // Add an entry at each release that visitors would notice, and list corrections too. Source: 70_delivery/releases.md.
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
+  { date: '2026-12-31', items: [
+    'Making many codes at once: for GS1 Data Matrix, the numbers tab now starts with a working GS1 example. Before, it started with "SKU-", which this code can\'t hold.',
+  ] },
   { date: '2026-12-30', items: [
     'Making many codes at once: ITF-14, EAN-13 and UPC-A now ask for your starting digits, fill in the running number and work out the last digit. Before, every code type started with "SKU-", which these can\'t hold.',
     'Menu: a search box finds a tool or guide by name or by a related word, such as "book" for ISBN.',

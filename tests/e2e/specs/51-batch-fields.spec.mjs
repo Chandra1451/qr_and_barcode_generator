@@ -129,6 +129,50 @@ test('BATCH-07 the window says the studio settings are used, and an ISBN line ca
   expect(sizes[1], 'the price barcode makes the image wider').toBeGreaterThan(sizes[0] * 1.2);
 });
 
+test('BATCH-08 GS1 Data Matrix: the numbers tab starts with a GS1 prefix, and a wrong one gets a reason', async ({ studio, page }) => {
+  await openBatch(studio, page, 'gs1-data-matrix');
+  await page.locator('#tab-batch-seq').click();
+  const prefix = page.locator('#batch-prefix');
+  const preview = page.locator('#batch-seq-preview');
+  await expect(prefix).toHaveValue('(01)09506000134352(21)');
+  await expect(page.locator('#batch-lead-hint')).toContainText('put yours there');
+  await page.locator('#batch-count').fill('3');
+  await expect(preview).toHaveText('(01)09506000134352(21)001 ... (01)09506000134352(21)003 (3 codes)');
+  const { buffer } = await studio.download(page.locator('#btn-generate-batch'));
+  expect((await readZip(buffer, 'gs1-data-matrix')).texts).toEqual(['001', '002', '003'].map((n) => normaliseScan('gs1-data-matrix', `(01)09506000134352(21)${n}`)));
+
+  await page.locator('#btn-open-batch-modal').click();
+  for (const [text, reason] of [['SKU-', 'Start with a GS1 number in brackets'], ['(01)123(21)', 'the GTIN needs 14 digits']]) {
+    await prefix.fill(text);
+    await expect(preview).toContainText(reason);
+    await page.locator('#btn-generate-batch').click();
+    await expect(page.locator('#batch-message-box')).toContainText('Nothing was made.');
+  }
+});
+
+test('BATCH-09 the prefix follows the code type, and text codes keep the one typed', async ({ studio, page }) => {
+  await openBatch(studio, page, 'code-128');
+  const prefix = page.locator('#batch-prefix');
+  const pick = async (id) => {
+    await page.locator('#btn-close-batch-modal').click();
+    await page.locator('#symbology-select').selectOption(id);
+    await page.locator('#btn-open-batch-modal').click();
+  };
+  await expect(prefix).toHaveValue('SKU-');
+  await expect(page.locator('#batch-lead-hint')).toBeHidden();
+  await prefix.fill('INV-');
+  await pick('code-39');
+  await expect(prefix).toHaveValue('INV-');
+  await pick('itf-14');
+  await pick('code-128');
+  await expect(prefix).toHaveValue('INV-');
+  await pick('gs1-data-matrix');
+  await expect(prefix).toHaveValue('(01)09506000134352(21)');
+  await pick('code-128');
+  await expect(prefix).toHaveValue('SKU-');
+  await expect(page.locator('#batch-lead-hint')).toBeHidden();
+});
+
 for (const theme of ['light', 'dark']) {
   test(`BATCH-06 ${theme}: the digit fields fit narrow screens and have no serious accessibility problems`, async ({ studio, page }) => {
     await page.addInitScript((t) => localStorage.setItem('ucm_theme', t), theme);

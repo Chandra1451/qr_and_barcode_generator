@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.73';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.73';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.74';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.74';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,22 +23,22 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.73';
-import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.73';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.73';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.73';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.73';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.73';
-import { mountSizeMarks } from './core/size-marks.js?v=3.73';
-import { GUIDES, QR_GUIDES, showGuide } from './core/guide-links.js?v=3.73';
-import { mountSavedLook } from './core/saved-look.js?v=3.73';
-import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.73';
-import { mountScanCheck } from './reader/scan-check.js?v=3.73';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.73';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.73';
-import { generateSequenceList, generateDigitSequence, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.73';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.73';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.73';
+} from './generators/registry.js?v=3.74';
+import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.74';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.74';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.74';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.74';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.74';
+import { mountSizeMarks } from './core/size-marks.js?v=3.74';
+import { GUIDES, QR_GUIDES, showGuide } from './core/guide-links.js?v=3.74';
+import { mountSavedLook } from './core/saved-look.js?v=3.74';
+import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.74';
+import { mountScanCheck } from './reader/scan-check.js?v=3.74';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.74';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.74';
+import { generateSequenceList, generateDigitSequence, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.74';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.74';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.74';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -48,10 +48,13 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.73';
+} from './export/label-maker.js?v=3.74';
 
 /** Is a slider past the point where its warning shows? */
 const outsideLimit = ({ warnBelow, warnAbove }, value) => (warnBelow ? value < warnBelow.value : value > warnAbove?.value);
+
+/** What the batch prefix box starts with, for code types that hold any text. */
+const TEXT_BATCH_PREFIX = 'SKU-';
 
 /** Example lines for the batch list box: values the chosen code type accepts. */
 function batchListExample(gen) {
@@ -2563,7 +2566,9 @@ class V2StudioApp {
     }
     const prefix = this.dom.batchPrefix?.value || '';
     const suffix = this.dom.batchSuffix?.value || '';
-    return { values: generateSequenceList({ prefix, start, count, padLength: number(this.dom.batchPad, 3), suffix }), error: '' };
+    const values = generateSequenceList({ prefix, start, count, padLength: number(this.dom.batchPad, 3), suffix });
+    const { batch, schema } = this.currentGenerator || {};
+    return { values, error: (batch?.prefix && schema.validate?.(values[0])) || '' };
   }
 
   updateBatchSeqPreview() {
@@ -2684,17 +2689,22 @@ class V2StudioApp {
     const gen = this.currentGenerator;
     if (!gen || this.batchFieldsFor === gen.id) return;
     this.batchFieldsFor = gen.id;
-    const { digits, hint = '', list, listOnly = false } = gen.batch || {};
+    const { digits, hint = '', list, listOnly = false, prefix = TEXT_BATCH_PREFIX } = gen.batch || {};
     const show = (id, on) => { const el = document.getElementById(id); if (el) el.hidden = !on; };
     show('batch-lead-group', digits);
-    show('batch-lead-hint', digits);
+    show('batch-lead-hint', hint);
     show('batch-prefix-group', !digits);
     show('batch-pad-group', !digits);
     show('batch-suffix-group', !digits);
     show('tab-batch-seq', !listOnly);
     if (this.dom.batchLead) this.dom.batchLead.value = ''; // digits for one code type are wrong for the next
     const note = document.getElementById('batch-lead-hint');
-    if (note && digits) note.textContent = `${hint} The number that counts up fills the rest, and the last digit is worked out for you.`;
+    if (note) note.textContent = digits ? `${hint} The number that counts up fills the rest, and the last digit is worked out for you.` : hint;
+    // A code type with its own prefix (GS1) can't use the text codes' prefix, or the other way round. Text codes share theirs.
+    if (this.dom.batchPrefix && !digits && !listOnly && prefix !== (this.batchPrefixFor || TEXT_BATCH_PREFIX)) {
+      this.dom.batchPrefix.value = prefix;
+      this.batchPrefixFor = prefix;
+    }
     this.showBatchMessage('');
     this.updateBatchSeqPreview();
     this.setBatchMode(list || this.dom.batchCsvInput?.value ? 'csv' : 'seq');

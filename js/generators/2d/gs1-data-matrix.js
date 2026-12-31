@@ -2,9 +2,9 @@
  * GS1 Data Matrix (UCM-GS1DM-01): a Data Matrix that starts with GS1's marker and holds named parts, such as a GTIN,
  * an expiry date and a batch number. bwip-js (bcid: gs1datamatrix) adds the marker and the separators.
  */
-import { CodeDrawError } from '../../core/engine.js?v=3.73';
-import { gs1DrawProblem, gs1TextProblem } from '../../core/gs1-text.js?v=3.73';
-import { dataMatrixControls, drawDataMatrix } from './data-matrix.js?v=3.73';
+import { CodeDrawError } from '../../core/engine.js?v=3.74';
+import { gs1DrawProblem, gs1TextProblem } from '../../core/gs1-text.js?v=3.74';
+import { dataMatrixControls, drawDataMatrix } from './data-matrix.js?v=3.74';
 
 export default {
   id: "gs1-data-matrix",
@@ -28,7 +28,11 @@ export default {
   },
 
   // Batch window (js/v2-studio.js).
-  batch: { list: ['(01)09506000134352(21)0001', '(01)09506000134352(21)0002', '(01)09506000134352(21)0003'] },
+  batch: {
+    list: ['(01)09506000134352(21)0001', '(01)09506000134352(21)0002', '(01)09506000134352(21)0003'],
+    prefix: '(01)09506000134352(21)',
+    hint: 'The 14 digits after (01) are a sample product number (GTIN), so put yours there. The number that counts up becomes the serial number, (21).'
+  },
 
   controls: dataMatrixControls,
 

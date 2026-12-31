@@ -3,38 +3,38 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js e920d37000f2a6179144ccfe883df59e7fbcc0b04400cd571a36d848f0418da9
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 1ca5d873b68708731c09e4420a96d910c5d5f25ae09bb2580774f6963824d6e7
-// source js/core/gs1-text.js 39b6e9fe01e1a72dc0f76531bf2f3060271c0ac42dca1f67c615c34eb4e20961
+// source js/core/engine.js daf07bac9003f5e2ce88c417c14136a449a08ab2de0e68ccd8dfac1dbf0bd0f2
+// source js/core/gs1-text.js bef95534c281f2cf05ab7fdc5b8ce975b5adc355b8149bcfcf9513411e4094e3
 // source js/core/guide-links.js 1a3c42661114592957e8167570b77cbe0da7ae04f6caf7c554a44b8ee9cf1c78
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 584f2bcd32e93c1d217fba174852aee6018621f9d9ff3f31c189f5f635ce676e
+// source js/core/mini-preview.js d310ad8b4e2d73d8b9bf83c542d90ae8b10ad1bd750114e5ff0fe580c716eed6
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
-// source js/core/size-marks.js 64878a49cc27223eae012afb216313d080d7113f9a600fdb25c77e066ff8ec83
-// source js/export/batch-exporter.js 55e1227bcc8c63939ce25c84b4c7fc2f5b4a141348434b58f1c086145879f529
+// source js/core/size-marks.js a0cbaf2175eba3fccbd442ec5e4e4db48068e0f7d5f04dffb25a48bf0a1bd70f
+// source js/export/batch-exporter.js 248d9136badfff4b694147a8a42bde9b660094d619c4960c6feebd6cb13f570f
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 095364ccb1cc76d4d3bc01b222699173d7cea1cea615681789deca9f0a194c6b
-// source js/export/label-maker.js 0e033d3ef62396f504461d956fefbed46de00eb1bbd48656dfb97c68780e05a5
-// source js/export/pdf-exporter.js a26bdfa24059aef4be128c962966aa4bcb51d952dce178fc9f97cccbf701daac
+// source js/export/image-exporter.js 3dd0b2e5d9c10925b7b42c6dedb70cb5d8915f3cecacd9d776367f28ce4b57e8
+// source js/export/label-maker.js 5ca1c740f16ecc4c37382ff800f029ffeb743f96979a8e66e4f96f707028abf9
+// source js/export/pdf-exporter.js 6700d5124db1fa77295c1c6c4292112063e3d83b48a9777fb5f8e391c320fe06
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js 69b3691ceefec85720276957f23d38325c1a7bf955b5233355f4099292b92023
+// source js/generators/2d/gs1-data-matrix.js ac3f81c5a4b342f7fb9f50f6e4be1ec56def0b33fcd1a037e41bb7dd29780f9e
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 633072fdbbf86cd7cdc427f7dabcdabbc535cc186f41a7d9b6fec55b0af67fd4
-// source js/generators/registry.js bea1c5e5d8f6b21cc5ed0eae871616dc8d78bc480c90c3e61c8debb924c5b09a
-// source js/generators/retail/ean-13.js 41344563883e578e56ea7c57e219cdd440df81f7a8f89fab4be0a3728b64fe66
-// source js/generators/retail/isbn.js a844050c70fa6cc57ff03c4098f4983de8b97bc8c6cb0a0be6463424a817990b
-// source js/generators/retail/upc-a.js 3c8d61112ccbdfe8f15c372e05507a4f064f67d866b65ff13c9c4946a09e3bd2
+// source js/generators/logistics/itf-14.js 92877469254e57fa704f957d4b3e55498bc86d758fabff0a22e60fad62548fa9
+// source js/generators/registry.js 5c17e39718f79638a7cd4d7ee5a7d16a3510bfb7603278d5d5b6cc9fe0c045cb
+// source js/generators/retail/ean-13.js 56373d07f184228c53baec4097ea0590e638ec9008605c034484d49490993851
+// source js/generators/retail/isbn.js 03a0a854b2aa56a9930b85cf7adc3e5e44b02389716c3222210cfef3d95c6fe5
+// source js/generators/retail/upc-a.js 251e7f2045cf306eb46c26eec2e6bf7d0b4f67bd29bb3aae1fed03a942b5ba18
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js 9c06dd7160fac621ae014f26170704fcdc7df9573a00f40c143e247d458eb5d6
-// source js/v2-studio.js 4ee6478edae83537cd6eaf95b767eae4563fd82ecbe9516e71efcde7b606dab8
+// source js/reader/scan-check.js 3a094c7c934805ad759bfbf7f579437480a9f1c633d4b11a4297c99356345d05
+// source js/v2-studio.js 4a13280ed2c95f0524d2be4a13a3c10d6bd611e733ce4c8fc241451613243068
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code c38844e639c0dc39b059301a8062435c01b39b2ca0512cae03db7c683ff2a424
+// code 53cb8c67e2045973e5e3390dc8380b81b0295386a341254461d4119be40a6fe1
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -997,7 +997,11 @@ var gs1_data_matrix_default = {
     validate: gs1TextProblem
   },
   // Batch window (js/v2-studio.js).
-  batch: { list: ["(01)09506000134352(21)0001", "(01)09506000134352(21)0002", "(01)09506000134352(21)0003"] },
+  batch: {
+    list: ["(01)09506000134352(21)0001", "(01)09506000134352(21)0002", "(01)09506000134352(21)0003"],
+    prefix: "(01)09506000134352(21)",
+    hint: "The 14 digits after (01) are a sample product number (GTIN), so put yours there. The number that counts up becomes the serial number, (21)."
+  },
   controls: dataMatrixControls,
   async render(targets, payload, options, engineUtils) {
     try {
@@ -4921,6 +4925,7 @@ function loadFailureMessage(err) {
   return `The ${ENGINE_NAMES[err.engine] || "tool"} didn't load. Check your connection, then try again.`;
 }
 var outsideLimit = ({ warnBelow, warnAbove }, value) => warnBelow ? value < warnBelow.value : value > warnAbove?.value;
+var TEXT_BATCH_PREFIX = "SKU-";
 function batchListExample(gen) {
   if (gen?.batch?.list) return gen.batch.list.join("\n");
   if (gen?.batch?.digits) return generateDigitSequence(gen, { lead: gen.schema.defaultPayload.slice(0, -1), start: 1, count: 3 }).values.join("\n");
@@ -7075,7 +7080,9 @@ var V2StudioApp = class {
     }
     const prefix = this.dom.batchPrefix?.value || "";
     const suffix = this.dom.batchSuffix?.value || "";
-    return { values: generateSequenceList({ prefix, start, count, padLength: number(this.dom.batchPad, 3), suffix }), error: "" };
+    const values = generateSequenceList({ prefix, start, count, padLength: number(this.dom.batchPad, 3), suffix });
+    const { batch, schema } = this.currentGenerator || {};
+    return { values, error: batch?.prefix && schema.validate?.(values[0]) || "" };
   }
   updateBatchSeqPreview() {
     if (!this.dom.batchSeqPreview) return;
@@ -7183,20 +7190,24 @@ var V2StudioApp = class {
     const gen = this.currentGenerator;
     if (!gen || this.batchFieldsFor === gen.id) return;
     this.batchFieldsFor = gen.id;
-    const { digits, hint = "", list, listOnly = false } = gen.batch || {};
+    const { digits, hint = "", list, listOnly = false, prefix = TEXT_BATCH_PREFIX } = gen.batch || {};
     const show = (id, on) => {
       const el = document.getElementById(id);
       if (el) el.hidden = !on;
     };
     show("batch-lead-group", digits);
-    show("batch-lead-hint", digits);
+    show("batch-lead-hint", hint);
     show("batch-prefix-group", !digits);
     show("batch-pad-group", !digits);
     show("batch-suffix-group", !digits);
     show("tab-batch-seq", !listOnly);
     if (this.dom.batchLead) this.dom.batchLead.value = "";
     const note = document.getElementById("batch-lead-hint");
-    if (note && digits) note.textContent = `${hint} The number that counts up fills the rest, and the last digit is worked out for you.`;
+    if (note) note.textContent = digits ? `${hint} The number that counts up fills the rest, and the last digit is worked out for you.` : hint;
+    if (this.dom.batchPrefix && !digits && !listOnly && prefix !== (this.batchPrefixFor || TEXT_BATCH_PREFIX)) {
+      this.dom.batchPrefix.value = prefix;
+      this.batchPrefixFor = prefix;
+    }
     this.showBatchMessage("");
     this.updateBatchSeqPreview();
     this.setBatchMode(list || this.dom.batchCsvInput?.value ? "csv" : "seq");
