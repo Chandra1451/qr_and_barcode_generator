@@ -1,4 +1,4 @@
-// Shared on-page QR tool (UCM-ONPAGE-02 group 2, 2026-11-29): Google Maps, Wi-Fi and WhatsApp QR pages.
+// Shared on-page QR tool (UCM-ONPAGE-02 group 2, 2026-11-29): Google Maps, Wi-Fi, WhatsApp and vCard QR pages.
 // The code must contain exactly what "What's inside this code" shows, downloads must read back the same,
 // and nothing typed may be sent anywhere or saved. Desktop and phone.
 import { test, expect } from '../support/fixtures.mjs';
@@ -32,6 +32,22 @@ const PAGES = [
     bad: async (page) => { await page.getByLabel('Phone number with country code').fill('12345'); },
     badMessage: 'Enter the phone number with country code (at least 8 digits).',
     secret: '9876543210',
+  },
+  {
+    wizard: 'vcard', prefix: 'vcard', url: '/pages/vcard-qr-code-generator.html',
+    fill: async (page) => {
+      await page.getByLabel('First name').fill('Asha');
+      await page.getByLabel('Last name').fill('Rao, Jr.');
+      await page.getByLabel('Phone number with country code').fill('+44 20 7946 0123');
+      await page.getByLabel('Email').fill('asha@example.org');
+      const company = page.getByLabel('Company', { exact: true });
+      if (!(await company.isVisible())) await page.getByText('Add company, job title, website or address').click();
+      for (const [label, value] of [['Company', 'Rao; Sons'], ['Job title', ''], ['Website', 'https://example.org'], ['Address', '']]) await page.getByLabel(label, { exact: true }).fill(value);
+    },
+    expected: 'BEGIN:VCARD\nVERSION:3.0\nN:Rao\\, Jr.;Asha;;;\nFN:Asha Rao\\, Jr.\nORG:Rao\\; Sons\nTEL;TYPE=WORK,VOICE:+44 20 7946 0123\nEMAIL;TYPE=PREF,INTERNET:asha@example.org\nURL:https://example.org\nEND:VCARD',
+    bad: async (page) => { await page.getByLabel('First name').fill('Asha'); },
+    badMessage: 'Add a phone number, email, website or address.',
+    secret: 'asha@example.org',
   },
 ];
 
@@ -103,6 +119,25 @@ for (const t of PAGES) {
     expect(results.violations).toEqual([]);
   });
 }
+
+test('QRP-07 vcard: only the box with the mistake is marked, and the extra boxes start closed', async ({ page }) => {
+  await page.goto('/pages/vcard-qr-code-generator.html');
+  await expect(page.getByLabel('Company', { exact: true })).toBeHidden();
+  const wrong = () => page.locator('#vcard-onpage [aria-invalid="true"]').evaluateAll((all) => all.map((i) => i.dataset.field));
+  await make(page);
+  await expect(page.locator('#vcard-status')).toHaveText('Enter a first or last name.');
+  expect(await wrong()).toEqual(['firstName', 'lastName']);
+  await page.getByLabel('First name').fill('Asha');
+  await page.getByLabel('Email').fill('asha@example');
+  await make(page);
+  await expect(page.locator('#vcard-status')).toHaveText('Check the email address. It should look like name@example.com.');
+  expect(await wrong()).toEqual(['email']);
+  await page.getByLabel('Email').fill('');
+  await page.getByLabel('Phone number with country code').fill('123');
+  await make(page);
+  await expect(page.locator('#vcard-status')).toHaveText('Check the phone number. It looks too short.');
+  expect(await wrong()).toEqual(['phone']);
+});
 
 test('QRP-05 wifi: an open network needs no password; a hidden network is marked in the code', async ({ page }) => {
   await page.goto('/pages/wifi-qr-code-generator.html');

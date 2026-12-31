@@ -3097,7 +3097,7 @@ const GUIDES = {
       "Type your <strong>place name or address</strong>, for example <em>\"Blue Door Café, 12 High Street, Leeds\"</em>. Search for it in Google Maps first and copy the wording that finds the right result.",
       "For a spot with no address (an event entrance, a car park, a trailhead), fill in <strong>latitude and longitude</strong> instead. In Google Maps, long-press the exact spot (right-click on a computer) and copy the numbers shown.",
       "Coordinates are used if both are filled in; otherwise the place name or address is searched.",
-      "Scan the preview with your phone and check that Google Maps opens the right place.",
+      "Choose <strong>Make QR code</strong>, scan the preview with your phone and check that Google Maps opens the right place.",
       "Download <strong>SVG</strong> or <strong>PNG</strong> for flyers, signs and business cards."
     ],
     "print": [
@@ -3286,11 +3286,10 @@ const GUIDES = {
   },
   "vcard-qr-code-generator": {
     "howTo": [
-      "Open the studio with the <strong>vCard</strong> QR type selected (the button above does this).",
-      "Fill in the fields you want to share: first and last name, company, job title, phone, email, website and address. Leave out anything you don't want on the card.",
+      "In the tool above, enter your name and a phone number or email. Company, job title, website and address are in the box you can open below them. Leave out anything you don't want on the card.",
       "Write the phone number in <strong>international format</strong> with the country code, for example <em>+1 555 019 2834</em> or <em>+44 20 7946 0000</em>.",
       "Scan the preview with your phone and check that <strong>Add to Contacts</strong> shows every field correctly.",
-      "Download <strong>SVG</strong> for business cards and print design, or <strong>PNG</strong> for email signatures and slides."
+      "Download <strong>SVG</strong> for business cards and print design, or <strong>PNG</strong> for email signatures and slides. For colours or a logo, open the full studio from this page."
     ],
     "print": [
       "<strong>Business cards:</strong> a standard card is 85 × 55 mm (3.5 × 2 in). Print the code at least <strong>2.5 cm (1 in)</strong> wide, with a clear white margin around it.",

@@ -54,6 +54,9 @@ const server = http.createServer((req, res) => {
   const isUnitRunner = urlPath === '/tests/test-runner.html' || urlPath.startsWith('/tests/unit/') || urlPath.startsWith('/tests/fixtures/');
   if (/^\/(tools|tests)(\/|$)/.test(urlPath) && !isUnitRunner) return send404(res, urlPath);
 
+  // Production parity: .htaccess hides the development settings in the main folder (UCM-HIDE-01).
+  if (/^\/(package(-lock)?\.json|stryker\.config\.mjs)$/.test(urlPath)) return send404(res, urlPath);
+
   // Production parity: .htaccess 301s the retired /v2/ and /classic/ studios to the homepage, keeping the query.
   if (/^\/(v2|classic)(\/.*)?$/.test(urlPath)) {
     res.writeHead(301, { Location: '/' + new URL(req.url, 'http://x').search, 'Cache-Control': 'no-store' });

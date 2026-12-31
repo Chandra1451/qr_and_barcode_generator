@@ -2,6 +2,9 @@
 // Add an entry at each release that visitors would notice, and list corrections too. Source: 70_delivery/releases.md.
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
+  { date: '2027-01-01', items: [
+    'The <a href="pages/vcard-qr-code-generator.html">vCard page</a> now has its own QR maker for business cards, with PNG and SVG downloads. A name with a comma in it, such as "Lee, Jr.", is now written the way the vCard standard asks.',
+  ] },
   { date: '2026-12-31', items: [
     'The <a href="pages/itf-14-barcode-generator.html">ITF-14</a>, <a href="pages/code-39-barcode-generator.html">Code 39</a> and <a href="pages/aztec-code-generator.html">Aztec</a> pages now have their own barcode maker too, with SVG and PNG downloads.',
     'Code 39: "Check it scans" called some correct barcodes different, when the text had / $ % or + right before a letter. That is fixed.',

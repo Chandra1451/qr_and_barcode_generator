@@ -6,6 +6,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import JSZip from 'jszip';
 import { execFileSync } from 'node:child_process';
 import {
   GENERATORS, BARCODE_GENERATORS, WIZARDS, SYMBOLOGY_ALIASES, ALL_PAGES, LANDING_PAGES, ROOT_PAGES,
@@ -541,6 +542,23 @@ test.describe('STATIC-INDEXNOW · release notifications are constrained and depl
   test('STATIC-INDEXNOW-03 manual deployment package includes the public key file', () => {
     const packager = readSiteFile('tools/build-hostinger-package.js');
     expect(packager).toContain(`'${key}.txt'`);
+  });
+
+  test('STATIC-PKG-01 the manual upload tool finishes, with every public page and without development files (UCM-PKG-01)', async ({}, testInfo) => {
+    const file = testInfo.outputPath('package.zip');
+    execFileSync(process.execPath, [path.join(SITE_ROOT, 'tools/build-hostinger-package.js'), file], { cwd: SITE_ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+    const names = Object.values((await JSZip.loadAsync(fs.readFileSync(file))).files).filter((f) => !f.dir).map((f) => f.name);
+    for (const page of ALL_PAGES) expect(names, page).toContain(page);
+    for (const needed of ['.htaccess', 'js/bundles/.htaccess', 'js/bundles/studio.js', 'js/bundles/barcode-onpage.js', 'LICENSE']) expect(names, needed).toContain(needed);
+    expect(names.filter((n) => /^(tools|tests|node_modules)\/|^(package|stryker)/.test(n))).toEqual([]);
+  });
+
+  test('STATIC-HIDE-01 development settings in the main folder are hidden on the live site (UCM-HIDE-01)', () => {
+    expect(readSiteFile('.htaccess')).toContain('RewriteRule ^(package(-lock)?\\.json|stryker\\.config\\.mjs)$ - [R=404,L]');
+    const hidden = /^(package(-lock)?\.json|stryker\.config\.mjs)$/;
+    const known = /\.(html|txt|xml|webmanifest|ico|md)$|^LICENSE$|^\./;
+    const others = fs.readdirSync(SITE_ROOT, { withFileTypes: true }).filter((f) => f.isFile() && !hidden.test(f.name) && !known.test(f.name)).map((f) => f.name);
+    expect(others, 'a new file in the main folder: hide it in .htaccess, or add it here if visitors need it').toEqual([]);
   });
 });
 

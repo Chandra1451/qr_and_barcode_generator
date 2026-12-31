@@ -50,7 +50,7 @@ test('SMOKE-04 existing in-browser unit tests all pass', async ({ page }) => {
 
 test('SMOKE-05 private folders are not reachable (production rule)', async ({ request, baseURL }) => {
   test.skip(!isExternal, 'checks .htaccess rules; run with UCM_BASE_URL set to the live site');
-  for (const p of ['/tools/', '/tests/', '/tests/e2e/package.json', '/02_PROJECT_MEMORY.md', '/.git/config']) {
+  for (const p of ['/tools/', '/tests/', '/tests/e2e/package.json', '/package.json', '/package-lock.json', '/stryker.config.mjs', '/02_PROJECT_MEMORY.md', '/.git/config']) {
     const res = await request.get(new URL(p, baseURL).href, { failOnStatusCode: false, maxRedirects: 0 });
     expect([403, 404], `${p} returned ${res.status()}`).toContain(res.status());
   }

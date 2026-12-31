@@ -42,6 +42,7 @@
 
   <link rel="stylesheet" href="../css/v2-theme.css?v=3.13">
   <link rel="stylesheet" href="../css/v2-pages.css?v=3.13">
+  <link rel="stylesheet" href="../css/qr-onpage.css?v=1.47">
 
   <script>
     (function () {
@@ -265,6 +266,43 @@
       </div>
       <h1 class="hero-title">Free vCard Digital Business Card QR Code Generator</h1>
       <p class="hero-lead">Make a QR code for your business card or visiting card that saves your contact details to someone's phone. They scan it, tap Add to Contacts, and your name, number and email are saved without any typing.</p>
+      <section id="vcard-onpage" class="qrp-onpage" data-qr-onpage data-wizard="vcard" data-prefix="vcard" data-name="vCard" aria-labelledby="vcard-tool-title">
+        <div class="qrp-heading"><h2 id="vcard-tool-title">Make your vCard QR code</h2><span>PNG &amp; SVG downloads</span></div>
+        <div class="qrp-grid">
+          <form id="vcard-form" novalidate>
+            <p id="vcard-help">Enter a name and at least one way to reach you. Leave out anything you don't want to share.</p>
+            <label for="vcard-firstName">First name</label>
+            <input id="vcard-firstName" data-field="firstName" autocomplete="off" spellcheck="false" placeholder="e.g. Jane" type="text">
+            <label for="vcard-lastName">Last name</label>
+            <input id="vcard-lastName" data-field="lastName" autocomplete="off" spellcheck="false" placeholder="e.g. Doe" type="text">
+            <label for="vcard-phone">Phone number with country code</label>
+            <input id="vcard-phone" data-field="phone" autocomplete="off" spellcheck="false" placeholder="e.g. +1 555 019 2834" type="text" inputmode="tel">
+            <label for="vcard-email">Email</label>
+            <input id="vcard-email" data-field="email" autocomplete="off" spellcheck="false" placeholder="e.g. jane@example.com" type="text" inputmode="email">
+            <details class="qrp-more" id="vcard-more"><summary>Add company, job title, website or address</summary>
+            <label for="vcard-organization">Company</label>
+            <input id="vcard-organization" data-field="organization" autocomplete="off" spellcheck="false" placeholder="e.g. Acme Inc" type="text">
+            <label for="vcard-title">Job title</label>
+            <input id="vcard-title" data-field="title" autocomplete="off" spellcheck="false" placeholder="e.g. Designer" type="text">
+            <label for="vcard-website">Website</label>
+            <input id="vcard-website" data-field="website" autocomplete="off" spellcheck="false" placeholder="e.g. https://example.com" type="text" inputmode="url">
+            <label for="vcard-address">Address</label>
+            <input id="vcard-address" data-field="address" autocomplete="off" spellcheck="false" placeholder="e.g. 12 Example Street, Example City" type="text">
+            </details>
+            <div class="qrp-actions"><button id="vcard-generate" class="qrp-generate" type="submit" disabled>Make QR code</button><button id="vcard-example" type="button" disabled>Try an example</button></div>
+          </form>
+          <div class="qrp-result">
+            <div id="vcard-preview" class="qrp-preview" aria-label="QR code preview"><p>Your QR code will appear here.</p></div>
+            <p id="vcard-status" class="qrp-status" role="status" aria-live="polite" aria-atomic="true">Fill in the form to begin.</p>
+            <details class="qrp-inside" id="vcard-inside-box" hidden><summary>What's inside this code</summary><code id="vcard-inside"></code></details>
+            <div class="qrp-downloads" aria-label="QR code downloads"><button type="button" data-qr-export="png2" disabled>Download PNG</button><button type="button" data-qr-export="png4" disabled>PNG 4×</button><button type="button" data-qr-export="svg" disabled>SVG</button></div>
+            <div class="qrp-check"><button type="button" id="vcard-check" disabled>Check it scans</button><p id="vcard-check-result" class="scan-check-output" role="status" aria-live="polite" hidden></p></div>
+            <p class="qrp-note">Anyone who scans the code can save these details. What you type stays in your browser. Scan it with your phone before printing.</p>
+          </div>
+        </div>
+        <p id="vcard-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=qr-code&amp;wizard=vcard">open the full studio</a>.</p>
+      </section>
+      <script type="module" src="../js/qr-onpage.js?v=1.47"></script>
       
       <a href="../index.html?wizard=vcard" class="cta-launch-btn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -359,11 +397,10 @@
         <div class="guide-block guide-steps">
           <h3>Step by step</h3>
           <ol>
-            <li>Open the studio with the <strong>vCard</strong> QR type selected (the button above does this).</li>
-            <li>Fill in the fields you want to share: first and last name, company, job title, phone, email, website and address. Leave out anything you don't want on the card.</li>
+            <li>In the tool above, enter your name and a phone number or email. Company, job title, website and address are in the box you can open below them. Leave out anything you don't want on the card.</li>
             <li>Write the phone number in <strong>international format</strong> with the country code, for example <em>+1 555 019 2834</em> or <em>+44 20 7946 0000</em>.</li>
             <li>Scan the preview with your phone and check that <strong>Add to Contacts</strong> shows every field correctly.</li>
-            <li>Download <strong>SVG</strong> for business cards and print design, or <strong>PNG</strong> for email signatures and slides.</li>
+            <li>Download <strong>SVG</strong> for business cards and print design, or <strong>PNG</strong> for email signatures and slides. For colours or a logo, open the full studio from this page.</li>
           </ol>
           <a href="../index.html?wizard=vcard" class="guide-cta">Open the vCard QR generator &rarr;</a>
         </div>
@@ -696,7 +733,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator. <a class="footer-updated" href="../changes.html">Site last updated 31 December 2026</a></p>
+        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator. <a class="footer-updated" href="../changes.html">Site last updated 1 January 2027</a></p>
         <ul class="v2-footer-legal-links">
           <li><a href="../terms.html">Terms of Service</a></li>
           <li><a href="../privacy-policy.html">Privacy Policy</a></li>

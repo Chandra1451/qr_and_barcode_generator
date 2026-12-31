@@ -3,38 +3,38 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js e920d37000f2a6179144ccfe883df59e7fbcc0b04400cd571a36d848f0418da9
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js db4b30c142e69fe2620df61059229e74df1f2588dbf16c55ecf394f57eae7615
-// source js/core/gs1-text.js 51324ffda5b25ae7fe57ed1f9f0b659f71a7cf7e267881face2ecaceb762c7d4
-// source js/core/guide-links.js 7df837540f986f50cbe0d9acc2c7fa4db37639e1d62a11c957cd9c495482f3f0
+// source js/core/engine.js 0de3d2a3405db238657219377524b343fb54d5f3cc8d8688d5440becd57f10e8
+// source js/core/gs1-text.js a350085159af6fc511d20c0a1f7bd88405d637e61f0c5aae8b1a362db666de61
+// source js/core/guide-links.js a719eca130ace71a00cf95284a521e9662352d567420f0621293f2edfe4d4485
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 8efd377e2dff47e9324906823bb0cf5eb0756a722ad8813f1899890cea11dae6
+// source js/core/mini-preview.js 075d8e4dc2127c332fb2e29e3f68c451cf56fd9922bd29d4e3f3f5ab06d46b5a
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
-// source js/core/size-marks.js c8304ba6e5c052bec9090a2478e5fe6741aebce7f660a257900428ad8ba36ab2
-// source js/export/batch-exporter.js da28362fcd2bfb3da33286f426e9877b5a4ae0ecbfc0f39594bf088ab9f72ade
+// source js/core/size-marks.js 77c4320148dff8ab1972cfa2c176b76d94d3f4e8d6886e47b214166cf5d6f9a9
+// source js/export/batch-exporter.js 8cff444e4dc65c74542b33f18f3a2dd522a42575c301b2b260cb92b9399338ad
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 198458f50939603bfcfce7432b0562de6b69b0c2122b4604767c19d5765fab03
-// source js/export/label-maker.js ec53ad25b779957facf370ef8974f54d3428696727f48833c420175d21750e7f
-// source js/export/pdf-exporter.js fb8d6e96e508b7d5e291a98849e303854ea3790d0c3fced1ed8e6eefa27a545b
+// source js/export/image-exporter.js 60b68b1e0ef6681b79635e05cdaa65b031a74eb41e8e6d8c4d90b880840d0316
+// source js/export/label-maker.js d43957e46c81fad0e5ef8c50e61494934359f9848a2f0ca88289a51db2c5e168
+// source js/export/pdf-exporter.js 2e9a4f03089f59a722b2f284515406ef16b0b42a1c522d4f9ad89bdff41dee52
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js f8d1faf7cba93af7731e5ef76cabef2a5cee7d1fcb55b06c38b5f3acc3c88fc5
+// source js/generators/2d/gs1-data-matrix.js 34c05d196eaa1a156f3ad588bc8279a8c509c60f0a17a4aa8b8430ea3ea5ff1e
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 8bbc8b4fe40c846980b685a3fb58a5def69addbec756f4ba84e902f9137ba75c
-// source js/generators/registry.js d857f4cf867af4929367c9af3065ca3921cf08c193cdb9dbea72dc7d00ae6b5f
-// source js/generators/retail/ean-13.js f60b1791401656b9bb3fbaac76b8cf0b1ac64d7f469ca7aa7e8de2e028a9c61f
-// source js/generators/retail/isbn.js 269ff9c2e499a833649a8340d1d3b9047c82e8bbee12fc7c513265efe39450c4
-// source js/generators/retail/upc-a.js f4e28a20a250471dc784c9b781166906bd4475189d474591e6341a9500a90c6e
+// source js/generators/logistics/itf-14.js 2e20ffaca81041b13413f0ed3c14b4951914351012d655e6395394b8f11b688d
+// source js/generators/registry.js 20e6f409c0eb4a796e610f8922cfaa88600803f567a55bb8ebddf748a8908514
+// source js/generators/retail/ean-13.js 84ce3138a807c3dc8417b77346e1a73d3e0c7140d6eb806c12392a5e944a5320
+// source js/generators/retail/isbn.js 0511aad44c3723b54546a745a736fe06a61d1e6827d2d66f4bda54d19f9a43cd
+// source js/generators/retail/upc-a.js b75c6b3b84af2db2ad462a5868aed4977c0f84948d9996f139b22362719f57d5
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js 487c172d11e2e6f561370e02df2c592b52085571aa65eff0e7514bd9ff1117da
-// source js/v2-studio.js 0f8252b78a5abdb6233b9aca18c9486f38ea714def01dcf28f00a632f0d1042f
-// source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code 926c611e52e63d8b1aa51714cc76550f7052ac0093ecf0e3e9f468ce87cec933
+// source js/reader/scan-check.js 6fc8c3bdfdb609ac9b942aaf8213b84373c63feab632dbf3f76d739992d1a76c
+// source js/v2-studio.js 597a1b2bba2f293a772a137e03e3833f168992cdccc6d6a9ae4678467fb1a92e
+// source js/wizards/qr-wizards.js cf896a333625effe76fb717578e12e041cab66bc276c78120455ebb98f7b0587
+// code 08f42e764abdba6ef230cafc09696d879dbb69f2490003e2d7a829b14ad0bad0
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -2013,8 +2013,8 @@ var QR_WIZARDS = {
       { id: "title", label: "Job Title", type: "text", placeholder: "Product Director", default: "Director of Design" },
       { id: "phone", label: "Phone Number", type: "tel", placeholder: "+1 (555) 019-2834", default: "+1-555-019-2834" },
       { id: "email", label: "Email Address", type: "email", placeholder: "jane@example.com", default: "jane.doe@example.com" },
-      { id: "website", label: "Website", type: "url", placeholder: "https://janedoe.me", default: "https://janedoe.me" },
-      { id: "address", label: "Street Address & City", type: "text", placeholder: "123 Market St, San Francisco, CA", default: "742 Evergreen Terrace, Springfield" }
+      { id: "website", label: "Website", type: "url", placeholder: "https://example.com", default: "https://example.com" },
+      { id: "address", label: "Street Address & City", type: "text", placeholder: "123 Market St, San Francisco, CA", default: "12 Example Street, Example City" }
     ],
     compile(data) {
       const fn = `${data.firstName || ""} ${data.lastName || ""}`.trim() || "Contact";
@@ -2022,7 +2022,7 @@ var QR_WIZARDS = {
         "BEGIN:VCARD",
         "VERSION:3.0",
         `N:${escapeVcard(data.lastName || "")};${escapeVcard(data.firstName || "")};;;`,
-        `FN:${fn}`
+        `FN:${escapeVcard(fn)}`
       ];
       if (data.organization) lines.push(`ORG:${escapeVcard(data.organization)}`);
       if (data.title) lines.push(`TITLE:${escapeVcard(data.title)}`);
@@ -2869,7 +2869,7 @@ var GUIDES = {
 };
 var QR_GUIDES = {
   wifi: ["Wi-Fi QR", "pages/wifi-qr-code-generator.html#guide-title"],
-  vcard: ["vCard QR", "pages/vcard-qr-code-generator.html"],
+  vcard: ["vCard QR", "pages/vcard-qr-code-generator.html#guide-title"],
   email: ["email QR", "pages/email-qr-code-generator.html"],
   sms: ["SMS QR", "pages/sms-qr-code-generator.html"],
   phone: ["phone call QR", "pages/phone-call-qr-code-generator.html"],

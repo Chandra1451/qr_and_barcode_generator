@@ -7,13 +7,14 @@
  * and planning documents.
  */
 
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
 
-const PROJECT_ROOT = path.resolve(__dirname, '..');
-const DIST_DIR = path.join(PROJECT_ROOT, 'dist');
-const OUTPUT_ZIP = path.join(DIST_DIR, 'hostinger_deploy.zip');
+const PROJECT_ROOT = path.resolve(import.meta.dirname, '..');
+// Another place for the ZIP can be given: node tools/build-hostinger-package.js <file.zip> (the tests do this).
+const OUTPUT_ZIP = process.argv[2] ? path.resolve(process.argv[2]) : path.join(PROJECT_ROOT, 'dist', 'hostinger_deploy.zip');
+const DIST_DIR = path.dirname(OUTPUT_ZIP);
 
 // Load in-repo JSZip without needing node_modules
 const jszipCode = fs.readFileSync(path.join(PROJECT_ROOT, 'js/vendor/jszip.min.js'), 'utf8');
@@ -35,6 +36,7 @@ const ROOT_WHITELIST = [
   'index.html',
   '404.html',
   'about.html',
+  'changes.html',
   'contact.html',
   'terms.html',
   'privacy-policy.html',
@@ -49,7 +51,8 @@ const ROOT_WHITELIST = [
   'site.webmanifest',
   'ads.txt',
   '771293dcaf8a42fe9afecefb4ea6351b.txt',
-  'README.md'
+  'README.md',
+  'LICENSE'
 ];
 
 // Production subdirectories to include

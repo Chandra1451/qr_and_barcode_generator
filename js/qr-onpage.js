@@ -2,10 +2,10 @@
 // QR maker that turns its fields into the code's text with the studio's own compile() (js/wizards/qr-wizards.js),
 // so the page and the studio always make the same code. Markup: tools/qr-onpage-template.mjs.
 // What is typed here stays in this browser: the code is made here and the fields are not saved (spec 25 checks both).
-import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.78';
-import { engine } from './core/engine.js?v=3.78';
-import { downloadBlob } from './export/image-exporter.js?v=3.78';
-import { mountScanCheck } from './reader/scan-check.js?v=3.78';
+import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.79';
+import { engine } from './core/engine.js?v=3.79';
+import { downloadBlob } from './export/image-exporter.js?v=3.79';
+import { mountScanCheck } from './reader/scan-check.js?v=3.79';
 
 const STYLE = Object.freeze({
   dotsType: 'square', dotsColor: '#000000', cornerType: 'square', cornerColor: '#000000',
@@ -15,7 +15,10 @@ const STYLE = Object.freeze({
 
 const isCoord = (v, max) => /^-?\d{1,3}(\.\d+)?$/.test(v) && Math.abs(Number(v)) <= max;
 
-/** Returns a plain message for missing or wrong input, or '' when the fields can be made into a code. */
+/**
+ * Returns a plain message for missing or wrong input, or '' when the fields can be made into a code.
+ * [message, field ids] marks only those boxes as wrong; a message alone marks them all.
+ */
 const CHECKS = {
   location(d) {
     const lat = (d.latitude || '').trim();
@@ -29,6 +32,14 @@ const CHECKS = {
   wifi(d) {
     if (!(d.ssid || '').trim()) return 'Enter the network name.';
     if (d.encryption !== 'nopass' && !(d.password || '')) return 'Enter the password, or choose None (open network).';
+    return '';
+  },
+  vcard(d) {
+    const has = (id) => (d[id] || '').trim();
+    if (!has('firstName') && !has('lastName')) return ['Enter a first or last name.', ['firstName', 'lastName']];
+    if (!['phone', 'email', 'website', 'address'].some(has)) return ['Add a phone number, email, website or address.', ['phone', 'email']];
+    if (has('phone') && has('phone').replace(/\D/g, '').length < 5) return ['Check the phone number. It looks too short.', ['phone']];
+    if (has('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(has('email'))) return ['Check the email address. It should look like name@example.com.', ['email']];
     return '';
   },
   whatsapp(d) {
@@ -80,7 +91,7 @@ function setup(section) {
     para.textContent = message;
     preview.replaceChildren(para);
   };
-  const markInvalid = (on) => inputs.forEach((i) => { if (on && i.type !== 'checkbox') i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); });
+  const markInvalid = (on, only) => inputs.forEach((i) => { if (on && i.type !== 'checkbox' && (!only || only.includes(i.dataset.field))) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); });
 
   function changed() {
     revision++;
@@ -104,9 +115,9 @@ function setup(section) {
     hint();
     insideBox.hidden = true;
     const data = read();
-    const problem = check(data);
+    const [problem, wrongFields] = [check(data)].flat(1);
     if (problem) {
-      markInvalid(true);
+      markInvalid(true, wrongFields);
       status.textContent = problem;
       return;
     }
@@ -149,6 +160,8 @@ function setup(section) {
       if (i.type === 'checkbox') i.checked = Boolean(def);
       else i.value = def ?? '';
     }
+    const more = el('more');
+    if (more) more.open = true;
     changed();
     isExample = true;
     void make();

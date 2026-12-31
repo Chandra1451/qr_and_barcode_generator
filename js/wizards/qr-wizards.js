@@ -140,8 +140,8 @@ export const QR_WIZARDS = {
       { id: 'title', label: 'Job Title', type: 'text', placeholder: 'Product Director', default: 'Director of Design' },
       { id: 'phone', label: 'Phone Number', type: 'tel', placeholder: '+1 (555) 019-2834', default: '+1-555-019-2834' },
       { id: 'email', label: 'Email Address', type: 'email', placeholder: 'jane@example.com', default: 'jane.doe@example.com' },
-      { id: 'website', label: 'Website', type: 'url', placeholder: 'https://janedoe.me', default: 'https://janedoe.me' },
-      { id: 'address', label: 'Street Address & City', type: 'text', placeholder: '123 Market St, San Francisco, CA', default: '742 Evergreen Terrace, Springfield' }
+      { id: 'website', label: 'Website', type: 'url', placeholder: 'https://example.com', default: 'https://example.com' },
+      { id: 'address', label: 'Street Address & City', type: 'text', placeholder: '123 Market St, San Francisco, CA', default: '12 Example Street, Example City' }
     ],
     compile(data) {
       const fn = `${data.firstName || ''} ${data.lastName || ''}`.trim() || 'Contact';
@@ -149,7 +149,7 @@ export const QR_WIZARDS = {
         'BEGIN:VCARD',
         'VERSION:3.0',
         `N:${escapeVcard(data.lastName || '')};${escapeVcard(data.firstName || '')};;;`,
-        `FN:${fn}`
+        `FN:${escapeVcard(fn)}`
       ];
 
       if (data.organization) lines.push(`ORG:${escapeVcard(data.organization)}`);

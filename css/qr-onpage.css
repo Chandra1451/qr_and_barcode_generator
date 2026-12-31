@@ -16,6 +16,8 @@
 .qrp-onpage :is(input,textarea)::placeholder { font-weight:400; color:var(--text-secondary); opacity:1; }
 .qrp-onpage [aria-invalid="true"] { border-color:var(--laser-text); }
 .qrp-onpage a { color:var(--accent-text); text-decoration:underline; }
+.qrp-more { margin-top:.9rem; }
+.qrp-more summary { cursor:pointer; font-weight:700; min-height:44px; display:flex; align-items:center; color:var(--accent-text); text-decoration:underline; }
 .qrp-actions,.qrp-downloads { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1rem; }
 .qrp-onpage button { min-height:44px; padding:.65rem .85rem; border:2px solid var(--border); border-radius:4px; background:var(--surface); color:var(--text-primary); font:700 .9rem var(--font-body); cursor:pointer; }
 .qrp-onpage .qrp-generate { background:var(--accent); color:var(--on-accent); }

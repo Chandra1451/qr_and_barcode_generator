@@ -1,7 +1,7 @@
-// Shared on-page QR tool (UCM-ONPAGE-02 group 2): markup for the Maps, Wi-Fi and WhatsApp QR pages.
+// Shared on-page QR tool (UCM-ONPAGE-02 group 2): markup for the Maps, Wi-Fi, WhatsApp and vCard QR pages.
 // Fields mirror the QR types in js/wizards/qr-wizards.js (same ids); labels here are the plain on-page wording.
 // The script (js/qr-onpage.js) turns the fields into the code's text with the studio's own compile().
-export const QR_ONPAGE_VERSION = '1.46';
+export const QR_ONPAGE_VERSION = '1.47';
 
 export const QR_ONPAGE = {
   'google-maps-location-qr-code-generator': {
@@ -39,6 +39,24 @@ export const QR_ONPAGE = {
     ],
     note: 'The code opens a WhatsApp chat with this number; the message is filled in, not sent.',
   },
+  // Fields marked `more` go in a box that starts closed, so the form stays short.
+  'vcard-qr-code-generator': {
+    wizard: 'vcard', prefix: 'vcard', name: 'vCard',
+    title: 'Make your vCard QR code',
+    help: 'Enter a name and at least one way to reach you. Leave out anything you don\'t want to share.',
+    fields: [
+      { id: 'firstName', label: 'First name', type: 'text', placeholder: 'e.g. Jane' },
+      { id: 'lastName', label: 'Last name', type: 'text', placeholder: 'e.g. Doe' },
+      { id: 'phone', label: 'Phone number with country code', type: 'text', placeholder: 'e.g. +1 555 019 2834', inputmode: 'tel' },
+      { id: 'email', label: 'Email', type: 'text', placeholder: 'e.g. jane@example.com', inputmode: 'email' },
+      { id: 'organization', label: 'Company', type: 'text', placeholder: 'e.g. Acme Inc', more: true },
+      { id: 'title', label: 'Job title', type: 'text', placeholder: 'e.g. Designer', more: true },
+      { id: 'website', label: 'Website', type: 'text', placeholder: 'e.g. https://example.com', inputmode: 'url', more: true },
+      { id: 'address', label: 'Address', type: 'text', placeholder: 'e.g. 12 Example Street, Example City', more: true },
+    ],
+    moreLabel: 'Add company, job title, website or address',
+    note: 'Anyone who scans the code can save these details. What you type stays in your browser.',
+  },
 };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -64,12 +82,16 @@ export function qrOnpageHtml(slug) {
   const c = QR_ONPAGE[slug];
   if (!c) return '';
   const p = c.prefix;
+  const more = c.fields.filter((f) => f.more);
+  const moreHtml = more.length
+    ? `\n            <details class="qrp-more" id="${p}-more"><summary>${esc(c.moreLabel)}</summary>\n            ${more.map((f) => fieldHtml(p, f)).join('\n            ')}\n            </details>`
+    : '';
   return `<section id="${p}-onpage" class="qrp-onpage" data-qr-onpage data-wizard="${c.wizard}" data-prefix="${p}" data-name="${esc(c.name)}" aria-labelledby="${p}-tool-title">
         <div class="qrp-heading"><h2 id="${p}-tool-title">${esc(c.title)}</h2><span>PNG &amp; SVG downloads</span></div>
         <div class="qrp-grid">
           <form id="${p}-form" novalidate>
             <p id="${p}-help">${esc(c.help)}</p>
-            ${c.fields.map((f) => fieldHtml(p, f)).join('\n            ')}
+            ${c.fields.filter((f) => !f.more).map((f) => fieldHtml(p, f)).join('\n            ')}${moreHtml}
             <div class="qrp-actions"><button id="${p}-generate" class="qrp-generate" type="submit" disabled>Make QR code</button><button id="${p}-example" type="button" disabled>Try an example</button></div>
           </form>
           <div class="qrp-result">

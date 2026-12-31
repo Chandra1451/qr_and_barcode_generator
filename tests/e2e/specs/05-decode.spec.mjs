@@ -214,6 +214,7 @@ test.describe('DEC-QR · every QR wizard encodes the right payload', () => {
     await studio.waitForStableRender();
     const text = await studio.decodePreview();
     expect(text).toContain('N:Lee\\, Jr.;Ann;;;');
+    expect(text).toContain('FN:Ann Lee\\, Jr.');
     expect(text).toContain('ORG:A\\;B Co');
     expect(text, 'RFC 2426 does not escape ":" in values').toContain('TITLE:Head: Design');
   });

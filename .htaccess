@@ -38,6 +38,9 @@
 
   # Development-only folders stay in git but are not part of the public site
   RewriteRule ^(tools|tests)(/|$) - [R=404,L]
+
+  # Development settings in the main folder: not part of the public site either (UCM-HIDE-01)
+  RewriteRule ^(package(-lock)?\.json|stryker\.config\.mjs)$ - [R=404,L]
 </IfModule>
 
 # 3. Default Character Encoding & Extended MIME Types

@@ -19,7 +19,7 @@ export const GUIDES = {
 /** By QR type (js/wizards/qr-wizards.js). */
 export const QR_GUIDES = {
   wifi: ['Wi-Fi QR', 'pages/wifi-qr-code-generator.html#guide-title'],
-  vcard: ['vCard QR', 'pages/vcard-qr-code-generator.html'],
+  vcard: ['vCard QR', 'pages/vcard-qr-code-generator.html#guide-title'],
   email: ['email QR', 'pages/email-qr-code-generator.html'],
   sms: ['SMS QR', 'pages/sms-qr-code-generator.html'],
   phone: ['phone call QR', 'pages/phone-call-qr-code-generator.html'],
