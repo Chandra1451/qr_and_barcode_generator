@@ -176,7 +176,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.13">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.41">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.42">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.3">
   <script type="module" src="js/core/site-nav.js?v=1.3"></script>
@@ -373,7 +373,7 @@
               </label>
               <select class="symbology-select-box" id="symbology-select"></select>
               <p class="symbology-meta-desc" id="symbology-desc"></p>
-              <a class="guide-link" id="code-guide" target="_blank" rel="noopener" title="Opens in a new tab" hidden></a>
+              <a class="guide-link" id="code-guide" target="_blank" rel="noopener" hidden><span class="guide-book" aria-hidden="true"></span> <span><span class="guide-name"></span> <span class="guide-note">Opens in a new tab</span></span></a>
             </div>
 
             <!-- Recent Code Recall Drawer -->
@@ -394,7 +394,7 @@
                 <span>QR code type</span>
               </label>
               <div class="qr-wizard-nav" id="qr-wizard-nav"></div>
-              <a class="guide-link" id="qr-guide" target="_blank" rel="noopener" title="Opens in a new tab" hidden></a>
+              <a class="guide-link" id="qr-guide" target="_blank" rel="noopener" hidden><span class="guide-book" aria-hidden="true"></span> <span><span class="guide-name"></span> <span class="guide-note">Opens in a new tab</span></span></a>
               <div id="wizard-form-container"></div>
               <details class="wizard-inside" id="wizard-inside">
                 <summary>What's inside this code (copy the text or link)</summary>
@@ -1727,6 +1727,6 @@
     };
   })();
   </script>
-  <script type="module" src="js/bundles/studio.js?v=3.74" onerror="ucmStudioFailed(this)"></script>
+  <script type="module" src="js/bundles/studio.js?v=3.75" onerror="ucmStudioFailed(this)"></script>
 </body>
 </html>

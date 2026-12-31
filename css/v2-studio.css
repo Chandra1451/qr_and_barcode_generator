@@ -711,24 +711,87 @@ h1, h2, h3, h4 {
   line-height: 1.45;
 }
 
+/* Guide link (UCM-GUIDE-LINK-02): a small booklet and a title, with no box, so it reads as something to open and not
+   as one of the generator's controls. The cover opens further on hover and focus. */
 .guide-link {
-  display: inline-block;
-  margin-top: 0.6rem;
-  padding: 0.45rem 0.8rem;
-  border: var(--border-ink);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.3rem 0.4rem 0.3rem 0;
   color: var(--text-primary);
-  font-size: 0.88rem;
-  font-weight: 700;
   text-decoration: none;
 }
 
 .guide-link[hidden] { display: none; }
-.guide-link:hover { background: var(--surface-alt); text-decoration: underline; }
-.guide-link:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
-#qr-guide { margin: 0 0 0.9rem; }
-@media (max-width: 768px) { .guide-link { padding: 0.7rem 0.9rem; } }
+#qr-guide { margin: 0.1rem 0 1rem; }
+
+.guide-book {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 44px;
+  margin-left: 2px;
+  perspective: 130px;
+}
+
+/* The page inside: white paper in both themes, with lines of text. */
+.guide-book::before,
+.guide-book::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid #0f1117;
+  border-radius: 1px 4px 4px 1px;
+}
+
+.guide-book::before {
+  background:
+    repeating-linear-gradient(#8b95a8 0 2px, transparent 2px 7px) 11px 9px / 15px 23px no-repeat,
+    #fff;
+  box-shadow: 2px 2px 0 #fff, 3px 3px 0 1px #0f1117;
+}
+
+/* The cover: a spine on the left and a white label with a few bars. */
+.guide-book::after {
+  background:
+    linear-gradient(90deg, #0f1117 0 2px, transparent 2px 4px, #0f1117 4px 5px, transparent 5px 7px, #0f1117 7px 10px, transparent 10px) 12px 11px / 10px 8px no-repeat,
+    linear-gradient(#fff, #fff) 9px 8px / 16px 14px no-repeat,
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 4px, transparent 4px),
+    var(--accent-fill);
+  transform: rotateY(-36deg);
+  transform-origin: left center;
+  transition: transform 0.22s ease-out;
+}
+
+.guide-name {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-text);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.guide-note {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.guide-link:hover .guide-name { color: var(--accent-text); }
+.guide-link:hover .guide-book::after,
+.guide-link:focus-visible .guide-book::after { transform: rotateY(-62deg); }
+.guide-link:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+
+[data-theme="dark"] .guide-book::before { box-shadow: 2px 2px 0 #c5cbd8; }
+
+@media (prefers-reduced-motion: reduce) { .guide-book::after { transition: none; } }
 
 /* --- Dynamic Controls Panel --- */
 .dynamic-controls-grid {

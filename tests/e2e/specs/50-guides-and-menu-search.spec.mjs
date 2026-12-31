@@ -18,7 +18,8 @@ test('GUIDE-01 every code type has a guide button to a real place on its own pag
     const link = page.locator('#code-guide');
     await expect(link, id).toBeVisible();
     await expect(link).toHaveAttribute('target', '_blank');
-    goes.push([id, await link.textContent(), await link.getAttribute('href')]);
+    await expect(link).toHaveAccessibleName(/^Read the .+ guide Opens in a new tab$/);
+    goes.push([id, await link.locator('.guide-name').textContent(), await link.getAttribute('href')]);
   }
   await page.locator('#symbology-select').selectOption('qr-code');
   await expect(page.locator('#code-guide')).toBeHidden();
@@ -27,7 +28,7 @@ test('GUIDE-01 every code type has a guide button to a real place on its own pag
     await page.locator(`#qr-wizard-nav [data-wizard="${type}"]`).click();
     const link = page.locator('#qr-guide');
     await expect(link, type).toBeVisible();
-    goes.push([type, await link.textContent(), await link.getAttribute('href')]);
+    goes.push([type, await link.locator('.guide-name').textContent(), await link.getAttribute('href')]);
   }
   await page.locator('#qr-wizard-nav [data-wizard="url"]').click();
   await expect(page.locator('#qr-guide')).toBeHidden();

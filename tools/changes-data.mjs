@@ -3,6 +3,7 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-31', items: [
+    'Studio: the link to each guide now looks like a small booklet and says that it opens in a new tab.',
     'Making many codes at once: for GS1 Data Matrix, the numbers tab now starts with a working GS1 example. Before, it started with "SKU-", which this code can\'t hold.',
   ] },
   { date: '2026-12-30', items: [
