@@ -333,7 +333,7 @@ const SEO_PAGES = [
       },
       {
         q: "Can I make Code 128 barcodes in bulk?",
-        a: "Yes, up to 200 at a time. Paste a column from Excel, open a CSV file, or make a numbered series in the <a href=\"./bulk-barcode-generator-excel.html\">bulk barcode generator</a>. Download the barcodes as a ZIP of images or as label sheets."
+        a: "Yes. In the <a href=\"./bulk-barcode-generator-excel.html\">bulk barcode generator</a>, paste a column from Excel or open a CSV file to make up to 200 at a time, or make a numbered series of up to 100. Download the barcodes as a ZIP of images or as label sheets."
       },
       {
         q: "Is this the same as GS1-128?",
