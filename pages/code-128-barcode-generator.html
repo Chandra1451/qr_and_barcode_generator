@@ -42,6 +42,7 @@
 
   <link rel="stylesheet" href="../css/v2-theme.css?v=3.13">
   <link rel="stylesheet" href="../css/v2-pages.css?v=3.13">
+  <link rel="stylesheet" href="../css/barcode-onpage.css?v=1.44">
 
   <script>
     (function () {
@@ -79,6 +80,30 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I turn text into a barcode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Type your text and Code 128 turns it into bars. A scanner gives back the same text. You can use English letters, numbers, spaces and common punctuation, but not accented letters, emoji or other alphabets. Keep it short, because every character makes the barcode wider. With 0.25 mm bars, \"SHELF-A12\" is about 34 mm wide and \"Batch 42, packed 3 March\" is about 75 mm, plus the margins. For longer text, use a Data Matrix or QR code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I put a link in a barcode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can, but a QR code is usually the better choice. With 0.25 mm bars, even https://example.com makes a Code 128 barcode about 61 mm wide, and most web addresses are longer. A barcode scanner will often just type the address out instead of opening it. If people will scan it with a phone, <a href=\"../index.html?symbology=qr-code\">make a QR code from your link</a>."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make Code 128 barcodes in bulk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, up to 200 at a time. Paste a column from Excel, open a CSV file, or make a numbered series in the <a href=\"./bulk-barcode-generator-excel.html\">bulk barcode generator</a>. Download the barcodes as a ZIP of images or as label sheets."
+      }
+    },
     {
       "@type": "Question",
       "name": "Is this the same as GS1-128?",
@@ -264,9 +289,30 @@
         Logistics & Shipping
       </div>
       <h1 class="hero-title">Free Code 128 Barcode Generator</h1>
-      <p class="hero-lead">Make a Code 128 barcode for SKUs, bin locations, shipping and warehouse labels. It takes letters, numbers and punctuation, packs long numbers compactly, and adds its check character for you.</p>
+      <p class="hero-lead">Make a Code 128 barcode, often just called a 128 barcode, for SKUs, bin locations, shipping and warehouse labels. It takes letters, numbers and punctuation, packs long numbers compactly, and adds its check character for you.</p>
+      <section id="c128-onpage" class="bc-onpage" data-bc-onpage data-generator="code-128" data-prefix="c128" data-name="Code 128" data-kind="line" data-full-length="0" data-start-hint="Enter some text to begin." data-wrong-characters="Use English letters, numbers, spaces and common punctuation. Accented letters, curly quotes and emoji don't work in this barcode." aria-labelledby="c128-tool-title">
+        <div class="bc-onpage-heading"><h2 id="c128-tool-title">Make your Code 128 barcode</h2><span>SVG &amp; PNG downloads</span></div>
+        <div class="bc-onpage-grid">
+          <form id="c128-form" novalidate>
+            <label for="c128-number">Text or number</label>
+            <p id="c128-help">Letters, numbers, spaces and common punctuation. The check character is added for you.</p>
+            <input id="c128-number" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="c128-help c128-status" placeholder="e.g. SHELF-A12">
+            <div class="bc-actions"><button id="c128-generate" class="bc-generate" type="submit" disabled>Generate barcode</button><button id="c128-example" type="button" disabled>Try an example</button></div>
+          </form>
+          <div class="bc-result">
+            <div id="c128-preview" class="bc-preview" aria-label="Barcode preview"><p>Your barcode will appear here.</p></div>
+            <button type="button" id="c128-size" class="bc-size" aria-pressed="false" disabled>Show printed size</button>
+            <p id="c128-status" class="bc-status" role="status" aria-live="polite" aria-atomic="true">Enter some text to begin.</p>
+            <div class="bc-downloads" aria-label="Barcode downloads"><button type="button" data-bc-export="svg" disabled>Download SVG</button><button type="button" data-bc-export="png2" disabled>PNG 2×</button><button type="button" data-bc-export="png4" disabled>PNG 4×</button></div>
+            <div class="bc-check"><button type="button" id="c128-check" disabled>Check it scans</button><p id="c128-check-result" class="scan-check-output" role="status" aria-live="polite" hidden></p></div>
+            <p class="bc-print-help">Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run.</p>
+          </div>
+        </div>
+        <p id="c128-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=code-128">open the full studio</a>. The printing guide is below.</p>
+      </section>
+      <script type="module" src="../js/bundles/barcode-onpage.js?v=1.44"></script>
       
-      <a href="../index.html?symbology=code-128" class="cta-launch-btn">
+      <a href="../index.html?symbology=code-128" class="bc-full-studio">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="5 3 19 12 5 21 5 3"></polygon>
         </svg>
@@ -290,7 +336,7 @@
   
     <div class="spec-row">
       <dt class="spec-key">Characters</dt>
-      <dd class="spec-val">All 128 ASCII characters: letters, digits, punctuation and spaces</dd>
+      <dd class="spec-val">English letters, digits, spaces and common punctuation</dd>
     </div>
   
     <div class="spec-row">
@@ -368,9 +414,9 @@
         <div class="guide-block guide-steps">
           <h3>Step by step</h3>
           <ol>
-            <li>Open the full studio from this page; Code 128 is selected.</li>
-            <li>Type the SKU, location or number exactly as your system stores it. Letters, digits, spaces and punctuation all work; the check character is added for you.</li>
-            <li>Download <strong>SVG</strong> or <strong>EPS</strong> for label software, <strong>PNG</strong> for documents, or print <strong>Avery label sheets</strong> straight from the studio.</li>
+            <li>Type the SKU, location or number in the tool above, exactly as your system stores it. Letters, digits, spaces and punctuation all work; the check character is added for you.</li>
+            <li>Choose <strong>Generate barcode</strong>, then download <strong>SVG</strong> for label software or <strong>PNG</strong> for documents.</li>
+            <li>For <strong>EPS</strong>, <strong>Avery label sheets</strong> or a different bar height, open the full studio from this page; Code 128 is selected.</li>
             <li>Print one label on the real printer and stock, and scan it with the scanner that will read it, before printing the rest.</li>
           </ol>
           <a href="../index.html?symbology=code-128" class="guide-cta">Open the Code 128 generator &rarr;</a>
@@ -378,9 +424,9 @@
         <div class="guide-block">
           <h3>Printing &amp; size</h3>
           <ul>
-            <li><strong>Label printers:</strong> set the narrow bar to whole printer dots. On a 203 dpi printer that is 2 dots (0.250 mm); on a 300 dpi printer, 3 dots (0.254 mm). The studio's SVG uses 0.353 mm bars, about 2.8 dots at 203 dpi, so set the module width in your label software rather than stretching the image.</li>
+            <li><strong>Label printers:</strong> set the narrow bar to whole printer dots. On a 203 dpi printer that is 2 dots (0.250 mm); on a 300 dpi printer, 3 dots (0.254 mm). The SVG uses 0.353 mm bars, about 2.8 dots at 203 dpi, so set the module width in your label software rather than stretching the image.</li>
             <li><strong>Quiet zone:</strong> keep clear space on each side of at least 10 bar widths or 0.25 inch, whichever is greater.</li>
-            <li><strong>Height:</strong> at least 15% of the barcode's length or 0.25 inch, whichever is greater. The studio starts at 35 mm.</li>
+            <li><strong>Height:</strong> at least 15% of the barcode's length or 0.25 inch, whichever is greater. The tool above uses 22.85 mm; in the studio you can set it.</li>
             <li><strong>Length:</strong> each character adds 11 bar widths, so long values make long barcodes; at 0.25 mm bars a 10-character SKU is about 36 mm plus the quiet zones.</li>
             <li><strong>Laser and inkjet printers:</strong> turn off toner saving and print at the printer's highest resolution.</li>
           </ul>
@@ -446,6 +492,36 @@
       <div class="faq-accordion">
         
     <details class="faq-item" open>
+      <summary class="faq-question">
+        <span>Can I turn text into a barcode?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes. Type your text and Code 128 turns it into bars. A scanner gives back the same text. You can use English letters, numbers, spaces and common punctuation, but not accented letters, emoji or other alphabets. Keep it short, because every character makes the barcode wider. With 0.25 mm bars, "SHELF-A12" is about 34 mm wide and "Batch 42, packed 3 March" is about 75 mm, plus the margins. For longer text, use a Data Matrix or QR code.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Can I put a link in a barcode?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>You can, but a QR code is usually the better choice. With 0.25 mm bars, even https://example.com makes a Code 128 barcode about 61 mm wide, and most web addresses are longer. A barcode scanner will often just type the address out instead of opening it. If people will scan it with a phone, <a href="../index.html?symbology=qr-code">make a QR code from your link</a>.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Can I make Code 128 barcodes in bulk?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes, up to 200 at a time. Paste a column from Excel, open a CSV file, or make a numbered series in the <a href="./bulk-barcode-generator-excel.html">bulk barcode generator</a>. Download the barcodes as a ZIP of images or as label sheets.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
       <summary class="faq-question">
         <span>Is this the same as GS1-128?</span>
         <span class="faq-icon">▼</span>

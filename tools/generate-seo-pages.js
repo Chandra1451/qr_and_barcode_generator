@@ -305,10 +305,10 @@ const SEO_PAGES = [
     metaTitle: 'Free Code 128 Barcode Generator Online: SVG, PNG, EPS',
     metaDescription: 'Generate Code 128 barcodes online for SKUs, shipping and warehouse labels. Letters, numbers and symbols; the check character is added for you. SVG, PNG, EPS.',
     h1: 'Free Code 128 Barcode Generator',
-    lead: "Make a Code 128 barcode for SKUs, bin locations, shipping and warehouse labels. It takes letters, numbers and punctuation, packs long numbers compactly, and adds its check character for you.",
+    lead: "Make a Code 128 barcode, often just called a 128 barcode, for SKUs, bin locations, shipping and warehouse labels. It takes letters, numbers and punctuation, packs long numbers compactly, and adds its check character for you.",
     technicalSpec: {
       standard: "ISO/IEC 15417",
-      characters: "All 128 ASCII characters: letters, digits, punctuation and spaces",
+      characters: "English letters, digits, spaces and common punctuation",
       subsets: "A, B and C chosen automatically; long runs of digits are packed two per symbol",
       checkCharacter: "Mod-103, added automatically",
       notSupported: "GS1-128 (the generator does not add the FNC1 character it needs)",
@@ -323,6 +323,18 @@ const SEO_PAGES = [
       "Amazon FNSKU labels (Amazon uses Code 128 for them)"
     ],
     faqs: [
+      {
+        q: "Can I turn text into a barcode?",
+        a: "Yes. Type your text and Code 128 turns it into bars. A scanner gives back the same text. You can use English letters, numbers, spaces and common punctuation, but not accented letters, emoji or other alphabets. Keep it short, because every character makes the barcode wider. With 0.25 mm bars, \"SHELF-A12\" is about 34 mm wide and \"Batch 42, packed 3 March\" is about 75 mm, plus the margins. For longer text, use a Data Matrix or QR code."
+      },
+      {
+        q: "Can I put a link in a barcode?",
+        a: "You can, but a QR code is usually the better choice. With 0.25 mm bars, even https://example.com makes a Code 128 barcode about 61 mm wide, and most web addresses are longer. A barcode scanner will often just type the address out instead of opening it. If people will scan it with a phone, <a href=\"../index.html?symbology=qr-code\">make a QR code from your link</a>."
+      },
+      {
+        q: "Can I make Code 128 barcodes in bulk?",
+        a: "Yes, up to 200 at a time. Paste a column from Excel, open a CSV file, or make a numbered series in the <a href=\"./bulk-barcode-generator-excel.html\">bulk barcode generator</a>. Download the barcodes as a ZIP of images or as label sheets."
+      },
       {
         q: "Is this the same as GS1-128?",
         a: "No. GS1-128 is Code 128 with a special FNC1 character and GS1 data fields, used on retail supply-chain cartons and pallets. This generator makes plain Code 128 and does not add FNC1, so don't use it where a customer asks for GS1-128."
@@ -2864,15 +2876,15 @@ const GUIDES = {
   "code-128-barcode-generator": {
     "title": "How to make, print and test a Code 128 label",
     "howTo": [
-      "Open the full studio from this page; Code 128 is selected.",
-      "Type the SKU, location or number exactly as your system stores it. Letters, digits, spaces and punctuation all work; the check character is added for you.",
-      "Download <strong>SVG</strong> or <strong>EPS</strong> for label software, <strong>PNG</strong> for documents, or print <strong>Avery label sheets</strong> straight from the studio.",
+      "Type the SKU, location or number in the tool above, exactly as your system stores it. Letters, digits, spaces and punctuation all work; the check character is added for you.",
+      "Choose <strong>Generate barcode</strong>, then download <strong>SVG</strong> for label software or <strong>PNG</strong> for documents.",
+      "For <strong>EPS</strong>, <strong>Avery label sheets</strong> or a different bar height, open the full studio from this page; Code 128 is selected.",
       "Print one label on the real printer and stock, and scan it with the scanner that will read it, before printing the rest."
     ],
     "print": [
-      "<strong>Label printers:</strong> set the narrow bar to whole printer dots. On a 203 dpi printer that is 2 dots (0.250 mm); on a 300 dpi printer, 3 dots (0.254 mm). The studio's SVG uses 0.353 mm bars, about 2.8 dots at 203 dpi, so set the module width in your label software rather than stretching the image.",
+      "<strong>Label printers:</strong> set the narrow bar to whole printer dots. On a 203 dpi printer that is 2 dots (0.250 mm); on a 300 dpi printer, 3 dots (0.254 mm). The SVG uses 0.353 mm bars, about 2.8 dots at 203 dpi, so set the module width in your label software rather than stretching the image.",
       "<strong>Quiet zone:</strong> keep clear space on each side of at least 10 bar widths or 0.25 inch, whichever is greater.",
-      "<strong>Height:</strong> at least 15% of the barcode's length or 0.25 inch, whichever is greater. The studio starts at 35 mm.",
+      "<strong>Height:</strong> at least 15% of the barcode's length or 0.25 inch, whichever is greater. The tool above uses 22.85 mm; in the studio you can set it.",
       "<strong>Length:</strong> each character adds 11 bar widths, so long values make long barcodes; at 0.25 mm bars a 10-character SKU is about 36 mm plus the quiet zones.",
       "<strong>Laser and inkjet printers:</strong> turn off toner saving and print at the printer's highest resolution."
     ],

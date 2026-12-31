@@ -1,31 +1,31 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js c6ee0ee690506c4bb5d8e0019f551fb110921b985a0d2bd2168add407e3e1ee5
+// source js/barcode-onpage.js 1ad99b58a8c1b357fbd47fc1bbf1ca3f9f8ef6f4bdc67803007fb5f1a2aaf92f
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js daf07bac9003f5e2ce88c417c14136a449a08ab2de0e68ccd8dfac1dbf0bd0f2
-// source js/core/gs1-fields.js 84fdb97bef532ae3c526fafadb45d5ca783823ac2f794b3113770bde61075abe
-// source js/core/gs1-text.js bef95534c281f2cf05ab7fdc5b8ce975b5adc355b8149bcfcf9513411e4094e3
+// source js/core/engine.js 3b3708799de83f6ff33d42710d5212650b1afb1c2cc981151ba5f5dfe898ed0c
+// source js/core/gs1-fields.js bd0798493ec250f4f4eef01a708b1dc3818f9a7f7e61f923afee029bf1bab75f
+// source js/core/gs1-text.js c71fff9e0b8c8ac625933c93a9d7b5b9b7413dbf770b4704e24c92dfd0f328ae
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/core/size-marks.js a0cbaf2175eba3fccbd442ec5e4e4db48068e0f7d5f04dffb25a48bf0a1bd70f
+// source js/core/size-marks.js 66f837f81d780e3f363b33c88c8336b663a219db9a725dd4e32941efc5a24c64
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 3dd0b2e5d9c10925b7b42c6dedb70cb5d8915f3cecacd9d776367f28ce4b57e8
+// source js/export/image-exporter.js b56bac5953197300298403f6972c8d45482cc7a1fda7a573be6c53cee79dbc8b
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js ac3f81c5a4b342f7fb9f50f6e4be1ec56def0b33fcd1a037e41bb7dd29780f9e
+// source js/generators/2d/gs1-data-matrix.js d12823a7da57f0da730f8a2dc6a363e0dbb0b1deeaf3b047f4ba6cac336f6a9f
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 92877469254e57fa704f957d4b3e55498bc86d758fabff0a22e60fad62548fa9
-// source js/generators/registry.js 5c17e39718f79638a7cd4d7ee5a7d16a3510bfb7603278d5d5b6cc9fe0c045cb
-// source js/generators/retail/ean-13.js 56373d07f184228c53baec4097ea0590e638ec9008605c034484d49490993851
-// source js/generators/retail/isbn.js 03a0a854b2aa56a9930b85cf7adc3e5e44b02389716c3222210cfef3d95c6fe5
-// source js/generators/retail/upc-a.js 251e7f2045cf306eb46c26eec2e6bf7d0b4f67bd29bb3aae1fed03a942b5ba18
+// source js/generators/logistics/itf-14.js 33e8dd252be97367c9be801cb3f400dc54afca48da90fee253990316589845f5
+// source js/generators/registry.js 65e7c4aa9f6a7094fc2659a64cf9a7326e2ee0159d7c00fdde88a0df844de945
+// source js/generators/retail/ean-13.js 36a564fbd16f30b5e586117601529e9e24f8109878f93ab4a6066c67f60232a8
+// source js/generators/retail/isbn.js 96fdf821381917c5ef64d9764635a717d0b12da9f99927f94dbd14f3e1238b37
+// source js/generators/retail/upc-a.js a5036804722f83e9b81a4c7de2915e0918cfd8010d4496224a9aa17e91bcf838
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js 3a094c7c934805ad759bfbf7f579437480a9f1c633d4b11a4297c99356345d05
-// code dd9849edb820bf80273cfcb126e471a76447ef019d3cef6f138fa342c62f1a66
+// source js/reader/scan-check.js fdee22a7edeb0188b5dc8ddb546fc9218e002ddcd182f7a7497b8d50c0a15f3f
+// code 543f5679d9eabf479ce1bb8e298a5e1892658199ac072a3c0dfdbfc953440bf2
 // js/generators/2d/qr-code.js
 var qr_code_default = {
   id: "qr-code",
@@ -2456,6 +2456,7 @@ function setup(section) {
   const fullLength = Number(section.dataset.fullLength);
   const startHint = section.dataset.startHint;
   const isText = section.dataset.kind === "text";
+  const isLine = section.dataset.kind === "line";
   const insideBox = section.querySelector(`#${p}-inside-box`);
   const inside = section.querySelector(`#${p}-inside`);
   const el = (id) => section.querySelector(`#${p}-${id}`);
@@ -2509,7 +2510,7 @@ function setup(section) {
     disableDownloads();
     clearPreview();
     if (insideBox) insideBox.hidden = true;
-    status.textContent = input.value ? `${isText ? "Text" : "Number"} changed. Generate to check it and update the preview.` : startHint;
+    status.textContent = input.value ? `${isText || isLine ? "Text" : "Number"} changed. Generate to check it and update the preview.` : startHint;
     generateButton.disabled = false;
     preview.removeAttribute("aria-busy");
   }
@@ -2535,7 +2536,7 @@ function setup(section) {
     const validation = engine.validate(generator, payload);
     if (!validation.valid) {
       input.setAttribute("aria-invalid", "true");
-      status.textContent = isText ? "Enter the text to encode." : validation.error;
+      status.textContent = isText || isLine && !payload ? "Enter the text to encode." : section.dataset.wrongCharacters || validation.error;
       input.focus();
       return;
     }
@@ -2566,6 +2567,9 @@ function setup(section) {
         canvas.setAttribute("aria-label", `${name} code`);
         inside.textContent = payload;
         insideBox.hidden = false;
+        status.textContent = `${isExample ? "Demonstration only. " : ""}Ready to download.`;
+      } else if (isLine) {
+        canvas.setAttribute("aria-label", `${name} barcode: ${payload}`);
         status.textContent = `${isExample ? "Demonstration only. " : ""}Ready to download.`;
       } else {
         const printed = fullNumber(payload);

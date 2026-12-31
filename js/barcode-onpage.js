@@ -1,13 +1,13 @@
 // Shared on-page barcode tool (UCM-ONPAGE-02). Each <section data-bc-onpage data-generator="…"> on a page becomes
 // a small generator that reuses the studio's format rules, check digits, renderer and exporters.
 // Markup: tools/barcode-onpage-template.mjs. Behaviour matches the original EAN-13 tool (spec 18).
-import { getGenerator } from './generators/registry.js?v=3.74';
-import { engine } from './core/engine.js?v=3.74';
-import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.74';
-import { mountSizeMarks } from './core/size-marks.js?v=3.74';
-import { mountIsbnPrice } from './core/isbn-price.js?v=3.74';
-import { mountGs1Fields } from './core/gs1-fields.js?v=3.74';
-import { mountScanCheck } from './reader/scan-check.js?v=3.74';
+import { getGenerator } from './generators/registry.js?v=3.76';
+import { engine } from './core/engine.js?v=3.76';
+import { exportHighResPng, exportVectorSvg } from './export/image-exporter.js?v=3.76';
+import { mountSizeMarks } from './core/size-marks.js?v=3.76';
+import { mountIsbnPrice } from './core/isbn-price.js?v=3.76';
+import { mountGs1Fields } from './core/gs1-fields.js?v=3.76';
+import { mountScanCheck } from './reader/scan-check.js?v=3.76';
 
 const options = Object.freeze({ scale: 3, height: 22.85, padding: 10, includetext: true, barcolor: '#000000', backgroundcolor: '#ffffff' });
 
@@ -20,6 +20,8 @@ function setup(section) {
   const startHint = section.dataset.startHint;
   // Text formats (PDF417, Data Matrix): several lines, no check digit, "What's inside this code" shown.
   const isText = section.dataset.kind === 'text';
+  // Code 128: one line of text. The text is printed under the bars, so there is no "What's inside this code".
+  const isLine = section.dataset.kind === 'line';
   const insideBox = section.querySelector(`#${p}-inside-box`);
   const inside = section.querySelector(`#${p}-inside`);
   const el = (id) => section.querySelector(`#${p}-${id}`);
@@ -81,7 +83,7 @@ function setup(section) {
     disableDownloads();
     clearPreview();
     if (insideBox) insideBox.hidden = true;
-    status.textContent = input.value ? `${isText ? 'Text' : 'Number'} changed. Generate to check it and update the preview.` : startHint;
+    status.textContent = input.value ? `${isText || isLine ? 'Text' : 'Number'} changed. Generate to check it and update the preview.` : startHint;
     generateButton.disabled = false;
     preview.removeAttribute('aria-busy');
   }
@@ -110,7 +112,7 @@ function setup(section) {
     const validation = engine.validate(generator, payload);
     if (!validation.valid) {
       input.setAttribute('aria-invalid', 'true');
-      status.textContent = isText ? 'Enter the text to encode.' : validation.error;
+      status.textContent = isText || (isLine && !payload) ? 'Enter the text to encode.' : section.dataset.wrongCharacters || validation.error;
       input.focus();
       return;
     }
@@ -142,6 +144,9 @@ function setup(section) {
         canvas.setAttribute('aria-label', `${name} code`);
         inside.textContent = payload;
         insideBox.hidden = false;
+        status.textContent = `${isExample ? 'Demonstration only. ' : ''}Ready to download.`;
+      } else if (isLine) {
+        canvas.setAttribute('aria-label', `${name} barcode: ${payload}`);
         status.textContent = `${isExample ? 'Demonstration only. ' : ''}Ready to download.`;
       } else {
         const printed = fullNumber(payload);

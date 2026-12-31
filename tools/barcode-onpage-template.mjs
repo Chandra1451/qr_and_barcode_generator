@@ -5,7 +5,7 @@
 // The pages load js/bundles/barcode-onpage.js, built from js/barcode-onpage.js by tools/build-bundles.mjs (UCM-LOAD-02).
 import { PRICE_CHOICES } from '../js/core/isbn-price.js';
 
-export const BARCODE_ONPAGE_VERSION = '1.42';
+export const BARCODE_ONPAGE_VERSION = '1.44';
 
 // Print note for the number formats (group 1). Text formats (group 3) give their own `printNote`.
 const NUMBER_PRINT_NOTE = 'Black bars on white. Bar height: 22.85 mm. SVG keeps physical dimensions; PNG includes print-resolution metadata. Preview is scaled to fit. Test a printed sample before a production run.';
@@ -65,6 +65,18 @@ export const BARCODE_ONPAGE = {
     startHint: 'Enter some text to begin.',
     printNote: 'Black on white. SVG keeps physical dimensions. Leave a blank margin of at least 1 module on every side. Scan a printed sample before a production run.',
   },
+  // One line of text, no check digit to type; the text prints under the bars.
+  'code-128-barcode-generator': {
+    generator: 'code-128', prefix: 'c128', name: 'Code 128', kind: 'line',
+    title: 'Make your Code 128 barcode',
+    label: 'Text or number',
+    help: 'Letters, numbers, spaces and common punctuation. The check character is added for you.',
+    placeholder: 'e.g. SHELF-A12',
+    inputmode: 'text',
+    wrongCharacters: 'Use English letters, numbers, spaces and common punctuation. Accented letters, curly quotes and emoji don\'t work in this barcode.',
+    note: '',
+    startHint: 'Enter some text to begin.',
+  },
   // Four boxes instead of one (js/core/gs1-fields.js). Sources: projects/universalcodemaker/80_growth/sources/gs1-data-matrix.md.
   'gs1-data-matrix-generator': {
     generator: 'gs1-data-matrix', prefix: 'gs1dm', name: 'GS1 Data Matrix', kind: 'gs1',
@@ -110,8 +122,8 @@ export function barcodeOnpageHtml(slug) {
   const describedBy = [`${p}-help`, c.note ? `${p}-format-help` : '', `${p}-status`].filter(Boolean).join(' ');
   const field = isText
     ? `<textarea id="${p}-number" rows="4" autocomplete="off" spellcheck="false" aria-describedby="${describedBy}" placeholder="${c.placeholder}"></textarea>`
-    : `<input id="${p}-number" type="text" inputmode="${c.inputmode}" autocomplete="off" spellcheck="false" aria-describedby="${describedBy}" placeholder="${c.placeholder}">`;
-  return `<section id="${p}-onpage" class="bc-onpage" data-bc-onpage data-generator="${c.generator}" data-prefix="${p}" data-name="${c.name}" data-kind="${c.kind || 'number'}" data-full-length="${c.fullLength || 0}" data-start-hint="${c.startHint}" aria-labelledby="${p}-tool-title">
+    : `<input id="${p}-number" type="text" inputmode="${c.inputmode}" autocomplete="off"${c.kind === 'line' ? ' autocapitalize="none"' : ''} spellcheck="false" aria-describedby="${describedBy}" placeholder="${c.placeholder}">`;
+  return `<section id="${p}-onpage" class="bc-onpage" data-bc-onpage data-generator="${c.generator}" data-prefix="${p}" data-name="${c.name}" data-kind="${c.kind || 'number'}" data-full-length="${c.fullLength || 0}" data-start-hint="${c.startHint}"${c.wrongCharacters ? ` data-wrong-characters="${c.wrongCharacters}"` : ''} aria-labelledby="${p}-tool-title">
         <div class="bc-onpage-heading"><h2 id="${p}-tool-title">${c.title}</h2><span>SVG &amp; PNG downloads</span></div>
         <div class="bc-onpage-grid">
           <form id="${p}-form" novalidate>

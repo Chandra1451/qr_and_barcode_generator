@@ -114,6 +114,14 @@
           },
           {
             "@type": "Question",
+            "name": "How do I turn a link (URL) into a QR code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose Website URL as the QR code type, paste your link, and download the code as SVG or PNG. If you leave out https://, it is added for you. Open the link once before you print, because the address can't be changed afterwards. A shorter address also makes a simpler code, which is easier to scan at a small size."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Do the QR codes expire?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -134,6 +142,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes, by swapping the code and background colours, but many scanners can't read light codes on a dark background. The studio warns you when you do it. If your design is dark, put a normal dark code on a white panel instead. Our own scanner also tries inverted colours, so a pass there doesn't mean every phone will read it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make a QR code with a transparent background?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Open \"QR styling, colours and logo\", turn on Transparent Background, and download SVG or PNG. Whatever you place the code on will show through. Put it on a plain, light area and keep the space around it empty. A photo or a dark colour behind the code can stop it scanning. The studio's contrast reading assumes a white background, so scan the code again on your finished design."
             }
           },
           {
@@ -1080,6 +1096,10 @@
               <p>Yes. Every format, download size and label sheet is free to use, with no sign-up and no watermark. The site is paid for by advertising and affiliate links.</p>
             </details>
             <details>
+              <summary>How do I turn a link (URL) into a QR code?</summary>
+              <p>Choose Website URL as the QR code type, paste your link, and download the code as SVG or PNG. If you leave out https://, it is added for you. Open the link once before you print, because the address can&#39;t be changed afterwards. A shorter address also makes a simpler code, which is easier to scan at a small size.</p>
+            </details>
+            <details>
               <summary>Do the QR codes expire?</summary>
               <p>The codes themselves don&#39;t expire. They are static: your link or text is stored in the code, not behind a redirect service, so nothing on our side can make them stop working. The page or number a code points to can still change or go offline; to change what a code says, make a new one. More on this: <a href="pages/static-vs-dynamic-qr-codes.html">static vs dynamic QR codes</a>.</p>
             </details>
@@ -1090,6 +1110,10 @@
             <details>
               <summary>Can I make an inverted (white on black) QR code?</summary>
               <p>Yes, by swapping the code and background colours, but many scanners can&#39;t read light codes on a dark background. The studio warns you when you do it. If your design is dark, put a normal dark code on a white panel instead. Our own scanner also tries inverted colours, so a pass there doesn&#39;t mean every phone will read it.</p>
+            </details>
+            <details>
+              <summary>Can I make a QR code with a transparent background?</summary>
+              <p>Yes. Open "QR styling, colours and logo", turn on Transparent Background, and download SVG or PNG. Whatever you place the code on will show through. Put it on a plain, light area and keep the space around it empty. A photo or a dark colour behind the code can stop it scanning. The studio&#39;s contrast reading assumes a white background, so scan the code again on your finished design.</p>
             </details>
             <details>
               <summary>Is my data uploaded anywhere?</summary>
@@ -1727,6 +1751,6 @@
     };
   })();
   </script>
-  <script type="module" src="js/bundles/studio.js?v=3.74" onerror="ucmStudioFailed(this)"></script>
+  <script type="module" src="js/bundles/studio.js?v=3.76" onerror="ucmStudioFailed(this)"></script>
 </body>
 </html>

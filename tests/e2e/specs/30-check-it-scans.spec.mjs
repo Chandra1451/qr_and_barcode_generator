@@ -100,6 +100,7 @@ for (const [label, path] of [
   ['EAN-13', '/pages/ean-13-barcode-generator.html'],
   ['UPC-A', '/pages/upc-a-barcode-generator.html'],
   ['ISBN', '/pages/isbn-book-barcode-generator.html'],
+  ['Code 128', '/pages/code-128-barcode-generator.html'],
   ['Data Matrix', '/pages/data-matrix-generator.html'],
   ['PDF417', '/pages/pdf417-barcode-generator.html'],
   ['Wi-Fi QR', '/pages/wifi-qr-code-generator.html'],

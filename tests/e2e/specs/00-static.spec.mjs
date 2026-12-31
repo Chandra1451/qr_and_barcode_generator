@@ -701,11 +701,11 @@ test.describe('STATIC-BUNDLE · combined scripts match their sources', () => {
     expect(ALL_PAGES.filter((p) => p !== 'index.html' && scriptsOf(p).includes(STUDIO_BUNDLE))).toEqual([]);
   });
 
-  test('STATIC-BUNDLE-02 the six barcode pages load the combined file once and none of its source files', () => {
+  test('STATIC-BUNDLE-02 the seven barcode pages load the combined file once and none of its source files', () => {
     const sources = [...sourcesOf(ENTRY)];
     const pages = ALL_PAGES.filter((p) => htmlOf[p].includes('data-bc-onpage '));
     expect(pages.map((p) => path.posix.basename(p, '.html')).sort()).toEqual([
-      'data-matrix-generator', 'ean-13-barcode-generator', 'gs1-data-matrix-generator', 'isbn-book-barcode-generator', 'pdf417-barcode-generator', 'upc-a-barcode-generator',
+      'code-128-barcode-generator', 'data-matrix-generator', 'ean-13-barcode-generator', 'gs1-data-matrix-generator', 'isbn-book-barcode-generator', 'pdf417-barcode-generator', 'upc-a-barcode-generator',
     ]);
     for (const p of pages) {
       const scripts = scriptsOf(p);
@@ -892,11 +892,12 @@ test('STATIC-DM-01 the Data Matrix page has its guide, eight FAQs in page and st
   expect(html).toContain('codereader/basic_2d/datamatrix.jsp');
 });
 
-test('STATIC-C128-01 the Code 128 page has its guide, six FAQs in page and structured data, and the two printing sources (UCM-IMP-05 phase 2, page 4)', () => {
+test('STATIC-C128-01 the Code 128 page has its guide, nine FAQs in page and structured data, and the two printing sources (UCM-IMP-05 phase 2, page 4)', () => {
   const html = readSiteFile('pages/code-128-barcode-generator.html');
   expect(html).toContain('class="guide-card"');
-  expect((html.match(/class="faq-item"/g) || []).length).toBe(6);
-  expect((html.match(/"@type": "Question"/g) || []).length).toBe(6);
+  expect((html.match(/class="faq-item"/g) || []).length).toBe(9);
+  expect((html.match(/"@type": "Question"/g) || []).length).toBe(9);
+  expect(html, 'the tool takes printable characters only').not.toContain('All 128 ASCII characters');
   expect(html).toContain('https://www.precisionid.com/code-128-faq/');
   expect(html).toContain('tec-it.com/en/support/faq/barcode/printing-decoding');
 });
@@ -951,7 +952,7 @@ test('STATIC-WORD-02 static vs dynamic guide and keyword wording: homepage quest
   const faq = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .flatMap((m) => JSON.parse(m[1])['@graph'] || [JSON.parse(m[1])]).find((n) => n['@type'] === 'FAQPage');
   const data = new Map(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]));
-  for (const q of ['Do the QR codes expire?', 'Are the QR codes customizable?', 'Can I make an inverted (white on black) QR code?']) {
+  for (const q of ['How do I turn a link (URL) into a QR code?', 'Can I make a QR code with a transparent background?', 'Do the QR codes expire?', 'Are the QR codes customizable?', 'Can I make an inverted (white on black) QR code?']) {
     expect(shown.get(q), `${q} on the page`).toBeTruthy();
     expect(data.get(q), `${q} in structured data`).toBe(shown.get(q));
   }

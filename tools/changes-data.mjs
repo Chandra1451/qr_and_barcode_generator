@@ -3,6 +3,8 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2026-12-31', items: [
+    'The <a href="pages/code-128-barcode-generator.html">Code 128 page</a> now has its own barcode maker, with SVG and PNG downloads. It also answers how to turn text or a link into a barcode. The page said our tool takes all 128 ASCII characters; it takes the ones you can type and print, so we corrected that.',
+    'The <a href="index.html#how-it-works">homepage questions</a> now cover turning a link into a QR code, and QR codes with a transparent background.',
     'Making many codes at once: for GS1 Data Matrix, the numbers tab now starts with a working GS1 example. Before, it started with "SKU-", which this code can\'t hold.',
   ] },
   { date: '2026-12-30', items: [
