@@ -3,38 +3,38 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js e920d37000f2a6179144ccfe883df59e7fbcc0b04400cd571a36d848f0418da9
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 3b3708799de83f6ff33d42710d5212650b1afb1c2cc981151ba5f5dfe898ed0c
-// source js/core/gs1-text.js c71fff9e0b8c8ac625933c93a9d7b5b9b7413dbf770b4704e24c92dfd0f328ae
-// source js/core/guide-links.js 5c5d49cbc6f083800edd085c5136bbf312b49c5ad40904fe5867598ab0996003
+// source js/core/engine.js f0328ef0b626e7eff8972627a805e495541e39986ca589d960fd357963e87ede
+// source js/core/gs1-text.js 056bd555af7bcc973e729e02bcfc4e005b0daaa202b8ecf6168c7df4c6b45141
+// source js/core/guide-links.js a12d87ff0105ce79f02f9255a473f4cf6a32032cf909d99237592050495daa7d
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 895a3e8223ce8de100d9537c024b7112d122f59e5f546219019e0367d837d044
+// source js/core/mini-preview.js 1548e525be2dea6a4715b8831533753ca20c4233df6eb9cf543e8f6f2b293933
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
-// source js/core/size-marks.js 66f837f81d780e3f363b33c88c8336b663a219db9a725dd4e32941efc5a24c64
-// source js/export/batch-exporter.js 3714ee77a14b7e76a00027eb8c59dc20494d1f711d8169d6aac228fa71c02271
+// source js/core/size-marks.js 3acae5389e20d7da21886bb1b8e11b73e5331291223f687947f31ee0ba460a0d
+// source js/export/batch-exporter.js f7672a78f6ad75a0ea4298bc75fad758dc012960e839a784920c451299dca0a4
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js b56bac5953197300298403f6972c8d45482cc7a1fda7a573be6c53cee79dbc8b
-// source js/export/label-maker.js e44395975bb1789b401486fd9f14a9693a35c90b7080cce28cb9045c7866210e
-// source js/export/pdf-exporter.js 45e9829b77f2b208b32684a8535508593c9b6e28dde6e3b4f02091edeef78a7a
+// source js/export/image-exporter.js a3a9c5e6747085bb60af948e2b45453169b95ac98623d20652cf6bb5eb3d92f1
+// source js/export/label-maker.js dfa3b62d95376e019b43d64f6001331a7a1965aefe5c13c4d5f90b942fa977c4
+// source js/export/pdf-exporter.js 883f8145aced7feaaee50a40428d0166362514c79347036d5c42e185ce536a58
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js d12823a7da57f0da730f8a2dc6a363e0dbb0b1deeaf3b047f4ba6cac336f6a9f
+// source js/generators/2d/gs1-data-matrix.js 175133c8225b57030d3cc0157623b129b8380b9869ffd73624eb431b4b060039
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 33e8dd252be97367c9be801cb3f400dc54afca48da90fee253990316589845f5
-// source js/generators/registry.js 65e7c4aa9f6a7094fc2659a64cf9a7326e2ee0159d7c00fdde88a0df844de945
-// source js/generators/retail/ean-13.js 36a564fbd16f30b5e586117601529e9e24f8109878f93ab4a6066c67f60232a8
-// source js/generators/retail/isbn.js 96fdf821381917c5ef64d9764635a717d0b12da9f99927f94dbd14f3e1238b37
-// source js/generators/retail/upc-a.js a5036804722f83e9b81a4c7de2915e0918cfd8010d4496224a9aa17e91bcf838
+// source js/generators/logistics/itf-14.js d483b11e6d1ed0c47339f6e5d9ca534b73b23e76bbed4921602d283421971bd3
+// source js/generators/registry.js 75f28f648eb0c0b5a722187e3aea6b88afdb536a775574cd50c72c11f13ee1d6
+// source js/generators/retail/ean-13.js 7fb025e3fdbd053d622e99aaa0210848263486f45b2647d55be83533c2cd5382
+// source js/generators/retail/isbn.js 28a38342b7a2dc5ad72ff0e2295040972030e111709c247151d4fa5e4d3e780b
+// source js/generators/retail/upc-a.js e1a3832a10a09e604a290d2666e8291c08aa979878334f4dfaa0eab41ce9e96b
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js fdee22a7edeb0188b5dc8ddb546fc9218e002ddcd182f7a7497b8d50c0a15f3f
-// source js/v2-studio.js a9c9254828fa54281da02422fd617fb0b8f9fc44800e468d29b30d2357bcd402
+// source js/reader/scan-check.js 161f0dea03a73bf1ef577cf47ec959e668e585efd762780211eb5339e086482a
+// source js/v2-studio.js 96c0814b2cde783a0352c4db39c3397d0d5cf43242a8cd5ac377536499120dab
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code cf37abf575cb4aba18ce6b82e7c4ab25e5f0e2464ff99acc640396425824400c
+// code d4a6fc450d49978438aff9eef7d54a60d65b3851d3c3792d732bf520d99d88a1
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -2860,7 +2860,7 @@ var GUIDES = {
   "upc-a": ["UPC-A", "pages/upc-a-barcode-generator.html#guide-title"],
   isbn: ["ISBN", "pages/isbn-book-barcode-generator.html#guide-title"],
   "itf-14": ["ITF-14", "pages/itf-14-barcode-generator.html"],
-  "code-128": ["Code 128", "pages/code-128-barcode-generator.html"],
+  "code-128": ["Code 128", "pages/code-128-barcode-generator.html#guide-title"],
   "code-39": ["Code 39", "pages/code-39-barcode-generator.html"],
   "data-matrix": ["Data Matrix", "pages/data-matrix-generator.html#guide-title"],
   "gs1-data-matrix": ["GS1 Data Matrix", "pages/gs1-data-matrix-generator.html#guide-title"],

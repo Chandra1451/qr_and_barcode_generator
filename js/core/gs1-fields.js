@@ -2,7 +2,7 @@
  * The boxes on the GS1 Data Matrix page (UCM-GS1DM-01): GTIN, expiry date, batch and serial number become one GS1
  * text, and the text to print beside the code is shown with a copy button. Rules: ./gs1-text.js.
  */
-import { buildGs1Text } from './gs1-text.js?v=3.76';
+import { buildGs1Text } from './gs1-text.js?v=3.77';
 
 // GS1's own sample number, never a real product. The date is a sample too.
 const EXAMPLE = { gtin: '9506000134352', expiry: '2027-12-31', batch: 'ABC123', serial: '' };

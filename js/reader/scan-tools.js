@@ -6,8 +6,8 @@
  * Nothing is uploaded. Only the two on/off choices are kept on the device (FEEDBACK_KEY); the expected code is not.
  */
 
-import { calculateMod10, validateMod10 } from '../core/checksums.js?v=3.76';
-import { normaliseFormat } from './decoder.js?v=3.76';
+import { calculateMod10, validateMod10 } from '../core/checksums.js?v=3.77';
+import { normaliseFormat } from './decoder.js?v=3.77';
 
 /* ------------------------------------------------------------------ GS1 */
 

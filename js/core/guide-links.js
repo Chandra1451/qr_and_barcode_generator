@@ -8,7 +8,7 @@ export const GUIDES = {
   'upc-a': ['UPC-A', 'pages/upc-a-barcode-generator.html#guide-title'],
   isbn: ['ISBN', 'pages/isbn-book-barcode-generator.html#guide-title'],
   'itf-14': ['ITF-14', 'pages/itf-14-barcode-generator.html'],
-  'code-128': ['Code 128', 'pages/code-128-barcode-generator.html'],
+  'code-128': ['Code 128', 'pages/code-128-barcode-generator.html#guide-title'],
   'code-39': ['Code 39', 'pages/code-39-barcode-generator.html'],
   'data-matrix': ['Data Matrix', 'pages/data-matrix-generator.html#guide-title'],
   'gs1-data-matrix': ['GS1 Data Matrix', 'pages/gs1-data-matrix-generator.html#guide-title'],

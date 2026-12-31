@@ -7,7 +7,7 @@
  * the preview and `moduleMm` wide in every download (print-size.js), which gives the millimetres.
  * QR codes have no set print size, so they get no lines.
  */
-import { moduleMmOf } from './print-size.js?v=3.76';
+import { moduleMmOf } from './print-size.js?v=3.77';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const LINE = '#d92335'; // seen on white, on the dark stage and on a black code
