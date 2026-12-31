@@ -5,10 +5,10 @@
    "00-static.spec.mjs › STATIC-404-01 the 404 page uses root-absolute internal paths",
    "00-static.spec.mjs › STATIC-B5-01 tool pages use the lighter template: no \"Why use\" block, generic decision sentence or supply chips; one \"Before you print\" section (UCM-IMP-05)",
    "00-static.spec.mjs › STATIC-BUNDLE · combined scripts match their sources › STATIC-BUNDLE-01 the combined file was built from the current source files and not edited by hand",
-   "00-static.spec.mjs › STATIC-BUNDLE · combined scripts match their sources › STATIC-BUNDLE-02 the six barcode pages load the combined file once and none of its source files",
+   "00-static.spec.mjs › STATIC-BUNDLE · combined scripts match their sources › STATIC-BUNDLE-02 the seven barcode pages load the combined file once and none of its source files",
    "00-static.spec.mjs › STATIC-BUNDLE · combined scripts match their sources › STATIC-BUNDLE-03 the homepage combined file was built from the current source files and not edited by hand",
    "00-static.spec.mjs › STATIC-BUNDLE · combined scripts match their sources › STATIC-BUNDLE-04 the homepage loads its combined file once and none of its source files; no other page loads it",
-   "00-static.spec.mjs › STATIC-C128-01 the Code 128 page has its guide, six FAQs in page and structured data, and the two printing sources (UCM-IMP-05 phase 2, page 4)",
+   "00-static.spec.mjs › STATIC-C128-01 the Code 128 page has its guide, nine FAQs in page and structured data, and the two printing sources (UCM-IMP-05 phase 2, page 4)",
    "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-CACHE-01 every JS change since the last studio version bump came with a new ?v=",
    "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-CACHE-02 imported modules cannot go stale independently",
    "00-static.spec.mjs › STATIC-CACHE · returning visitors get matching code › STATIC-CACHE-03 every relative import uses the same ?v= as the studio script",
@@ -758,6 +758,7 @@
    "08-exports.spec.mjs › EXP-PNG · PNG downloads › EXP-01 upc-a: 1x/2x/4x PNGs are valid, scale correctly, match the preview shape, and scan",
    "08-exports.spec.mjs › EXP-PNG · PNG downloads › EXP-02 PNG export carries the styling shown in the preview (colours, rounded corners)",
    "08-exports.spec.mjs › EXP-PNG · PNG downloads › EXP-03 QR PNG export keeps colours, transparency and the logo",
+   "08-exports.spec.mjs › EXP-PNG · PNG downloads › EXP-14 a QR code with a transparent background downloads as PNG and SVG without a background, and scans on white (homepage question)",
    "08-exports.spec.mjs › EXP-QRSAME · every styled-QR export is the same image › EXP-15 PNG, batch PNG and PDF sheet image match (gradient, background, padding, corners)",
    "08-exports.spec.mjs › EXP-SIZE · real print size and quiet zones › EXP-SIZE-01 aztec: PNG carries a DPI tag that prints it at real size",
    "08-exports.spec.mjs › EXP-SIZE · real print size and quiet zones › EXP-SIZE-01 code-128: PNG carries a DPI tag that prints it at real size",
@@ -898,6 +899,7 @@
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=itf-14 (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=itf14 (from symbology-docs.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=pdf417 (from symbology-docs.html)",
+   "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code (from pages/code-128-barcode-generator.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&batch=open&batchmode=list (from pages/bulk-barcode-generator-excel.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&label=open&preset=avery-5160 (from pages/avery-5160-barcode-generator.html)",
    "09-deep-links.spec.mjs › LINK · studio links used on the site › LINK-01 ?symbology=qr-code&wizard=google_review (from pages/google-reviews-qr-code-generator.html)",
@@ -1425,6 +1427,7 @@
    "30-check-it-scans.spec.mjs › CHECK-01 studio: EAN-13 entered without its last digit reads back with the check digit and matches",
    "30-check-it-scans.spec.mjs › CHECK-02 studio: each barcode type and the QR code read back and match",
    "30-check-it-scans.spec.mjs › CHECK-03 studio: the result goes away when the code changes, and an unreadable preview says so",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page Code 128: the example reads back and matches (reader loads from /pages/)",
    "30-check-it-scans.spec.mjs › CHECK-04 tool page Data Matrix: the example reads back and matches (reader loads from /pages/)",
    "30-check-it-scans.spec.mjs › CHECK-04 tool page EAN-13: the example reads back and matches (reader loads from /pages/)",
    "30-check-it-scans.spec.mjs › CHECK-04 tool page Google Maps QR: the example reads back and matches (reader loads from /pages/)",
@@ -1462,6 +1465,7 @@
    "34-error-messages.spec.mjs › ERR-02 isbn page: a complete ISBN typed as \"978-0-306-40615-7 51999\" works",
    "34-error-messages.spec.mjs › ERR-02 isbn page: a complete ISBN typed as \"978-0306406157\" works",
    "34-error-messages.spec.mjs › ERR-03 isbn page: a wrong number of digits asks for a 13-digit ISBN",
+   "34-error-messages.spec.mjs › ERR-04 code-128 page: text that does not fit is called too long at every length",
    "34-error-messages.spec.mjs › ERR-04 data-matrix page: text that does not fit is called too long at every length",
    "34-error-messages.spec.mjs › ERR-04 pdf417 page: text that does not fit is called too long at every length",
    "34-error-messages.spec.mjs › ERR-05 whatsapp page: a message too long for a QR code says so",
@@ -1628,7 +1632,11 @@
    "51-batch-fields.spec.mjs › BATCH-06 light: the digit fields fit narrow screens and have no serious accessibility problems",
    "51-batch-fields.spec.mjs › BATCH-07 the window says the studio settings are used, and an ISBN line can carry its own price",
    "51-batch-fields.spec.mjs › BATCH-08 GS1 Data Matrix: the numbers tab starts with a GS1 prefix, and a wrong one gets a reason",
-   "51-batch-fields.spec.mjs › BATCH-09 the prefix follows the code type, and text codes keep the one typed"
+   "51-batch-fields.spec.mjs › BATCH-09 the prefix follows the code type, and text codes keep the one typed",
+   "52-code-128-onpage.spec.mjs › C128-01 the barcode holds exactly the typed text; PNG and SVG downloads read back the same",
+   "52-code-128-onpage.spec.mjs › C128-02 blank text and characters the barcode cannot hold give plain messages and no download",
+   "52-code-128-onpage.spec.mjs › C128-03 the example is marked as a demonstration, and editing clears the old barcode",
+   "52-code-128-onpage.spec.mjs › C128-04 readable at 360 px, no sideways scroll, no accessibility problems"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2041,6 +2049,7 @@
    "30-check-it-scans.spec.mjs › CHECK-01 studio: EAN-13 entered without its last digit reads back with the check digit and matches",
    "30-check-it-scans.spec.mjs › CHECK-02 studio: each barcode type and the QR code read back and match",
    "30-check-it-scans.spec.mjs › CHECK-03 studio: the result goes away when the code changes, and an unreadable preview says so",
+   "30-check-it-scans.spec.mjs › CHECK-04 tool page Code 128: the example reads back and matches (reader loads from /pages/)",
    "30-check-it-scans.spec.mjs › CHECK-04 tool page Data Matrix: the example reads back and matches (reader loads from /pages/)",
    "30-check-it-scans.spec.mjs › CHECK-04 tool page EAN-13: the example reads back and matches (reader loads from /pages/)",
    "30-check-it-scans.spec.mjs › CHECK-04 tool page Google Maps QR: the example reads back and matches (reader loads from /pages/)",
@@ -2078,6 +2087,7 @@
    "34-error-messages.spec.mjs › ERR-02 isbn page: a complete ISBN typed as \"978-0-306-40615-7 51999\" works",
    "34-error-messages.spec.mjs › ERR-02 isbn page: a complete ISBN typed as \"978-0306406157\" works",
    "34-error-messages.spec.mjs › ERR-03 isbn page: a wrong number of digits asks for a 13-digit ISBN",
+   "34-error-messages.spec.mjs › ERR-04 code-128 page: text that does not fit is called too long at every length",
    "34-error-messages.spec.mjs › ERR-04 data-matrix page: text that does not fit is called too long at every length",
    "34-error-messages.spec.mjs › ERR-04 pdf417 page: text that does not fit is called too long at every length",
    "34-error-messages.spec.mjs › ERR-05 whatsapp page: a message too long for a QR code says so",
@@ -2218,7 +2228,11 @@
    "51-batch-fields.spec.mjs › BATCH-06 light: the digit fields fit narrow screens and have no serious accessibility problems",
    "51-batch-fields.spec.mjs › BATCH-07 the window says the studio settings are used, and an ISBN line can carry its own price",
    "51-batch-fields.spec.mjs › BATCH-08 GS1 Data Matrix: the numbers tab starts with a GS1 prefix, and a wrong one gets a reason",
-   "51-batch-fields.spec.mjs › BATCH-09 the prefix follows the code type, and text codes keep the one typed"
+   "51-batch-fields.spec.mjs › BATCH-09 the prefix follows the code type, and text codes keep the one typed",
+   "52-code-128-onpage.spec.mjs › C128-01 the barcode holds exactly the typed text; PNG and SVG downloads read back the same",
+   "52-code-128-onpage.spec.mjs › C128-02 blank text and characters the barcode cannot hold give plain messages and no download",
+   "52-code-128-onpage.spec.mjs › C128-03 the example is marked as a demonstration, and editing clears the old barcode",
+   "52-code-128-onpage.spec.mjs › C128-04 readable at 360 px, no sideways scroll, no accessibility problems"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2451,7 +2465,7 @@
   ]
  },
  "assertions": {
-  "e2e/specs/00-static.spec.mjs": 209,
+  "e2e/specs/00-static.spec.mjs": 210,
   "e2e/specs/01-smoke.spec.mjs": 13,
   "e2e/specs/02-studio-boot.spec.mjs": 5,
   "e2e/specs/03-controls.spec.mjs": 41,
@@ -2459,7 +2473,7 @@
   "e2e/specs/05-decode.spec.mjs": 40,
   "e2e/specs/06-qr-controls.spec.mjs": 38,
   "e2e/specs/07-buttons.spec.mjs": 100,
-  "e2e/specs/08-exports.spec.mjs": 179,
+  "e2e/specs/08-exports.spec.mjs": 183,
   "e2e/specs/09-deep-links.spec.mjs": 22,
   "e2e/specs/10-consistency.spec.mjs": 13,
   "e2e/specs/11-security.spec.mjs": 8,
@@ -2510,7 +2524,8 @@
   "e2e/specs/48-gs1-data-matrix.spec.mjs": 40,
   "e2e/specs/49-price-gap-and-colours.spec.mjs": 34,
   "e2e/specs/50-guides-and-menu-search.spec.mjs": 39,
-  "e2e/specs/51-batch-fields.spec.mjs": 41
+  "e2e/specs/51-batch-fields.spec.mjs": 41,
+  "e2e/specs/52-code-128-onpage.spec.mjs": 17
  },
  "allowedSkips": [
   {

@@ -81,6 +81,33 @@ test.describe('EXP-PNG · PNG downloads', () => {
     });
   }
 
+  test('EXP-14 a QR code with a transparent background downloads as PNG and SVG without a background, and scans on white (homepage question)', async ({ studio, page }) => {
+    await studio.open();
+    const before = await studio.fingerprint();
+    await studio.setControl('transparentBg', true);
+    await studio.waitForChange(before, { what: 'transparent on' });
+    const file = await studio.download(page.locator('#btn-download-png'));
+    const svg = (await studio.download(page.locator('#btn-download-svg'))).buffer.toString();
+    const clearShare = (png) => {
+      let clear = 0;
+      for (let i = 3; i < png.data.length; i += 4) if (png.data[i] === 0) clear++;
+      return clear / (png.data.length / 4);
+    };
+    expect(clearShare(readPng(file.buffer)), 'PNG').toBeGreaterThan(0.2);
+    expect(await decodeFirst(await padOnWhite(page, file.buffer))).toBe(QR_DEFAULT);
+    const drawn = Buffer.from(await page.evaluate(async (text) => {
+      const image = new Image();
+      image.src = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }));
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 800;
+      canvas.getContext('2d').drawImage(image, 0, 0, 800, 800);
+      return canvas.toDataURL().split(',')[1];
+    }, svg), 'base64');
+    expect(clearShare(readPng(drawn)), 'SVG').toBeGreaterThan(0.2);
+    expect(await decodeFirst(await padOnWhite(page, drawn))).toBe(QR_DEFAULT);
+  });
+
   test('EXP-02 PNG export carries the styling shown in the preview (colours, rounded corners)', async ({ studio, page }) => {
     await studio.open('?symbology=code-128');
     await page.locator('.barcode-preset-chip[data-bar="#003366"]').click();
