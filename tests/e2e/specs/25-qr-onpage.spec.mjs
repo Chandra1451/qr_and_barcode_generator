@@ -1,4 +1,4 @@
-// Shared on-page QR tool (UCM-ONPAGE-02 group 2, 2026-11-29): Google Maps, Wi-Fi, WhatsApp, vCard, email, SMS, phone and plain text QR pages.
+// Shared on-page QR tool (UCM-ONPAGE-02 group 2, 2026-11-29): Google Maps, Wi-Fi, WhatsApp, vCard, email, SMS, phone, plain text, Google reviews and crypto QR pages.
 // The code must contain exactly what "What's inside this code" shows, downloads must read back the same,
 // and nothing typed may be sent anywhere or saved. Desktop and phone.
 import { test, expect } from '../support/fixtures.mjs';
@@ -84,6 +84,26 @@ const PAGES = [
     bad: async (page) => { await page.getByLabel('Your text').fill('   '); },
     badMessage: 'Enter the text for the code.',
     secret: 'Asset 0042',
+  },
+  {
+    wizard: 'google_review', prefix: 'review', url: '/pages/google-reviews-qr-code-generator.html',
+    fill: async (page) => { await page.getByLabel('Google review link or Place ID').fill('ChIJN1t_tDeuEmsRUsoyG83frY4'); },
+    expected: 'https://search.google.com/local/writereview?placeid=ChIJN1t_tDeuEmsRUsoyG83frY4',
+    bad: async (page) => { await page.getByLabel('Google review link or Place ID').fill('https://google.example.com/review'); },
+    badMessage: "This doesn't look like a Google review link or a Place ID that starts with ChIJ.",
+    secret: 'ChIJN1t_tDeuEmsRUsoyG83frY4',
+  },
+  {
+    wizard: 'crypto', prefix: 'crypto', url: '/pages/crypto-qr-code-generator.html',
+    fill: async (page) => {
+      await page.getByLabel('Coin').selectOption('ethereum');
+      await page.getByLabel('Public wallet address').fill('0x00000000219ab540356cbb839cbe05303d7705fa');
+      await page.getByLabel('Amount (optional)').fill('0.05');
+    },
+    expected: 'ethereum:0x00000000219ab540356cbb839cbe05303d7705fa?value=50000000000000000',
+    bad: async (page) => { await page.getByLabel('Public wallet address').fill('0x00000000219ab540356cbb839cbe05303d7705fa'); },
+    badMessage: "This doesn't look like a Bitcoin address.",
+    secret: '0x00000000219ab540356cbb839cbe05303d7705fa',
   },
 ];
 
@@ -199,4 +219,38 @@ test('QRP-08 text: "Check it scans" does not add a second full stop', async ({ p
   await make(page);
   await page.getByRole('button', { name: 'Check it scans' }).click();
   await expect(page.locator('#text-check-result')).toContainText('Read back: Close the valve. It matches', { timeout: 20_000 });
+});
+
+test('QRP-09 review: Google links are accepted as pasted, others are not', async ({ page }) => {
+  await page.goto('/pages/google-reviews-qr-code-generator.html');
+  const field = page.getByLabel('Google review link or Place ID');
+  for (const link of ['https://g.page/r/CbAbCdEfGh/review', 'https://maps.app.goo.gl/AbCd123', 'https://www.google.co.in/maps/place/Shop', 'g.page/r/CbAbCdEfGh/review']) {
+    await field.fill(link);
+    await make(page);
+    await expect(page.locator('#review-inside'), link).toHaveText(link.startsWith('http') ? link : `https://${link}`);
+  }
+  for (const wrong of ['My Shop', 'https://notgoogle.com/x', 'https://google.com.example.org/x', 'https://g.page@example.org/x']) {
+    await field.fill(wrong);
+    await make(page);
+    await expect(page.locator('#review-status'), wrong).toContainText("This doesn't look like a Google review link");
+  }
+});
+
+test('QRP-10 crypto: private keys and recovery phrases are refused, and a wrong amount is explained', async ({ page }) => {
+  await page.goto('/pages/crypto-qr-code-generator.html');
+  const address = page.getByLabel('Public wallet address');
+  const status = page.locator('#crypto-status');
+  for (const secret of ['a'.repeat(64), `0x${'1'.repeat(64)}`, `K${'x'.repeat(51)}`, 'one two three four five six']) {
+    await address.fill(secret);
+    await make(page);
+    await expect(status, secret).toHaveText('Enter only your public address. Never share a private key or recovery phrase.');
+    await expect(page.locator('#crypto-preview img')).toHaveCount(0);
+  }
+  await address.fill('bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh');
+  await page.getByLabel('Amount (optional)').fill('0,05');
+  await make(page);
+  await expect(status).toHaveText('Enter the amount as a number, like 0.05, or leave it empty.');
+  await page.getByLabel('Amount (optional)').fill('0.05');
+  await make(page);
+  await expect(page.locator('#crypto-inside')).toHaveText('bitcoin:bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh?amount=0.05');
 });

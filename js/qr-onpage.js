@@ -2,10 +2,10 @@
 // QR maker that turns its fields into the code's text with the studio's own compile() (js/wizards/qr-wizards.js),
 // so the page and the studio always make the same code. Markup: tools/qr-onpage-template.mjs.
 // What is typed here stays in this browser: the code is made here and the fields are not saved (spec 25 checks both).
-import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.80';
-import { engine } from './core/engine.js?v=3.80';
-import { downloadBlob } from './export/image-exporter.js?v=3.80';
-import { mountScanCheck } from './reader/scan-check.js?v=3.80';
+import { QR_WIZARDS, phoneProblem } from './wizards/qr-wizards.js?v=3.81';
+import { engine } from './core/engine.js?v=3.81';
+import { downloadBlob } from './export/image-exporter.js?v=3.81';
+import { mountScanCheck } from './reader/scan-check.js?v=3.81';
 
 const STYLE = Object.freeze({
   dotsType: 'square', dotsColor: '#000000', cornerType: 'square', cornerColor: '#000000',
@@ -13,14 +13,17 @@ const STYLE = Object.freeze({
   padding: 16, errorCorrectionLevel: 'M',
 });
 
-// tel: and smsto: keep digits only, so letters or an extension would silently become a different number.
-const phoneProblem = (value) => {
-  const v = (value || '').trim();
-  if (/[^\d\s+().\/-]/.test(v)) return 'Use digits only. Letters and extensions can\'t go into this code.';
-  if (v.lastIndexOf('+') > 0) return 'Enter one phone number, with the + only at the start.';
-  return v.replace(/\D/g, '').length >= 3 ? '' : 'Enter the phone number, with the country code first.';
-};
+const numberProblem = (value, digits, message) => phoneProblem(value)
+  || ((value || '').replace(/\D/g, '').length >= digits ? '' : message);
+const dialProblem = (value) => numberProblem(value, 3, 'Enter the phone number, with the country code first.');
 const EMAIL = /^[^\s@?&#%,;]+@[^\s@?&#%,;]+\.[^\s@?&#%,;]+$/;
+
+const BASE58 = '[1-9A-HJ-NP-Za-km-z]';
+const WALLETS = { // address shape, coin name, digits after the decimal point
+  bitcoin: [new RegExp(`^([13]${BASE58}{25,34}|bc1[02-9ac-hj-np-z]{11,71}|BC1[02-9AC-HJ-NP-Z]{11,71})$`), 'Bitcoin', 8],
+  ethereum: [/^0x[0-9a-f]{40}$/i, 'Ethereum', 18],
+  solana: [new RegExp(`^${BASE58}{32,44}$`), 'Solana', 9],
+};
 
 const isCoord = (v, max) => /^-?\d{1,3}(\.\d+)?$/.test(v) && Math.abs(Number(v)) <= max;
 
@@ -57,13 +60,36 @@ const CHECKS = {
     return EMAIL.test(to) ? '' : ['Check the email address. It should be one address, like name@example.com.', ['email']];
   },
   sms(d) {
-    const problem = phoneProblem(d.phone);
+    const problem = dialProblem(d.phone);
     return problem ? [problem, ['phone']] : '';
   },
-  phone(d) { return phoneProblem(d.phone); },
+  phone(d) { return dialProblem(d.phone); },
   text(d) { return (d.text || '').trim() ? '' : 'Enter the text for the code.'; },
+  google_review(d) {
+    const v = (d.reviewUrl || '').trim();
+    if (!v) return 'Enter your Google review link or Place ID.';
+    if (/^ChIJ[\w-]{10,}$/.test(v)) return '';
+    const host = v.match(/^(?:https?:\/\/)?([^\s/?#:@]+)\/\S+$/i)?.[1].toLowerCase() || '';
+    return /^([\w-]+\.)*(google\.(com|[a-z]{2}|com?\.[a-z]{2})|g\.page|goo\.gl|g\.co)$/.test(host)
+      ? '' : 'This doesn\'t look like a Google review link or a Place ID that starts with ChIJ.';
+  },
+  // Checks the kind of address, not whether it is yours: the note under the code asks people to compare it.
+  crypto(d) {
+    const v = (d.address || '').trim();
+    if (!v) return ['Enter your public wallet address.', ['address']];
+    if (/\s/.test(v) || /^(0x)?[0-9a-f]{64}$/i.test(v) || /^[5KL][1-9A-HJ-NP-Za-km-z]{50,51}$/.test(v) || /^[1-9A-HJ-NP-Za-km-z]{80,90}$/.test(v)) {
+      return ['Enter only your public address. Never share a private key or recovery phrase.', ['address']];
+    }
+    const [pattern, coin, decimals] = WALLETS[d.currency] || [];
+    if (!pattern?.test(v)) return [`This doesn't look like a ${coin} address. Copy it from your wallet's receive screen.`, ['address']];
+    const amount = (d.amount || '').trim();
+    if (amount && !(/^(\d+(\.\d+)?|\.\d+)$/.test(amount) && Number(amount) > 0)) return ['Enter the amount as a number, like 0.05, or leave it empty.', ['amount']];
+    if ((amount.split('.')[1] || '').length > decimals) return [`Use at most ${decimals} digits after the decimal point.`, ['amount']];
+    return '';
+  },
   whatsapp(d) {
-    return (d.phone || '').replace(/\D/g, '').length >= 8 ? '' : 'Enter the phone number with country code (at least 8 digits).';
+    const problem = numberProblem(d.phone, 8, 'Enter the phone number with country code (at least 8 digits).');
+    return problem ? [problem, ['phone']] : '';
   },
 };
 

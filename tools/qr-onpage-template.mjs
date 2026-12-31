@@ -1,7 +1,7 @@
-// Shared on-page QR tool (UCM-ONPAGE-02 group 2): markup for the Maps, Wi-Fi, WhatsApp, vCard, email, SMS, phone and plain text QR pages.
+// Shared on-page QR tool (UCM-ONPAGE-02 group 2): markup for the Maps, Wi-Fi, WhatsApp, vCard, email, SMS, phone, plain text, Google reviews and crypto QR pages.
 // Fields mirror the QR types in js/wizards/qr-wizards.js (same ids); labels here are the plain on-page wording.
 // The script (js/qr-onpage.js) turns the fields into the code's text with the studio's own compile().
-export const QR_ONPAGE_VERSION = '1.48';
+export const QR_ONPAGE_VERSION = '1.49';
 
 export const QR_ONPAGE = {
   'google-maps-location-qr-code-generator': {
@@ -95,6 +95,28 @@ export const QR_ONPAGE = {
       { id: 'text', label: 'Your text', type: 'textarea', placeholder: 'e.g. Pump 4. Close the valve before cleaning.' },
     ],
     note: 'Anyone who scans the code can read the text, so leave out passwords. What you type stays in your browser.',
+  },
+  'google-reviews-qr-code-generator': {
+    wizard: 'google_review', prefix: 'review', name: 'Google review',
+    title: 'Make your Google review QR code',
+    help: 'Paste the review link from your Google Business Profile, or your Place ID.',
+    fields: [
+      { id: 'reviewUrl', label: 'Google review link or Place ID', type: 'text', placeholder: 'e.g. https://g.page/r/…/review' },
+    ],
+    note: 'Check that the code opens your own listing. What you type stays in your browser.',
+  },
+  'crypto-qr-code-generator': {
+    wizard: 'crypto', prefix: 'crypto', name: 'Crypto',
+    title: 'Make your crypto QR code',
+    help: 'Paste your public address from your wallet\'s receive screen. Never enter a private key or recovery phrase.',
+    fields: [
+      { id: 'currency', label: 'Coin', type: 'select', options: [
+        { label: 'Bitcoin (BTC)', value: 'bitcoin' }, { label: 'Ethereum (ETH)', value: 'ethereum' }, { label: 'Solana (SOL)', value: 'solana' },
+      ] },
+      { id: 'address', label: 'Public wallet address', type: 'text', placeholder: 'Paste your public address' },
+      { id: 'amount', label: 'Amount (optional)', type: 'text', placeholder: 'e.g. 0.05', inputmode: 'decimal' },
+    ],
+    note: 'Compare the whole address under What\'s inside this code with your wallet. Payments can\'t be reversed. What you type stays in your browser.',
   },
 };
 

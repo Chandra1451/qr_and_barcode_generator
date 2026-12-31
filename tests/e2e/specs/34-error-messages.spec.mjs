@@ -132,3 +132,23 @@ test('ERR-09 a fixed Data Matrix size: "a bigger size" only when that can help',
   await studio.setPayload('A'.repeat(3000));
   await expect(studio.errorText).toHaveText(TOO_LONG);
 });
+
+for (const id of ['phone', 'sms', 'whatsapp']) {
+  test(`ERR-10 homepage ${id} QR: letters or an extension give a message and no download, a plain number recovers`, async ({ studio, page }) => {
+    await studio.open('?symbology=qr-code');
+    await studio.selectWizard(id);
+    await studio.fillWizard({ phone: '+1 800 555 0199 ext 12' });
+    await expect(studio.errorText).toHaveText("Use digits only. Letters and extensions can't go into this code.");
+    await expect(studio.validationStatus.locator('.status-valid')).toHaveCount(0);
+    await expect(page.locator('#btn-check-scan')).toBeDisabled();
+    let downloads = 0;
+    page.on('download', () => { downloads += 1; });
+    await page.locator('#btn-download-png').click();
+    await expect(page.locator('body')).toContainText('PNG export failed: Use digits only.');
+    expect(downloads).toBe(0);
+    await studio.fillWizard({ phone: '(+1) 800 555-0199' });
+    await expect(studio.errorBox).toBeHidden();
+    await studio.waitForStableRender();
+    expect(await studio.decodePreview()).toContain('18005550199');
+  });
+}

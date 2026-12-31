@@ -6,8 +6,8 @@
  * Wording follows 10_brief/verified-brand-and-claims.md: one reader in one browser, never a promise
  * that every phone, printer or scanner will read the code.
  */
-import { calculateMod10 } from '../core/checksums.js?v=3.80';
-import { READER_OPTIONS, isDecoderReady, decodeImageData, toImageData } from './decoder.js?v=3.80';
+import { calculateMod10 } from '../core/checksums.js?v=3.81';
+import { READER_OPTIONS, isDecoderReady, decodeImageData, toImageData } from './decoder.js?v=3.81';
 
 const MAX_SIDE = 2400;
 const SHOWN_CHARS = 120;

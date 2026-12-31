@@ -113,6 +113,8 @@ for (const [label, path] of [
   ['SMS QR', '/pages/sms-qr-code-generator.html'],
   ['Phone call QR', '/pages/phone-call-qr-code-generator.html'],
   ['Plain text QR', '/pages/plain-text-qr-code-generator.html'],
+  ['Google review QR', '/pages/google-reviews-qr-code-generator.html'],
+  ['Crypto QR', '/pages/crypto-qr-code-generator.html'],
   ['Google Maps QR', '/pages/google-maps-location-qr-code-generator.html']
 ]) {
   test(`CHECK-04 tool page ${label}: the example reads back and matches (reader loads from /pages/)`, async ({ page, netLog }) => {

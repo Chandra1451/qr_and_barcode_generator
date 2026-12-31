@@ -3,38 +3,38 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js e920d37000f2a6179144ccfe883df59e7fbcc0b04400cd571a36d848f0418da9
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js ff35f58b9acd7af511776c271adebae0f4582c9f2766e8a2c9f9b171f321787e
-// source js/core/gs1-text.js c4cb254ad6bd9d3670177f06bb2fd940e38b18daf94146a4fe9fcc738315f821
-// source js/core/guide-links.js d8dd25ce321e45e4b888b50e55ee34d86641b0e7ef2ba8ab7b72cbc6474bd835
+// source js/core/engine.js 2433a12efae36e82d713cbd40cc20e4b87261cbf1a63265e8758b48482451e71
+// source js/core/gs1-text.js 6f711de14fa8db800299d0a1fc721c63be9f33082ec8e78d590e7065cd4ebee7
+// source js/core/guide-links.js 611345b63cadce2b2e6e25ee9ff0573aca3953da3807adddd01ea8ec2f75215f
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js d4ef4e0417e4e708db9405a09abf6fd937b5cab82c242a1aa7e66510902b5de2
+// source js/core/mini-preview.js 5d60d96a1f3dc0e41efce86959f1c86dfbe630b0c16690aac7f6be58699501b7
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
-// source js/core/size-marks.js 919d3392df769fd94e4a2797b371a8eb7142b54566c812181ed65905db216455
-// source js/export/batch-exporter.js 00b3c8fc40e1735f75b150621efdd4c0759a32066ade8fbb13996ee1ddb72a65
+// source js/core/size-marks.js 786857913cf2df29fa9291f57c618f08212b333bc4e15ea5dab4958c133a83a5
+// source js/export/batch-exporter.js 6e6b6158d1f9cb406f21e330f830e8a73d2d1969ea5a5187fd3b231c4384c9b6
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js fe962f0ed7d05bc230146a010a00b9a8666b5203539df555d597cef7dc569052
-// source js/export/label-maker.js b483c711602fb6874442f53757a1492f37db615945bd03de08e7f30c661f7f30
-// source js/export/pdf-exporter.js 950ac27f2020535d71bb036e7a8163dd9e9c21c4da14b3a2894255c239a5982f
+// source js/export/image-exporter.js a1d1413a7cd70f79c51562d37a5e3f35681cd1e5b75f4b9711ebc98ae8243f4d
+// source js/export/label-maker.js d111aefe0682f417bdf1522bdde7eabdb74df69e4731353525b8520000db2406
+// source js/export/pdf-exporter.js 3d5fb4568990c9619c5cb8292c201308e28e6228ce862f19cb65ec81d67d0424
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js 858142a9be3437ae969e900a9aa5911616f6467209da531b56d8018e5c8c664c
+// source js/generators/2d/gs1-data-matrix.js 408c4b3266e0d22072811e5d57b7fe87e0ea68845bc98cafdf77d9d75f4059eb
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js c5121632085d1c36d78e0e4b187bcf316553c092defae667e5d2bde284118da3
-// source js/generators/registry.js ced9970a2eba6d967441171fc2c0ee8432504f34279fbe0b902ae605ea277fed
-// source js/generators/retail/ean-13.js 19026e85dbb37ffbb3b5b96759f5fa2faf3897720fe9f19f8e6905ac049467fb
-// source js/generators/retail/isbn.js 42cee789638c8667b3382e975ba0b627cfa2e4b8971677ea5ad3f7df724e5832
-// source js/generators/retail/upc-a.js 3f7f925d14913940f3d997031268e65f706be90e8772f119b779eeefa0937d2e
+// source js/generators/logistics/itf-14.js 2c485eb9cca1429fbc8a8afc73493fa9390fc4798bc2de8d0e148b0305ffeb2a
+// source js/generators/registry.js 3b05bdfa3a9c5fe2c794dba6d0c7ef679a831814aff78628e380303fc403f1f7
+// source js/generators/retail/ean-13.js 3e2bf0d33acaa54ee0d9d569bd67f98962d2194ae8c1007b2b1d4461b5993111
+// source js/generators/retail/isbn.js 7b4624297d1173fe8072f96ee0074653eea5751d25b23069fad3b3db81070184
+// source js/generators/retail/upc-a.js e27556f05af51dde58a6ae71b8637e2aa94e1d182d91e13d65f033024706b212
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js 2cd5af84202053fa8a812cd239b987866771bf0149827e957d3a1229cd3f7c7d
-// source js/v2-studio.js 28031f7b26bd6041d16b099a2fc8a921906a85640575412a570a79c7dae8f854
-// source js/wizards/qr-wizards.js ff8f2c82e941870e9bafa67e60dbbb80c3a486cc0e29055f6c1dba61417553fb
-// code 7d875d08b90eeaf43c9862189f619030b8413e8efa83bec42f62bfc00d9fd422
+// source js/reader/scan-check.js 750d28d1220076ad917fae12a8f5c7d9b97dbd568b523fe00968f009b7de66c6
+// source js/v2-studio.js bc36bd43b8c40309b81cfc321adb6f0a8f7c6b4319e7ba1a39749fd5e6e32b9f
+// source js/wizards/qr-wizards.js 5b1ec86f94fa3bfb5507975a7eeb65feff98d6c65a15b29dacf9c2a8a4864e11
+// code 0a502a96efea399f55d5747bf61dbaf24a05d69c8f37cf91b4dd8a94eee3703f
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -1907,6 +1907,11 @@ function escapeField(str = "") {
 function escapeVcard(str = "") {
   return String(str).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n");
 }
+function phoneProblem(value) {
+  const v = String(value || "").trim();
+  if (/[^\d\s+().\/\-\u2010-\u2015\u200b-\u200f\u202a-\u202e\u2060-\u2069]/.test(v)) return "Use digits only. Letters and extensions can't go into this code.";
+  return /\d.*\+/.test(v) ? "Enter one phone number, with the + only at the start." : "";
+}
 function ethToWei(amount) {
   const m = String(amount).trim().match(/^(\d*)(?:\.(\d*))?$/);
   if (!m || !m[1] && !m[2]) return "";
@@ -2061,6 +2066,7 @@ var QR_WIZARDS = {
       { id: "phone", label: "Phone Number", type: "tel", placeholder: "+1 555 019 2834", default: "+15550192834", required: true },
       { id: "message", label: "Text Message", type: "textarea", placeholder: "Pre-filled message...", default: "YES RSVP" }
     ],
+    check: (data) => phoneProblem(data.phone),
     compile(data) {
       const phone = (data.phone || "").replace(/[^0-9+]/g, "");
       const msg = data.message || "";
@@ -2075,6 +2081,7 @@ var QR_WIZARDS = {
     fields: [
       { id: "phone", label: "Phone Number", type: "tel", placeholder: "+1 800 555 0199", default: "+18005550199", required: true }
     ],
+    check: (data) => phoneProblem(data.phone),
     compile(data) {
       const phone = (data.phone || "").replace(/[^0-9+]/g, "");
       return `tel:${phone}`;
@@ -2233,6 +2240,7 @@ var QR_WIZARDS = {
         default: "Hello! I scanned your QR code."
       }
     ],
+    check: (data) => phoneProblem(data.phone),
     compile(data) {
       const cleanPhone = (data.phone || "").replace(/[^0-9]/g, "");
       const msg = (data.message || "").trim();
@@ -2873,11 +2881,11 @@ var QR_GUIDES = {
   email: ["email QR", "pages/email-qr-code-generator.html#fit-title"],
   sms: ["SMS QR", "pages/sms-qr-code-generator.html#fit-title"],
   phone: ["phone call QR", "pages/phone-call-qr-code-generator.html#fit-title"],
-  crypto: ["crypto QR", "pages/crypto-qr-code-generator.html"],
+  crypto: ["crypto QR", "pages/crypto-qr-code-generator.html#fit-title"],
   event: ["calendar QR", "pages/calendar-event-qr-code-generator.html"],
   location: ["Google Maps QR", "pages/google-maps-location-qr-code-generator.html#guide-title"],
   text: ["plain text QR", "pages/plain-text-qr-code-generator.html#fit-title"],
-  google_review: ["Google reviews QR", "pages/google-reviews-qr-code-generator.html"],
+  google_review: ["Google reviews QR", "pages/google-reviews-qr-code-generator.html#fit-title"],
   whatsapp: ["WhatsApp QR", "pages/whatsapp-qr-code-generator.html#guide"],
   upi: ["UPI QR", "pages/upi-qr-code-generator.html#guide-title"]
 };
@@ -5728,6 +5736,8 @@ var V2StudioApp = class {
     this.dom.wizardFormContainer.querySelectorAll(".wizard-input").forEach((input) => {
       values[input.dataset.field] = input.type === "checkbox" ? input.checked : input.value;
     });
+    const problem2 = wizard.check?.(values);
+    if (problem2) throw new Error(problem2);
     return typeof wizard.compile === "function" ? wizard.compile(values) : "https://universalcodemaker.com";
   }
   /* --- Logo Presets & Studio --- */
@@ -5905,9 +5915,14 @@ var V2StudioApp = class {
     if (!this.currentGenerator) return;
     this.hideError();
     let payload = "";
+    let wizardProblem = "";
     const isQR = this.currentGenerator.id === "qr-code";
     if (isQR) {
-      payload = this.getWizardPayload();
+      try {
+        payload = this.getWizardPayload();
+      } catch (err) {
+        wizardProblem = err.message;
+      }
       this.showWizardInside(payload);
     } else {
       payload = (this.dom.payloadInput.value || "").trim();
@@ -5922,7 +5937,7 @@ var V2StudioApp = class {
     this.lastRender = null;
     this.resetScanCheck?.();
     this.setScanCheckReady(false);
-    const validation = engine.validate(this.currentGenerator, payload);
+    const validation = wizardProblem ? { valid: false, error: wizardProblem } : engine.validate(this.currentGenerator, payload);
     if (!validation.valid) {
       this.dom.validationStatus.innerHTML = `<span class="status-invalid">⚠️ ${validation.error}</span>`;
       this.dom.specChecksum.innerHTML = `<span style="color: var(--scanner-laser);">Unverified</span>`;
@@ -5931,6 +5946,7 @@ var V2StudioApp = class {
       this.dom.specChecksum.innerHTML = `<span class="readout-val verified">✓ Verified</span>`;
     }
     try {
+      if (wizardProblem) throw new Error(wizardProblem);
       const targets = {
         canvas: this.dom.previewCanvas,
         container: this.dom.qrStyledContainer
@@ -6678,7 +6694,11 @@ var V2StudioApp = class {
   /* --- Physical Label Maker Studio --- */
   bindLabelMakerEvents() {
     this.dom.btnOpenLabelModal?.addEventListener("click", () => {
-      this.openLabelMakerModal();
+      try {
+        this.openLabelMakerModal();
+      } catch (err) {
+        this.showToast(err.message, true);
+      }
     });
     this.dom.btnCloseLabelModal?.addEventListener("click", () => {
       this.dom.labelModal.classList.remove("open");

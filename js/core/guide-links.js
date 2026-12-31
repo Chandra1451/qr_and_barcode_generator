@@ -23,11 +23,11 @@ export const QR_GUIDES = {
   email: ['email QR', 'pages/email-qr-code-generator.html#fit-title'],
   sms: ['SMS QR', 'pages/sms-qr-code-generator.html#fit-title'],
   phone: ['phone call QR', 'pages/phone-call-qr-code-generator.html#fit-title'],
-  crypto: ['crypto QR', 'pages/crypto-qr-code-generator.html'],
+  crypto: ['crypto QR', 'pages/crypto-qr-code-generator.html#fit-title'],
   event: ['calendar QR', 'pages/calendar-event-qr-code-generator.html'],
   location: ['Google Maps QR', 'pages/google-maps-location-qr-code-generator.html#guide-title'],
   text: ['plain text QR', 'pages/plain-text-qr-code-generator.html#fit-title'],
-  google_review: ['Google reviews QR', 'pages/google-reviews-qr-code-generator.html'],
+  google_review: ['Google reviews QR', 'pages/google-reviews-qr-code-generator.html#fit-title'],
   whatsapp: ['WhatsApp QR', 'pages/whatsapp-qr-code-generator.html#guide'],
   upi: ['UPI QR', 'pages/upi-qr-code-generator.html#guide-title'],
 };

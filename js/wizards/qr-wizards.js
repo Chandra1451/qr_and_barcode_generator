@@ -23,6 +23,17 @@ function escapeVcard(str = '') {
 }
 
 /**
+ * tel:, smsto: and wa.me keep digits only, so letters or an extension would silently become a different number.
+ * Returns a plain message, or '' when only the number itself was typed. The studio and the pages share it.
+ */
+export function phoneProblem(value) {
+  const v = String(value || '').trim();
+  // Contacts apps paste long dashes and invisible marks around a number; those are fine.
+  if (/[^\d\s+().\/\-\u2010-\u2015\u200b-\u200f\u202a-\u202e\u2060-\u2069]/.test(v)) return 'Use digits only. Letters and extensions can\'t go into this code.';
+  return /\d.*\+/.test(v) ? 'Enter one phone number, with the + only at the start.' : '';
+}
+
+/**
  * Converts a decimal ETH amount ("0.05") to wei ("50000000000000000") for EIP-681,
  * using integer maths (no floating-point rounding). Returns '' for invalid input.
  */
@@ -192,6 +203,7 @@ export const QR_WIZARDS = {
       { id: 'phone', label: 'Phone Number', type: 'tel', placeholder: '+1 555 019 2834', default: '+15550192834', required: true },
       { id: 'message', label: 'Text Message', type: 'textarea', placeholder: 'Pre-filled message...', default: 'YES RSVP' }
     ],
+    check: (data) => phoneProblem(data.phone),
     compile(data) {
       const phone = (data.phone || '').replace(/[^0-9+]/g, '');
       const msg = data.message || '';
@@ -207,6 +219,7 @@ export const QR_WIZARDS = {
     fields: [
       { id: 'phone', label: 'Phone Number', type: 'tel', placeholder: '+1 800 555 0199', default: '+18005550199', required: true }
     ],
+    check: (data) => phoneProblem(data.phone),
     compile(data) {
       const phone = (data.phone || '').replace(/[^0-9+]/g, '');
       return `tel:${phone}`;
@@ -376,6 +389,7 @@ export const QR_WIZARDS = {
         default: 'Hello! I scanned your QR code.'
       }
     ],
+    check: (data) => phoneProblem(data.phone),
     compile(data) {
       const cleanPhone = (data.phone || '').replace(/[^0-9]/g, '');
       const msg = (data.message || '').trim();

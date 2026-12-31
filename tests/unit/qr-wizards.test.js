@@ -90,6 +90,12 @@ export async function runWizardTests(assert) {
     'Compiles standard tel URI'
   );
 
+  for (const id of ['phone', 'sms', 'whatsapp']) {
+    const { check } = getWizard(id);
+    for (const ok of ['', '+1-800-555-0199', '(+44) 7700 900 123', '\u202a+44 7700\u2011900123\u202c', '030/901820']) assert.equal(check({ phone: ok }), '', `${id} accepts ${ok}`);
+    for (const wrong of ['1800FLOWERS', '+1 800 555 0199 x12', '555#12', '+1 800 555 0199, +1 800 555 0100', '+1800 +1900']) assert.isTrue(check({ phone: wrong }).length > 0, `${id} refuses ${wrong}`);
+  }
+
   // Test 8: Crypto Payment Wizard
   const cryptoWz = getWizard('crypto');
   assert.equal(
