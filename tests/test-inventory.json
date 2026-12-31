@@ -2509,7 +2509,7 @@
   "e2e/specs/47-size-marks.spec.mjs": 38,
   "e2e/specs/48-gs1-data-matrix.spec.mjs": 40,
   "e2e/specs/49-price-gap-and-colours.spec.mjs": 34,
-  "e2e/specs/50-guides-and-menu-search.spec.mjs": 39,
+  "e2e/specs/50-guides-and-menu-search.spec.mjs": 40,
   "e2e/specs/51-batch-fields.spec.mjs": 41
  },
  "allowedSkips": [
