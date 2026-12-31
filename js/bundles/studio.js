@@ -34,7 +34,7 @@
 // source js/reader/scan-check.js fdee22a7edeb0188b5dc8ddb546fc9218e002ddcd182f7a7497b8d50c0a15f3f
 // source js/v2-studio.js a9c9254828fa54281da02422fd617fb0b8f9fc44800e468d29b30d2357bcd402
 // source js/wizards/qr-wizards.js a05ab73f4542159879a85ad2028af6a87032b332de705373613756b6757d8295
-// code 53cb8c67e2045973e5e3390dc8380b81b0295386a341254461d4119be40a6fe1
+// code cf37abf575cb4aba18ce6b82e7c4ab25e5f0e2464ff99acc640396425824400c
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -2885,7 +2885,7 @@ function showGuide(link, guide) {
   if (!link) return;
   link.hidden = !guide;
   if (!guide) return;
-  link.textContent = `Read the ${guide[0]} guide`;
+  link.querySelector(".guide-name").textContent = `Read the ${guide[0]} guide`;
   link.href = guide[1];
 }
 

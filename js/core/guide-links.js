@@ -37,6 +37,6 @@ export function showGuide(link, guide) {
   if (!link) return;
   link.hidden = !guide;
   if (!guide) return;
-  link.textContent = `Read the ${guide[0]} guide`;
+  link.querySelector('.guide-name').textContent = `Read the ${guide[0]} guide`;
   link.href = guide[1];
 }
