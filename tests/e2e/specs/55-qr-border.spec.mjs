@@ -105,7 +105,7 @@ for (const [pixels, squares] of [['10', '4'], ['0', '0'], ['30', '3'], ['40', '4
   test(`BORDER-05 a look saved with the old ${pixels} px border comes back as ${squares} squares`, async ({ studio, page }) => {
     await page.addInitScript((px) => { if (!sessionStorage.seeded) { sessionStorage.seeded = '1'; localStorage.setItem('ucm_last_look', JSON.stringify({ qr: { dotsColor: '#991b1b', qrPadding: px } })); } }, pixels);
     await studio.open('?symbology=qr-code');
-    await page.locator('#btn-use-last-look').click({ force: true });
+    await page.locator('#btn-use-last-look').click();
     await expect(studio.control('qrPadding')).toHaveValue(squares);
     await expect(studio.control('dotsColor')).toHaveValue('#991b1b');
   });
