@@ -2697,7 +2697,7 @@
   "e2e/specs/51-batch-fields.spec.mjs": 41,
   "e2e/specs/52-code-128-onpage.spec.mjs": 17,
   "e2e/specs/53-three-page-tools.spec.mjs": 19,
-  "e2e/specs/55-qr-border.spec.mjs": 15
+  "e2e/specs/55-qr-border.spec.mjs": 16
  },
  "allowedSkips": [
   {

@@ -39,7 +39,11 @@ const draw = async (page, svg) => Buffer.from(await page.evaluate(async (text) =
   canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
   return canvas.toDataURL().split(',')[1];
 }, svg.toString()), 'base64');
-const squareStyle = async (studio) => { for (const id of ['dotsType', 'cornerType', 'cornerDotType']) await studio.setControl(id, 'square'); };
+const openStyling = async (page) => { // starts closed on a phone
+  if (!(await page.locator('#ctrl-cornerRadius').isVisible())) await page.locator('#styling-accordion .accordion-toggle').first().click();
+  await expect(page.locator('#ctrl-cornerRadius')).toBeVisible();
+};
+const squareStyle = async (studio) => { await openStyling(studio.page); for (const id of ['dotsType', 'cornerType', 'cornerDotType']) await studio.setControl(id, 'square'); };
 
 for (const [count, url] of Object.entries(LINKS)) {
   test(`BORDER-01 studio, ${count} squares: PNG and SVG have a border of 4 squares on every side`, async ({ studio, page }) => {
