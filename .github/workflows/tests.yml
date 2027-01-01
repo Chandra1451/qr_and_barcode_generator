@@ -1,4 +1,5 @@
 # The test gate. Push a branch, wait for this to pass, then publish the same commit to main.
+# "precheck" looks for tests that no longer fit the update, in a few minutes; the long run starts only if it passes.
 # The suite runs in parts at the same time; the "summary" job joins the results and decides.
 name: tests
 
@@ -20,7 +21,34 @@ defaults:
     working-directory: tests/e2e
 
 jobs:
+  precheck:
+    runs-on: ubuntu-latest
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Do the tests fit this update? (test list, test code, file checks, new pages)
+        run: |
+          verdict=0
+          npm run -s test:precheck -- --quick | tee precheck.txt || verdict=1
+          { echo '```'; cat precheck.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $verdict
+
   part:
+    needs: precheck
     name: part ${{ matrix.part }} of 12
     runs-on: ubuntu-latest
     strategy:
@@ -56,8 +84,8 @@ jobs:
           retention-days: 2
 
   summary:
-    needs: part
-    if: ${{ !cancelled() }}
+    needs: [precheck, part]
+    if: ${{ !cancelled() && needs.precheck.result == 'success' }}
     runs-on: ubuntu-latest
     env:
       CI: 'true'
@@ -73,13 +101,6 @@ jobs:
           cache-dependency-path: tests/e2e/package-lock.json
 
       - run: npm ci
-
-      - name: Test integrity
-        run: npm run test:integrity
-
-      - name: Test lint
-        if: ${{ !cancelled() }}
-        run: npm run test:lint
 
       - if: ${{ !cancelled() }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
