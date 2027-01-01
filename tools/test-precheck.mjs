@@ -111,13 +111,14 @@ const failed = await Promise.all([
   run('test code', 'npm run -s test:lint -- --quiet'),
   run('file checks', playwright('--project=static')),
 ]);
-const named = [...newPages.map((p) => p.replace(/\./g, '[.]')), ...(QUICK || loops ? [] : types.map((id) => `(^|[ =/])${id}[: ]`))];
+// A test that visits all pages in one go says "every page" or "no page" in its name.
+const named = [...newPages.map((p) => p.replace(/\./g, '[.]')), ...(newPages.length ? ['every page', 'no page '] : []), ...(QUICK || loops ? [] : types.map((id) => `(^|[ =/])${id}[: ]`))];
 if (named.length) {
   const names = named.join('|');
   failed.push(await run('tests that run once per page or code type, on the new or changed ones', playwright(`--project=desktop --project=phone --grep "${names}"`)));
 }
-if (!QUICK && (why.size || newPages.length)) {
-  const list = [...new Set([...why.keys(), ...(newPages.length ? ['10-consistency.spec.mjs'] : [])])].map((f) => `specs/${f}`).join(' ');
+if (!QUICK && why.size) {
+  const list = [...why.keys()].map((f) => `specs/${f}`).join(' ');
   failed.push(await run('affected test files', playwright(`--project=desktop --project=phone ${list}`)));
 }
 const bad = [...failed.filter(Boolean), ...mistakes];
