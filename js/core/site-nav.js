@@ -33,6 +33,8 @@ export const ALSO = {
   'pages/avery-5160-barcode-generator.html': 'sticker print pdf l7160',
   'pages/bulk-barcode-generator-excel.html': 'batch many csv excel spreadsheet',
   'pages/barcode-printing-supplies.html': 'printer thermal labels stickers buy',
+  'pages/guides.html': 'help questions articles',
+  'pages/barcode-size-guide.html': 'print width height dimensions mm inches quiet zone margin small scale',
   'pages/how-to-get-a-barcode-for-your-product.html': 'buy gs1 register number licence license',
   'pages/do-i-need-a-barcode-to-sell-on-amazon.html': 'seller gtin exemption',
   'pages/barcode-for-products-in-india.html': 'gs1 register buy 890',

@@ -1,7 +1,7 @@
 // Site menu (UCM-NAV-01): the one list of links for the header menu and the footer Guides column.
 // Paths are relative to the site root; `prefix` is '' for root pages and '../' for pages/*.html.
 
-export const SITE_NAV_VERSION = '1.3';
+export const SITE_NAV_VERSION = '1.4';
 
 export const START_LINKS = [
   { href: 'index.html', label: 'Studio (every code type)' },
@@ -46,6 +46,8 @@ export const NAV_GROUPS = [
     { href: 'pages/barcode-printing-supplies.html', label: 'What to print and scan barcodes with' },
   ] },
   { title: 'Guides', links: [
+    { href: 'pages/guides.html', label: 'All guides' },
+    { href: 'pages/barcode-size-guide.html', label: 'Barcode size guide' },
     { href: 'pages/how-to-get-a-barcode-for-your-product.html', label: 'How to get a barcode for your product' },
     { href: 'pages/do-i-need-a-barcode-to-sell-on-amazon.html', label: 'Barcodes for selling on Amazon' },
     { href: 'pages/barcode-for-products-in-india.html', label: 'Barcodes for products in India' },

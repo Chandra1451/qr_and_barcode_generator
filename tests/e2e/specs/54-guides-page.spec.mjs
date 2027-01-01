@@ -1,0 +1,91 @@
+// UCM-GUIDES-01 (2027-01-01): the barcode size guide and the Guides page.
+// The guide's numbers are worked out again from GS1's bar widths, and our image sizes are measured on real downloads.
+import AxeBuilder from '@axe-core/playwright';
+import fs from 'node:fs/promises';
+import { test, expect } from '../support/fixtures.mjs';
+import { GUIDES, QR_GUIDES } from '../../../js/core/guide-links.js';
+
+const SIZE = '/pages/barcode-size-guide.html';
+const rows = (page, id) => page.locator(`#${id} tbody tr`).evaluateAll((trs) => trs.map((tr) => [...tr.cells].map((c) => c.textContent)));
+const numbers = (text) => text.match(/\d+(?:\.\d+)?/g).map(Number);
+const near = (shown, exact, what, by = 0.011) => expect(Math.abs(shown - exact), `${what}: shows ${shown}, should be ${exact.toFixed(3)}`).toBeLessThanOrEqual(by);
+
+test('SIZE-01 the shop, margin, carton and label printer tables match the bar widths GS1 gives', async ({ page }) => {
+  await page.goto(SIZE);
+  const shop = await rows(page, 'shop-sizes');
+  expect(shop.map((r) => parseInt(r[0], 10))).toEqual([80, 90, 100, 120, 150, 200]);
+  for (const [size, width, bars, height] of shop) {
+    const x = 0.33 * parseInt(size, 10) / 100;
+    const [mm, inches] = numbers(width);
+    near(mm, 113 * x, `${size} width`); near(inches, mm / 25.4, `${size} width in inches`, 0.0011);
+    near(numbers(bars)[0], 95 * x, `${size} bars`);
+    near(numbers(height)[0], 22.85 * x / 0.33, `${size} height`); near(numbers(height)[1], numbers(height)[0] / 25.4, `${size} height in inches`, 0.0011);
+  }
+  const [ean, upc] = await rows(page, 'margin');
+  near(numbers(ean[1])[0], 11 * 0.33, 'EAN-13 left'); near(numbers(ean[2])[0], 7 * 0.33, 'EAN-13 right');
+  near(numbers(upc[1])[0], 9 * 0.33, 'UPC-A left'); near(numbers(upc[2])[0], 9 * 0.33, 'UPC-A right');
+  for (const [, bar, width] of await rows(page, 'cartons')) near(numbers(width)[0], 150 * numbers(bar)[0], `ITF-14 at ${bar}`);
+  for (const [printer, dots, size, width] of await rows(page, 'labels')) {
+    const x = Number(dots) / (printer.startsWith('203') ? 8 : 12);
+    near(numbers(size)[0], x / 0.33 * 100, `${printer}, ${dots} dots`, 0.51); near(numbers(width)[0], 113 * x, `${printer}, ${dots} dots`, 0.051);
+  }
+});
+
+test('SIZE-02 the sizes given for our own images are the sizes our pages download', async ({ page }) => {
+  const measured = {};
+  for (const [name, url, field, value] of [
+    ['ean', '/pages/ean-13-barcode-generator.html', '#ean-number', '590123412345'],
+    ['upc', '/pages/upc-a-barcode-generator.html', '#upc-number', '03600029145'],
+    ['itf', '/pages/itf-14-barcode-generator.html', '#itf14-number', '1540014128876'],
+  ]) {
+    await page.goto(url);
+    await page.locator(field).fill(value);
+    await page.getByRole('button', { name: 'Generate barcode', exact: true }).click();
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download SVG', exact: true }).click();
+    const svg = (await fs.readFile(await (await download).path())).toString();
+    measured[name] = ['width', 'height'].map((side) => Number(svg.match(new RegExp(`${side}="([\\d.]+)mm"`))[1]));
+  }
+  expect(Object.values(measured).flat().filter((mm) => mm > 0), 'a width and height for each').toHaveLength(6);
+  await page.goto(SIZE);
+  for (const [size, ean, upc] of await rows(page, 'our-files')) {
+    const scale = parseInt(size, 10) / 100;
+    for (const [shown, real] of [[ean, measured.ean], [upc, measured.upc]]) {
+      numbers(shown).forEach((n, i) => near(n, real[i] * scale, `${size}, ${shown}`, 0.02));
+    }
+  }
+  for (const [, bar, , image] of await rows(page, 'cartons')) {
+    numbers(image).forEach((n, i) => near(n, measured.itf[i] * numbers(bar)[0] / 0.495, `ITF-14 image ${image}`, 0.02));
+  }
+});
+
+test('SIZE-03 the Guides page lists every code type, every guide in the menu and the size guide, and every link opens', async ({ page }) => {
+  await page.goto('/pages/guides.html');
+  await expect(page.locator('#faq'), 'a list has no questions of its own').toHaveCount(0);
+  const links = await page.locator('.article-body a').evaluateAll((as) => as.map((a) => ({ name: a.textContent.trim(), to: a.pathname.slice(1) + a.hash })));
+  const targets = links.map((l) => l.to);
+  for (const [, href] of [...Object.values(GUIDES), ...Object.values(QR_GUIDES)]) expect(targets).toContain(href);
+  const menu = await page.locator('#site-nav details', { has: page.locator('summary', { hasText: /^\s*Guides/ }) }).locator('a').evaluateAll((as) => as.map((a) => a.pathname.slice(1)));
+  expect(menu.slice(0, 2)).toEqual(['pages/guides.html', 'pages/barcode-size-guide.html']);
+  for (const href of menu.slice(1)) expect(targets, 'menu guide on the Guides page').toContain(href);
+  for (const { name, to } of links) {
+    expect(name, to).not.toMatch(/^$|undefined/);
+    const [file, hash] = to.split('#');
+    const response = await page.request.get(`/${file}`);
+    expect(response.status(), to).toBe(200);
+    if (hash) expect(await response.text(), to).toContain(`id="${hash}"`);
+  }
+});
+
+for (const url of [SIZE, '/pages/guides.html']) {
+  for (const theme of ['light', 'dark']) {
+    test(`SIZE-04 ${url} ${theme}: no serious accessibility problems and nothing runs off the screen`, async ({ page }) => {
+      await page.addInitScript((t) => localStorage.setItem('ucm_theme', t), theme);
+      await page.goto(url);
+      const { violations } = await new AxeBuilder({ page }).include('main').analyze();
+      expect(violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      expect(await page.locator('.article-table-wrap').evaluateAll((ws) => ws.filter((w) => w.scrollWidth > w.clientWidth).map((w) => w.getAttribute('aria-label'))), 'tables wider than the page').toEqual([]);
+    });
+  }
+}

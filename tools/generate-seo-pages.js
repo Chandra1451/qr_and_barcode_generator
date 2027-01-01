@@ -21,6 +21,8 @@ import { checkDigitOnpageHtml } from './check-digit-onpage-template.mjs';
 import { upcEanConverterHtml, upcEanConverterCssLink } from './upc-ean-converter-template.mjs';
 import checkDigitArticle from './articles/check-digit-calculator.mjs';
 import staticDynamicArticle from './articles/static-vs-dynamic-qr-codes.mjs';
+import sizeGuideArticle from './articles/barcode-size-guide.mjs';
+import guidesIndex from './articles/guides.mjs';
 import { siteNavHeadHtml, siteNavButtonHtml, siteNavDialogHtml, footerGuidesColumnHtml } from './site-nav.mjs';
 import { syncRootPagesSiteNav } from './sync-site-nav.mjs';
 import { PAGE_SUPPLIES, GUIDE_SECTIONS, STORE, DISCLOSURE, SUPPLIES, supplyLinkHtml, joinAnd } from '../js/core/supplies-data.js';
@@ -3341,6 +3343,8 @@ const GUIDES = {
 const ARTICLES = [
   checkDigitArticle,
   staticDynamicArticle,
+  sizeGuideArticle,
+  guidesIndex,
   {
     "slug": "barcode-for-products-in-india",
     "name": "How to Get a Barcode for Products in India",
@@ -4519,7 +4523,14 @@ function sourcesListHtml(sources) {
 function generateArticleHtml(article) {
   const pageUrl = `${SITE_URL}/pages/${article.slug}.html`;
 
-  const articleJsonLd = {
+  // The Guides page (`index`) is a list: no questions, buttons or related links of its own (UCM-GUIDES-01).
+  const articleJsonLd = article.index ? {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": article.h1,
+    "description": article.metaDescription,
+    "url": pageUrl
+  } : {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": article.h1,
@@ -4534,10 +4545,11 @@ function generateArticleHtml(article) {
     "image": `${SITE_URL}/assets/og-preview.png?v=4`
   };
 
+  const faqs = article.faqs || [];
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": article.faqs.map(f => ({
+    "mainEntity": faqs.map(f => ({
       "@type": "Question",
       "name": f.q,
       "acceptedAnswer": { "@type": "Answer", "text": f.a }
@@ -4553,7 +4565,7 @@ function generateArticleHtml(article) {
     ]
   };
 
-  const ctasHtml = article.ctas.map(c => `
+  const ctasHtml = (article.ctas || []).map(c => `
         <a href="${c.href}" class="cta-launch-btn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
           ${c.label}
@@ -4574,7 +4586,7 @@ function generateArticleHtml(article) {
       ${s.html.trim()}${s.tool === 'upc-ean' ? upcEanConverterHtml() : ''}
     </section>`).join('\n');
 
-  const faqItemsHtml = article.faqs.map((f, i) => `
+  const faqItemsHtml = faqs.map((f, i) => `
     <details class="faq-item" ${i === 0 ? 'open' : ''}>
       <summary class="faq-question">
         <span>${f.q}</span>
@@ -4587,15 +4599,15 @@ function generateArticleHtml(article) {
   `).join('');
 
   return `${headTopHtml(article, pageUrl)}
-${PAGE_STYLES}${factsChecked ? FACTS_CHECKED_STYLES : ''}${article.onpageTool === 'check-digit' ? '\n  <link rel="stylesheet" href="../css/check-digit-onpage.css?v=1.0">' : ''}${article.sections.some((s) => s.tool === 'upc-ean') ? upcEanConverterCssLink() : ''}
+${PAGE_STYLES}${factsChecked ? FACTS_CHECKED_STYLES : ''}${article.styles ? `\n  <style>${article.styles}</style>` : ''}${article.onpageTool === 'check-digit' ? '\n  <link rel="stylesheet" href="../css/check-digit-onpage.css?v=1.0">' : ''}${article.sections.some((s) => s.tool === 'upc-ean') ? upcEanConverterCssLink() : ''}
 
   <!-- Structured Data JSON-LD Schemas -->
   <script type="application/ld+json">
     ${JSON.stringify(articleJsonLd, null, 2)}
-  </script>
+  </script>${faqs.length ? `
   <script type="application/ld+json">
     ${JSON.stringify(faqJsonLd, null, 2)}
-  </script>
+  </script>` : ''}
   <script type="application/ld+json">
     ${JSON.stringify(breadcrumbJsonLd, null, 2)}
   </script>
@@ -4613,9 +4625,9 @@ ${siteHeaderHtml(article.queryParam, `pages/${article.slug}.html`)}
       </div>
       <h1 class="hero-title">${article.h1}</h1>
       <p class="hero-lead">${article.lead}</p>${factsChecked ? `
-      <p class="facts-checked">Facts last checked: <time datetime="${factsChecked}">${longDate(factsChecked)}</time> (<a href="#sources">sources</a>)</p>` : ''}
+      <p class="facts-checked">Facts last checked: <time datetime="${factsChecked}">${longDate(factsChecked)}</time> (<a href="#sources">sources</a>)</p>` : ''}${ctasHtml ? `
       <div class="article-ctas">${ctasHtml}
-      </div>${hasEanWorkflow(article.slug) ? identifierNoticeHtml(false) : ''}
+      </div>` : ''}${hasEanWorkflow(article.slug) ? identifierNoticeHtml(false) : ''}
     </section>
 ${article.onpageTool === 'check-digit' ? `
     ${checkDigitOnpageHtml()}
@@ -4623,8 +4635,8 @@ ${article.onpageTool === 'check-digit' ? `
     <div class="article-layout">
       <nav class="article-toc" aria-label="On this page">
         <h2>On this page</h2>
-        <ol>${tocHtml}
-          <li><a href="#faq">Frequently asked questions</a></li>
+        <ol>${tocHtml}${faqs.length ? `
+          <li><a href="#faq">Frequently asked questions</a></li>` : ''}
         </ol>
       </nav>
 
@@ -4633,7 +4645,7 @@ ${sectionsHtml}
       </article>
     </div>
 
-    <section class="faq-section" id="faq">
+${article.index ? '' : `    <section class="faq-section" id="faq">
       <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text-primary);">Frequently asked questions</h2>
       <div class="faq-accordion">
         ${faqItemsHtml}
@@ -4660,7 +4672,7 @@ ${sectionsHtml}
           </a>
         `).join('')}
       </div>
-    </section>
+    </section>`}
 
   </main>
 
@@ -5329,6 +5341,7 @@ SEO_PAGES.forEach(page => {
 const SOURCES_REQUIRED_FROM = '2026-11-23';
 const sourceProblems = [];
 for (const article of ARTICLES) {
+  if (article.index) continue; // a list of links states no facts of its own
   if ((article.dateModified || article.datePublished) < SOURCES_REQUIRED_FROM) continue;
   if (!Array.isArray(article.sources) || article.sources.length === 0) {
     sourceProblems.push(`${article.slug}: no sources`);

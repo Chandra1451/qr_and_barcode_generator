@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- Google Analytics: loads only after consent (js/core/consent-analytics.js) -->
+  <script src="/js/core/consent-analytics.js?v=1.1" defer></script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3988564922048072" crossorigin="anonymous"></script>
+
+
+  <meta charset="UTF-8">
+  <script>/* Saved theme before the page is drawn: no light or dark flash (UCM-DARK-02). Same defaults as js/v2-nav.js. */try{var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('ucm_theme')||'light');d.setAttribute('data-accent',localStorage.getItem('ucm_accent')||'crimson')}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barcode Size Guide: UPC, EAN-13 and ITF-14 in mm and Inches</title>
+  <meta name="description" content="How big to print a barcode: smallest, normal and largest sizes for UPC-A, EAN-13, ISBN and ITF-14, in mm and inches, with margins, label sizes and placement.">
+  <link rel="canonical" href="https://universalcodemaker.com/pages/barcode-size-guide.html">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <meta name="theme-color" content="#ff2a4b">
+
+  <!-- Favicons & App Icons (Google Search & Multi-Platform Compliant) -->
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png?v=2">
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png?v=2">
+  <link rel="shortcut icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph & Social -->
+  <meta property="og:title" content="Barcode Size Guide: UPC, EAN-13 and ITF-14 in mm and Inches">
+  <meta property="og:description" content="How big to print a barcode: smallest, normal and largest sizes for UPC-A, EAN-13, ISBN and ITF-14, in mm and inches, with margins, label sizes and placement.">
+  <meta property="og:url" content="https://universalcodemaker.com/pages/barcode-size-guide.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://universalcodemaker.com/assets/og-preview.png?v=4">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Barcode Size Guide: UPC, EAN-13 and ITF-14 in mm and Inches">
+  <meta name="twitter:description" content="How big to print a barcode: smallest, normal and largest sizes for UPC-A, EAN-13, ISBN and ITF-14, in mm and inches, with margins, label sizes and placement.">
+  <meta name="twitter:image" content="https://universalcodemaker.com/assets/og-preview.png?v=4">
+
+  <!-- Self-hosted fonts (declared in ../css/v2-theme.css); preload visible above the fold -->
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../css/v2-theme.css?v=3.13">
+  <link rel="stylesheet" href="../css/v2-pages.css?v=3.13">
+
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('ucm_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      const savedAccent = localStorage.getItem('ucm_accent') || 'crimson';
+      document.documentElement.setAttribute('data-accent', savedAccent);
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/site-nav.css?v=1.4">
+  <script type="module" src="../js/core/site-nav.js?v=1.4"></script>
+
+  <link rel="stylesheet" href="../css/tool-pages.css?v=1.1">
+  <style>
+    .facts-checked { margin: .75rem auto 1rem; font-size: .92rem; color: var(--text-secondary); }
+    .facts-checked a { color: var(--accent-text); }
+    .sources-list { padding-left: 1.2rem; line-height: 1.7; }
+    .sources-list li { margin-bottom: .35rem; }
+  </style>
+  <style>@media (max-width: 600px) { .article-table th, .article-table td { padding: 0.5rem 0.35rem; font-size: 0.8rem; } .article-table th { font-size: 0.7rem; letter-spacing: 0; text-transform: none; } }</style>
+
+  <!-- Structured Data JSON-LD Schemas -->
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What size should I print a barcode?",
+  "description": "How big to print a barcode: smallest, normal and largest sizes for UPC-A, EAN-13, ISBN and ITF-14, in mm and inches, with margins, label sizes and placement.",
+  "url": "https://universalcodemaker.com/pages/barcode-size-guide.html",
+  "mainEntityOfPage": "https://universalcodemaker.com/pages/barcode-size-guide.html",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "GS1 General Specifications, release 26.0 (January 2026): sizes, margins, label printers and placement",
+      "url": "https://ref.gs1.org/standards/genspecs/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "GS1 Sweden size guide",
+      "url": "https://gs1.se/en/guides/how-to-guides/size-guide/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Amazon KDP: barcode rules for book covers",
+      "url": "https://kdp.amazon.com/en_US/help/topic/G5HDYGP4BXLX4RUW"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "BISG: barcoding guidelines for the US book industry",
+      "url": "https://www.bisg.org/barcoding-guidelines-for-the-us-book-industry"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Microsoft: SVG images in Microsoft 365",
+      "url": "https://support.microsoft.com/en-us/office/edit-svg-images-in-microsoft-365-69f29d39-194a-4072-8c35-dbe5e7ea528c"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Microsoft: changing the size of a picture",
+      "url": "https://support.microsoft.com/en-us/office/change-the-size-of-a-picture-shape-text-box-or-wordart-98929cf6-8eab-4d20-87e9-95f2d33c1dde"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Universal Code Maker",
+    "url": "https://universalcodemaker.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Universal Code Maker",
+    "url": "https://universalcodemaker.com/"
+  },
+  "image": "https://universalcodemaker.com/assets/og-preview.png?v=4"
+}
+  </script>
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the smallest barcode I can print?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a shop product with a UPC-A or EAN-13, it's 29.83 mm wide with margins and 18.28 mm bars. A Data Matrix or a QR code can hold a number in less space, but ask the shop first whether its tills can read it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a shop barcode have to be exactly 100%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Anything from 80% to 200% is allowed. Bigger barcodes are easier to scan, so stay near 100% or above if you have the room."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I resize a barcode after I download it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if you keep its shape and stay within the sizes above. SVG and EPS stay sharp. A PNG can blur if you enlarge it too much."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the right size guarantee that it scans?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Colours, print quality and the surface matter too. Use black bars on white if you can, and test a finished sample before you print a full run."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://universalcodemaker.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Barcode size guide",
+      "item": "https://universalcodemaker.com/pages/barcode-size-guide.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="v2-header">
+    <div class="wrap">
+      <div class="v2-header-container">
+        <a href="../index.html" class="v2-brand">
+          <div class="v2-brand-badge" style="background: var(--surface);">
+            <img src="../assets/logo-icon.png?v=2" alt="" width="34" height="34" style="display: block; object-fit: contain;">
+          </div>
+          <div>
+            <div class="v2-brand-title">
+              Universal Code Maker
+            </div>
+            <span class="v2-brand-tagline">QR codes and barcodes, made in your browser</span>
+          </div>
+        </a>
+
+        <div class="v2-nav-links">
+          <a href="../index.html?symbology=ean-13" class="btn btn-laser btn-sm" style="text-decoration: none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Launch Studio
+          </a>
+          <a href="../about.html" class="v2-nav-link">About</a>
+          <a href="../symbology-docs.html" class="v2-nav-link">Docs</a>
+          <a href="../barcode-scanner.html" class="v2-nav-link">Scanner</a>
+          <div class="v2-accent-picker" title="Accent colour" aria-label="Accent colour">
+            <button type="button" class="accent-dot active" data-accent="crimson" title="Red" aria-label="Red accent"></button>
+            <button type="button" class="accent-dot" data-accent="cobalt" title="Blue" aria-label="Blue accent"></button>
+            <button type="button" class="accent-dot" data-accent="amber" title="Amber" aria-label="Amber accent"></button>
+            <button type="button" class="accent-dot" data-accent="emerald" title="Green" aria-label="Green accent"></button>
+          </div>
+          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch to dark theme">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span>Dark</span>
+          </button>
+        </div>
+        <a href="#site-directory" class="site-nav-btn" id="site-nav-btn" aria-haspopup="dialog" aria-controls="site-nav" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span>Menu</span>
+          </a>
+      </div>
+    </div>
+  </header>
+  <dialog id="site-nav" class="site-nav" aria-labelledby="site-nav-title">
+    <div class="site-nav-inner">
+      <div class="site-nav-head">
+        <h2 id="site-nav-title">All tools and guides</h2>
+        <button type="button" class="site-nav-close" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+        </button>
+      </div>
+      <div class="site-nav-search" role="search">
+        <label for="site-nav-find">Find a tool or guide</label>
+        <input type="search" id="site-nav-find" placeholder="e.g. book or Amazon" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-controls="site-nav-list">
+        <p class="site-nav-found" id="site-nav-found" role="status"></p>
+      </div>
+      <nav aria-label="All tools and guides" id="site-nav-list">
+        <div class="site-nav-phone">
+          <a class="site-nav-studio" href="../index.html#studio">Open the studio</a>
+          <p class="site-nav-label" id="site-nav-display">Display</p>
+          <div class="site-nav-display" role="group" aria-labelledby="site-nav-display">
+            <div class="site-nav-theme" role="group" aria-label="Theme">
+              <button type="button" class="site-nav-choice" data-site-theme="light" aria-pressed="false">Light</button>
+              <button type="button" class="site-nav-choice" data-site-theme="dark" aria-pressed="false">Dark</button>
+            </div>
+            <div class="site-nav-accents" role="group" aria-label="Accent colour">
+              <button type="button" class="site-nav-accent" data-site-accent="crimson" aria-pressed="false" aria-label="Red accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="cobalt" aria-pressed="false" aria-label="Blue accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="amber" aria-pressed="false" aria-label="Amber accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="emerald" aria-pressed="false" aria-label="Green accent"><span></span></button>
+            </div>
+          </div>
+        </div>
+        <p class="site-nav-label">Start here</p>
+        <ul class="site-nav-start"><li><a href="../index.html">Studio (every code type)</a></li><li><a href="../barcode-scanner.html">Barcode and QR scanner</a></li><li><a href="../pages/check-digit-calculator.html">Check digit calculator</a></li></ul>
+      <details class="site-nav-group">
+        <summary>Product barcodes <span class="site-nav-count">6</span></summary>
+        <ul><li><a href="../pages/ean-13-barcode-generator.html">EAN-13</a></li><li><a href="../pages/upc-a-barcode-generator.html">UPC-A</a></li><li><a href="../pages/isbn-book-barcode-generator.html">ISBN (books)</a></li><li><a href="../pages/itf-14-barcode-generator.html">ITF-14 (cartons)</a></li><li><a href="../pages/amazon-fba-fnsku-barcode-generator.html">Amazon FBA (FNSKU labels)</a></li><li><a href="../pages/shopify-barcode-generator.html">Shopify product barcodes</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>Other barcodes <span class="site-nav-count">6</span></summary>
+        <ul><li><a href="../pages/code-128-barcode-generator.html">Code 128</a></li><li><a href="../pages/code-39-barcode-generator.html">Code 39</a></li><li><a href="../pages/data-matrix-generator.html">Data Matrix</a></li><li><a href="../pages/gs1-data-matrix-generator.html">GS1 Data Matrix</a></li><li><a href="../pages/aztec-code-generator.html">Aztec</a></li><li><a href="../pages/pdf417-barcode-generator.html">PDF417</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>QR codes <span class="site-nav-count">12</span></summary>
+        <ul><li><a href="../pages/wifi-qr-code-generator.html">Wi-Fi</a></li><li><a href="../pages/upi-qr-code-generator.html">UPI payments</a></li><li><a href="../pages/vcard-qr-code-generator.html">Contact card (vCard)</a></li><li><a href="../pages/whatsapp-qr-code-generator.html">WhatsApp</a></li><li><a href="../pages/google-reviews-qr-code-generator.html">Google reviews</a></li><li><a href="../pages/google-maps-location-qr-code-generator.html">Google Maps location</a></li><li><a href="../pages/email-qr-code-generator.html">Email</a></li><li><a href="../pages/sms-qr-code-generator.html">SMS</a></li><li><a href="../pages/phone-call-qr-code-generator.html">Phone call</a></li><li><a href="../pages/calendar-event-qr-code-generator.html">Calendar event</a></li><li><a href="../pages/crypto-qr-code-generator.html">Crypto payment</a></li><li><a href="../pages/plain-text-qr-code-generator.html">Plain text</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>Printing and bulk <span class="site-nav-count">3</span></summary>
+        <ul><li><a href="../pages/avery-5160-barcode-generator.html">Avery 5160 label sheets</a></li><li><a href="../pages/bulk-barcode-generator-excel.html">Bulk barcodes from a list</a></li><li><a href="../pages/barcode-printing-supplies.html">What to print and scan barcodes with</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>Guides <span class="site-nav-count">8</span></summary>
+        <ul><li><a href="../pages/guides.html">All guides</a></li><li><a href="../pages/barcode-size-guide.html" aria-current="page">Barcode size guide</a></li><li><a href="../pages/how-to-get-a-barcode-for-your-product.html">How to get a barcode for your product</a></li><li><a href="../pages/do-i-need-a-barcode-to-sell-on-amazon.html">Barcodes for selling on Amazon</a></li><li><a href="../pages/barcode-for-products-in-india.html">Barcodes for products in India</a></li><li><a href="../pages/upc-vs-ean-13-barcode.html">UPC vs EAN-13</a></li><li><a href="../pages/static-vs-dynamic-qr-codes.html">Static and dynamic QR codes</a></li><li><a href="../symbology-docs.html">Barcode formats explained</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>About this site <span class="site-nav-count">5</span></summary>
+        <ul><li><a href="../about.html">About</a></li><li><a href="../changes.html">What changed</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy-policy.html">Privacy policy</a></li><li><a href="../terms.html">Terms</a></li></ul>
+      </details>
+      </nav>
+    </div>
+  </dialog>
+
+  <main class="seo-page-container">
+
+    <section class="hero-banner">
+      <div class="hero-badge">
+        <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="10"/></svg>
+        Printing guide
+      </div>
+      <h1 class="hero-title">What size should I print a barcode?</h1>
+      <p class="hero-lead">For a product sold in a shop, print a UPC-A or EAN-13 barcode 37.29 mm (1.468 in) wide, including the blank margins at the sides, with bars 22.85 mm (0.900 in) tall. If space is tight, you can go down to 80% of that. Cartons, books and stock labels have their own sizes, further down this page.</p>
+      <p class="facts-checked">Facts last checked: <time datetime="2026-12-01">1 December 2026</time> (<a href="#sources">sources</a>)</p>
+      <div class="article-ctas">
+        <a href="./ean-13-barcode-generator.html" class="cta-launch-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Make an EAN-13 barcode
+        </a>
+        <a href="./upc-a-barcode-generator.html" class="cta-launch-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Make a UPC-A barcode
+        </a>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <nav class="article-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#shop-sizes">UPC-A and EAN-13 sizes</a></li>
+          <li><a href="#our-files">If you use a barcode from this site</a></li>
+          <li><a href="#print-steps">From the download to paper</a></li>
+          <li><a href="#margin">The blank margin</a></li>
+          <li><a href="#small-packs">Small packs</a></li>
+          <li><a href="#books">Books and ISBN</a></li>
+          <li><a href="#cartons">Cartons and ITF-14</a></li>
+          <li><a href="#code-128">Code 128 for stock and asset labels</a></li>
+          <li><a href="#labels">Label size and label printers</a></li>
+          <li><a href="#placement">Where to put it on a pack</a></li>
+          <li><a href="#qr-codes">QR codes</a></li>
+          <li><a href="#sources">Sources</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ol>
+      </nav>
+
+      <article class="article-body">
+
+    <section class="article-section" id="shop-sizes" aria-labelledby="shop-sizes-title">
+      <h2 id="shop-sizes-title">UPC-A and EAN-13 sizes</h2>
+      <p>UPC-A and EAN-13 are the same size. These are the sizes for products scanned at a shop till.</p>
+        <div class="article-table-wrap" role="region" aria-label="UPC-A and EAN-13 sizes" tabindex="0"><table class="article-table">
+          <thead><tr><th scope="col">Size</th><th scope="col">Width with margins</th><th scope="col">Bars only, first to last</th><th scope="col">Bar height</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">80%, the smallest</th><td>29.83&nbsp;mm (1.174&nbsp;in)</td><td>25.08&nbsp;mm</td><td>18.28&nbsp;mm (0.720&nbsp;in)</td></tr>
+            <tr><th scope="row">90%</th><td>33.56&nbsp;mm (1.321&nbsp;in)</td><td>28.22&nbsp;mm</td><td>20.57&nbsp;mm (0.810&nbsp;in)</td></tr>
+            <tr><th scope="row">100%, the normal size</th><td>37.29&nbsp;mm (1.468&nbsp;in)</td><td>31.35&nbsp;mm</td><td>22.85&nbsp;mm (0.900&nbsp;in)</td></tr>
+            <tr><th scope="row">120%</th><td>44.75&nbsp;mm (1.762&nbsp;in)</td><td>37.62&nbsp;mm</td><td>27.42&nbsp;mm (1.080&nbsp;in)</td></tr>
+            <tr><th scope="row">150%</th><td>55.94&nbsp;mm (2.202&nbsp;in)</td><td>47.03&nbsp;mm</td><td>34.28&nbsp;mm (1.350&nbsp;in)</td></tr>
+            <tr><th scope="row">200%, the largest</th><td>74.58&nbsp;mm (2.936&nbsp;in)</td><td>62.70&nbsp;mm</td><td>45.70&nbsp;mm (1.799&nbsp;in)</td></tr>
+          </tbody>
+        </table></div>
+        <p>The height is for the bars, without the digits below them. At 100%, the barcode with its digits is 25.93 mm tall.</p>
+        <p>GS1, the organisation behind these barcodes, now sets the size by the width of the narrowest bar: 0.264 mm at the smallest, 0.330 mm normally and 0.660 mm at the largest. Many printers still say 80%, 100% and 200%, so we show both.</p>
+    </section>
+
+    <section class="article-section" id="our-files" aria-labelledby="our-files-title">
+      <h2 id="our-files-title">If you use a barcode from this site</h2>
+      <p>Our files have a little extra white around the barcode, so the image is wider than the barcode itself. Use these widths when you place the whole image:</p>
+        <div class="article-table-wrap" role="region" aria-label="Size of our whole image" tabindex="0"><table class="article-table">
+          <thead><tr><th scope="col">Barcode size</th><th scope="col">EAN-13 image</th><th scope="col">UPC-A image</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">80%</th><td>35.46&nbsp;× 26.22&nbsp;mm</td><td>34.94&nbsp;× 26.14&nbsp;mm</td></tr>
+            <tr><th scope="row">100%</th><td>44.33&nbsp;× 32.78&nbsp;mm</td><td>43.67&nbsp;× 32.67&nbsp;mm</td></tr>
+            <tr><th scope="row">120%</th><td>53.20&nbsp;× 39.34&nbsp;mm</td><td>52.40&nbsp;× 39.20&nbsp;mm</td></tr>
+            <tr><th scope="row">150%</th><td>66.50&nbsp;× 49.17&nbsp;mm</td><td>65.50&nbsp;× 49.01&nbsp;mm</td></tr>
+            <tr><th scope="row">200%</th><td>88.66&nbsp;× 65.56&nbsp;mm</td><td>87.34&nbsp;× 65.34&nbsp;mm</td></tr>
+          </tbody>
+        </table></div>
+        <p>Don't shrink the whole image to 29.83 mm. That makes the narrowest bars about 0.22 mm wide, which is below the 0.264 mm minimum.</p>
+        <p>These image sizes are for files made on our <a href="./ean-13-barcode-generator.html">EAN-13</a> and <a href="./upc-a-barcode-generator.html">UPC-A</a> pages with the settings you first see there. If you changed the margin or bar height in the studio, check the bars with a ruler instead.</p>
+    </section>
+
+    <section class="article-section" id="print-steps" aria-labelledby="print-steps-title">
+      <h2 id="print-steps-title">From the download to paper</h2>
+      <ol>
+          <li><strong>Choose the file.</strong> SVG stays sharp at any size. Word, Excel and PowerPoint in Microsoft 365 can insert SVG files on a computer. If your program can't, use PNG 2×, or PNG 4× if you plan to enlarge it. If a designer or print shop is doing the work, ask whether they want SVG or EPS.</li>
+          <li><strong>Set the width yourself.</strong> Programs don't all open an image at the same size, so type the width from the table above. In Word, select the picture, open Picture Format and use the Width box.</li>
+          <li><strong>Keep the shape.</strong> Leave the width and height locked together. If you drag a side handle, the barcode stretches.</li>
+          <li><strong>Print at Actual size, or 100%.</strong> "Fit to page" can change the size of everything on the sheet.</li>
+          <li><strong>Measure the print.</strong> With a ruler, measure from the first bar to the last. At 100% that is about 31 mm.</li>
+          <li><strong>Scan the finished item.</strong> Use the real label or pack, because paper, ink and curves all make a difference.</li>
+        </ol>
+    </section>
+
+    <section class="article-section" id="margin" aria-labelledby="margin-title">
+      <h2 id="margin-title">The blank margin</h2>
+      <p>Scanners need blank space on both sides to see where the barcode starts and ends. This space is called the quiet zone. At 100% size:</p>
+        <div class="article-table-wrap" role="region" aria-label="Blank margins at 100% size" tabindex="0"><table class="article-table">
+          <thead><tr><th scope="col">Barcode</th><th scope="col">Left</th><th scope="col">Right</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">EAN-13 and ISBN</th><td>3.63&nbsp;mm</td><td>2.31&nbsp;mm</td></tr>
+            <tr><th scope="row">UPC-A</th><td>2.97&nbsp;mm</td><td>2.97&nbsp;mm</td></tr>
+          </tbody>
+        </table></div>
+        <p>The margins grow and shrink with the barcode. Keep text, pictures, folds and cut lines out of them. Our downloads already include the margins, so don't crop the white away.</p>
+    </section>
+
+    <section class="article-section" id="small-packs" aria-labelledby="small-packs-title">
+      <h2 id="small-packs-title">Small packs</h2>
+      <p>Make the whole barcode smaller, down to 80%, before you think about cutting the bars shorter. Short bars only scan when the pack is turned the right way, and GS1 says to avoid them unless a full-size barcode can't be printed at all. Taller bars are fine, as GS1 sets no maximum height.</p>
+    </section>
+
+    <section class="article-section" id="books" aria-labelledby="books-title">
+      <h2 id="books-title">Books and ISBN</h2>
+      <p>An ISBN barcode is an EAN-13, so it uses the same sizes. The US book industry's guidelines also allow 80% to 200%. If you add a price code, the barcode gets wider, so leave room on its right.</p>
+        <p>Amazon KDP has its own rules for covers. It suggests 2 × 1.2 in (50.8 × 30.5 mm), and the minimum is 1.4 × 0.8 in (35.6 × 20.3 mm). The barcode should be pure black, and at least 300 PPI if it's an image such as a PNG. If you leave it off, KDP adds one free. Check <a href="https://kdp.amazon.com/en_US/help/topic/G5HDYGP4BXLX4RUW" target="_blank" rel="noopener noreferrer">KDP's page</a> before you upload, because its rules can change.</p>
+        <p>Make one on the <a href="./isbn-book-barcode-generator.html">ISBN barcode page</a>.</p>
+    </section>
+
+    <section class="article-section" id="cartons" aria-labelledby="cartons-title">
+      <h2 id="cartons-title">Cartons and ITF-14</h2>
+      <p>ITF-14 is for cartons that don't go through a shop till.</p>
+        <div class="article-table-wrap" role="region" aria-label="ITF-14 sizes" tabindex="0"><table class="article-table">
+          <thead><tr><th scope="col">Where it's printed</th><th scope="col">Narrowest bar</th><th scope="col">Width with margins, without the frame</th><th scope="col">Our whole image</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">On a label</th><td>0.495&nbsp;mm</td><td>74.25&nbsp;mm (2.92&nbsp;in)</td><td>90.75&nbsp;× 50.99&nbsp;mm</td></tr>
+            <tr><th scope="row">Straight onto cardboard</th><td>0.635&nbsp;mm or more</td><td>95.25&nbsp;mm (3.75&nbsp;in)</td><td>116.42&nbsp;× 65.41&nbsp;mm</td></tr>
+          </tbody>
+        </table></div>
+        <p>The bars should be at least 31.75 mm (1.25 in) tall at any size. Our <a href="./itf-14-barcode-generator.html">ITF-14 file</a> starts at the smallest normal bar width, so you can enlarge it, but don't shrink it.</p>
+        <p>If a carton carries an EAN-13 or UPC-A instead and is scanned in a warehouse, print it at 150% or larger.</p>
+    </section>
+
+    <section class="article-section" id="code-128" aria-labelledby="code-128-title">
+      <h2 id="code-128-title">Code 128 for stock and asset labels</h2>
+      <p>Code 128 has no fixed width, because each character makes it longer. With 0.25 mm bars, "SHELF-A12" is about 34 mm wide, plus a margin of at least 6.35 mm (0.25 in) on each side. If it doesn't fit your label, shorten the text before you shrink the bars. You can try your own text on the <a href="./code-128-barcode-generator.html">Code 128 page</a>.</p>
+        <p>These sizes are for labels you use yourself. For Amazon stock labels, follow <a href="./amazon-fba-fnsku-barcode-generator.html">Amazon's label sizes</a>.</p>
+    </section>
+
+    <section class="article-section" id="labels" aria-labelledby="labels-title">
+      <h2 id="labels-title">Label size and label printers</h2>
+      <p>Choose a label that holds the barcode, its digits and its margins. At 100%, a UPC-A or EAN-13 needs 37.29 × 25.93 mm. A label 1 inch (25.4 mm) tall is just too short for that.</p>
+        <p>A label printer makes each bar from whole dots, so only some sizes come out cleanly:</p>
+        <div class="article-table-wrap" role="region" aria-label="Sizes label printers can print cleanly" tabindex="0"><table class="article-table">
+          <thead><tr><th scope="col">Printer</th><th scope="col">Dots in the narrowest bar</th><th scope="col">UPC-A or EAN-13 size</th><th scope="col">Width with margins</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">203 dpi</th><td>3</td><td>about 114%</td><td>42.4&nbsp;mm</td></tr>
+            <tr><th scope="row">203 dpi</th><td>4</td><td>about 152%</td><td>56.5&nbsp;mm</td></tr>
+            <tr><th scope="row">300 dpi</th><td>4</td><td>about 101%</td><td>37.7&nbsp;mm</td></tr>
+            <tr><th scope="row">300 dpi</th><td>5</td><td>about 126%</td><td>47.1&nbsp;mm</td></tr>
+          </tbody>
+        </table></div>
+        <p>If your label software can draw the barcode itself, set the bar width in dots there. That is more exact than resizing an image.</p>
+        <p>You may also see 76% offered. GS1 accepts it only from printers that make labels on demand, such as thermal and laser printers, and asks you to keep as much space as an 80% barcode needs.</p>
+    </section>
+
+    <section class="article-section" id="placement" aria-labelledby="placement-title">
+      <h2 id="placement-title">Where to put it on a pack</h2>
+      <ul>
+          <li><strong>Shop products:</strong> keep the barcode between 8 mm and 100 mm from the nearest edge. Avoid seams, folds and corners.</li>
+          <li><strong>Bottles:</strong> don't put it on the neck.</li>
+          <li><strong>Cans and round packs:</strong> if the pack is less than 50 mm across, turn the barcode sideways, so the bars look like the rungs of a ladder. A 100% barcode with upright bars needs a pack about 60 mm across or more.</li>
+          <li><strong>Cartons:</strong> keep the bottom of the barcode 32 mm above the base of the carton, and at least 19 mm from the side edges.</li>
+        </ul>
+    </section>
+
+    <section class="article-section" id="qr-codes" aria-labelledby="qr-codes-title">
+      <h2 id="qr-codes-title">QR codes</h2>
+      <p>We haven't found an official minimum size for a QR code that people scan with a phone. It depends on how much the code holds and how far away they stand. One common rule of thumb is to make it a tenth of the scanning distance, so 10 cm wide for someone 1 metre away. Print one at the real size and try it with a phone from that distance.</p>
+    </section>
+
+    <section class="article-section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <ul class="sources-list">
+          <li><a href="https://ref.gs1.org/standards/genspecs/" target="_blank" rel="noopener noreferrer">GS1 General Specifications, release 26.0 (January 2026): sizes, margins, label printers and placement</a>, checked <time datetime="2027-01-01">1 January 2027</time></li>
+          <li><a href="https://gs1.se/en/guides/how-to-guides/size-guide/" target="_blank" rel="noopener noreferrer">GS1 Sweden size guide</a>, checked <time datetime="2027-01-01">1 January 2027</time></li>
+          <li><a href="https://kdp.amazon.com/en_US/help/topic/G5HDYGP4BXLX4RUW" target="_blank" rel="noopener noreferrer">Amazon KDP: barcode rules for book covers</a>, checked <time datetime="2027-01-01">1 January 2027</time></li>
+          <li><a href="https://www.bisg.org/barcoding-guidelines-for-the-us-book-industry" target="_blank" rel="noopener noreferrer">BISG: barcoding guidelines for the US book industry</a>, checked <time datetime="2026-12-01">1 December 2026</time></li>
+          <li><a href="https://support.microsoft.com/en-us/office/edit-svg-images-in-microsoft-365-69f29d39-194a-4072-8c35-dbe5e7ea528c" target="_blank" rel="noopener noreferrer">Microsoft: SVG images in Microsoft 365</a>, checked <time datetime="2027-01-01">1 January 2027</time></li>
+          <li><a href="https://support.microsoft.com/en-us/office/change-the-size-of-a-picture-shape-text-box-or-wordart-98929cf6-8eab-4d20-87e9-95f2d33c1dde" target="_blank" rel="noopener noreferrer">Microsoft: changing the size of a picture</a>, checked <time datetime="2027-01-01">1 January 2027</time></li>
+        </ul>
+    </section>
+      </article>
+    </div>
+
+    <section class="faq-section" id="faq">
+      <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text-primary);">Frequently asked questions</h2>
+      <div class="faq-accordion">
+        
+    <details class="faq-item" open>
+      <summary class="faq-question">
+        <span>What is the smallest barcode I can print?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>For a shop product with a UPC-A or EAN-13, it's 29.83 mm wide with margins and 18.28 mm bars. A Data Matrix or a QR code can hold a number in less space, but ask the shop first whether its tills can read it.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Does a shop barcode have to be exactly 100%?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>No. Anything from 80% to 200% is allowed. Bigger barcodes are easier to scan, so stay near 100% or above if you have the room.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Can I resize a barcode after I download it?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes, if you keep its shape and stay within the sizes above. SVG and EPS stay sharp. A PNG can blur if you enlarge it too much.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Will the right size guarantee that it scans?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>No. Colours, print quality and the surface matter too. Use black bars on white if you can, and test a finished sample before you print a full run.</p>
+      </div>
+    </details>
+  
+      </div>
+    </section>
+
+    <!-- Related guides and barcode tools -->
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Related guides and barcode tools
+      </h2>
+      <div class="related-grid">
+        
+          <a href="./ean-13-barcode-generator.html" class="related-card">
+            <span class="related-tag">Retail & POS</span>
+            <span class="related-title">
+              <span>EAN-13 Barcode Generator</span>
+              <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
+          </a>
+        
+          <a href="./upc-a-barcode-generator.html" class="related-card">
+            <span class="related-tag">Retail & POS</span>
+            <span class="related-title">
+              <span>UPC-A Barcode Generator</span>
+              <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
+          </a>
+        
+          <a href="./isbn-book-barcode-generator.html" class="related-card">
+            <span class="related-tag">Retail & POS</span>
+            <span class="related-title">
+              <span>ISBN Book Barcode Generator</span>
+              <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
+          </a>
+        
+          <a href="./itf-14-barcode-generator.html" class="related-card">
+            <span class="related-tag">Logistics & Shipping</span>
+            <span class="related-title">
+              <span>ITF-14 Barcode Generator</span>
+              <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
+          </a>
+        
+          <a href="./code-128-barcode-generator.html" class="related-card">
+            <span class="related-tag">Logistics & Shipping</span>
+            <span class="related-title">
+              <span>Code 128 Barcode Generator</span>
+              <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
+          </a>
+        
+          <a href="./barcode-printing-supplies.html" class="related-card">
+            <span class="related-tag">Printing Guide</span>
+            <span class="related-title">
+              <span>What to print and scan barcodes with</span>
+              <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
+          </a>
+        
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="v2-footer">
+    <div class="wrap">
+      <!-- Same footer as the studio and root pages (keep in sync with index.html) -->
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+            <div class="v2-brand-badge" style="width: 38px; height: 38px; background: var(--surface);">
+              <img src="../assets/logo-icon.png?v=2" alt="" width="30" height="30" style="display: block; object-fit: contain;">
+            </div>
+            <div class="v2-brand-title">
+              Universal Code Maker
+            </div>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
+            Browser-based QR &amp; barcode tools with local payload generation, practical export options, and print-testing guidance.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-links-col">
+            <h2 class="footer-heading">Quick Links</h2>
+            <ul>
+              <li><a href="../index.html">Studio</a></li>
+              <li><a href="../index.html#symbologies">Symbologies Directory</a></li>
+              <li><a href="../barcode-scanner.html">Barcode &amp; QR Scanner</a></li>
+            <li><a href="../pages/barcode-printing-supplies.html">Printing supplies</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-col">
+            <h2 class="footer-heading">Standards &amp; Docs</h2>
+            <ul>
+              <li><a href="../symbology-docs.html">Symbology Documentation</a></li>
+              <li><a href="../about.html">About &amp; Mission</a></li>
+              <li><a href="../privacy-policy.html">Your codes stay in your browser</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-col">
+            <h2 class="footer-heading">Ecosystem</h2>
+            <ul>
+              <li><a href="https://primordialparadigm.com" target="_blank" rel="noopener">Primordial Paradigm ↗</a></li>
+              <li><a href="../contact.html">Report Feedback</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Column Programmatic SEO & Symbology Directory Matrix -->
+      <div class="v2-footer-matrix" id="site-directory">
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Retail &amp; Publishing
+          </h2>
+          <ul>
+            <li><a href="./ean-13-barcode-generator.html">EAN-13 Barcode Generator</a></li>
+            <li><a href="./upc-a-barcode-generator.html">UPC-A Barcode Generator</a></li>
+            <li><a href="./isbn-book-barcode-generator.html">ISBN Bookland Barcode</a></li>
+            <li><a href="./shopify-barcode-generator.html">Shopify Product Barcode</a></li>
+            <li><a href="./amazon-fba-fnsku-barcode-generator.html">Amazon FBA / FNSKU Barcode</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            Logistics, Sheets &amp; Bulk
+          </h2>
+          <ul>
+            <li><a href="./avery-5160-barcode-generator.html">Avery 5160 Label Generator</a></li>
+            <li><a href="./bulk-barcode-generator-excel.html">Bulk Excel Barcode Generator</a></li>
+            <li><a href="./code-128-barcode-generator.html">Code 128 Shipping Barcode</a></li>
+            <li><a href="./code-39-barcode-generator.html">Code 39 Asset Barcode</a></li>
+            <li><a href="./itf-14-barcode-generator.html">ITF-14 Carton Barcode</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--optic-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            2D Industrial &amp; Density
+          </h2>
+          <ul>
+            <li><a href="./data-matrix-generator.html">Data Matrix 2D Generator</a></li>
+            <li><a href="./gs1-data-matrix-generator.html">GS1 Data Matrix Generator</a></li>
+            <li><a href="./aztec-code-generator.html">Aztec Code Generator</a></li>
+            <li><a href="./pdf417-barcode-generator.html">PDF417 Barcode Generator</a></li>
+            <li><a href="../symbology-docs.html">Barcode &amp; QR Symbology Guides</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--sensor-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Smart QR Generators
+          </h2>
+          <ul>
+            <li><a href="./google-reviews-qr-code-generator.html">Google Review QR</a></li>
+            <li><a href="./upi-qr-code-generator.html">UPI Scan-to-Pay QR</a></li>
+            <li><a href="./wifi-qr-code-generator.html">Wi-Fi Network QR Code</a></li>
+            <li><a href="./vcard-qr-code-generator.html">vCard Digital Contact QR</a></li>
+            <li><a href="./google-maps-location-qr-code-generator.html">Google Maps Location QR</a></li>
+            <li><a href="./crypto-qr-code-generator.html">Crypto Wallet QR Code</a></li>
+            <li><a href="./calendar-event-qr-code-generator.html">Calendar Event (iCal) QR</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Messaging &amp; Text QR
+          </h2>
+          <ul>
+            <li><a href="./whatsapp-qr-code-generator.html">WhatsApp Direct Chat QR</a></li>
+            <li><a href="./email-qr-code-generator.html">Email Message QR Code</a></li>
+            <li><a href="./sms-qr-code-generator.html">SMS Direct Message QR</a></li>
+            <li><a href="./phone-call-qr-code-generator.html">Phone Call Dialer QR</a></li>
+            <li><a href="./plain-text-qr-code-generator.html">Plain Text QR Code</a></li>
+          </ul>
+        </div>
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Guides &amp; Calculators
+          </h2>
+          <ul>
+            <li><a href="../pages/check-digit-calculator.html">Check Digit Calculator</a></li>
+            <li><a href="../pages/guides.html">All guides</a></li>
+            <li><a href="../pages/barcode-size-guide.html">Barcode size guide</a></li>
+            <li><a href="../pages/how-to-get-a-barcode-for-your-product.html">How to get a barcode for your product</a></li>
+            <li><a href="../pages/do-i-need-a-barcode-to-sell-on-amazon.html">Barcodes for selling on Amazon</a></li>
+            <li><a href="../pages/barcode-for-products-in-india.html">Barcodes for products in India</a></li>
+            <li><a href="../pages/upc-vs-ean-13-barcode.html">UPC vs EAN-13</a></li>
+            <li><a href="../pages/static-vs-dynamic-qr-codes.html">Static and dynamic QR codes</a></li>
+            <li><a href="../symbology-docs.html">Barcode formats explained</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator. <a class="footer-updated" href="../changes.html">Site last updated 1 January 2027</a></p>
+        <ul class="v2-footer-legal-links">
+          <li><a href="../terms.html">Terms of Service</a></li>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li class="js-consent-settings" hidden><a href="../privacy-policy.html#consent">Privacy and cookie settings</a></li>
+          <li><a href="../symbology-docs.html">Symbology Docs</a></li>
+          <li><a href="../about.html">About Us</a></li>
+          <li><a href="../contact.html">Contact Us</a></li>
+        </ul>
+        <div class="v2-trademark-notice">
+          QR Code is a registered trademark of DENSO WAVE INCORPORATED. Avery&reg; and Avery template numbers are registered trademarks of Avery Products Corporation / CCL Industries Inc. GS1, EAN, and UPC are registered trademarks of GS1 AISBL. Amazon is a trademark of Amazon.com, Inc. or its affiliates. Google and Google Reviews are trademarks of Google LLC. WhatsApp is a registered trademark of Meta Platforms, Inc. UPI is a registered trademark of NPCI. All product and company names are trademarks&trade; or registered&reg; trademarks of their respective holders; use does not imply any affiliation or endorsement.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Navigation & Theme Sync Script -->
+  <script src="../js/v2-nav.js?v=2.5"></script>
+  <script src="../js/core/header-offset.js?v=1.0"></script>
+
+</body>
+</html>
