@@ -57,8 +57,23 @@ test.describe('LINK · studio links used on the site', () => {
   }
 });
 
+/** Guides whose text sends people to a maker on another page, not to the studio. The first such link is followed instead. */
+const LINKS_TO_A_MAKER = ['pages/barcode-size-guide.html', 'pages/guides.html'];
+
 test.describe('LINK · clicking the real CTA on each landing page', () => {
-  for (const p of LANDING_PAGES) {
+  for (const p of LINKS_TO_A_MAKER) {
+    test(`LINK-03 ${p}: its first link to a maker opens one that works`, async ({ page }) => {
+      await page.goto(`/${p}`);
+      await expect(page.locator('main a[href*="index.html"]:visible'), 'it has a studio link now: take it off LINKS_TO_A_MAKER').toHaveCount(0);
+      await page.locator('main a[href$="ean-13-barcode-generator.html"], main a[href*="ean-13-barcode-generator.html#"]').first().click();
+      await page.waitForURL(/ean-13-barcode-generator/);
+      await page.locator('#ean-number').fill('590123412345');
+      await page.getByRole('button', { name: 'Generate barcode', exact: true }).click();
+      await expect(page.getByRole('button', { name: 'Download SVG', exact: true })).toBeEnabled();
+    });
+  }
+
+  for (const p of LANDING_PAGES.filter((x) => !LINKS_TO_A_MAKER.includes(x))) {
     test(`LINK-02 ${p}: primary CTA opens a working studio`, async ({ page, studio }) => {
       await page.goto(`/${p}`);
       // A JavaScript startup fallback may precede the live CTA but be hidden after initialization.
