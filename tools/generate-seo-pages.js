@@ -22,6 +22,7 @@ import { upcEanConverterHtml, upcEanConverterCssLink } from './upc-ean-converter
 import checkDigitArticle from './articles/check-digit-calculator.mjs';
 import staticDynamicArticle from './articles/static-vs-dynamic-qr-codes.mjs';
 import sizeGuideArticle from './articles/barcode-size-guide.mjs';
+import qrSizeGuideArticle from './articles/qr-code-size-for-print.mjs';
 import guidesIndex from './articles/guides.mjs';
 import { siteNavHeadHtml, siteNavButtonHtml, siteNavDialogHtml, footerGuidesColumnHtml } from './site-nav.mjs';
 import { syncRootPagesSiteNav } from './sync-site-nav.mjs';
@@ -3344,6 +3345,7 @@ const ARTICLES = [
   checkDigitArticle,
   staticDynamicArticle,
   sizeGuideArticle,
+  qrSizeGuideArticle,
   guidesIndex,
   {
     "slug": "barcode-for-products-in-india",

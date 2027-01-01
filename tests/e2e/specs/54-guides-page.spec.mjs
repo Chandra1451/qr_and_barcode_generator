@@ -6,6 +6,7 @@ import { test, expect } from '../support/fixtures.mjs';
 import { GUIDES, QR_GUIDES } from '../../../js/core/guide-links.js';
 
 const SIZE = '/pages/barcode-size-guide.html';
+const QR_SIZE = '/pages/qr-code-size-for-print.html';
 const rows = (page, id) => page.locator(`#${id} tbody tr`).evaluateAll((trs) => trs.map((tr) => [...tr.cells].map((c) => c.textContent)));
 const numbers = (text) => text.match(/\d+(?:\.\d+)?/g).map(Number);
 const near = (shown, exact, what, by = 0.011) => expect(Math.abs(shown - exact), `${what}: shows ${shown}, should be ${exact.toFixed(3)}`).toBeLessThanOrEqual(by);
@@ -66,7 +67,7 @@ test('SIZE-03 the Guides page lists every code type, every guide in the menu and
   const targets = links.map((l) => l.to);
   for (const [, href] of [...Object.values(GUIDES), ...Object.values(QR_GUIDES)]) expect(targets).toContain(href);
   const menu = await page.locator('#site-nav details', { has: page.locator('summary', { hasText: /^\s*Guides/ }) }).locator('a').evaluateAll((as) => as.map((a) => a.pathname.slice(1)));
-  expect(menu.slice(0, 2)).toEqual(['pages/guides.html', 'pages/barcode-size-guide.html']);
+  expect(menu.slice(0, 3)).toEqual(['pages/guides.html', 'pages/barcode-size-guide.html', 'pages/qr-code-size-for-print.html']);
   for (const href of menu.slice(1)) expect(targets, 'menu guide on the Guides page').toContain(href);
   for (const { name, to } of links) {
     expect(name, to).not.toMatch(/^$|undefined/);
@@ -77,7 +78,31 @@ test('SIZE-03 the Guides page lists every code type, every guide in the menu and
   }
 });
 
-for (const url of [SIZE, '/pages/guides.html']) {
+test('SIZE-05 the QR tables match the square counts of real codes and the square sizes GS1 and DENSO WAVE give', async ({ page }) => {
+  await page.goto(QR_SIZE);
+  const links = await rows(page, 'link-length');
+  expect(links).toHaveLength(6);
+  for (const [length, squares, small, better] of links) {
+    near(numbers(small)[0], Number(squares) * 0.396, `${squares} squares, smallest`, 0.051);
+    near(numbers(better)[0], Number(squares) * 0.495, `${squares} squares, better`, 0.051);
+    near(4 / Number(squares) <= 0.2 ? 1 : 0, 1, `a fifth of the width covers 4 of ${squares} squares`);
+    expect(numbers(length)).toHaveLength(1);
+  }
+  for (const [where, distance, width] of await rows(page, 'distance')) {
+    const cm = (text) => numbers(text)[0] * (text.endsWith('cm') ? 1 : 100);
+    near(cm(width), cm(distance) / 10, where);
+  }
+  for (const [printer, square, small, large] of await rows(page, 'label-printers')) {
+    const x = printer.startsWith('200') ? 0.5 : 0.33;
+    near(numbers(square)[0], x, printer); near(numbers(small)[0], 25 * x, `${printer}, 25 squares`, 0.051); near(numbers(large)[0], 33 * x, `${printer}, 33 squares`, 0.051);
+  }
+  // The longest link in each row fits that many squares in our own maker, and one more character does not.
+  await page.addScriptTag({ url: '/js/vendor/qr-code-styling.js' });
+  const counts = await page.evaluate((lengths) => lengths.map((n) => [n, n + 1].map((size) => new window.QRCodeStyling({ data: 'https://a.co/'.padEnd(size, 'a'), qrOptions: { errorCorrectionLevel: 'M' } })._qr.getModuleCount())), links.map((r) => numbers(r[0])[0]));
+  counts.forEach(([fits, over], i) => { expect(fits, links[i][0]).toBe(Number(links[i][1])); expect(over, `${links[i][0]}, one more`).toBe(fits + 4); });
+});
+
+for (const url of [SIZE, QR_SIZE, '/pages/guides.html']) {
   for (const theme of ['light', 'dark']) {
     test(`SIZE-04 ${url} ${theme}: no serious accessibility problems and nothing runs off the screen`, async ({ page }) => {
       await page.addInitScript((t) => localStorage.setItem('ucm_theme', t), theme);

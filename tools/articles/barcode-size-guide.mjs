@@ -1,23 +1,11 @@
 // Guide: printed barcode sizes (UCM-GUIDES-01). Text approved by the owner 2027-01-01.
 // Facts: projects/universalcodemaker/80_growth/sources/barcode-size-guide.md
 // The image sizes are what our page tools download; 54-guides-page.spec.mjs measures them.
-const GS1 = 'https://ref.gs1.org/standards/genspecs/';
+import { GS1, page, table, PHONE_TABLES } from './guide-parts.mjs';
+
 const CHECKED = '2027-01-01';
-const page = (slug, text) => `<a href="./${slug}.html">${text}</a>`;
 const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 const KDP = 'https://kdp.amazon.com/en_US/help/topic/G5HDYGP4BXLX4RUW';
-
-/** Keeps a number and its unit on one line in a narrow table. */
-const keep = (text) => text.replace(/ (?=mm|in\)|× )/g, '&nbsp;');
-
-/** A table whose first column names the row. `label` is what screen readers call it. */
-const table = (label, head, rows) => `
-        <div class="article-table-wrap" role="region" aria-label="${label}" tabindex="0"><table class="article-table">
-          <thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
-          <tbody>
-${rows.map(([first, ...rest]) => `            <tr><th scope="row">${first}</th>${rest.map((c) => `<td>${keep(c)}</td>`).join('')}</tr>`).join('\n')}
-          </tbody>
-        </table></div>`;
 
 export default {
   slug: 'barcode-size-guide',
@@ -38,8 +26,7 @@ export default {
     { name: 'Microsoft: SVG images in Microsoft 365', url: 'https://support.microsoft.com/en-us/office/edit-svg-images-in-microsoft-365-69f29d39-194a-4072-8c35-dbe5e7ea528c', checked: CHECKED },
     { name: 'Microsoft: changing the size of a picture', url: 'https://support.microsoft.com/en-us/office/change-the-size-of-a-picture-shape-text-box-or-wordart-98929cf6-8eab-4d20-87e9-95f2d33c1dde', checked: CHECKED },
   ],
-  // Four columns of sizes fit a phone without sideways scrolling.
-  styles: '@media (max-width: 600px) { .article-table th, .article-table td { padding: 0.5rem 0.35rem; font-size: 0.8rem; } .article-table th { font-size: 0.7rem; letter-spacing: 0; text-transform: none; } }',
+  styles: PHONE_TABLES,
   relatedSlugs: ['ean-13-barcode-generator', 'upc-a-barcode-generator', 'isbn-book-barcode-generator', 'itf-14-barcode-generator', 'code-128-barcode-generator', 'barcode-printing-supplies'],
   ctas: [
     { href: './ean-13-barcode-generator.html', label: 'Make an EAN-13 barcode' },
@@ -116,7 +103,8 @@ export default {
           <li><strong>Cartons:</strong> keep the bottom of the barcode 32 mm above the base of the carton, and at least 19 mm from the side edges.</li>
         </ul>` },
     { id: 'qr-codes', h2: 'QR codes', html: `
-        <p>We haven't found an official minimum size for a QR code that people scan with a phone. It depends on how much the code holds and how far away they stand. One common rule of thumb is to make it a tenth of the scanning distance, so 10 cm wide for someone 1 metre away. Print one at the real size and try it with a phone from that distance.</p>` },
+        <p>We haven't found an official minimum size for a QR code that people scan with a phone. It depends on how much the code holds and how far away they stand. One common rule of thumb is to make it a tenth of the scanning distance, so 10 cm wide for someone 1 metre away. Print one at the real size and try it with a phone from that distance.</p>
+        <p>The ${page('qr-code-size-for-print', 'QR code size guide')} has sizes for short and long links.</p>` },
   ],
   faqs: [
     { q: 'What is the smallest barcode I can print?', a: "For a shop product with a UPC-A or EAN-13, it's 29.83 mm wide with margins and 18.28 mm bars. A Data Matrix or a QR code can hold a number in less space, but ask the shop first whether its tills can read it." },
