@@ -7,6 +7,7 @@ import { GUIDES, QR_GUIDES } from '../../../js/core/guide-links.js';
 
 const SIZE = '/pages/barcode-size-guide.html';
 const QR_SIZE = '/pages/qr-code-size-for-print.html';
+const NOT_SCANNING = '/pages/barcode-not-scanning.html';
 const rows = (page, id) => page.locator(`#${id} tbody tr`).evaluateAll((trs) => trs.map((tr) => [...tr.cells].map((c) => c.textContent)));
 const numbers = (text) => text.match(/\d+(?:\.\d+)?/g).map(Number);
 const near = (shown, exact, what, by = 0.011) => expect(Math.abs(shown - exact), `${what}: shows ${shown}, should be ${exact.toFixed(3)}`).toBeLessThanOrEqual(by);
@@ -67,7 +68,7 @@ test('SIZE-03 the Guides page lists every code type, every guide in the menu and
   const targets = links.map((l) => l.to);
   for (const [, href] of [...Object.values(GUIDES), ...Object.values(QR_GUIDES)]) expect(targets).toContain(href);
   const menu = await page.locator('#site-nav details', { has: page.locator('summary', { hasText: /^\s*Guides/ }) }).locator('a').evaluateAll((as) => as.map((a) => a.pathname.slice(1)));
-  expect(menu.slice(0, 3)).toEqual(['pages/guides.html', 'pages/barcode-size-guide.html', 'pages/qr-code-size-for-print.html']);
+  expect(menu.slice(0, 4)).toEqual(['pages/guides.html', 'pages/barcode-size-guide.html', 'pages/qr-code-size-for-print.html', 'pages/barcode-not-scanning.html']);
   for (const href of menu.slice(1)) expect(targets, 'menu guide on the Guides page').toContain(href);
   for (const { name, to } of links) {
     expect(name, to).not.toMatch(/^$|undefined/);
@@ -102,7 +103,45 @@ test('SIZE-05 the QR tables match the square counts of real codes and the square
   counts.forEach(([fits, over], i) => { expect(fits, links[i][0]).toBe(Number(links[i][1])); expect(over, `${links[i][0]}, one more`).toBe(fits + 4); });
 });
 
-for (const url of [SIZE, QR_SIZE, '/pages/guides.html']) {
+test('SIZE-06 the scanning guide gives the same sizes as the size guide, and its links into other guides land on a real part', async ({ page }) => {
+  await page.goto(NOT_SCANNING);
+  const [normal, smallest] = numbers(await page.locator('#size p').first().textContent()).filter((n) => n !== 13);
+  near(normal, 95 * 0.33, 'first bar to last, normal', 0.5); near(smallest, 95 * 0.264, 'first bar to last, smallest', 0.5);
+  near(numbers(await page.locator('#faq').getByText('no more than twice').textContent()).at(-1), 113 * 0.66, 'largest with margins', 0.5);
+  const parts = await page.locator('.article-body a[href*="#"]').evaluateAll((as) => as.map((a) => a.pathname + a.hash).filter((to) => !to.startsWith(location.pathname)));
+  expect(parts).toContain(`${SIZE}#labels`);
+  for (const to of parts) expect(await (await page.request.get(to.split('#')[0])).text(), to).toContain(`id="${to.split('#')[1]}"`);
+});
+
+/** An EAN-13 picture drawn bar by bar, so its colour and bar height can be chosen. */
+const eanPicture = (page, number, colour, height) => page.evaluate(([digits, fill, tall]) => {
+  const L = ['0001101', '0011001', '0010011', '0111101', '0100011', '0110001', '0101111', '0111011', '0110111', '0001011'];
+  const R = L.map((code) => code.replace(/./g, (b) => 1 - b));
+  const G = R.map((code) => [...code].reverse().join(''));
+  const order = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'][digits[0]];
+  const half = (from, pick) => [...digits.slice(from, from + 6)].map(pick).join('');
+  const bits = `101${half(1, (d, i) => (order[i] === 'L' ? L : G)[d])}01010${half(7, (d) => R[d])}101`;
+  const canvas = Object.assign(document.createElement('canvas'), { width: 4 * 119, height: tall + 80 });
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = fill;
+  [...bits].forEach((bit, i) => { if (bit === '1') ctx.fillRect(4 * (12 + i), 40, 4, tall); });
+  return canvas.toDataURL('image/png').split(',')[1];
+}, [number, colour, height]);
+
+for (const [what, colour, height] of [['red bars', '#ff0000', 276], ['pale grey bars', '#bbbbbb', 276], ['very short bars', '#000000', 55]]) {
+  test(`SIZE-07 our Scanner still reads ${what}, as the scanning guide says`, async ({ page }) => {
+    await page.goto(NOT_SCANNING);
+    await expect(page.locator('#our-scanner')).toContainText(what);
+    const picture = await eanPicture(page, '5901234123457', colour, height);
+    await page.goto('/barcode-scanner.html');
+    await expect(page.locator('#scanner-app')).toHaveAttribute('data-ready', 'true');
+    await page.setInputFiles('#scan-file', { name: 'code.png', mimeType: 'image/png', buffer: Buffer.from(picture, 'base64') });
+    await expect(page.locator('.scan-result-text').first()).toHaveText('5901234123457', { timeout: 20000 });
+  });
+}
+
+for (const url of [SIZE, QR_SIZE, NOT_SCANNING, '/pages/guides.html']) {
   for (const theme of ['light', 'dark']) {
     test(`SIZE-04 ${url} ${theme}: no serious accessibility problems and nothing runs off the screen`, async ({ page }) => {
       await page.addInitScript((t) => localStorage.setItem('ucm_theme', t), theme);

@@ -35,6 +35,7 @@ export default {
     { id: 'printing', h2: 'Printing', html: list([
       ['./barcode-size-guide.html', 'Barcode size guide', 'how big to print it, and where to put it'],
       ['./qr-code-size-for-print.html', 'QR code size guide', 'how big to print it for the length of your link and the scanning distance'],
+      ['./barcode-not-scanning.html', "Why won't my printed barcode scan?", 'what to check, easiest first, before you print it again'],
       ['./barcode-printing-supplies.html', 'What to print and scan barcodes with', 'label sheets, label printers and scanners'],
       ['./avery-5160-barcode-generator.html', 'Avery 5160 label sheets', '30 labels on a US Letter page'],
       ['./bulk-barcode-generator-excel.html', 'Many barcodes at once', 'paste a list from Excel and download up to 200'],

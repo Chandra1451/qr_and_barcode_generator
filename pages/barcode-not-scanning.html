@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- Google Analytics: loads only after consent (js/core/consent-analytics.js) -->
+  <script src="/js/core/consent-analytics.js?v=1.1" defer></script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3988564922048072" crossorigin="anonymous"></script>
+
+
+  <meta charset="UTF-8">
+  <script>/* Saved theme before the page is drawn: no light or dark flash (UCM-DARK-02). Same defaults as js/v2-nav.js. */try{var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('ucm_theme')||'light');d.setAttribute('data-accent',localStorage.getItem('ucm_accent')||'crimson')}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barcode Not Scanning After Printing? What to Check</title>
+  <meta name="description" content="Printed a barcode that won't scan? Check the blank margin, colours, size, print quality and scanner, easiest first, and find out what to fix before you reprint.">
+  <link rel="canonical" href="https://universalcodemaker.com/pages/barcode-not-scanning.html">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <meta name="theme-color" content="#ff2a4b">
+
+  <!-- Favicons & App Icons (Google Search & Multi-Platform Compliant) -->
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png?v=2">
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png?v=2">
+  <link rel="shortcut icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph & Social -->
+  <meta property="og:title" content="Barcode Not Scanning After Printing? What to Check">
+  <meta property="og:description" content="Printed a barcode that won't scan? Check the blank margin, colours, size, print quality and scanner, easiest first, and find out what to fix before you reprint.">
+  <meta property="og:url" content="https://universalcodemaker.com/pages/barcode-not-scanning.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://universalcodemaker.com/assets/og-preview.png?v=4">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Barcode Not Scanning After Printing? What to Check">
+  <meta name="twitter:description" content="Printed a barcode that won't scan? Check the blank margin, colours, size, print quality and scanner, easiest first, and find out what to fix before you reprint.">
+  <meta name="twitter:image" content="https://universalcodemaker.com/assets/og-preview.png?v=4">
+
+  <!-- Self-hosted fonts (declared in ../css/v2-theme.css); preload visible above the fold -->
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../css/v2-theme.css?v=3.13">
+  <link rel="stylesheet" href="../css/v2-pages.css?v=3.13">
+
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('ucm_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      const savedAccent = localStorage.getItem('ucm_accent') || 'crimson';
+      document.documentElement.setAttribute('data-accent', savedAccent);
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/site-nav.css?v=1.5">
+  <script type="module" src="../js/core/site-nav.js?v=1.5"></script>
+
+  <link rel="stylesheet" href="../css/tool-pages.css?v=1.1">
+  <style>
+    .facts-checked { margin: .75rem auto 1rem; font-size: .92rem; color: var(--text-secondary); }
+    .facts-checked a { color: var(--accent-text); }
+    .sources-list { padding-left: 1.2rem; line-height: 1.7; }
+    .sources-list li { margin-bottom: .35rem; }
+  </style>
+  <style>@media (max-width: 600px) { .article-table th, .article-table td { padding: 0.5rem 0.35rem; font-size: 0.8rem; } .article-table th { font-size: 0.7rem; letter-spacing: 0; text-transform: none; } }</style>
+
+  <!-- Structured Data JSON-LD Schemas -->
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why won't my printed barcode scan?",
+  "description": "Printed a barcode that won't scan? Check the blank margin, colours, size, print quality and scanner, easiest first, and find out what to fix before you reprint.",
+  "url": "https://universalcodemaker.com/pages/barcode-not-scanning.html",
+  "mainEntityOfPage": "https://universalcodemaker.com/pages/barcode-not-scanning.html",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "GS1: what to check for a good quality barcode",
+      "url": "https://support.gs1.org/support/solutions/articles/43000734141-what-should-i-check-to-ensure-good-quality-barcodes"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "GS1 2D barcode playbook (June 2026): scanner light, colours and surfaces",
+      "url": "https://ref.gs1.org/sme-guidance/2d-barcode-creation-and-printing-playbook/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "GS1 General Specifications, release 26.0 (January 2026): sizes, short bars and materials",
+      "url": "https://ref.gs1.org/standards/genspecs/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "GS1 Australia: creating and printing barcodes",
+      "url": "https://www.gs1au.org/resources/how-to-guides/creating-and-printing-barcodes"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "GS1: what a barcode holds",
+      "url": "https://asset.gs1.org/standards/get-barcodes"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Zebra: print quality problems on a label printer",
+      "url": "https://docs.zebra.com/us/en/printers/industrial/zt411-zt421-ug/c-zt4x1-troubleshoot/c-zt4x1-troubleshooting/r-zt4x1-printing-or-print-quality-issues.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Zebra: code types switched on and off in the DS4678 scanner",
+      "url": "https://docs.zebra.com/us/en/scanners/general/ds4-series/ds4678-prg/r-mp72-symbology-parameter-defaults.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Keyence: problems reading codes",
+      "url": "https://www.keyence.com/ss/products/auto_id/codereader/code_verification/faq-read-error.jsp"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "TEC-IT: printing barcodes that scan",
+      "url": "https://www.tec-it.com/en/support/faq/barcode/printing-decoding/Default.aspx"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "DENSO WAVE: QR codes that are hard to read",
+      "url": "https://www.qrcode.com/en/howto/trouble.html"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Universal Code Maker",
+    "url": "https://universalcodemaker.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Universal Code Maker",
+    "url": "https://universalcodemaker.com/"
+  },
+  "image": "https://universalcodemaker.com/assets/og-preview.png?v=4"
+}
+  </script>
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does my barcode scan on my phone but not in the shop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A phone uses a camera, and many shop scanners use red light. Colours that look clear to a phone can vanish for them. Print black bars on white and check the size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I fix a barcode without reprinting the whole pack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Often, yes. Print a good copy on a white, matt label and stick it over the old one, so that only one barcode shows. Ask the shop or warehouse first if it has label rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a barcode be too big?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A UPC-A or EAN-13 for a shop should be no more than twice the normal size, about 75 mm wide with its margins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the number under the bars have to be there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The scanner reads only the bars. Keep the number anyway, because staff can type it in if the barcode won't scan."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://universalcodemaker.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Barcode won't scan",
+      "item": "https://universalcodemaker.com/pages/barcode-not-scanning.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="v2-header">
+    <div class="wrap">
+      <div class="v2-header-container">
+        <a href="../index.html" class="v2-brand">
+          <div class="v2-brand-badge" style="background: var(--surface);">
+            <img src="../assets/logo-icon.png?v=2" alt="" width="34" height="34" style="display: block; object-fit: contain;">
+          </div>
+          <div>
+            <div class="v2-brand-title">
+              Universal Code Maker
+            </div>
+            <span class="v2-brand-tagline">QR codes and barcodes, made in your browser</span>
+          </div>
+        </a>
+
+        <div class="v2-nav-links">
+          <a href="../index.html?symbology=ean-13" class="btn btn-laser btn-sm" style="text-decoration: none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Launch Studio
+          </a>
+          <a href="../about.html" class="v2-nav-link">About</a>
+          <a href="../symbology-docs.html" class="v2-nav-link">Docs</a>
+          <a href="../barcode-scanner.html" class="v2-nav-link">Scanner</a>
+          <div class="v2-accent-picker" title="Accent colour" aria-label="Accent colour">
+            <button type="button" class="accent-dot active" data-accent="crimson" title="Red" aria-label="Red accent"></button>
+            <button type="button" class="accent-dot" data-accent="cobalt" title="Blue" aria-label="Blue accent"></button>
+            <button type="button" class="accent-dot" data-accent="amber" title="Amber" aria-label="Amber accent"></button>
+            <button type="button" class="accent-dot" data-accent="emerald" title="Green" aria-label="Green accent"></button>
+          </div>
+          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch to dark theme">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span>Dark</span>
+          </button>
+        </div>
+        <a href="#site-directory" class="site-nav-btn" id="site-nav-btn" aria-haspopup="dialog" aria-controls="site-nav" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span>Menu</span>
+          </a>
+      </div>
+    </div>
+  </header>
+  <dialog id="site-nav" class="site-nav" aria-labelledby="site-nav-title">
+    <div class="site-nav-inner">
+      <div class="site-nav-head">
+        <h2 id="site-nav-title">All tools and guides</h2>
+        <button type="button" class="site-nav-close" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+        </button>
+      </div>
+      <div class="site-nav-search" role="search">
+        <label for="site-nav-find">Find a tool or guide</label>
+        <input type="search" id="site-nav-find" placeholder="e.g. book or Amazon" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-controls="site-nav-list">
+        <p class="site-nav-found" id="site-nav-found" role="status"></p>
+      </div>
+      <nav aria-label="All tools and guides" id="site-nav-list">
+        <div class="site-nav-phone">
+          <a class="site-nav-studio" href="../index.html#studio">Open the studio</a>
+          <p class="site-nav-label" id="site-nav-display">Display</p>
+          <div class="site-nav-display" role="group" aria-labelledby="site-nav-display">
+            <div class="site-nav-theme" role="group" aria-label="Theme">
+              <button type="button" class="site-nav-choice" data-site-theme="light" aria-pressed="false">Light</button>
+              <button type="button" class="site-nav-choice" data-site-theme="dark" aria-pressed="false">Dark</button>
+            </div>
+            <div class="site-nav-accents" role="group" aria-label="Accent colour">
+              <button type="button" class="site-nav-accent" data-site-accent="crimson" aria-pressed="false" aria-label="Red accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="cobalt" aria-pressed="false" aria-label="Blue accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="amber" aria-pressed="false" aria-label="Amber accent"><span></span></button>
+              <button type="button" class="site-nav-accent" data-site-accent="emerald" aria-pressed="false" aria-label="Green accent"><span></span></button>
+            </div>
+          </div>
+        </div>
+        <p class="site-nav-label">Start here</p>
+        <ul class="site-nav-start"><li><a href="../index.html">Studio (every code type)</a></li><li><a href="../barcode-scanner.html">Barcode and QR scanner</a></li><li><a href="../pages/check-digit-calculator.html">Check digit calculator</a></li></ul>
+      <details class="site-nav-group">
+        <summary>Product barcodes <span class="site-nav-count">6</span></summary>
+        <ul><li><a href="../pages/ean-13-barcode-generator.html">EAN-13</a></li><li><a href="../pages/upc-a-barcode-generator.html">UPC-A</a></li><li><a href="../pages/isbn-book-barcode-generator.html">ISBN (books)</a></li><li><a href="../pages/itf-14-barcode-generator.html">ITF-14 (cartons)</a></li><li><a href="../pages/amazon-fba-fnsku-barcode-generator.html">Amazon FBA (FNSKU labels)</a></li><li><a href="../pages/shopify-barcode-generator.html">Shopify product barcodes</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>Other barcodes <span class="site-nav-count">6</span></summary>
+        <ul><li><a href="../pages/code-128-barcode-generator.html">Code 128</a></li><li><a href="../pages/code-39-barcode-generator.html">Code 39</a></li><li><a href="../pages/data-matrix-generator.html">Data Matrix</a></li><li><a href="../pages/gs1-data-matrix-generator.html">GS1 Data Matrix</a></li><li><a href="../pages/aztec-code-generator.html">Aztec</a></li><li><a href="../pages/pdf417-barcode-generator.html">PDF417</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>QR codes <span class="site-nav-count">12</span></summary>
+        <ul><li><a href="../pages/wifi-qr-code-generator.html">Wi-Fi</a></li><li><a href="../pages/upi-qr-code-generator.html">UPI payments</a></li><li><a href="../pages/vcard-qr-code-generator.html">Contact card (vCard)</a></li><li><a href="../pages/whatsapp-qr-code-generator.html">WhatsApp</a></li><li><a href="../pages/google-reviews-qr-code-generator.html">Google reviews</a></li><li><a href="../pages/google-maps-location-qr-code-generator.html">Google Maps location</a></li><li><a href="../pages/email-qr-code-generator.html">Email</a></li><li><a href="../pages/sms-qr-code-generator.html">SMS</a></li><li><a href="../pages/phone-call-qr-code-generator.html">Phone call</a></li><li><a href="../pages/calendar-event-qr-code-generator.html">Calendar event</a></li><li><a href="../pages/crypto-qr-code-generator.html">Crypto payment</a></li><li><a href="../pages/plain-text-qr-code-generator.html">Plain text</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>Printing and bulk <span class="site-nav-count">3</span></summary>
+        <ul><li><a href="../pages/avery-5160-barcode-generator.html">Avery 5160 label sheets</a></li><li><a href="../pages/bulk-barcode-generator-excel.html">Bulk barcodes from a list</a></li><li><a href="../pages/barcode-printing-supplies.html">What to print and scan barcodes with</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>Guides <span class="site-nav-count">10</span></summary>
+        <ul><li><a href="../pages/guides.html">All guides</a></li><li><a href="../pages/barcode-size-guide.html">Barcode size guide</a></li><li><a href="../pages/qr-code-size-for-print.html">QR code size guide</a></li><li><a href="../pages/barcode-not-scanning.html" aria-current="page">Barcode won't scan</a></li><li><a href="../pages/how-to-get-a-barcode-for-your-product.html">How to get a barcode for your product</a></li><li><a href="../pages/do-i-need-a-barcode-to-sell-on-amazon.html">Barcodes for selling on Amazon</a></li><li><a href="../pages/barcode-for-products-in-india.html">Barcodes for products in India</a></li><li><a href="../pages/upc-vs-ean-13-barcode.html">UPC vs EAN-13</a></li><li><a href="../pages/static-vs-dynamic-qr-codes.html">Static and dynamic QR codes</a></li><li><a href="../symbology-docs.html">Barcode formats explained</a></li></ul>
+      </details>
+      <details class="site-nav-group">
+        <summary>About this site <span class="site-nav-count">5</span></summary>
+        <ul><li><a href="../about.html">About</a></li><li><a href="../changes.html">What changed</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../privacy-policy.html">Privacy policy</a></li><li><a href="../terms.html">Terms</a></li></ul>
+      </details>
+      </nav>
+    </div>
+  </dialog>
+
+  <main class="seo-page-container">
+
+    <section class="hero-banner">
+      <div class="hero-badge">
+        <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="10"/></svg>
+        Printing guide
+      </div>
+      <h1 class="hero-title">Why won't my printed barcode scan?</h1>
+      <p class="hero-lead">Start with a quick test. Scan the barcode on something you bought in a shop, then scan yours with the same scanner. If neither works, the problem is probably the scanner. If only yours fails, go through the checks below, easiest first.</p>
+      <p class="facts-checked">Facts last checked: <time datetime="2027-01-01">1 January 2027</time> (<a href="#sources">sources</a>)</p>
+      <div class="article-ctas">
+        <a href="./ean-13-barcode-generator.html" class="cta-launch-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Make a new EAN-13 barcode
+        </a>
+        <a href="../barcode-scanner.html" class="cta-launch-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Check the number in a barcode
+        </a>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <nav class="article-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#quick-checks">Quick checks</a></li>
+          <li><a href="#margin">1. Look at the blank space on both sides</a></li>
+          <li><a href="#colours">2. Check the colours</a></li>
+          <li><a href="#size">3. Measure it</a></li>
+          <li><a href="#height">4. Check that the bars haven't been cut short</a></li>
+          <li><a href="#print-quality">5. Look closely at the print</a></li>
+          <li><a href="#surface">6. Look at the surface</a></li>
+          <li><a href="#scanner-type">7. Check that the scanner can read this type of code</a></li>
+          <li><a href="#wrong-product">8. It scans, but the product doesn't come up</a></li>
+          <li><a href="#qr-codes">If it's a QR code</a></li>
+          <li><a href="#our-scanner">What our Scanner page can tell you</a></li>
+          <li><a href="#before-you-print">Before you print the rest</a></li>
+          <li><a href="#sources">Sources</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+        </ol>
+      </nav>
+
+      <article class="article-body">
+
+    <section class="article-section" id="quick-checks" aria-labelledby="quick-checks-title">
+      <h2 id="quick-checks-title">Quick checks</h2>
+      <p>Is it a code for a parcel, a ticket or an app? Ask whoever sent it for a new one. This page is for barcodes you print yourself.</p>
+        <div class="article-table-wrap" role="region" aria-label="What you see and what to try first" tabindex="0"><table class="article-table">
+          <thead><tr><th scope="col">What you see</th><th scope="col">What to try first</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Text, a border or a cut edge close to the bars</th><td>Leave more blank space on both sides</td></tr>
+            <tr><th scope="row">Red, orange, yellow or pale bars</th><td>Print black bars on white</td></tr>
+            <tr><th scope="row">White bars on a dark background</th><td>Swap them, so the bars are dark</td></tr>
+            <tr><th scope="row">A small barcode, or a page printed with "Fit to page"</th><td>Print at 100% and measure it</td></tr>
+            <tr><th scope="row">It only scans when you turn it a certain way</th><td>Use taller bars</td></tr>
+            <tr><th scope="row">Blurred, thick or broken bars</th><td>Print again from an SVG, and check the printer</td></tr>
+            <tr><th scope="row">It scans from flat paper but not on the pack</th><td>Move it to a flat, dull surface</td></tr>
+            <tr><th scope="row">One scanner reads it and another doesn't</th><td>Check which code types the scanner reads</td></tr>
+            <tr><th scope="row">It beeps, but no product comes up</th><td>Check the number, then the shop's system</td></tr>
+          </tbody>
+        </table></div>
+    </section>
+
+    <section class="article-section" id="margin" aria-labelledby="margin-title">
+      <h2 id="margin-title">1. Look at the blank space on both sides</h2>
+      <p>A scanner needs blank space to see where the barcode starts and ends. Text, a picture, a border, a fold or the edge of the label can spoil it, even when the bars look perfect.</p>
+        <p>Don't crop the white off the image you downloaded. The <a href="./barcode-size-guide.html">barcode size guide</a> lists the margin each barcode needs.</p>
+    </section>
+
+    <section class="article-section" id="colours" aria-labelledby="colours-title">
+      <h2 id="colours-title">2. Check the colours</h2>
+      <p>Black bars on a white background are the safest choice. Dark blue bars on white are fine too.</p>
+        <p>Most shop scanners use red light. Red, orange and yellow reflect that light, so bars in those colours can disappear for the scanner, even though you can see them clearly. Pale bars are also a problem.</p>
+        <p>Don't print light bars on a dark background. If your pack is dark, print the barcode on a white box that also covers the blank space at the sides.</p>
+    </section>
+
+    <section class="article-section" id="size" aria-labelledby="size-title">
+      <h2 id="size-title">3. Measure it</h2>
+      <p>On a UPC-A or EAN-13 barcode, measure from the first bar to the last. It should be about 31 mm at normal size, and no less than about 25 mm for a product sold in a shop.</p>
+        <p>If it came out smaller than you planned, look at the print settings. "Fit to page" can shrink everything on the sheet. Choose Actual size or 100% instead.</p>
+        <p>The <a href="./barcode-size-guide.html">barcode size guide</a> has the sizes for books, cartons and stock labels.</p>
+    </section>
+
+    <section class="article-section" id="height" aria-labelledby="height-title">
+      <h2 id="height-title">4. Check that the bars haven't been cut short</h2>
+      <p>Shop scanners read UPC and EAN barcodes from many directions, but only if the bars are tall enough. Short bars may scan only when the pack is turned the right way.</p>
+        <p>If space is tight, make the whole barcode smaller within the limits instead of cutting the height.</p>
+    </section>
+
+    <section class="article-section" id="print-quality" aria-labelledby="print-quality-title">
+      <h2 id="print-quality-title">5. Look closely at the print</h2>
+      <p>Use your phone's camera to zoom in. The bars should have straight, clean edges, with clear white gaps between them.</p>
+        <ul>
+          <li><strong>Blurred or jagged bars:</strong> a small image was probably enlarged. Download the SVG, or a larger PNG, and place it again. Don't use a screenshot.</li>
+          <li><strong>Stretched:</strong> put the barcode in again and keep its width and height locked together.</li>
+          <li><strong>Bars too thick, with the gaps filling in:</strong> on a label printer, lower the darkness setting. Printing more slowly can help too. On a laser printer, choose the highest print quality.</li>
+          <li><strong>Faded bars:</strong> turn off toner saving, or replace the ink, toner or ribbon. On a label printer, raise the darkness a little.</li>
+          <li><strong>A thin white line in the same place on every label:</strong> clean the printhead. If the line stays, the printhead may need replacing.</li>
+        </ul>
+        <p>Label printers build each bar from whole dots, so some sizes never print cleanly. The barcode size guide lists the <a href="./barcode-size-guide.html#labels">sizes that suit 203 and 300 dpi printers</a>.</p>
+    </section>
+
+    <section class="article-section" id="surface" aria-labelledby="surface-title">
+      <h2 id="surface-title">6. Look at the surface</h2>
+      <p>Try the barcode on plain white paper. If it scans there but not on the pack, the surface or the position is the problem.</p>
+        <ul>
+          <li><strong>Shiny or metallic:</strong> the scanner's light bounces off it. Use a matt label.</li>
+          <li><strong>See-through:</strong> what's inside can show through the gaps. Print a solid white area behind the barcode.</li>
+          <li><strong>Brown cardboard:</strong> the contrast is lower than on white. A white label is safer.</li>
+          <li><strong>Curved, creased or across a seam:</strong> move it to the flattest part. On a narrow bottle or can, turn the barcode sideways, so the bars look like the rungs of a ladder.</li>
+          <li><strong>Under tape or plastic wrap:</strong> glare and wrinkles can hide the bars. Keep the barcode uncovered.</li>
+        </ul>
+    </section>
+
+    <section class="article-section" id="scanner-type" aria-labelledby="scanner-type-title">
+      <h2 id="scanner-type-title">7. Check that the scanner can read this type of code</h2>
+      <p>A laser scanner reads ordinary barcodes, but not QR codes or Data Matrix. It can't read a barcode on a phone screen either. You need a 2D scanner, also called an imager, for those. Our <a href="./barcode-printing-supplies.html">printing and scanning guide</a> explains the difference.</p>
+        <p>Some scanners arrive with certain code types switched off. One Zebra model, the DS4678, lists Code 39 and ITF as off in its manual. If your scanner reads shop products but not your stock labels or cartons, look in its manual for how to switch that type on.</p>
+    </section>
+
+    <section class="article-section" id="wrong-product" aria-labelledby="wrong-product-title">
+      <h2 id="wrong-product-title">8. It scans, but the product doesn't come up</h2>
+      <p>Then the print is fine. An ordinary shop barcode holds only a number. The name and price are in the shop's own system.</p>
+        <p>Compare the number the scanner shows with the one you meant to use. If it's right, ask the shop to add that number to its system. If it's wrong, make the barcode again with the right number, on our <a href="./upc-a-barcode-generator.html">UPC-A</a>, <a href="./ean-13-barcode-generator.html">EAN-13</a>, <a href="./itf-14-barcode-generator.html">ITF-14</a>, <a href="./code-128-barcode-generator.html">Code 128</a> or <a href="./code-39-barcode-generator.html">Code 39</a> page.</p>
+    </section>
+
+    <section class="article-section" id="qr-codes" aria-labelledby="qr-codes-title">
+      <h2 id="qr-codes-title">If it's a QR code</h2>
+      <p>Keep a blank margin as wide as 4 of its small squares on all sides. Make it bigger if it holds a long link, and keep it dark on a light background. A red QR code may work with a phone but fail on a shop scanner.</p>
+        <p>If the code scans but opens the wrong page, the print isn't the problem. Check the link inside it. The <a href="./qr-code-size-for-print.html">QR code size guide</a> has sizes for cards, posters and labels.</p>
+    </section>
+
+    <section class="article-section" id="our-scanner" aria-labelledby="our-scanner-title">
+      <h2 id="our-scanner-title">What our Scanner page can tell you</h2>
+      <p>You can check the number inside your barcode with our <a href="../barcode-scanner.html">Scanner</a>, from a photo or your camera. It can't tell you whether a shop till will read it. In our own test it still read an EAN-13 with red bars, pale grey bars and very short bars, which can fail on a shop scanner.</p>
+        <p>For a large print run, ask your printer or your local GS1 office for a barcode quality check, called verification.</p>
+    </section>
+
+    <section class="article-section" id="before-you-print" aria-labelledby="before-you-print-title">
+      <h2 id="before-you-print-title">Before you print the rest</h2>
+      <ol>
+          <li>Print one copy at the final size, on the real label or pack.</li>
+          <li>Scan it several times, turning it between scans.</li>
+          <li>Try a second scanner if you can, ideally the kind the shop or warehouse uses.</li>
+          <li>Check that the number on the screen matches yours.</li>
+        </ol>
+    </section>
+
+    <section class="article-section" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <ul class="sources-list">
+          <li><a href="https://support.gs1.org/support/solutions/articles/43000734141-what-should-i-check-to-ensure-good-quality-barcodes" target="_blank" rel="noopener noreferrer">GS1: what to check for a good quality barcode</a>, checked <time datetime="2027-01-01">1 January 2027</time></li>
+          <li><a href="https://ref.gs1.org/sme-guidance/2d-barcode-creation-and-printing-playbook/" target="_blank" rel="noopener noreferrer">GS1 2D barcode playbook (June 2026): scanner light, colours and surfaces</a>, checked <time datetime="2027-01-02">2 January 2027</time></li>
+          <li><a href="https://ref.gs1.org/standards/genspecs/" target="_blank" rel="noopener noreferrer">GS1 General Specifications, release 26.0 (January 2026): sizes, short bars and materials</a>, checked <time datetime="2027-01-02">2 January 2027</time></li>
+          <li><a href="https://www.gs1au.org/resources/how-to-guides/creating-and-printing-barcodes" target="_blank" rel="noopener noreferrer">GS1 Australia: creating and printing barcodes</a>, checked <time datetime="2027-01-02">2 January 2027</time></li>
+          <li><a href="https://asset.gs1.org/standards/get-barcodes" target="_blank" rel="noopener noreferrer">GS1: what a barcode holds</a>, checked <time datetime="2027-01-02">2 January 2027</time></li>
+          <li><a href="https://docs.zebra.com/us/en/printers/industrial/zt411-zt421-ug/c-zt4x1-troubleshoot/c-zt4x1-troubleshooting/r-zt4x1-printing-or-print-quality-issues.html" target="_blank" rel="noopener noreferrer">Zebra: print quality problems on a label printer</a>, checked <time datetime="2027-01-01">1 January 2027</time></li>
+          <li><a href="https://docs.zebra.com/us/en/scanners/general/ds4-series/ds4678-prg/r-mp72-symbology-parameter-defaults.html" target="_blank" rel="noopener noreferrer">Zebra: code types switched on and off in the DS4678 scanner</a>, checked <time datetime="2027-01-02">2 January 2027</time></li>
+          <li><a href="https://www.keyence.com/ss/products/auto_id/codereader/code_verification/faq-read-error.jsp" target="_blank" rel="noopener noreferrer">Keyence: problems reading codes</a>, checked <time datetime="2027-01-02">2 January 2027</time></li>
+          <li><a href="https://www.tec-it.com/en/support/faq/barcode/printing-decoding/Default.aspx" target="_blank" rel="noopener noreferrer">TEC-IT: printing barcodes that scan</a>, checked <time datetime="2027-01-01">1 January 2027</time></li>
+          <li><a href="https://www.qrcode.com/en/howto/trouble.html" target="_blank" rel="noopener noreferrer">DENSO WAVE: QR codes that are hard to read</a>, checked <time datetime="2027-01-02">2 January 2027</time></li>
+        </ul>
+    </section>
+      </article>
+    </div>
+
+    <section class="faq-section" id="faq">
+      <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text-primary);">Frequently asked questions</h2>
+      <div class="faq-accordion">
+        
+    <details class="faq-item" open>
+      <summary class="faq-question">
+        <span>Why does my barcode scan on my phone but not in the shop?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>A phone uses a camera, and many shop scanners use red light. Colours that look clear to a phone can vanish for them. Print black bars on white and check the size.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Can I fix a barcode without reprinting the whole pack?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Often, yes. Print a good copy on a white, matt label and stick it over the old one, so that only one barcode shows. Ask the shop or warehouse first if it has label rules.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Can a barcode be too big?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>Yes. A UPC-A or EAN-13 for a shop should be no more than twice the normal size, about 75 mm wide with its margins.</p>
+      </div>
+    </details>
+  
+    <details class="faq-item" >
+      <summary class="faq-question">
+        <span>Does the number under the bars have to be there?</span>
+        <span class="faq-icon">▼</span>
+      </summary>
+      <div class="faq-answer">
+        <p>The scanner reads only the bars. Keep the number anyway, because staff can type it in if the barcode won't scan.</p>
+      </div>
+    </details>
+  
+      </div>
+    </section>
+
+    <!-- Related guides and barcode tools -->
+    <section style="margin-bottom: 3rem;">
+      <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Related guides and barcode tools
+      </h2>
+      <div class="related-grid">
+        
+          <a href="./barcode-size-guide.html" class="related-card">
+            <span class="related-tag">Printing guide</span>
+            <span class="related-title">
+              <span>Barcode size guide</span>
+              <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
+          </a>
+        
+          <a href="./qr-code-size-for-print.html" class="related-card">
+            <span class="related-tag">Printing guide</span>
+            <span class="related-title">
+              <span>QR code size guide</span>
+              <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
+          </a>
+        
+          <a href="./barcode-printing-supplies.html" class="related-card">
+            <span class="related-tag">Printing Guide</span>
+            <span class="related-title">
+              <span>What to print and scan barcodes with</span>
+              <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
+          </a>
+        
+          <a href="./upc-a-barcode-generator.html" class="related-card">
+            <span class="related-tag">Retail & POS</span>
+            <span class="related-title">
+              <span>UPC-A Barcode Generator</span>
+              <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
+          </a>
+        
+          <a href="./itf-14-barcode-generator.html" class="related-card">
+            <span class="related-tag">Logistics & Shipping</span>
+            <span class="related-title">
+              <span>ITF-14 Barcode Generator</span>
+              <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
+          </a>
+        
+          <a href="./code-39-barcode-generator.html" class="related-card">
+            <span class="related-tag">Logistics & 1D</span>
+            <span class="related-title">
+              <span>Code 39 Barcode Generator</span>
+              <span class="related-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
+          </a>
+        
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="v2-footer">
+    <div class="wrap">
+      <!-- Same footer as the studio and root pages (keep in sync with index.html) -->
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+            <div class="v2-brand-badge" style="width: 38px; height: 38px; background: var(--surface);">
+              <img src="../assets/logo-icon.png?v=2" alt="" width="30" height="30" style="display: block; object-fit: contain;">
+            </div>
+            <div class="v2-brand-title">
+              Universal Code Maker
+            </div>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
+            Browser-based QR &amp; barcode tools with local payload generation, practical export options, and print-testing guidance.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-links-col">
+            <h2 class="footer-heading">Quick Links</h2>
+            <ul>
+              <li><a href="../index.html">Studio</a></li>
+              <li><a href="../index.html#symbologies">Symbologies Directory</a></li>
+              <li><a href="../barcode-scanner.html">Barcode &amp; QR Scanner</a></li>
+            <li><a href="../pages/barcode-printing-supplies.html">Printing supplies</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-col">
+            <h2 class="footer-heading">Standards &amp; Docs</h2>
+            <ul>
+              <li><a href="../symbology-docs.html">Symbology Documentation</a></li>
+              <li><a href="../about.html">About &amp; Mission</a></li>
+              <li><a href="../privacy-policy.html">Your codes stay in your browser</a></li>
+            </ul>
+          </div>
+          <div class="footer-links-col">
+            <h2 class="footer-heading">Ecosystem</h2>
+            <ul>
+              <li><a href="https://primordialparadigm.com" target="_blank" rel="noopener">Primordial Paradigm ↗</a></li>
+              <li><a href="../contact.html">Report Feedback</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Column Programmatic SEO & Symbology Directory Matrix -->
+      <div class="v2-footer-matrix" id="site-directory">
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--scanner-laser)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Retail &amp; Publishing
+          </h2>
+          <ul>
+            <li><a href="./ean-13-barcode-generator.html">EAN-13 Barcode Generator</a></li>
+            <li><a href="./upc-a-barcode-generator.html">UPC-A Barcode Generator</a></li>
+            <li><a href="./isbn-book-barcode-generator.html">ISBN Bookland Barcode</a></li>
+            <li><a href="./shopify-barcode-generator.html">Shopify Product Barcode</a></li>
+            <li><a href="./amazon-fba-fnsku-barcode-generator.html">Amazon FBA / FNSKU Barcode</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            Logistics, Sheets &amp; Bulk
+          </h2>
+          <ul>
+            <li><a href="./avery-5160-barcode-generator.html">Avery 5160 Label Generator</a></li>
+            <li><a href="./bulk-barcode-generator-excel.html">Bulk Excel Barcode Generator</a></li>
+            <li><a href="./code-128-barcode-generator.html">Code 128 Shipping Barcode</a></li>
+            <li><a href="./code-39-barcode-generator.html">Code 39 Asset Barcode</a></li>
+            <li><a href="./itf-14-barcode-generator.html">ITF-14 Carton Barcode</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--optic-blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            2D Industrial &amp; Density
+          </h2>
+          <ul>
+            <li><a href="./data-matrix-generator.html">Data Matrix 2D Generator</a></li>
+            <li><a href="./gs1-data-matrix-generator.html">GS1 Data Matrix Generator</a></li>
+            <li><a href="./aztec-code-generator.html">Aztec Code Generator</a></li>
+            <li><a href="./pdf417-barcode-generator.html">PDF417 Barcode Generator</a></li>
+            <li><a href="../symbology-docs.html">Barcode &amp; QR Symbology Guides</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--sensor-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Smart QR Generators
+          </h2>
+          <ul>
+            <li><a href="./google-reviews-qr-code-generator.html">Google Review QR</a></li>
+            <li><a href="./upi-qr-code-generator.html">UPI Scan-to-Pay QR</a></li>
+            <li><a href="./wifi-qr-code-generator.html">Wi-Fi Network QR Code</a></li>
+            <li><a href="./vcard-qr-code-generator.html">vCard Digital Contact QR</a></li>
+            <li><a href="./google-maps-location-qr-code-generator.html">Google Maps Location QR</a></li>
+            <li><a href="./crypto-qr-code-generator.html">Crypto Wallet QR Code</a></li>
+            <li><a href="./calendar-event-qr-code-generator.html">Calendar Event (iCal) QR</a></li>
+          </ul>
+        </div>
+
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Messaging &amp; Text QR
+          </h2>
+          <ul>
+            <li><a href="./whatsapp-qr-code-generator.html">WhatsApp Direct Chat QR</a></li>
+            <li><a href="./email-qr-code-generator.html">Email Message QR Code</a></li>
+            <li><a href="./sms-qr-code-generator.html">SMS Direct Message QR</a></li>
+            <li><a href="./phone-call-qr-code-generator.html">Phone Call Dialer QR</a></li>
+            <li><a href="./plain-text-qr-code-generator.html">Plain Text QR Code</a></li>
+          </ul>
+        </div>
+        <div class="v2-dir-col">
+          <h2 class="footer-heading" style="display: flex; align-items: center; gap: 0.45rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Guides &amp; Calculators
+          </h2>
+          <ul>
+            <li><a href="../pages/check-digit-calculator.html">Check Digit Calculator</a></li>
+            <li><a href="../pages/guides.html">All guides</a></li>
+            <li><a href="../pages/barcode-size-guide.html">Barcode size guide</a></li>
+            <li><a href="../pages/qr-code-size-for-print.html">QR code size guide</a></li>
+            <li><a href="../pages/barcode-not-scanning.html">Barcode won't scan</a></li>
+            <li><a href="../pages/how-to-get-a-barcode-for-your-product.html">How to get a barcode for your product</a></li>
+            <li><a href="../pages/do-i-need-a-barcode-to-sell-on-amazon.html">Barcodes for selling on Amazon</a></li>
+            <li><a href="../pages/barcode-for-products-in-india.html">Barcodes for products in India</a></li>
+            <li><a href="../pages/upc-vs-ean-13-barcode.html">UPC vs EAN-13</a></li>
+            <li><a href="../pages/static-vs-dynamic-qr-codes.html">Static and dynamic QR codes</a></li>
+            <li><a href="../symbology-docs.html">Barcode formats explained</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator. <a class="footer-updated" href="../changes.html">Site last updated 1 January 2027</a></p>
+        <ul class="v2-footer-legal-links">
+          <li><a href="../terms.html">Terms of Service</a></li>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li class="js-consent-settings" hidden><a href="../privacy-policy.html#consent">Privacy and cookie settings</a></li>
+          <li><a href="../symbology-docs.html">Symbology Docs</a></li>
+          <li><a href="../about.html">About Us</a></li>
+          <li><a href="../contact.html">Contact Us</a></li>
+        </ul>
+        <div class="v2-trademark-notice">
+          QR Code is a registered trademark of DENSO WAVE INCORPORATED. Avery&reg; and Avery template numbers are registered trademarks of Avery Products Corporation / CCL Industries Inc. GS1, EAN, and UPC are registered trademarks of GS1 AISBL. Amazon is a trademark of Amazon.com, Inc. or its affiliates. Google and Google Reviews are trademarks of Google LLC. WhatsApp is a registered trademark of Meta Platforms, Inc. UPI is a registered trademark of NPCI. All product and company names are trademarks&trade; or registered&reg; trademarks of their respective holders; use does not imply any affiliation or endorsement.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Navigation & Theme Sync Script -->
+  <script src="../js/v2-nav.js?v=2.5"></script>
+  <script src="../js/core/header-offset.js?v=1.0"></script>
+
+</body>
+</html>

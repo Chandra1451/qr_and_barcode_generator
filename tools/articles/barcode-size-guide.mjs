@@ -27,7 +27,7 @@ export default {
     { name: 'Microsoft: changing the size of a picture', url: 'https://support.microsoft.com/en-us/office/change-the-size-of-a-picture-shape-text-box-or-wordart-98929cf6-8eab-4d20-87e9-95f2d33c1dde', checked: CHECKED },
   ],
   styles: PHONE_TABLES,
-  relatedSlugs: ['ean-13-barcode-generator', 'upc-a-barcode-generator', 'isbn-book-barcode-generator', 'itf-14-barcode-generator', 'code-128-barcode-generator', 'barcode-printing-supplies'],
+  relatedSlugs: ['ean-13-barcode-generator', 'upc-a-barcode-generator', 'isbn-book-barcode-generator', 'itf-14-barcode-generator', 'barcode-not-scanning', 'barcode-printing-supplies'],
   ctas: [
     { href: './ean-13-barcode-generator.html', label: 'Make an EAN-13 barcode' },
     { href: './upc-a-barcode-generator.html', label: 'Make a UPC-A barcode' },

@@ -24,7 +24,7 @@ export default {
     { name: 'GS1 General Specifications, release 26.0 (January 2026): QR codes on retail products', url: GS1, checked: CHECKED },
   ],
   styles: PHONE_TABLES,
-  relatedSlugs: ['vcard-qr-code-generator', 'wifi-qr-code-generator', 'google-reviews-qr-code-generator', 'barcode-size-guide', 'static-vs-dynamic-qr-codes', 'barcode-printing-supplies'],
+  relatedSlugs: ['vcard-qr-code-generator', 'google-reviews-qr-code-generator', 'barcode-size-guide', 'barcode-not-scanning', 'static-vs-dynamic-qr-codes', 'barcode-printing-supplies'],
   ctas: [
     { href: '../index.html?symbology=qr-code', label: 'Make a QR code' },
     { href: '../barcode-scanner.html', label: 'Scan a QR code to test it' },

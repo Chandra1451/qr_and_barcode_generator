@@ -58,7 +58,7 @@ test.describe('LINK · studio links used on the site', () => {
 });
 
 /** Guides whose text sends people to a maker on another page, not to the studio. The first such link is followed instead. */
-const LINKS_TO_A_MAKER = ['pages/barcode-size-guide.html', 'pages/guides.html'];
+const LINKS_TO_A_MAKER = ['pages/barcode-size-guide.html', 'pages/barcode-not-scanning.html', 'pages/guides.html'];
 
 test.describe('LINK · clicking the real CTA on each landing page', () => {
   for (const p of LINKS_TO_A_MAKER) {

@@ -3,7 +3,7 @@
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
   { date: '2027-01-01', items: [
-    'New guide: <a href="pages/barcode-size-guide.html">what size to print a barcode</a>, for shop products, books, cartons and labels, in mm and inches. Another covers <a href="pages/qr-code-size-for-print.html">what size to print a QR code</a>. All our guides are now listed on <a href="pages/guides.html">one page</a>.',
+    'New guide: <a href="pages/barcode-size-guide.html">what size to print a barcode</a>, for shop products, books, cartons and labels, in mm and inches. Another covers <a href="pages/qr-code-size-for-print.html">what size to print a QR code</a>, and a third helps when <a href="pages/barcode-not-scanning.html">a printed barcode won\'t scan</a>. All our guides are now listed on <a href="pages/guides.html">one page</a>.',
     'The <a href="pages/vcard-qr-code-generator.html">vCard page</a> now has its own QR maker for business cards, with PNG and SVG downloads. A name with a comma in it, such as "Lee, Jr.", is now written the way the vCard standard asks.',
     'The <a href="pages/email-qr-code-generator.html">email</a>, <a href="pages/sms-qr-code-generator.html">SMS</a>, <a href="pages/phone-call-qr-code-generator.html">phone call</a> and <a href="pages/plain-text-qr-code-generator.html">plain text</a> pages have their own QR makers too.',
     'So do the <a href="pages/google-reviews-qr-code-generator.html">Google reviews</a> and <a href="pages/crypto-qr-code-generator.html">crypto</a> pages. A phone number with letters or an extension now gets a message in every phone, SMS and WhatsApp code, instead of turning into a different number.',

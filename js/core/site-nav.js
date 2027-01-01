@@ -36,6 +36,7 @@ export const ALSO = {
   'pages/guides.html': 'help questions articles',
   'pages/barcode-size-guide.html': 'print width height dimensions mm inches quiet zone margin small scale',
   'pages/qr-code-size-for-print.html': 'print width dimensions mm cm inches minimum quiet zone margin distance poster business card',
+  'pages/barcode-not-scanning.html': 'not scanning unreadable fails problem fix blurry printed too small scanner check test',
   'pages/how-to-get-a-barcode-for-your-product.html': 'buy gs1 register number licence license',
   'pages/do-i-need-a-barcode-to-sell-on-amazon.html': 'seller gtin exemption',
   'pages/barcode-for-products-in-india.html': 'gs1 register buy 890',

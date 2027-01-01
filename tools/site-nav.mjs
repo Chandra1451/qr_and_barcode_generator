@@ -49,6 +49,7 @@ export const NAV_GROUPS = [
     { href: 'pages/guides.html', label: 'All guides' },
     { href: 'pages/barcode-size-guide.html', label: 'Barcode size guide' },
     { href: 'pages/qr-code-size-for-print.html', label: 'QR code size guide' },
+    { href: 'pages/barcode-not-scanning.html', label: 'Barcode won\'t scan' },
     { href: 'pages/how-to-get-a-barcode-for-your-product.html', label: 'How to get a barcode for your product' },
     { href: 'pages/do-i-need-a-barcode-to-sell-on-amazon.html', label: 'Barcodes for selling on Amazon' },
     { href: 'pages/barcode-for-products-in-india.html', label: 'Barcodes for products in India' },
