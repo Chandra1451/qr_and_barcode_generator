@@ -28,7 +28,8 @@ export default {
     { name: 'TEC-IT: printing barcodes that scan', url: 'https://www.tec-it.com/en/support/faq/barcode/printing-decoding/Default.aspx', checked: '2027-01-01' },
     { name: 'DENSO WAVE: QR codes that are hard to read', url: 'https://www.qrcode.com/en/howto/trouble.html', checked: CHECKED },
   ],
-  styles: PHONE_TABLES,
+  // The first column holds sentences, so no capitals.
+  styles: `${PHONE_TABLES} .article-table tbody th { text-transform: none; letter-spacing: 0; font-family: inherit; font-size: inherit; }`,
   relatedSlugs: ['barcode-size-guide', 'qr-code-size-for-print', 'barcode-printing-supplies', 'upc-a-barcode-generator', 'itf-14-barcode-generator', 'code-39-barcode-generator'],
   ctas: [
     { href: './ean-13-barcode-generator.html', label: 'Make a new EAN-13 barcode' },
@@ -47,21 +48,21 @@ export default {
     ["One scanner reads it and another doesn't", 'Check which code types the scanner reads'],
     ['It beeps, but no product comes up', "Check the number, then the shop's system"],
   ])}` },
-    { id: 'margin', h2: '1. Look at the blank space on both sides', html: `
+    { id: 'margin', h2: 'Look at the blank space on both sides', html: `
         <p>A scanner needs blank space to see where the barcode starts and ends. Text, a picture, a border, a fold or the edge of the label can spoil it, even when the bars look perfect.</p>
         <p>Don't crop the white off the image you downloaded. The ${page('barcode-size-guide', 'barcode size guide')} lists the margin each barcode needs.</p>` },
-    { id: 'colours', h2: '2. Check the colours', html: `
+    { id: 'colours', h2: 'Check the colours', html: `
         <p>Black bars on a white background are the safest choice. Dark blue bars on white are fine too.</p>
         <p>Most shop scanners use red light. Red, orange and yellow reflect that light, so bars in those colours can disappear for the scanner, even though you can see them clearly. Pale bars are also a problem.</p>
         <p>Don't print light bars on a dark background. If your pack is dark, print the barcode on a white box that also covers the blank space at the sides.</p>` },
-    { id: 'size', h2: '3. Measure it', html: `
+    { id: 'size', h2: 'Measure it', html: `
         <p>On a UPC-A or EAN-13 barcode, measure from the first bar to the last. It should be about 31 mm at normal size, and no less than about 25 mm for a product sold in a shop.</p>
         <p>If it came out smaller than you planned, look at the print settings. "Fit to page" can shrink everything on the sheet. Choose Actual size or 100% instead.</p>
         <p>The ${page('barcode-size-guide', 'barcode size guide')} has the sizes for books, cartons and stock labels.</p>` },
-    { id: 'height', h2: "4. Check that the bars haven't been cut short", html: `
+    { id: 'height', h2: "Check that the bars haven't been cut short", html: `
         <p>Shop scanners read UPC and EAN barcodes from many directions, but only if the bars are tall enough. Short bars may scan only when the pack is turned the right way.</p>
         <p>If space is tight, make the whole barcode smaller within the limits instead of cutting the height.</p>` },
-    { id: 'print-quality', h2: '5. Look closely at the print', html: `
+    { id: 'print-quality', h2: 'Look closely at the print', html: `
         <p>Use your phone's camera to zoom in. The bars should have straight, clean edges, with clear white gaps between them.</p>
         <ul>
           <li><strong>Blurred or jagged bars:</strong> a small image was probably enlarged. Download the SVG, or a larger PNG, and place it again. Don't use a screenshot.</li>
@@ -71,7 +72,7 @@ export default {
           <li><strong>A thin white line in the same place on every label:</strong> clean the printhead. If the line stays, the printhead may need replacing.</li>
         </ul>
         <p>Label printers build each bar from whole dots, so some sizes never print cleanly. The barcode size guide lists the <a href="./barcode-size-guide.html#labels">sizes that suit 203 and 300 dpi printers</a>.</p>` },
-    { id: 'surface', h2: '6. Look at the surface', html: `
+    { id: 'surface', h2: 'Look at the surface', html: `
         <p>Try the barcode on plain white paper. If it scans there but not on the pack, the surface or the position is the problem.</p>
         <ul>
           <li><strong>Shiny or metallic:</strong> the scanner's light bounces off it. Use a matt label.</li>
@@ -80,10 +81,10 @@ export default {
           <li><strong>Curved, creased or across a seam:</strong> move it to the flattest part. On a narrow bottle or can, turn the barcode sideways, so the bars look like the rungs of a ladder.</li>
           <li><strong>Under tape or plastic wrap:</strong> glare and wrinkles can hide the bars. Keep the barcode uncovered.</li>
         </ul>` },
-    { id: 'scanner-type', h2: '7. Check that the scanner can read this type of code', html: `
+    { id: 'scanner-type', h2: 'Check that the scanner can read this type of code', html: `
         <p>A laser scanner reads ordinary barcodes, but not QR codes or Data Matrix. It can't read a barcode on a phone screen either. You need a 2D scanner, also called an imager, for those. Our ${page('barcode-printing-supplies', 'printing and scanning guide')} explains the difference.</p>
         <p>Some scanners arrive with certain code types switched off. One Zebra model, the DS4678, lists Code 39 and ITF as off in its manual. If your scanner reads shop products but not your stock labels or cartons, look in its manual for how to switch that type on.</p>` },
-    { id: 'wrong-product', h2: "8. It scans, but the product doesn't come up", html: `
+    { id: 'wrong-product', h2: "It scans, but the product doesn't come up", html: `
         <p>Then the print is fine. An ordinary shop barcode holds only a number. The name and price are in the shop's own system.</p>
         <p>Compare the number the scanner shows with the one you meant to use. If it's right, ask the shop to add that number to its system. If it's wrong, make the barcode again with the right number, on our ${page('upc-a-barcode-generator', 'UPC-A')}, ${page('ean-13-barcode-generator', 'EAN-13')}, ${page('itf-14-barcode-generator', 'ITF-14')}, ${page('code-128-barcode-generator', 'Code 128')} or ${page('code-39-barcode-generator', 'Code 39')} page.</p>` },
     { id: 'qr-codes', h2: "If it's a QR code", html: `

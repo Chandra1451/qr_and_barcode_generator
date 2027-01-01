@@ -61,7 +61,7 @@
     .sources-list { padding-left: 1.2rem; line-height: 1.7; }
     .sources-list li { margin-bottom: .35rem; }
   </style>
-  <style>@media (max-width: 600px) { .article-table th, .article-table td { padding: 0.5rem 0.35rem; font-size: 0.8rem; } .article-table th { font-size: 0.7rem; letter-spacing: 0; text-transform: none; } }</style>
+  <style>@media (max-width: 600px) { .article-table th, .article-table td { padding: 0.5rem 0.35rem; font-size: 0.8rem; } .article-table th { font-size: 0.7rem; letter-spacing: 0; text-transform: none; } } .article-table tbody th { text-transform: none; letter-spacing: 0; font-family: inherit; font-size: inherit; }</style>
 
   <!-- Structured Data JSON-LD Schemas -->
   <script type="application/ld+json">
@@ -331,14 +331,14 @@
         <h2>On this page</h2>
         <ol>
           <li><a href="#quick-checks">Quick checks</a></li>
-          <li><a href="#margin">1. Look at the blank space on both sides</a></li>
-          <li><a href="#colours">2. Check the colours</a></li>
-          <li><a href="#size">3. Measure it</a></li>
-          <li><a href="#height">4. Check that the bars haven't been cut short</a></li>
-          <li><a href="#print-quality">5. Look closely at the print</a></li>
-          <li><a href="#surface">6. Look at the surface</a></li>
-          <li><a href="#scanner-type">7. Check that the scanner can read this type of code</a></li>
-          <li><a href="#wrong-product">8. It scans, but the product doesn't come up</a></li>
+          <li><a href="#margin">Look at the blank space on both sides</a></li>
+          <li><a href="#colours">Check the colours</a></li>
+          <li><a href="#size">Measure it</a></li>
+          <li><a href="#height">Check that the bars haven't been cut short</a></li>
+          <li><a href="#print-quality">Look closely at the print</a></li>
+          <li><a href="#surface">Look at the surface</a></li>
+          <li><a href="#scanner-type">Check that the scanner can read this type of code</a></li>
+          <li><a href="#wrong-product">It scans, but the product doesn't come up</a></li>
           <li><a href="#qr-codes">If it's a QR code</a></li>
           <li><a href="#our-scanner">What our Scanner page can tell you</a></li>
           <li><a href="#before-you-print">Before you print the rest</a></li>
@@ -369,33 +369,33 @@
     </section>
 
     <section class="article-section" id="margin" aria-labelledby="margin-title">
-      <h2 id="margin-title">1. Look at the blank space on both sides</h2>
+      <h2 id="margin-title">Look at the blank space on both sides</h2>
       <p>A scanner needs blank space to see where the barcode starts and ends. Text, a picture, a border, a fold or the edge of the label can spoil it, even when the bars look perfect.</p>
         <p>Don't crop the white off the image you downloaded. The <a href="./barcode-size-guide.html">barcode size guide</a> lists the margin each barcode needs.</p>
     </section>
 
     <section class="article-section" id="colours" aria-labelledby="colours-title">
-      <h2 id="colours-title">2. Check the colours</h2>
+      <h2 id="colours-title">Check the colours</h2>
       <p>Black bars on a white background are the safest choice. Dark blue bars on white are fine too.</p>
         <p>Most shop scanners use red light. Red, orange and yellow reflect that light, so bars in those colours can disappear for the scanner, even though you can see them clearly. Pale bars are also a problem.</p>
         <p>Don't print light bars on a dark background. If your pack is dark, print the barcode on a white box that also covers the blank space at the sides.</p>
     </section>
 
     <section class="article-section" id="size" aria-labelledby="size-title">
-      <h2 id="size-title">3. Measure it</h2>
+      <h2 id="size-title">Measure it</h2>
       <p>On a UPC-A or EAN-13 barcode, measure from the first bar to the last. It should be about 31 mm at normal size, and no less than about 25 mm for a product sold in a shop.</p>
         <p>If it came out smaller than you planned, look at the print settings. "Fit to page" can shrink everything on the sheet. Choose Actual size or 100% instead.</p>
         <p>The <a href="./barcode-size-guide.html">barcode size guide</a> has the sizes for books, cartons and stock labels.</p>
     </section>
 
     <section class="article-section" id="height" aria-labelledby="height-title">
-      <h2 id="height-title">4. Check that the bars haven't been cut short</h2>
+      <h2 id="height-title">Check that the bars haven't been cut short</h2>
       <p>Shop scanners read UPC and EAN barcodes from many directions, but only if the bars are tall enough. Short bars may scan only when the pack is turned the right way.</p>
         <p>If space is tight, make the whole barcode smaller within the limits instead of cutting the height.</p>
     </section>
 
     <section class="article-section" id="print-quality" aria-labelledby="print-quality-title">
-      <h2 id="print-quality-title">5. Look closely at the print</h2>
+      <h2 id="print-quality-title">Look closely at the print</h2>
       <p>Use your phone's camera to zoom in. The bars should have straight, clean edges, with clear white gaps between them.</p>
         <ul>
           <li><strong>Blurred or jagged bars:</strong> a small image was probably enlarged. Download the SVG, or a larger PNG, and place it again. Don't use a screenshot.</li>
@@ -408,7 +408,7 @@
     </section>
 
     <section class="article-section" id="surface" aria-labelledby="surface-title">
-      <h2 id="surface-title">6. Look at the surface</h2>
+      <h2 id="surface-title">Look at the surface</h2>
       <p>Try the barcode on plain white paper. If it scans there but not on the pack, the surface or the position is the problem.</p>
         <ul>
           <li><strong>Shiny or metallic:</strong> the scanner's light bounces off it. Use a matt label.</li>
@@ -420,13 +420,13 @@
     </section>
 
     <section class="article-section" id="scanner-type" aria-labelledby="scanner-type-title">
-      <h2 id="scanner-type-title">7. Check that the scanner can read this type of code</h2>
+      <h2 id="scanner-type-title">Check that the scanner can read this type of code</h2>
       <p>A laser scanner reads ordinary barcodes, but not QR codes or Data Matrix. It can't read a barcode on a phone screen either. You need a 2D scanner, also called an imager, for those. Our <a href="./barcode-printing-supplies.html">printing and scanning guide</a> explains the difference.</p>
         <p>Some scanners arrive with certain code types switched off. One Zebra model, the DS4678, lists Code 39 and ITF as off in its manual. If your scanner reads shop products but not your stock labels or cartons, look in its manual for how to switch that type on.</p>
     </section>
 
     <section class="article-section" id="wrong-product" aria-labelledby="wrong-product-title">
-      <h2 id="wrong-product-title">8. It scans, but the product doesn't come up</h2>
+      <h2 id="wrong-product-title">It scans, but the product doesn't come up</h2>
       <p>Then the print is fine. An ordinary shop barcode holds only a number. The name and price are in the shop's own system.</p>
         <p>Compare the number the scanner shows with the one you meant to use. If it's right, ask the shop to add that number to its system. If it's wrong, make the barcode again with the right number, on our <a href="./upc-a-barcode-generator.html">UPC-A</a>, <a href="./ean-13-barcode-generator.html">EAN-13</a>, <a href="./itf-14-barcode-generator.html">ITF-14</a>, <a href="./code-128-barcode-generator.html">Code 128</a> or <a href="./code-39-barcode-generator.html">Code 39</a> page.</p>
     </section>

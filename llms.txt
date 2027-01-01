@@ -50,7 +50,7 @@ Each guide lists its sources and shows when its facts were last checked.
 - [All guides](https://universalcodemaker.com/pages/guides.html): a list of every guide and code-type page.
 - [Barcode Size Guide](https://universalcodemaker.com/pages/barcode-size-guide.html): printed sizes for UPC-A, EAN-13, ISBN and ITF-14 in mm and inches, blank margins, label printers and where to place a barcode on a pack; facts last checked 2026-12-01.
 - [QR Code Size Guide](https://universalcodemaker.com/pages/qr-code-size-for-print.html): printed widths for QR codes by link length and scanning distance, the blank margin, label printers and testing; facts last checked 2027-01-01.
-- [Why Won't My Printed Barcode Scan?](https://universalcodemaker.com/pages/barcode-not-scanning.html): what to check when a printed barcode fails: margins, colours, size, bar height, print quality, surface and scanner settings; facts last checked 2027-01-02.
+- [Why Won't My Printed Barcode Scan?](https://universalcodemaker.com/pages/barcode-not-scanning.html): what to check when a printed barcode fails: margins, colours, size, bar height, print quality, surface and scanner settings; facts last checked 2027-01-01.
 - [Static vs Dynamic QR Codes](https://universalcodemaker.com/pages/static-vs-dynamic-qr-codes.html): whether QR codes expire, changing a printed code, when a dynamic code from another service is the better choice, and how to tell which kind you have.
 
 ## About the site
