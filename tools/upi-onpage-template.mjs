@@ -1,3 +1,5 @@
+import { QR_BORDER_NOTE } from './qr-onpage-template.mjs';
+
 // Canonical, scoped markup for the UPI landing-page tool (easy mode for shopkeepers, UCM-IN-03).
 export function upiOnpageHtml() {
   return `<section id="upi-onpage" class="upi-onpage" aria-labelledby="upi-tool-title">
@@ -28,15 +30,16 @@ export function upiOnpageHtml() {
             <label class="upi-size" for="upi-poster-size">Poster size
               <select id="upi-poster-size"><option value="a5" selected>A5 (counter stand)</option><option value="a4">A4 (wall)</option></select>
             </label>
+            <p class="upi-more">${QR_BORDER_NOTE}</p>
             <ul class="upi-checklist">
               <li>Scan the QR with your own phone and check your shop name appears.</li>
               <li>Ask someone to pay you ₹1 and check it reaches your bank.</li>
               <li>We only check that the UPI ID looks right. We can't check that the account exists.</li>
             </ul>
-            <p class="upi-more">Want colours or a logo? <a href="../index.html?symbology=qr-code&amp;wizard=upi">Open the full studio</a>.</p>
+            <p class="upi-more">Want a different border, colours or a logo? <a href="../index.html?symbology=qr-code&amp;wizard=upi">Open the full studio</a>.</p>
           </div>
         </div>
         <p id="upi-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=qr-code&amp;wizard=upi">open the full studio</a>.</p>
       </section>
-      <script type="module" src="../js/upi-onpage.js?v=1.52"></script>`;
+      <script type="module" src="../js/upi-onpage.js?v=1.53"></script>`;
 }

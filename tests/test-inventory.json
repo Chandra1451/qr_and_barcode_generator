@@ -251,7 +251,7 @@
    "00-static.spec.mjs › STATIC-REV3B-01 calmer studio and prose pages: flat sections, no heading icons, plain preset names, ink-to-navy gradient (UCM-REVIEW-03 batch B)",
    "00-static.spec.mjs › STATIC-ROOT-01 root pages list is complete",
    "00-static.spec.mjs › STATIC-THEME-01 every page applies the saved theme and accent before its first stylesheet (no flash, UCM-DARK-02)",
-   "00-static.spec.mjs › STATIC-UNIT-01 barcode quiet-zone padding is labelled in modules (x), QR in preview pixels",
+   "00-static.spec.mjs › STATIC-UNIT-01 the blank border of every code is labelled in modules (x)",
    "00-static.spec.mjs › STATIC-WIZ · QR wizards › STATIC-WIZ-01 wizard tabs are text only: no icon map and no emoji fallback (UCM-REVIEW-03 batch B)",
    "00-static.spec.mjs › STATIC-WIZ · QR wizards › STATIC-WIZ-02 crypto: default values compile to a non-empty payload",
    "00-static.spec.mjs › STATIC-WIZ · QR wizards › STATIC-WIZ-02 email: default values compile to a non-empty payload",
@@ -1705,7 +1705,27 @@
    "53-three-page-tools.spec.mjs › ITF-14 page › TOOLS3-03 ITF-14: the example is marked as a demonstration, and editing clears the old code",
    "53-three-page-tools.spec.mjs › ITF-14 page › TOOLS3-04 ITF-14: readable at 360 px, no sideways scroll, no accessibility problems",
    "53-three-page-tools.spec.mjs › TOOLS3-05 ITF-14 page: the bars print 31.75 mm high, as the page says",
-   "53-three-page-tools.spec.mjs › TOOLS3-06 Code 39: \"Check it scans\" agrees with text that has / $ % or + before a letter"
+   "53-three-page-tools.spec.mjs › TOOLS3-06 Code 39: \"Check it scans\" agrees with text that has / $ % or + before a letter",
+   "55-qr-border.spec.mjs › BORDER-01 studio, 21 squares: PNG and SVG have a border of 4 squares on every side",
+   "55-qr-border.spec.mjs › BORDER-01 studio, 25 squares: PNG and SVG have a border of 4 squares on every side",
+   "55-qr-border.spec.mjs › BORDER-01 studio, 33 squares: PNG and SVG have a border of 4 squares on every side",
+   "55-qr-border.spec.mjs › BORDER-01 studio, 41 squares: PNG and SVG have a border of 4 squares on every side",
+   "55-qr-border.spec.mjs › BORDER-02 crypto page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 email page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 google-maps-location page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 google-reviews page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 phone-call page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 plain-text page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 sms page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 vcard page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 whatsapp page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 wifi page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-03 UPI page: the picture has a border of 4 squares",
+   "55-qr-border.spec.mjs › BORDER-04 people can choose any border from 0 to 10; the advice follows and nothing is blocked",
+   "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 0 px border comes back as 0 squares",
+   "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 10 px border comes back as 4 squares",
+   "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 30 px border comes back as 3 squares",
+   "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 40 px border comes back as 4 squares"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2362,7 +2382,27 @@
    "53-three-page-tools.spec.mjs › ITF-14 page › TOOLS3-03 ITF-14: the example is marked as a demonstration, and editing clears the old code",
    "53-three-page-tools.spec.mjs › ITF-14 page › TOOLS3-04 ITF-14: readable at 360 px, no sideways scroll, no accessibility problems",
    "53-three-page-tools.spec.mjs › TOOLS3-05 ITF-14 page: the bars print 31.75 mm high, as the page says",
-   "53-three-page-tools.spec.mjs › TOOLS3-06 Code 39: \"Check it scans\" agrees with text that has / $ % or + before a letter"
+   "53-three-page-tools.spec.mjs › TOOLS3-06 Code 39: \"Check it scans\" agrees with text that has / $ % or + before a letter",
+   "55-qr-border.spec.mjs › BORDER-01 studio, 21 squares: PNG and SVG have a border of 4 squares on every side",
+   "55-qr-border.spec.mjs › BORDER-01 studio, 25 squares: PNG and SVG have a border of 4 squares on every side",
+   "55-qr-border.spec.mjs › BORDER-01 studio, 33 squares: PNG and SVG have a border of 4 squares on every side",
+   "55-qr-border.spec.mjs › BORDER-01 studio, 41 squares: PNG and SVG have a border of 4 squares on every side",
+   "55-qr-border.spec.mjs › BORDER-02 crypto page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 email page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 google-maps-location page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 google-reviews page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 phone-call page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 plain-text page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 sms page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 vcard page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 whatsapp page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-02 wifi page: PNG and SVG have a border of 4 squares, and the note leads to the studio",
+   "55-qr-border.spec.mjs › BORDER-03 UPI page: the picture has a border of 4 squares",
+   "55-qr-border.spec.mjs › BORDER-04 people can choose any border from 0 to 10; the advice follows and nothing is blocked",
+   "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 0 px border comes back as 0 squares",
+   "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 10 px border comes back as 4 squares",
+   "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 30 px border comes back as 3 squares",
+   "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 40 px border comes back as 4 squares"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2656,7 +2696,8 @@
   "e2e/specs/50-guides-and-menu-search.spec.mjs": 40,
   "e2e/specs/51-batch-fields.spec.mjs": 41,
   "e2e/specs/52-code-128-onpage.spec.mjs": 17,
-  "e2e/specs/53-three-page-tools.spec.mjs": 19
+  "e2e/specs/53-three-page-tools.spec.mjs": 19,
+  "e2e/specs/55-qr-border.spec.mjs": 15
  },
  "allowedSkips": [
   {
@@ -2897,5 +2938,5 @@
   ]
  },
  "_about": "Test inventory for test-integrity.mjs (kit core 05, D2). Every change to this file is shown to the owner: removed tests, new skips and allowed hits need a reason.",
- "updated": "2026-12-31"
+ "updated": "2027-01-01"
 }

@@ -1,7 +1,10 @@
 // Shared on-page QR tool (UCM-ONPAGE-02 group 2): markup for the Maps, Wi-Fi, WhatsApp, vCard, email, SMS, phone, plain text, Google reviews and crypto QR pages.
 // Fields mirror the QR types in js/wizards/qr-wizards.js (same ids); labels here are the plain on-page wording.
 // The script (js/qr-onpage.js) turns the fields into the code's text with the studio's own compile().
-export const QR_ONPAGE_VERSION = '1.49';
+export const QR_ONPAGE_VERSION = '1.50';
+
+/** Advice by the downloads; the choice itself is in the studio (UCM-QR-MARGIN-01). */
+export const QR_BORDER_NOTE = 'The white border is part of the code. Keep it clear when you print, so phones can find the code.';
 
 export const QR_ONPAGE = {
   'google-maps-location-qr-code-generator': {
@@ -162,6 +165,7 @@ export function qrOnpageHtml(slug) {
             <div class="qrp-downloads" aria-label="QR code downloads"><button type="button" data-qr-export="png2" disabled>Download PNG</button><button type="button" data-qr-export="png4" disabled>PNG 4×</button><button type="button" data-qr-export="svg" disabled>SVG</button></div>
             <div class="qrp-check"><button type="button" id="${p}-check" disabled>Check it scans</button><p id="${p}-check-result" class="scan-check-output" role="status" aria-live="polite" hidden></p></div>
             <p class="qrp-note">${esc(c.note)} Scan it with your phone before printing.</p>
+            <p class="qrp-note">${QR_BORDER_NOTE} Want a different border, colours or a logo? <a href="../index.html?symbology=qr-code&amp;wizard=${c.wizard}">Open the full studio</a>.</p>
           </div>
         </div>
         <p id="${p}-startup">This tool needs JavaScript. If it does not start, enable JavaScript and reload, or <a href="../index.html?symbology=qr-code&amp;wizard=${c.wizard}">open the full studio</a>.</p>

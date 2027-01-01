@@ -9,6 +9,9 @@
  */
 
 const KEY = 'ucm_last_look';
+// 2: the space around a QR code is counted in squares. Before, it was pixels, about 11 to a square; 10 was the start.
+const VERSION = 2;
+const squaresFromPixels = (px) => (px === '10' ? '4' : String(Math.round(Number(px) / 11)));
 const SHARED = ['cornerRadius'];
 const LOOKS = {
   qr: ['dotsType', 'dotsColor', 'backgroundColor', 'qrPadding', 'transparentBg', 'gradientEnabled', 'gradientColor1',
@@ -49,6 +52,7 @@ function readStored() {
   const looks = {};
   try {
     const stored = JSON.parse(localStorage.getItem(KEY)) || {};
+    if (stored.version !== VERSION && typeof stored.qr?.qrPadding === 'string') stored.qr.qrPadding = squaresFromPixels(stored.qr.qrPadding);
     for (const kind of Object.keys(LOOKS)) {
       const start = lookOf(kind, startValueOf);
       const kept = Object.entries(stored[kind] || {}).filter(([id, value]) => LOOKS[kind].includes(id) && controlOf(id) && isUsable(controlOf(id), value));
@@ -95,7 +99,7 @@ export function mountSavedLook({ kind, takeRest, putRest, resetRest }) {
     const look = lookOf(changed, valueOf);
     if (same(look, lookOf(changed, startValueOf))) return; // the starting look is not worth remembering
     try {
-      localStorage.setItem(KEY, JSON.stringify({ ...readStored(), [changed]: look }));
+      localStorage.setItem(KEY, JSON.stringify({ version: VERSION, ...readStored(), [changed]: look }));
     } catch { /* storage blocked or full */ }
   };
   const change = (message, action) => {

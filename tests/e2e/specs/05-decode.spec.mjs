@@ -232,7 +232,7 @@ test.describe('DEC-QRS · styled QR codes stay scannable', () => {
     ...['extra-rounded', 'square', 'dot'].map((v) => ({ name: `corner=${v}`, controls: { cornerType: v } })),
     { name: 'gradient on', controls: { gradientEnabled: true } },
     { name: 'padding 0', controls: { qrPadding: 0 } },
-    { name: 'padding max', controls: { qrPadding: 40 } },
+    { name: 'padding max', controls: { qrPadding: 10 } },
     { name: 'transparent background', controls: { transparentBg: true } },
     { name: 'navy on cream', controls: { dotsColor: '#1e3a8a', cornerColor: '#1e3a8a', backgroundColor: '#fffbeb' } },
   ];

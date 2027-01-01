@@ -126,9 +126,9 @@ export default {
       type: "slider",
       label: "Space around the code",
       min: 0,
-      max: 40,
-      default: 10,
-      unit: "px"
+      max: 10,
+      default: 4,
+      unit: "x"
     },
     {
       id: "transparentBg",
@@ -161,7 +161,7 @@ export default {
       image: options.image || "",
       imageSize: options.imageSize || 0.28,
       imageMargin: options.imageMargin !== undefined ? options.imageMargin : 4,
-      padding: options.padding !== undefined ? Number(options.padding) : 10
+      padding: options.padding !== undefined ? Number(options.padding) : 4
     });
   }
 };

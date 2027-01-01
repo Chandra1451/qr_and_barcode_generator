@@ -1,9 +1,9 @@
 // UPI landing tool (easy mode for shopkeepers, UCM-IN-03): reuse the studio's UPI link builder,
 // QR renderer and download helper. Text from the form is only ever written with textContent.
-import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.81';
-import { engine } from './core/engine.js?v=3.81';
-import { downloadBlob } from './export/image-exporter.js?v=3.81';
-import { loadJsPdf } from './core/dynamic-loader.js?v=3.81';
+import { QR_WIZARDS } from './wizards/qr-wizards.js?v=3.82';
+import { engine } from './core/engine.js?v=3.82';
+import { downloadBlob } from './export/image-exporter.js?v=3.82';
+import { loadJsPdf } from './core/dynamic-loader.js?v=3.82';
 
 const $ = (id) => document.getElementById(id);
 const vpaInput = $('upi-vpa');
@@ -21,7 +21,7 @@ const actions = [downloadButton, posterButton, shareButton];
 const STYLE = Object.freeze({
   dotsType: 'square', dotsColor: '#000000', cornerType: 'square', cornerColor: '#000000',
   cornerDotType: 'square', cornerDotColor: '#000000', backgroundColor: '#ffffff',
-  padding: 16, errorCorrectionLevel: 'M',
+  padding: 4, errorCorrectionLevel: 'M',
 });
 const VPA = /^[a-z0-9._-]{2,}@[a-z][a-z0-9._-]+$/i;
 const AMOUNT = /^\d{1,7}(\.\d{1,2})?$/;
@@ -132,7 +132,7 @@ async function drawPoster(sizeKey) {
 
   // Measure first so the whole block can be centred vertically on the page.
   const nameSize = fitFont(ctx, ready.name, Math.round(w * 0.085), 800, SANS, inner);
-  const qrSize = Math.round(w * 0.72);
+  const qrSize = Math.round(w * 0.8); // with its white border; the code itself is about 0.65 of the width
   const amountSize = Math.round(w * 0.06);
   const lineSize = fitFont(ctx, 'Scan & pay with any UPI app', Math.round(w * 0.05), 700, SANS, inner);
   const hindiSize = fitFont(ctx, HINDI, Math.round(w * 0.045), 700, DEVANAGARI, inner);

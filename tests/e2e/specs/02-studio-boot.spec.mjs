@@ -123,7 +123,7 @@ test.describe('BOOT · reloads, cache and navigation', () => {
     const studio = new Studio(page);
     await studio.open();
     const before = await studio.fingerprint();
-    await studio.setControl('qrPadding', 30);
+    await studio.setControl('qrPadding', 8);
     await studio.waitForChange(before, { what: 'QR padding with corrupted storage' });
   });
 });

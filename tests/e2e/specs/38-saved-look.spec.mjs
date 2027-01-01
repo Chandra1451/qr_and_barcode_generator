@@ -81,7 +81,7 @@ test.describe('KEEP · use my last look', () => {
     await openStyling(page);
     await page.locator('.preset-icon-chip').nth(1).click();
     await studio.setControl('dotsColor', '#14532d');
-    await expect.poll(async () => Object.keys((await stored(page)) || {})).toEqual(['qr']);
+    await expect.poll(async () => Object.keys((await stored(page)) || {})).toEqual(['version', 'qr']);
     expect(Object.keys((await stored(page)).qr).sort()).toEqual(['backgroundColor', 'cornerColor', 'cornerDotColor', 'cornerDotType', 'cornerRadius',
       'cornerType', 'dotsColor', 'dotsType', 'gradientColor1', 'gradientColor2', 'gradientEnabled', 'gradientRotation', 'qrPadding', 'transparentBg']);
     const all = await page.evaluate(() => JSON.stringify({ ...localStorage }));
@@ -107,7 +107,7 @@ test.describe('KEEP · start again', () => {
     const plain = await settled(studio, page);
     await openStyling(page);
     await studio.setControl('dotsColor', '#991b1b');
-    await studio.setControl('qrPadding', 30);
+    await studio.setControl('qrPadding', 8);
     await page.locator('.preset-icon-chip').nth(1).click();
     const styled = await settled(studio, page);
     await expect(studio.control('errorCorrectionLevel')).toHaveValue('H');

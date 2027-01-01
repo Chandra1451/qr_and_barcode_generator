@@ -20,7 +20,7 @@ const CDN = /cdn\.jsdelivr\.net|unpkg\.com/;
 async function expectCoreControlsWork(studio, page) {
   // QR styling bar
   let fp = await studio.waitForStableRender();
-  await studio.setControl('qrPadding', 30);
+  await studio.setControl('qrPadding', 8);
   fp = await studio.waitForChange(fp, { what: 'QR padding' });
   // Corner radius (added after v2-studio.js?v=2.6 was introduced). QR preview rounding is CSS.
   await page.locator('.corner-preset-btn[data-radius="18"]').click();

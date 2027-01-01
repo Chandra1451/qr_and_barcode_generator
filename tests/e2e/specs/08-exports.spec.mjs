@@ -286,7 +286,7 @@ test.describe('EXP-QRSAME · every styled-QR export is the same image', () => {
     await studio.setControl('gradientColor1', '#dc2626');
     await studio.setControl('gradientColor2', '#2563eb');
     await studio.setControl('backgroundColor', '#fef9c3');
-    await studio.setControl('qrPadding', 16);
+    await studio.setControl('qrPadding', 2);
     await page.locator('.corner-preset-btn[data-radius="18"]').click();
     await page.locator('#scale-factor-select').selectOption('2');
     await studio.waitForStableRender();

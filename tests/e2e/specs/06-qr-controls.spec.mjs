@@ -20,7 +20,7 @@ const QR_CONTROLS = [
   { id: 'dotsType', values: ['dots', 'classy', 'classy-rounded', 'square', 'extra-rounded'] },
   { id: 'dotsColor', values: ['#b91c1c', '#1d4ed8'] },
   { id: 'backgroundColor', values: ['#fef3c7'] },
-  { id: 'qrPadding', values: [0, 40, 25], badge: (v) => `${v}px` },
+  { id: 'qrPadding', values: [0, 10, 7], badge: (v) => `${v}x` },
   { id: 'cornerType', values: ['square', 'dot'] },
   { id: 'cornerColor', values: ['#16a34a'] },
   { id: 'cornerDotType', values: ['square'] },
@@ -57,11 +57,11 @@ test.describe('QRC · styling controls change the preview', () => {
   test('QRC-02 padding changes only the quiet zone: every step is visible, the code keeps its size', async ({ studio }) => {
     await studio.open();
     let previous = await studio.fingerprint();
-    for (const [from, to] of [[10, 0], [0, 1], [1, 5], [5, 40]]) {
+    for (const [from, to] of [[4, 0], [0, 1], [1, 5], [5, 10]]) {
       await studio.setControl('qrPadding', to);
       const now = await studio.waitForChange(previous, { what: `padding ${from} → ${to}` });
-      // Same as barcode padding: the image grows/shrinks by exactly 2 × the change.
-      expect(now.width - previous.width, `padding ${from} → ${to}`).toBe(2 * (to - from));
+      // The border is counted in squares: the sample code has 29, drawn 10 px wide in the preview.
+      expect(now.width - previous.width, `padding ${from} → ${to}`).toBe(2 * 10 * (to - from));
       previous = now;
     }
   });

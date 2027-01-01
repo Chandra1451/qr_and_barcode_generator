@@ -5,7 +5,7 @@
  * Provides a standardized abstraction over bwip-js and qr-code-styling.
  */
 
-import { loadBwip, loadQRCodeStyling } from './dynamic-loader.js?v=3.81';
+import { loadBwip, loadQRCodeStyling } from './dynamic-loader.js?v=3.82';
 
 /**
  * A code could not be drawn from this text and these settings. The message is written for the visitor;
@@ -60,21 +60,26 @@ export function toQrByteString(text) {
   return out;
 }
 
+/** Blank border of a QR code, in its own small squares: the standard asks for 4 on every side (UCM-QR-MARGIN-01). */
+export const QR_BORDER = 4;
+
 /**
- * Sizes a qr-code-styling instance so its quiet zone is exactly `marginPx`.
+ * Sizes a qr-code-styling instance so its blank border is exactly `squares` of the code's own squares wide
+ * (never less than `minPx`, which keeps the code clear of a rounded corner).
  * With a fixed canvas size the library rounds the dot size down and centres the code,
  * so margins 0…~10 all looked identical ("padding slider does nothing"). Here the dot
- * size is fixed from `codeAreaPx` and the canvas grows/shrinks by the margin instead,
+ * size is fixed from `codeAreaPx` and the canvas grows/shrinks by the border instead,
  * the same way barcode padding works.
  * @returns {number|null} the new canvas size, or null if the module count is unavailable
  */
-export function snapQrToMargin(instance, marginPx, codeAreaPx = 300, dotScale = 1) {
+export function snapQrToMargin(instance, squares, minPx = 0, codeAreaPx = 300, dotScale = 1) {
   const count = instance?._qr?.getModuleCount?.();
   if (!count) return null;
   // dotScale keeps exports an exact multiple of the preview (preview dot × export scale).
   const dot = Math.max(1, Math.floor(codeAreaPx / count)) * dotScale;
-  const size = count * dot + 2 * Math.round(marginPx);
-  instance.update({ width: size, height: size });
+  const margin = Math.max(Math.round(squares * dot), Math.round(minPx));
+  const size = count * dot + 2 * margin;
+  instance.update({ width: size, height: size, margin });
   return size;
 }
 
@@ -149,7 +154,7 @@ export function svgWithRoundedCorners(svgString, radius) {
  * @param {string} [opts.image] - logo data URL ('' for none)
  * @param {number} [opts.scale] - export scale; 1 = preview size (320 px)
  * @param {'canvas'|'svg'} [opts.type]
- * @returns {{ config: object, margin: number, scale: number }} margin in output pixels
+ * @returns {{ config: object, squares: number, minMargin: number, scale: number }} border in squares, and its smallest width in output pixels
  */
 export function qrStylingConfig(styling = {}, { data = '', image = '', scale = 1, type = 'canvas' } = {}) {
   const hasLogo = Boolean(image && String(image).trim().length > 0);
@@ -170,18 +175,18 @@ export function qrStylingConfig(styling = {}, { data = '', image = '', scale = 1
     };
   }
   const cornerRadius = Number(styling.cornerRadius) || 0;
-  const requestedPad = styling.padding !== undefined ? Number(styling.padding)
-    : (styling.margin !== undefined ? Number(styling.margin) : 10);
-  const margin = Math.max(requestedPad * scale, cornerSafeInset(cornerRadius * scale));
+  const squares = styling.padding !== undefined ? Number(styling.padding) : QR_BORDER;
+  const minMargin = cornerSafeInset(cornerRadius * scale);
   const logoMargin = (styling.imageMargin !== undefined ? Number(styling.imageMargin) : 4) * scale;
 
   return {
-    margin,
+    squares,
+    minMargin,
     scale,
     config: {
       width: 320 * scale,
       height: 320 * scale,
-      margin,
+      margin: 10 * scale, // replaced by snapQrToMargin() once the number of squares is known
       type,
       data: toQrByteString(data || 'https://example.com'),
       image: hasLogo ? image : '',
@@ -439,14 +444,13 @@ export class BarcodeEngine {
     }
 
     const cornerRadius = Number(stylingOptions.cornerRadius) || 0;
-    const { config: options, margin: qrMargin } = qrStylingConfig(stylingOptions, {
+    const { config: options, squares, minMargin } = qrStylingConfig(stylingOptions, {
       data: stylingOptions.data,
       image: stylingOptions.image
     });
     container.innerHTML = '';
     this.currentQrInstance = this.newQr(options);
-    // 300 px code area = the 320 px default size minus the default 10 px margins.
-    snapQrToMargin(this.currentQrInstance, qrMargin, 300);
+    snapQrToMargin(this.currentQrInstance, squares, minMargin);
     this.currentQrInstance.append(container);
 
     container.style.overflow = 'visible';
@@ -470,9 +474,9 @@ export class BarcodeEngine {
     if (!this.QRCodeStyling) {
       this.QRCodeStyling = await loadQRCodeStyling();
     }
-    const { config, margin } = qrStylingConfig(styling, { data, image, scale, type: format === 'svg' ? 'svg' : 'canvas' });
+    const { config, squares, minMargin } = qrStylingConfig(styling, { data, image, scale, type: format === 'svg' ? 'svg' : 'canvas' });
     const instance = this.newQr(config);
-    snapQrToMargin(instance, margin, 300, scale);
+    snapQrToMargin(instance, squares, minMargin, 300, scale);
     const radius = Math.round((Number(styling.cornerRadius) || 0) * scale);
 
     if (format === 'svg') {

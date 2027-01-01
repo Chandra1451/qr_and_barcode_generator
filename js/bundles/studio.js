@@ -3,38 +3,38 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js e920d37000f2a6179144ccfe883df59e7fbcc0b04400cd571a36d848f0418da9
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 2433a12efae36e82d713cbd40cc20e4b87261cbf1a63265e8758b48482451e71
-// source js/core/gs1-text.js 6f711de14fa8db800299d0a1fc721c63be9f33082ec8e78d590e7065cd4ebee7
+// source js/core/engine.js 8544def2b68ef5919ec57c5f9c27a83fffadd2432915c35956fd28c4586aa3a6
+// source js/core/gs1-text.js b76e482d662f84164aa94c92940faed9e30f613cc26e3bdff497ad2a9112cbf9
 // source js/core/guide-links.js 611345b63cadce2b2e6e25ee9ff0573aca3953da3807adddd01ea8ec2f75215f
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js 5d60d96a1f3dc0e41efce86959f1c86dfbe630b0c16690aac7f6be58699501b7
+// source js/core/mini-preview.js e62a3e32ccf7e489a1a287dc7cfe9f4b924530d9a517d08dfe5ce47c4f8a85f5
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/core/saved-look.js d30223fbf798a5b44121f8b1bbebf289e32a1b227d0e5b441a55634dfdaa4e93
-// source js/core/size-marks.js 786857913cf2df29fa9291f57c618f08212b333bc4e15ea5dab4958c133a83a5
-// source js/export/batch-exporter.js 6e6b6158d1f9cb406f21e330f830e8a73d2d1969ea5a5187fd3b231c4384c9b6
+// source js/core/saved-look.js d588bd14e9fab8763c1f4dcb474337f380f5a4dc267f8aaeb677d4dbed78c655
+// source js/core/size-marks.js fd8da58fe552db827a2233fb90ec55f11f88ba99360225e380662396c37d1a27
+// source js/export/batch-exporter.js 72c998cddc50133bce3dd168f7a71299200597cc61a63e51d79703e10949f223
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js a1d1413a7cd70f79c51562d37a5e3f35681cd1e5b75f4b9711ebc98ae8243f4d
-// source js/export/label-maker.js d111aefe0682f417bdf1522bdde7eabdb74df69e4731353525b8520000db2406
-// source js/export/pdf-exporter.js 3d5fb4568990c9619c5cb8292c201308e28e6228ce862f19cb65ec81d67d0424
+// source js/export/image-exporter.js 487304495ef457b5887783f4a5dd64e7521b9b10b8b93b7250a6afda822e3328
+// source js/export/label-maker.js 7843866cb1a1d1fe0ed4f67304588ef167c3046fc78d1a6836f9500b1bbb174d
+// source js/export/pdf-exporter.js eee3670e9276872c1497bc11a18ee488109e166b367609690c820f99b869b2e9
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js 408c4b3266e0d22072811e5d57b7fe87e0ea68845bc98cafdf77d9d75f4059eb
+// source js/generators/2d/gs1-data-matrix.js 201d972f2ab6fda125bb711f9401b362bf0bdada22c65de27ad0e43900780918
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
-// source js/generators/2d/qr-code.js ec1adec57243641df7dc234329bcdd84d1ff7f86cb79b05492006d988bb2f3f4
+// source js/generators/2d/qr-code.js de013cc5b3db027e889100ee7821b1890fe1b3b9e893c1e40adb39caf1feca7e
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 2c485eb9cca1429fbc8a8afc73493fa9390fc4798bc2de8d0e148b0305ffeb2a
-// source js/generators/registry.js 3b05bdfa3a9c5fe2c794dba6d0c7ef679a831814aff78628e380303fc403f1f7
-// source js/generators/retail/ean-13.js 3e2bf0d33acaa54ee0d9d569bd67f98962d2194ae8c1007b2b1d4461b5993111
-// source js/generators/retail/isbn.js 7b4624297d1173fe8072f96ee0074653eea5751d25b23069fad3b3db81070184
-// source js/generators/retail/upc-a.js e27556f05af51dde58a6ae71b8637e2aa94e1d182d91e13d65f033024706b212
+// source js/generators/logistics/itf-14.js 835fec5a4f90f39a5e0891ea79e4d440135834f871cfffeb97f67a0324cd4cf5
+// source js/generators/registry.js 474adace86b96f39b1d5550e3ecf95f94b2016afd0d0c5381961e93021acac08
+// source js/generators/retail/ean-13.js 98ba0293b5e0ce603802095d9f379429b47773894e40276d24c05d9eef03fdad
+// source js/generators/retail/isbn.js a9749f9e8874504483e682f97ddc0b29a9ce478409821e385fce85fdb7b581f0
+// source js/generators/retail/upc-a.js 6e7ae09803fa1e8f8f8ab2d36457d53662d0e390298ae6197a0921b219ccef37
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js 750d28d1220076ad917fae12a8f5c7d9b97dbd568b523fe00968f009b7de66c6
-// source js/v2-studio.js bc36bd43b8c40309b81cfc321adb6f0a8f7c6b4319e7ba1a39749fd5e6e32b9f
+// source js/reader/scan-check.js a19dde4f77d21897dfbde362a9266379acf73313bebe9f23d136b1c13d85c39f
+// source js/v2-studio.js 04578a4e81de26c560cb05991de1f79ff5071e6274b48c2963b1a2409edcf82c
 // source js/wizards/qr-wizards.js 5b1ec86f94fa3bfb5507975a7eeb65feff98d6c65a15b29dacf9c2a8a4864e11
-// code 0a502a96efea399f55d5747bf61dbaf24a05d69c8f37cf91b4dd8a94eee3703f
+// code 7983951c2571596b42d95f51aeda9a440b40b437eaf18547416a952eb6c5d90e
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -235,12 +235,14 @@ function toQrByteString(text) {
   for (const byte of new TextEncoder().encode(str)) out += String.fromCharCode(byte);
   return out;
 }
-function snapQrToMargin(instance, marginPx, codeAreaPx = 300, dotScale = 1) {
+var QR_BORDER = 4;
+function snapQrToMargin(instance, squares, minPx = 0, codeAreaPx = 300, dotScale = 1) {
   const count = instance?._qr?.getModuleCount?.();
   if (!count) return null;
   const dot = Math.max(1, Math.floor(codeAreaPx / count)) * dotScale;
-  const size = count * dot + 2 * Math.round(marginPx);
-  instance.update({ width: size, height: size });
+  const margin = Math.max(Math.round(squares * dot), Math.round(minPx));
+  const size = count * dot + 2 * margin;
+  instance.update({ width: size, height: size, margin });
   return size;
 }
 function cornerSafeInset(radiusPx) {
@@ -302,16 +304,18 @@ function qrStylingConfig(styling = {}, { data = "", image = "", scale = 1, type 
     };
   }
   const cornerRadius = Number(styling.cornerRadius) || 0;
-  const requestedPad = styling.padding !== void 0 ? Number(styling.padding) : styling.margin !== void 0 ? Number(styling.margin) : 10;
-  const margin = Math.max(requestedPad * scale, cornerSafeInset(cornerRadius * scale));
+  const squares = styling.padding !== void 0 ? Number(styling.padding) : QR_BORDER;
+  const minMargin = cornerSafeInset(cornerRadius * scale);
   const logoMargin = (styling.imageMargin !== void 0 ? Number(styling.imageMargin) : 4) * scale;
   return {
-    margin,
+    squares,
+    minMargin,
     scale,
     config: {
       width: 320 * scale,
       height: 320 * scale,
-      margin,
+      margin: 10 * scale,
+      // replaced by snapQrToMargin() once the number of squares is known
       type,
       data: toQrByteString(data || "https://example.com"),
       image: hasLogo ? image : "",
@@ -524,13 +528,13 @@ var BarcodeEngine = class {
       this.QRCodeStyling = await loadQRCodeStyling();
     }
     const cornerRadius = Number(stylingOptions.cornerRadius) || 0;
-    const { config: options, margin: qrMargin } = qrStylingConfig(stylingOptions, {
+    const { config: options, squares, minMargin } = qrStylingConfig(stylingOptions, {
       data: stylingOptions.data,
       image: stylingOptions.image
     });
     container.innerHTML = "";
     this.currentQrInstance = this.newQr(options);
-    snapQrToMargin(this.currentQrInstance, qrMargin, 300);
+    snapQrToMargin(this.currentQrInstance, squares, minMargin);
     this.currentQrInstance.append(container);
     container.style.overflow = "visible";
     const qrCanvas = container.querySelector("canvas");
@@ -550,9 +554,9 @@ var BarcodeEngine = class {
     if (!this.QRCodeStyling) {
       this.QRCodeStyling = await loadQRCodeStyling();
     }
-    const { config, margin } = qrStylingConfig(styling, { data, image, scale, type: format === "svg" ? "svg" : "canvas" });
+    const { config, squares, minMargin } = qrStylingConfig(styling, { data, image, scale, type: format === "svg" ? "svg" : "canvas" });
     const instance = this.newQr(config);
-    snapQrToMargin(instance, margin, 300, scale);
+    snapQrToMargin(instance, squares, minMargin, 300, scale);
     const radius = Math.round((Number(styling.cornerRadius) || 0) * scale);
     if (format === "svg") {
       const svg = await (await instance.getRawData("svg")).text();
@@ -766,9 +770,9 @@ var qr_code_default = {
       type: "slider",
       label: "Space around the code",
       min: 0,
-      max: 40,
-      default: 10,
-      unit: "px"
+      max: 10,
+      default: 4,
+      unit: "x"
     },
     {
       id: "transparentBg",
@@ -799,7 +803,7 @@ var qr_code_default = {
       image: options.image || "",
       imageSize: options.imageSize || 0.28,
       imageMargin: options.imageMargin !== void 0 ? options.imageMargin : 4,
-      padding: options.padding !== void 0 ? Number(options.padding) : 10
+      padding: options.padding !== void 0 ? Number(options.padding) : 4
     });
   }
 };
@@ -2899,6 +2903,8 @@ function showGuide(link, guide) {
 
 // js/core/saved-look.js
 var KEY = "ucm_last_look";
+var VERSION = 2;
+var squaresFromPixels = (px) => px === "10" ? "4" : String(Math.round(Number(px) / 11));
 var SHARED = ["cornerRadius"];
 var LOOKS = {
   qr: [
@@ -2948,6 +2954,7 @@ function readStored() {
   const looks = {};
   try {
     const stored = JSON.parse(localStorage.getItem(KEY)) || {};
+    if (stored.version !== VERSION && typeof stored.qr?.qrPadding === "string") stored.qr.qrPadding = squaresFromPixels(stored.qr.qrPadding);
     for (const kind of Object.keys(LOOKS)) {
       const start = lookOf(kind, startValueOf);
       const kept = Object.entries(stored[kind] || {}).filter(([id, value]) => LOOKS[kind].includes(id) && controlOf2(id) && isUsable(controlOf2(id), value));
@@ -2985,7 +2992,7 @@ function mountSavedLook({ kind, takeRest, putRest, resetRest }) {
     const look = lookOf(changed, valueOf);
     if (same(look, lookOf(changed, startValueOf))) return;
     try {
-      localStorage.setItem(KEY, JSON.stringify({ ...readStored(), [changed]: look }));
+      localStorage.setItem(KEY, JSON.stringify({ version: VERSION, ...readStored(), [changed]: look }));
     } catch {
     }
   };
@@ -3856,12 +3863,13 @@ async function preparePdfPicture(canvas) {
   preparedPictures.set(data, { width, height, colors, alpha: alpha && await packRows(alpha, width, height) });
   return { data, format: "UCMPICTURE", aspect: width / height };
 }
-function placeCodeInCell(doc, pos, image, aspect, caption = "", format = "PNG", alias = void 0) {
+function placeCodeInCell(doc, pos, image, aspect, caption = "", format = "PNG", alias = void 0, isQr = false) {
   const pad = 2;
+  const clear = isQr ? caption ? 1 : 1.5 : 0;
   const captionH = caption ? 3.4 : 0;
   const cellW = pos.width - pad * 2;
   const cellH = pos.height - pad * 2 - captionH;
-  const drawW = Math.min(cellW, cellH * aspect);
+  const drawW = Math.min(cellW + 2 * clear, (cellH + 2 * clear) * aspect);
   const drawH = drawW / aspect;
   const drawX = pos.x + pad + (cellW - drawW) / 2;
   const drawY = pos.y + pad + (cellH - drawH) / 2;
@@ -3916,7 +3924,7 @@ async function generatePdfSheetFromList({
       if (latinOnly.test(items[i])) caption = items[i];
       else captionsSkipped++;
     }
-    placeCodeInCell(doc, positions[i % tpl.perSheet], picture.data, aspect, caption, picture.format, picture.alias);
+    placeCodeInCell(doc, positions[i % tpl.perSheet], picture.data, aspect, caption, picture.format, picture.alias, generator.id === "qr-code");
     if (onProgress) onProgress({ current: i + 1, total: items.length, percent: Math.round((i + 1) / items.length * 100) });
     if (i % 4 === 0) await new Promise((r) => setTimeout(r, 0));
   }
@@ -3981,10 +3989,11 @@ async function generatePdfLabelSheet({
       doc.setFontSize(22);
       doc.text(sheetTitle, tpl.pageWidth / 2, 32, { align: "center" });
     }
-    const imgSize = isQrOrSquare2D ? 120 : Math.min(150, 120 * aspect);
+    const isQr = genId === "qr-code";
+    const imgSize = isQr ? 148 : isQrOrSquare2D ? 120 : Math.min(150, 120 * aspect);
     const imgHeight = imgSize / aspect;
     const imgX = (tpl.pageWidth - imgSize) / 2;
-    const imgY = 55;
+    const imgY = isQr ? 42 : 55;
     doc.addImage(imgDataUrl, "PNG", imgX, imgY, imgSize, imgHeight);
     if (showCaption) {
       doc.setFont("helvetica", "normal");
@@ -4003,7 +4012,7 @@ async function generatePdfLabelSheet({
   const { positions: sheetPositions } = calculateLabelPositions(effectiveTemplateId, tpl.perSheet);
   for (let i = 0; i < total; i++) {
     if (i > 0 && i % tpl.perSheet === 0) doc.addPage();
-    placeCodeInCell(doc, sheetPositions[i % tpl.perSheet], imgDataUrl, aspect);
+    placeCodeInCell(doc, sheetPositions[i % tpl.perSheet], imgDataUrl, aspect, "", "PNG", void 0, genId === "qr-code");
   }
   const filename = `${effectiveTemplateId}-${genId}-${Date.now()}.pdf`;
   if (download) {
@@ -4513,8 +4522,9 @@ function fitText(ctx, text, { font, size, maxWidth, lineCounts = [1], min = 0.8 
   kept[most - 1] = `${last.join("").trimEnd()}…`;
   return { lines: kept, cut: true };
 }
-function drawImageAspect(ctx, img, targetX, targetY, targetW, targetH, align = "center") {
+function drawImageAspect(ctx, img, boxX, boxY, boxW, boxH, align = "center", clear = 0) {
   if (!img) return;
+  const [targetX, targetY, targetW, targetH] = [boxX - clear, boxY - clear, boxW + 2 * clear, boxH + 2 * clear];
   const imgW = img.naturalWidth || img.videoWidth || img.width || 1;
   const imgH = img.naturalHeight || img.videoHeight || img.height || 1;
   const aspect = imgW / imgH;
@@ -4549,7 +4559,8 @@ function renderLabelToCanvas(canvas, {
   showCodeText = true,
   codeImage = null,
   codeText = "",
-  isSquare2D = false
+  isSquare2D = false,
+  isQr = false
 } = {}) {
   const preset = LABEL_PRESETS[presetId] || LABEL_PRESETS["retail-225-125"];
   const layout = LABEL_LAYOUTS[layoutId] || LABEL_LAYOUTS["vertical-stack"];
@@ -4632,7 +4643,7 @@ function renderLabelToCanvas(canvas, {
       availableCodeH -= (noteLines.length - 1) * 18;
     }
     if (codeImage && availableCodeH > 30) {
-      drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, "center");
+      drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, "center", isQr ? 8 : 0);
     }
     let footerY = padY + innerH - skuLines.length * 22 - noteLines.length * 18;
     ctx.textAlign = "center";
@@ -4655,7 +4666,7 @@ function renderLabelToCanvas(canvas, {
     const rightX = padX + leftW + 16;
     const rightW = innerW - leftW - 16;
     if (codeImage) {
-      drawImageAspect(ctx, codeImage, padX, padY, leftW, innerH, "center");
+      drawImageAspect(ctx, codeImage, padX, padY, leftW, innerH, "center", isQr ? Math.min(padX, padY, 16) : 0);
     }
     let rightY = padY + 4;
     if (title && title.trim()) {
@@ -4712,7 +4723,7 @@ function renderLabelToCanvas(canvas, {
       availableCodeH -= (skuLines.length - 1) * 22;
     }
     if (codeImage && availableCodeH > 40) {
-      drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, "center");
+      drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, "center", isQr ? 6 : 0);
     }
     let metaY = padY + innerH - titleLines.length * 26 - skuLines.length * 22;
     ctx.font = titleFont || ctx.font;
@@ -4750,7 +4761,7 @@ function renderLabelToCanvas(canvas, {
     bottomLines.forEach((line, i) => ctx.fillText(line, padX + innerW / 2, padY + innerH - (bottomLines.length - i) * 20));
     ctx.fillStyle = "#0f172a";
     if (codeImage && availableCodeH > 35) {
-      drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, "center");
+      drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, "center", isQr ? 8 : 0);
     }
     ctx.textAlign = "left";
   } else if (layout.id === "amazon-fba") {
@@ -4768,7 +4779,7 @@ function renderLabelToCanvas(canvas, {
     const bottomH = 44;
     const availableCodeH = fbaY + fbaH - currentY - bottomH - 4;
     if (codeImage && availableCodeH > 30) {
-      drawImageAspect(ctx, codeImage, fbaX, currentY, fbaW, availableCodeH, "center");
+      drawImageAspect(ctx, codeImage, fbaX, currentY, fbaW, availableCodeH, "center", isQr ? 4 : 0);
     }
     let botY = fbaY + fbaH - bottomH;
     const fnskuText = codeText || sku || "";
@@ -4963,7 +4974,8 @@ var V2StudioApp = class {
       dotsColor: "#0f1117",
       backgroundColor: "#ffffff",
       transparentBg: false,
-      padding: 10,
+      padding: 4,
+      // in the code's own squares
       gradientEnabled: false,
       gradientColor1: "#0f1117",
       gradientColor2: "#1e3a8a",
@@ -5393,6 +5405,7 @@ var V2StudioApp = class {
     }
     const isQR = gen.id === "qr-code";
     this.dom.qrWizardSection.style.display = isQR ? "block" : "none";
+    document.getElementById("qr-border-note").hidden = !isQR;
     this.dom.standardPayloadGroup.style.display = isQR ? "none" : "block";
     if (this.dom.btnDownloadEps) this.dom.btnDownloadEps.hidden = isQR;
     if (this.dom.stylingAccordion) {
@@ -5906,7 +5919,7 @@ var V2StudioApp = class {
       imageSize: 0.28,
       imageMargin: 4,
       // Quiet Zone Padding (Consistent across all symbologies)
-      padding: isQR ? this.qrOptions.padding !== void 0 ? Number(this.qrOptions.padding) : 10 : this.currentOptions.padding !== void 0 ? Number(this.currentOptions.padding) : 10,
+      padding: isQR ? this.qrOptions.padding !== void 0 ? Number(this.qrOptions.padding) : 4 : this.currentOptions.padding !== void 0 ? Number(this.currentOptions.padding) : 10,
       // Universal Image Geometry (Corner Radius)
       cornerRadius: this.cornerRadius || 0
     };
@@ -6876,6 +6889,7 @@ var V2StudioApp = class {
       showCutline: Boolean(this.dom.labelToggleCutline?.checked),
       showCodeText: true,
       codeImage: codeImg,
+      isQr: isQR,
       codeText: isFba ? codeText : "",
       isSquare2D: this.isSquareCode()
     });
@@ -7431,7 +7445,11 @@ ${shown2.join("\n")}`, true);
     });
     this.dom.ctrlQrPadding?.addEventListener("input", (e) => {
       this.qrOptions.padding = Number(e.target.value);
-      showControlValue("qrPadding", `${e.target.value}px`);
+      showControlValue("qrPadding", `${e.target.value}x`);
+      const squares = this.qrOptions.padding;
+      document.getElementById("warn-qrPadding").hidden = squares >= 4;
+      const width = squares === 0 ? "none" : `${squares} ${squares === 1 ? "square" : "squares"}`;
+      document.getElementById("qr-border-note").textContent = squares >= 4 ? `White border: ${width}. QR codes need at least 4. Keep it clear when you print.` : `White border: ${width}. We recommend 4, so leave blank space around the code when you print.`;
       this.scheduleRender();
     });
     this.dom.ctrlTransparentBg?.addEventListener("change", (e) => {

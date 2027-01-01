@@ -192,7 +192,7 @@
 
   <!-- V2 Stylesheets -->
   <link rel="stylesheet" href="css/v2-theme.css?v=3.13">
-  <link rel="stylesheet" href="css/v2-studio.css?v=3.42">
+  <link rel="stylesheet" href="css/v2-studio.css?v=3.43">
 <!-- site-nav:head -->
   <link rel="stylesheet" href="css/site-nav.css?v=1.3">
   <script type="module" src="js/core/site-nav.js?v=1.3"></script>
@@ -566,11 +566,13 @@
                 <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--dot-grid-color);">
                   <div class="control-label-row">
                     <label class="form-label" for="ctrl-qrPadding" style="font-size: 0.82rem; margin-bottom: 0;">Space around the code</label>
-                    <input type="text" inputmode="decimal" class="control-value-input" id="val-qrPadding" value="10px" aria-label="Space around the code value" autocomplete="off">
+                    <input type="text" inputmode="decimal" class="control-value-input" id="val-qrPadding" value="4x" aria-label="Space around the code value" autocomplete="off">
                   </div>
                   <div style="margin-top: 0.35rem;">
-                    <div class="slider-step-row"><button type="button" class="slider-step-btn" data-step-for="qrPadding" data-dir="-1" aria-label="Decrease space around the code"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10"/></svg></button><input type="range" class="tactile-slider" id="ctrl-qrPadding" min="0" max="40" value="10" step="1"><button type="button" class="slider-step-btn" data-step-for="qrPadding" data-dir="1" aria-label="Increase space around the code"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div>
+                    <div class="slider-step-row"><button type="button" class="slider-step-btn" data-step-for="qrPadding" data-dir="-1" aria-label="Decrease space around the code"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10"/></svg></button><input type="range" class="tactile-slider" id="ctrl-qrPadding" min="0" max="10" value="4" step="1"><button type="button" class="slider-step-btn" data-step-for="qrPadding" data-dir="1" aria-label="Increase space around the code"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div>
                   </div>
+                  <p class="form-help" style="margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--text-secondary);">Counted in the code's own small squares. QR codes need 4.</p>
+                  <p class="control-warning" id="warn-qrPadding" role="status" hidden>With less than 4, the code may be harder to scan. Leave more blank space around it when you print.</p>
                 </div>
 
                 <div class="control-row toggle-row" style="margin-top: 0.5rem; padding: 0.4rem 0;">
@@ -898,6 +900,8 @@
               <span class="btn-words"><span>Download SVG</span><span class="btn-wait" aria-hidden="true">Getting ready…</span></span>
             </button>
           </div>
+
+          <p class="qr-border-note" id="qr-border-note">White border: 4 squares, the width QR codes need. Keep it clear when you print. You can change it under "QR styling".</p>
 
           <!-- Sensor Readout Panel -->
           <div class="sensor-readout">
@@ -1692,7 +1696,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator. <a class="footer-updated" href="changes.html">Site last updated 1 January 2027</a></p>
+        <p>&copy; 2026 UniversalCodeMaker.com. Free, Client-Side Code Generator. <a class="footer-updated" href="changes.html">Site last updated 2 January 2027</a></p>
         <ul class="v2-footer-legal-links">
           <li><a href="terms.html">Terms of Service</a></li>
           <li><a href="privacy-policy.html">Privacy Policy</a></li>
@@ -1751,6 +1755,6 @@
     };
   })();
   </script>
-  <script type="module" src="js/bundles/studio.js?v=3.81" onerror="ucmStudioFailed(this)"></script>
+  <script type="module" src="js/bundles/studio.js?v=3.82" onerror="ucmStudioFailed(this)"></script>
 </body>
 </html>

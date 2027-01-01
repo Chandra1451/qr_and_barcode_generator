@@ -2,15 +2,15 @@
 // QR maker that turns its fields into the code's text with the studio's own compile() (js/wizards/qr-wizards.js),
 // so the page and the studio always make the same code. Markup: tools/qr-onpage-template.mjs.
 // What is typed here stays in this browser: the code is made here and the fields are not saved (spec 25 checks both).
-import { QR_WIZARDS, phoneProblem } from './wizards/qr-wizards.js?v=3.81';
-import { engine } from './core/engine.js?v=3.81';
-import { downloadBlob } from './export/image-exporter.js?v=3.81';
-import { mountScanCheck } from './reader/scan-check.js?v=3.81';
+import { QR_WIZARDS, phoneProblem } from './wizards/qr-wizards.js?v=3.82';
+import { engine } from './core/engine.js?v=3.82';
+import { downloadBlob } from './export/image-exporter.js?v=3.82';
+import { mountScanCheck } from './reader/scan-check.js?v=3.82';
 
 const STYLE = Object.freeze({
   dotsType: 'square', dotsColor: '#000000', cornerType: 'square', cornerColor: '#000000',
   cornerDotType: 'square', cornerDotColor: '#000000', backgroundColor: '#ffffff',
-  padding: 16, errorCorrectionLevel: 'M',
+  padding: 4, errorCorrectionLevel: 'M',
 });
 
 const numberProblem = (value, digits, message) => phoneProblem(value)

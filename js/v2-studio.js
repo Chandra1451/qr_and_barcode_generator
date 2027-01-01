@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.81';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.81';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.82';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.82';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,22 +23,22 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.81';
-import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.81';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.81';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.81';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.81';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.81';
-import { mountSizeMarks } from './core/size-marks.js?v=3.81';
-import { GUIDES, QR_GUIDES, showGuide } from './core/guide-links.js?v=3.81';
-import { mountSavedLook } from './core/saved-look.js?v=3.81';
-import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.81';
-import { mountScanCheck } from './reader/scan-check.js?v=3.81';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.81';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.81';
-import { generateSequenceList, generateDigitSequence, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.81';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.81';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.81';
+} from './generators/registry.js?v=3.82';
+import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.82';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.82';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.82';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.82';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.82';
+import { mountSizeMarks } from './core/size-marks.js?v=3.82';
+import { GUIDES, QR_GUIDES, showGuide } from './core/guide-links.js?v=3.82';
+import { mountSavedLook } from './core/saved-look.js?v=3.82';
+import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.82';
+import { mountScanCheck } from './reader/scan-check.js?v=3.82';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.82';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.82';
+import { generateSequenceList, generateDigitSequence, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.82';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.82';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.82';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -48,7 +48,7 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.81';
+} from './export/label-maker.js?v=3.82';
 
 /** Is a slider past the point where its warning shows? */
 const outsideLimit = ({ warnBelow, warnAbove }, value) => (warnBelow ? value < warnBelow.value : value > warnAbove?.value);
@@ -92,7 +92,7 @@ class V2StudioApp {
       dotsColor: '#0f1117',
       backgroundColor: '#ffffff',
       transparentBg: false,
-      padding: 10,
+      padding: 4, // in the code's own squares
       gradientEnabled: false,
       gradientColor1: '#0f1117',
       gradientColor2: '#1e3a8a',
@@ -596,6 +596,7 @@ class V2StudioApp {
 
     const isQR = gen.id === 'qr-code';
     this.dom.qrWizardSection.style.display = isQR ? 'block' : 'none';
+    document.getElementById('qr-border-note').hidden = !isQR;
     this.dom.standardPayloadGroup.style.display = isQR ? 'none' : 'block';
     // EPS is for barcodes; styled QR codes (dots, gradients, logos) download as SVG.
     if (this.dom.btnDownloadEps) this.dom.btnDownloadEps.hidden = isQR;
@@ -1190,7 +1191,7 @@ class V2StudioApp {
 
       // Quiet Zone Padding (Consistent across all symbologies)
       padding: isQR
-        ? (this.qrOptions.padding !== undefined ? Number(this.qrOptions.padding) : 10)
+        ? (this.qrOptions.padding !== undefined ? Number(this.qrOptions.padding) : 4)
         : (this.currentOptions.padding !== undefined ? Number(this.currentOptions.padding) : 10),
 
       // Universal Image Geometry (Corner Radius)
@@ -2325,6 +2326,7 @@ class V2StudioApp {
       showCutline: Boolean(this.dom.labelToggleCutline?.checked),
       showCodeText: true,
       codeImage: codeImg,
+      isQr: isQR,
       codeText: isFba ? codeText : '',
       isSquare2D: this.isSquareCode()
     });
@@ -2952,7 +2954,13 @@ class V2StudioApp {
 
     this.dom.ctrlQrPadding?.addEventListener('input', (e) => {
       this.qrOptions.padding = Number(e.target.value);
-      showControlValue('qrPadding', `${e.target.value}px`);
+      showControlValue('qrPadding', `${e.target.value}x`);
+      const squares = this.qrOptions.padding;
+      document.getElementById('warn-qrPadding').hidden = squares >= 4;
+      const width = squares === 0 ? 'none' : `${squares} ${squares === 1 ? 'square' : 'squares'}`;
+      document.getElementById('qr-border-note').textContent = squares >= 4
+        ? `White border: ${width}. QR codes need at least 4. Keep it clear when you print.`
+        : `White border: ${width}. We recommend 4, so leave blank space around the code when you print.`;
       this.scheduleRender();
     });
 

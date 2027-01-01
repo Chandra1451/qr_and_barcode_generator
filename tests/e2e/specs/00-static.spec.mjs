@@ -798,13 +798,13 @@ test('STATIC-CONSENT-03 the shared loader adds the Cloudflare Web Analytics beac
   expect(js.indexOf('cloudflareinsights')).toBeGreaterThan(js.indexOf('function openConsentSettings'));
 });
 
-test('STATIC-UNIT-01 barcode quiet-zone padding is labelled in modules (x), QR in preview pixels', () => {
+test('STATIC-UNIT-01 the blank border of every code is labelled in modules (x)', () => {
   // bwip-js padding is in points. Linear and PDF417 modules are 1 point (EXP-SIZE), so 10 = 10 modules; Data Matrix
   // and Aztec modules are 2 points and the engine doubles their padding (EXP-SIZE-07, UCM-DM-02).
   for (const g of GENERATORS) {
     const pad = g.controls.find((c) => c.id === 'padding');
     if (!pad) continue;
-    expect(pad.unit, `${g.id} padding unit`).toBe(g.id === 'qr-code' ? 'px' : 'x');
+    expect(pad.unit, `${g.id} padding unit`).toBe('x');
   }
 });
 

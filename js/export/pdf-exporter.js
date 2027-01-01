@@ -6,8 +6,8 @@
  * directly in client-side browser memory using jsPDF.
  */
 
-import { loadJsPdf } from '../core/dynamic-loader.js?v=3.81';
-import { engine } from '../core/engine.js?v=3.81';
+import { loadJsPdf } from '../core/dynamic-loader.js?v=3.82';
+import { engine } from '../core/engine.js?v=3.82';
 
 export const AVERY_TEMPLATES = {
   'avery-5160': {
@@ -314,15 +314,17 @@ async function preparePdfPicture(canvas) {
 /**
  * Draws one code centred in an Avery cell (2 mm inner padding), with an optional one-line
  * caption underneath. Shared by the repeated sheet and the one-code-per-label sheet.
- * `alias` names a picture so jsPDF stores it once however often it is drawn.
+ * `alias` names a picture so jsPDF stores it once however often it is drawn. The white border of a QR code may use the
+ * inner padding too, so the code itself stays close to the size it had (UCM-QR-MARGIN-01).
  */
-function placeCodeInCell(doc, pos, image, aspect, caption = '', format = 'PNG', alias = undefined) {
+function placeCodeInCell(doc, pos, image, aspect, caption = '', format = 'PNG', alias = undefined, isQr = false) {
   const pad = 2.0;
+  const clear = isQr ? (caption ? 1 : 1.5) : 0;
   const captionH = caption ? 3.4 : 0; // 7 pt text + a little air
   const cellW = pos.width - (pad * 2);
   const cellH = pos.height - (pad * 2) - captionH;
 
-  const drawW = Math.min(cellW, cellH * aspect);
+  const drawW = Math.min(cellW + 2 * clear, (cellH + 2 * clear) * aspect);
   const drawH = drawW / aspect;
   const drawX = pos.x + pad + ((cellW - drawW) / 2);
   const drawY = pos.y + pad + ((cellH - drawH) / 2);
@@ -388,7 +390,7 @@ export async function generatePdfSheetFromList({
       if (latinOnly.test(items[i])) caption = items[i];
       else captionsSkipped++;
     }
-    placeCodeInCell(doc, positions[i % tpl.perSheet], picture.data, aspect, caption, picture.format, picture.alias);
+    placeCodeInCell(doc, positions[i % tpl.perSheet], picture.data, aspect, caption, picture.format, picture.alias, generator.id === 'qr-code');
     if (onProgress) onProgress({ current: i + 1, total: items.length, percent: Math.round(((i + 1) / items.length) * 100) });
     if (i % 4 === 0) await new Promise((r) => setTimeout(r, 0)); // keep the page responsive
   }
@@ -468,10 +470,11 @@ export async function generatePdfLabelSheet({
       doc.text(sheetTitle, tpl.pageWidth / 2, 32, { align: 'center' });
     }
 
-    const imgSize = isQrOrSquare2D ? 120 : Math.min(150, 120 * aspect);
+    const isQr = genId === 'qr-code'; // larger picture, same size of code: the rest is its white border
+    const imgSize = isQr ? 148 : (isQrOrSquare2D ? 120 : Math.min(150, 120 * aspect));
     const imgHeight = imgSize / aspect;
     const imgX = (tpl.pageWidth - imgSize) / 2;
-    const imgY = 55;
+    const imgY = isQr ? 42 : 55;
 
     doc.addImage(imgDataUrl, 'PNG', imgX, imgY, imgSize, imgHeight);
 
@@ -497,7 +500,7 @@ export async function generatePdfLabelSheet({
 
   for (let i = 0; i < total; i++) {
     if (i > 0 && i % tpl.perSheet === 0) doc.addPage();
-    placeCodeInCell(doc, sheetPositions[i % tpl.perSheet], imgDataUrl, aspect);
+    placeCodeInCell(doc, sheetPositions[i % tpl.perSheet], imgDataUrl, aspect, '', 'PNG', undefined, genId === 'qr-code');
   }
 
   const filename = `${effectiveTemplateId}-${genId}-${Date.now()}.pdf`;

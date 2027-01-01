@@ -3467,3 +3467,6 @@ h1, h2, h3, h4 {
 .control-row[hidden] {
   display: none;
 }
+
+/* Advice about the white border, under the downloads (UCM-QR-MARGIN-01) */
+.qr-border-note { margin: 0; padding: 0.7rem 1.25rem; font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary); }

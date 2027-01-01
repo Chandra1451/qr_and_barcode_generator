@@ -2,6 +2,9 @@
 // Add an entry at each release that visitors would notice, and list corrections too. Source: 70_delivery/releases.md.
 // Links are root-relative (changes.html sits at the site root).
 export const CHANGES = [
+  { date: '2027-01-02', items: [
+    'QR codes now come with the full white border they need, 4 of their own small squares wide. Before, it was narrower. At the same picture width, the code inside is a little smaller than before, so check the size if you replace an older picture. In the studio, "Space around the code" now counts in squares.',
+  ] },
   { date: '2027-01-01', items: [
     'The <a href="pages/vcard-qr-code-generator.html">vCard page</a> now has its own QR maker for business cards, with PNG and SVG downloads. A name with a comma in it, such as "Lee, Jr.", is now written the way the vCard standard asks.',
     'The <a href="pages/email-qr-code-generator.html">email</a>, <a href="pages/sms-qr-code-generator.html">SMS</a>, <a href="pages/phone-call-qr-code-generator.html">phone call</a> and <a href="pages/plain-text-qr-code-generator.html">plain text</a> pages have their own QR makers too.',

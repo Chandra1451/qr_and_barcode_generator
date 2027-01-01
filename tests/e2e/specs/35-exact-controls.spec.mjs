@@ -93,7 +93,7 @@ test.describe('EXACT · slider values', () => {
     await studio.open('?symbology=qr-code');
     await openStyling(page);
     await studio.setControl('gradientEnabled', true);
-    for (const [id, typed, shown] of [['qrPadding', '17', '17px'], ['gradientRotation', '133', '133°'], ['cornerRadius', '15', '15px']]) {
+    for (const [id, typed, shown] of [['qrPadding', '7', '7x'], ['gradientRotation', '133', '133°'], ['cornerRadius', '15', '15px']]) {
       await page.locator(`#val-${id}`).fill(typed);
       await page.locator(`#val-${id}`).press('Enter');
       await expect(page.locator(`#val-${id}`)).toHaveValue(shown);

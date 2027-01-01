@@ -6,9 +6,9 @@
  * at 300 DPI for thermal label printers, and lays them out on multi-label sheets.
  */
 
-import { loadJsPdf } from '../core/dynamic-loader.js?v=3.81';
-import { AVERY_TEMPLATES, calculateLabelPositions } from './pdf-exporter.js?v=3.81';
-import { pngBlobWithDpi } from '../core/print-size.js?v=3.81';
+import { loadJsPdf } from '../core/dynamic-loader.js?v=3.82';
+import { AVERY_TEMPLATES, calculateLabelPositions } from './pdf-exporter.js?v=3.82';
+import { pngBlobWithDpi } from '../core/print-size.js?v=3.82';
 
 export const LABEL_PRESETS = {
   'retail-225-125': {
@@ -262,10 +262,12 @@ function fitText(ctx, text, { font, size, maxWidth, lineCounts = [1], min = 0.8 
 }
 
 /**
- * Draws an image with aspect ratio preservation
+ * Draws an image with aspect ratio preservation. `clear` is the blank label around the box, in pixels: the white border
+ * of a QR code may use it, so the code itself stays close to the size of the box (UCM-QR-MARGIN-01).
  */
-function drawImageAspect(ctx, img, targetX, targetY, targetW, targetH, align = 'center') {
+function drawImageAspect(ctx, img, boxX, boxY, boxW, boxH, align = 'center', clear = 0) {
   if (!img) return;
+  const [targetX, targetY, targetW, targetH] = [boxX - clear, boxY - clear, boxW + 2 * clear, boxH + 2 * clear];
   const imgW = img.naturalWidth || img.videoWidth || img.width || 1;
   const imgH = img.naturalHeight || img.videoHeight || img.height || 1;
   const aspect = imgW / imgH;
@@ -310,7 +312,8 @@ export function renderLabelToCanvas(canvas, {
   showCodeText = true,
   codeImage = null,
   codeText = '',
-  isSquare2D = false
+  isSquare2D = false,
+  isQr = false
 } = {}) {
   const preset = LABEL_PRESETS[presetId] || LABEL_PRESETS['retail-225-125'];
   const layout = LABEL_LAYOUTS[layoutId] || LABEL_LAYOUTS['vertical-stack'];
@@ -418,7 +421,7 @@ export function renderLabelToCanvas(canvas, {
 
     // Draw Barcode / QR Graphic
     if (codeImage && availableCodeH > 30) {
-      drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, 'center');
+      drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, 'center', isQr ? 8 : 0);
     }
 
     // Draw Footer Text
@@ -449,7 +452,7 @@ export function renderLabelToCanvas(canvas, {
 
     // Draw Barcode/QR on Left Side
     if (codeImage) {
-      drawImageAspect(ctx, codeImage, padX, padY, leftW, innerH, 'center');
+      drawImageAspect(ctx, codeImage, padX, padY, leftW, innerH, 'center', isQr ? Math.min(padX, padY, 16) : 0);
     }
 
     // Draw Metadata on Right Side
@@ -528,7 +531,7 @@ export function renderLabelToCanvas(canvas, {
 
     // Large Center Barcode
     if (codeImage && availableCodeH > 40) {
-      drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, 'center');
+      drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, 'center', isQr ? 6 : 0);
     }
 
     // Bottom Description & Details
@@ -577,7 +580,7 @@ export function renderLabelToCanvas(canvas, {
     ctx.fillStyle = '#0f172a';
 
     if (codeImage && availableCodeH > 35) {
-      drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, 'center');
+      drawImageAspect(ctx, codeImage, padX, currentY, innerW, availableCodeH, 'center', isQr ? 8 : 0);
     }
     ctx.textAlign = 'left';
   } else if (layout.id === 'amazon-fba') {
@@ -608,7 +611,7 @@ export function renderLabelToCanvas(canvas, {
 
     // 2. Center Code 128 / Barcode
     if (codeImage && availableCodeH > 30) {
-      drawImageAspect(ctx, codeImage, fbaX, currentY, fbaW, availableCodeH, 'center');
+      drawImageAspect(ctx, codeImage, fbaX, currentY, fbaW, availableCodeH, 'center', isQr ? 4 : 0);
     }
 
     // 3. FNSKU text & Condition Note (e.g. "New")
