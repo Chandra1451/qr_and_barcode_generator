@@ -106,9 +106,8 @@ test.describe('VIEW · phone', () => {
     for (const width of [320, 340, 360, 412]) {
       await page.setViewportSize({ width, height: 760 });
       await studio.open('?symbology=qr-code');
-      const laser = await box(page, '#btn-toggle-laser');
-      const bg = await box(page, '#btn-toggle-bg');
-      const panel = await box(page, '.inspector-card');
+      // All three at one moment: measured one by one, a page still settling can move between them.
+      const [laser, bg, panel] = await page.evaluate(() => ['#btn-toggle-laser', '#btn-toggle-bg', '.inspector-card'].map((sel) => document.querySelector(sel).getBoundingClientRect().toJSON()));
       expect(Math.abs(laser.top - bg.top), `${width} px: same row`).toBeLessThanOrEqual(1);
       expect(Math.min(laser.height, bg.height)).toBeGreaterThanOrEqual(44);
       expect(bg.right, `${width} px: inside the toolbar's margin`).toBeLessThanOrEqual(panel.right - 12);
