@@ -158,6 +158,26 @@ export async function runWizardTests(assert) {
   assert.isTrue(eventPayload.includes(`DTEND:${toUtcStamp('2026-10-15T18:00')}`), 'End time converted from local time to UTC');
   assert.isTrue(eventPayload.includes('END:VEVENT'), 'Contains END:VEVENT');
 
+  // UCM-EVENT-01: line breaks, commas, semicolons and backslashes as RFC 5545 (3.3.11) asks; colons stay as typed
+  const escaped = eventWz.compile({
+    title: 'Talk, part 2', location: 'Room 1; Floor 2', startDate: '2027-02-01T18:00', endDate: '2027-02-01T19:00',
+    description: 'Doors: 5 pm\r\nBring a pen, paper\nC:\\maps'
+  });
+  assert.isTrue(escaped.includes('\nSUMMARY:Talk\\, part 2\n'), 'Event title: comma escaped');
+  assert.isTrue(escaped.includes('\nLOCATION:Room 1\\; Floor 2\n'), 'Event place: semicolon escaped');
+  assert.isTrue(escaped.includes('\nDESCRIPTION:Doors: 5 pm\\nBring a pen\\, paper\\nC:\\\\maps\n'), 'Event notes: line breaks stay inside one DESCRIPTION line');
+
+  // UCM-EVENT-01: an empty end is one hour after the start; advice never stops the code
+  const noEnd = { title: 'Late', startDate: '2030-05-01T18:00', endDate: '' };
+  assert.isTrue(eventWz.compile(noEnd).includes(`DTEND:${toUtcStamp('2030-05-01T19:00')}`), 'Empty end: one hour after the start');
+  assert.equal(eventWz.advise(noEnd), 'No end is set, so the code uses one hour after the start.', 'Empty end: says so');
+  const backwards = { title: 'Back', startDate: '2030-05-01T18:00', endDate: '2030-04-30T18:00' };
+  assert.equal(eventWz.advise(backwards), 'The end is before the start. Check your dates.', 'End before start: says so');
+  assert.isTrue(eventWz.compile(backwards).includes(`DTEND:${toUtcStamp('2030-04-30T18:00')}`), 'End before start: the typed times are kept');
+  assert.equal(eventWz.check, undefined, 'Event advice never blocks the code');
+  assert.equal(eventWz.advise({ startDate: '2030-05-01T18:00', endDate: '2030-05-01T20:00' }), '', 'Good dates: no advice');
+  assert.isTrue(eventWz.advise({ startDate: '', endDate: '2099-01-01T10:00' }).startsWith('No start is set'), 'Empty start: says so');
+
   // Test 10: Geolocation Wizard
   const geoWz = getWizard('location');
   assert.equal(

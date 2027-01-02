@@ -15,10 +15,10 @@ function escapeField(str = '') {
 }
 
 /**
- * Escapes vCard 3.0 text values (RFC 2426): backslash, comma, semicolon and newlines.
+ * Escapes vCard 3.0 (RFC 2426) and iCalendar (RFC 5545, 3.3.11) text values: backslash, comma, semicolon and newlines.
  * Colons must NOT be escaped (phones would show a literal "\:").
  */
-function escapeVcard(str = '') {
+function escapeText(str = '') {
   return String(str).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\r?\n/g, '\\n');
 }
 
@@ -65,6 +65,19 @@ export function getDefaultEventDateTimes(now = new Date()) {
 }
 
 const DEFAULT_EVENT_DATE_TIMES = getDefaultEventDateTimes();
+const ONE_HOUR = 60 * 60 * 1000;
+
+/** The event's start and end as dates, and which of the two had to be filled in because the field is empty. */
+function eventTimes(data) {
+  const read = (value) => {
+    const date = new Date(value || NaN);
+    return isNaN(date.getTime()) ? null : date;
+  };
+  const typedStart = read(data.startDate);
+  const typedEnd = read(data.endDate);
+  const start = typedStart || new Date(DEFAULT_EVENT_DATE_TIMES.start);
+  return { start, end: typedEnd || new Date(start.getTime() + ONE_HOUR), noStart: !typedStart, noEnd: !typedEnd };
+}
 
 export const QR_WIZARDS = {
   url: {
@@ -159,16 +172,16 @@ export const QR_WIZARDS = {
       const lines = [
         'BEGIN:VCARD',
         'VERSION:3.0',
-        `N:${escapeVcard(data.lastName || '')};${escapeVcard(data.firstName || '')};;;`,
-        `FN:${escapeVcard(fn)}`
+        `N:${escapeText(data.lastName || '')};${escapeText(data.firstName || '')};;;`,
+        `FN:${escapeText(fn)}`
       ];
 
-      if (data.organization) lines.push(`ORG:${escapeVcard(data.organization)}`);
-      if (data.title) lines.push(`TITLE:${escapeVcard(data.title)}`);
+      if (data.organization) lines.push(`ORG:${escapeText(data.organization)}`);
+      if (data.title) lines.push(`TITLE:${escapeText(data.title)}`);
       if (data.phone) lines.push(`TEL;TYPE=WORK,VOICE:${data.phone}`);
       if (data.email) lines.push(`EMAIL;TYPE=PREF,INTERNET:${data.email}`);
       if (data.website) lines.push(`URL:${data.website}`);
-      if (data.address) lines.push(`ADR;TYPE=WORK:;;${escapeVcard(data.address)};;;;`);
+      if (data.address) lines.push(`ADR;TYPE=WORK:;;${escapeText(data.address)};;;;`);
 
       lines.push('END:VCARD');
       return lines.join('\n');
@@ -276,24 +289,30 @@ export const QR_WIZARDS = {
       { id: 'endDate', label: 'End Date & Time', type: 'datetime-local', default: DEFAULT_EVENT_DATE_TIMES.end },
       { id: 'description', label: 'Notes / Description', type: 'textarea', placeholder: 'Details about the event...', default: 'Keynote sessions and workshops.' }
     ],
+    // Advice under the form. Unlike check, it never stops the code or a download (owner rule, 2027-01-02).
+    advise(data) {
+      const { start, end, noStart, noEnd } = eventTimes(data);
+      const notes = [];
+      if (noStart) notes.push('No start is set, so the code uses a week from today at 9 am.');
+      if (noEnd) notes.push('No end is set, so the code uses one hour after the start.');
+      if (end < start) notes.push('The end is before the start. Check your dates.');
+      return notes.join(' ');
+    },
     compile(data) {
-      const formatDT = (dtStr, fallback) => {
-        // datetime-local gives the creator's local time; convert it to real UTC so the
-        // trailing Z is true and the event shows at the right time in every time zone.
-        let d = new Date(dtStr || fallback);
-        if (isNaN(d.getTime())) d = new Date(fallback);
-        return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); // 20261015T130000Z
-      };
+      // datetime-local gives the creator's local time; convert it to real UTC so the
+      // trailing Z is true and the event shows at the right time in every time zone.
+      const formatDT = (date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); // 20261015T130000Z
+      const { start, end } = eventTimes(data);
 
       return [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
         'BEGIN:VEVENT',
-        `SUMMARY:${data.title || 'Event'}`,
-        data.location ? `LOCATION:${data.location}` : '',
-        `DTSTART:${formatDT(data.startDate, DEFAULT_EVENT_DATE_TIMES.start)}`,
-        `DTEND:${formatDT(data.endDate, DEFAULT_EVENT_DATE_TIMES.end)}`,
-        data.description ? `DESCRIPTION:${data.description}` : '',
+        `SUMMARY:${escapeText(data.title || 'Event')}`,
+        data.location ? `LOCATION:${escapeText(data.location)}` : '',
+        `DTSTART:${formatDT(start)}`,
+        `DTEND:${formatDT(end)}`,
+        data.description ? `DESCRIPTION:${escapeText(data.description)}` : '',
         'END:VEVENT',
         'END:VCALENDAR'
       ].filter(Boolean).join('\n');

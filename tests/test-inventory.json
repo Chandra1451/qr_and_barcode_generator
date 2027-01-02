@@ -1725,7 +1725,12 @@
    "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 0 px border comes back as 0 squares",
    "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 10 px border comes back as 4 squares",
    "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 30 px border comes back as 3 squares",
-   "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 40 px border comes back as 4 squares"
+   "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 40 px border comes back as 4 squares",
+   "56-event.spec.mjs › EVENT-01 an end before the start: a message shows and the download still works",
+   "56-event.spec.mjs › EVENT-02 notes with several lines, commas and semicolons come back exactly as typed",
+   "56-event.spec.mjs › EVENT-03 an empty end is one hour after the start, and the form says so",
+   "56-event.spec.mjs › EVENT-04 the advice goes away when another code type is chosen",
+   "56-event.spec.mjs › EVENT-05 calendar page: explains the tool, and its button opens the event form with an example"
   ],
   "phone": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2402,7 +2407,12 @@
    "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 0 px border comes back as 0 squares",
    "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 10 px border comes back as 4 squares",
    "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 30 px border comes back as 3 squares",
-   "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 40 px border comes back as 4 squares"
+   "55-qr-border.spec.mjs › BORDER-05 a look saved with the old 40 px border comes back as 4 squares",
+   "56-event.spec.mjs › EVENT-01 an end before the start: a message shows and the download still works",
+   "56-event.spec.mjs › EVENT-02 notes with several lines, commas and semicolons come back exactly as typed",
+   "56-event.spec.mjs › EVENT-03 an empty end is one hour after the start, and the form says so",
+   "56-event.spec.mjs › EVENT-04 the advice goes away when another code type is chosen",
+   "56-event.spec.mjs › EVENT-05 calendar page: explains the tool, and its button opens the event form with an example"
   ],
   "edge-smoke": [
    "01-smoke.spec.mjs › SMOKE · pages › SMOKE-01 404.html loads without errors @smoke",
@@ -2658,7 +2668,7 @@
   "unit/exports.test.js": 69,
   "unit/generator-registry.test.js": 14,
   "unit/logo-presets.test.js": 29,
-  "unit/qr-wizards.test.js": 50,
+  "unit/qr-wizards.test.js": 60,
   "unit/rendering.test.js": 4,
   "e2e/specs/18-ean-onpage.spec.mjs": 35,
   "e2e/specs/19-upi-onpage.spec.mjs": 36,
@@ -2697,7 +2707,8 @@
   "e2e/specs/51-batch-fields.spec.mjs": 41,
   "e2e/specs/52-code-128-onpage.spec.mjs": 17,
   "e2e/specs/53-three-page-tools.spec.mjs": 19,
-  "e2e/specs/55-qr-border.spec.mjs": 16
+  "e2e/specs/55-qr-border.spec.mjs": 16,
+  "e2e/specs/56-event.spec.mjs": 21
  },
  "allowedSkips": [
   {
@@ -2938,5 +2949,5 @@
   ]
  },
  "_about": "Test inventory for test-integrity.mjs (kit core 05, D2). Every change to this file is shown to the owner: removed tests, new skips and allowed hits need a reason.",
- "updated": "2027-01-01"
+ "updated": "2027-01-02"
 }

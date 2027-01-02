@@ -3,38 +3,38 @@
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/control-inputs.js e920d37000f2a6179144ccfe883df59e7fbcc0b04400cd571a36d848f0418da9
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 8544def2b68ef5919ec57c5f9c27a83fffadd2432915c35956fd28c4586aa3a6
-// source js/core/gs1-text.js b76e482d662f84164aa94c92940faed9e30f613cc26e3bdff497ad2a9112cbf9
+// source js/core/engine.js d6bca63675df00879aba6d3aa94945a99718dbe3b0de087656a98ebbae391b9a
+// source js/core/gs1-text.js f4b134edaacd6ce17888a1cf2ec813d5bc12ea0a5d5f720a511732988fc46604
 // source js/core/guide-links.js 611345b63cadce2b2e6e25ee9ff0573aca3953da3807adddd01ea8ec2f75215f
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/logo-presets.js 9bc79c194ffb427d06c47f3d0d13abb4613ea37362eff4e478381b7b0446d07c
-// source js/core/mini-preview.js e62a3e32ccf7e489a1a287dc7cfe9f4b924530d9a517d08dfe5ce47c4f8a85f5
+// source js/core/mini-preview.js 44b5702e99a59313d156465636172c95747e16e25a6b12974ec1f4041c757148
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
 // source js/core/saved-look.js d588bd14e9fab8763c1f4dcb474337f380f5a4dc267f8aaeb677d4dbed78c655
-// source js/core/size-marks.js fd8da58fe552db827a2233fb90ec55f11f88ba99360225e380662396c37d1a27
-// source js/export/batch-exporter.js 72c998cddc50133bce3dd168f7a71299200597cc61a63e51d79703e10949f223
+// source js/core/size-marks.js ea86b750b2d2186ca62d3831ab09e3a0ab2f9c02fc2bb381c5cb88994b9f0a8c
+// source js/export/batch-exporter.js c05195ee1c97690a5412b8f8ddbee7b2cd68a7bd2626bd6bc1da2f181c065504
 // source js/export/csv-reader.js 0658335c95cc1bc8ebc257c31bfccbbf90e16e4a00e462df140160303bea87ec
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 487304495ef457b5887783f4a5dd64e7521b9b10b8b93b7250a6afda822e3328
-// source js/export/label-maker.js 7843866cb1a1d1fe0ed4f67304588ef167c3046fc78d1a6836f9500b1bbb174d
-// source js/export/pdf-exporter.js eee3670e9276872c1497bc11a18ee488109e166b367609690c820f99b869b2e9
+// source js/export/image-exporter.js 6a21e42b3257e7fba3df24af44f3e8cad537a8738a04950297603dcdcad91982
+// source js/export/label-maker.js 3d561da89a015e13716f3e02e11af2df2b54a7da50b652afe31ef284a8a4ee97
+// source js/export/pdf-exporter.js a3859316cea7f9309250ca6e50d14690eaf4679df91c75d73b10341bce570616
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js 201d972f2ab6fda125bb711f9401b362bf0bdada22c65de27ad0e43900780918
+// source js/generators/2d/gs1-data-matrix.js c08af0c137afc16d012d1b17b01492e85b3afc88cc0a73e99dc66e71d76314ec
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js de013cc5b3db027e889100ee7821b1890fe1b3b9e893c1e40adb39caf1feca7e
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 835fec5a4f90f39a5e0891ea79e4d440135834f871cfffeb97f67a0324cd4cf5
-// source js/generators/registry.js 474adace86b96f39b1d5550e3ecf95f94b2016afd0d0c5381961e93021acac08
-// source js/generators/retail/ean-13.js 98ba0293b5e0ce603802095d9f379429b47773894e40276d24c05d9eef03fdad
-// source js/generators/retail/isbn.js a9749f9e8874504483e682f97ddc0b29a9ce478409821e385fce85fdb7b581f0
-// source js/generators/retail/upc-a.js 6e7ae09803fa1e8f8f8ab2d36457d53662d0e390298ae6197a0921b219ccef37
+// source js/generators/logistics/itf-14.js 742afe6429951a08ab3a6488dc3ff62faf2f2c702776ae47c6cca27c53b0e328
+// source js/generators/registry.js 63479c169f8916475eeccf98c4b264e7cfc9dac2226a5dc7f0277d11faceb581
+// source js/generators/retail/ean-13.js a0d65726113a7a0c72f1b5fb4c386acab1c3c6b52186f6c9db84740065f9e56d
+// source js/generators/retail/isbn.js 706a11e5e6490b1dd66188031963088cd34aa192c712edf93dd98145ab533c3a
+// source js/generators/retail/upc-a.js faf2cdbbd89f4e98bb96fc2397a535bffed7247aa71f7949526c3b7ff958331f
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js a19dde4f77d21897dfbde362a9266379acf73313bebe9f23d136b1c13d85c39f
-// source js/v2-studio.js 04578a4e81de26c560cb05991de1f79ff5071e6274b48c2963b1a2409edcf82c
-// source js/wizards/qr-wizards.js 5b1ec86f94fa3bfb5507975a7eeb65feff98d6c65a15b29dacf9c2a8a4864e11
-// code 7983951c2571596b42d95f51aeda9a440b40b437eaf18547416a952eb6c5d90e
+// source js/reader/scan-check.js 7ed16bd86226427f3426314fc28b20f371aa81289179dd391dc2735ff1841afd
+// source js/v2-studio.js 450ac7105a2b08382caf0a764f57f8f96c1897452fa0161574044db97aa212da
+// source js/wizards/qr-wizards.js b27532f5541a6e2b8c0d3a4fc601c1ed7714f41a5e0530e583d42256e92624e5
+// code d764e70b22928a880287e717f35d2ec80f2e47dd481b81ad20dae456ff286699
 // js/core/dynamic-loader.js
 var loadPromises = /* @__PURE__ */ new Map();
 var LOAD_LIMIT_MS = 6e4;
@@ -1908,7 +1908,7 @@ registerGenerator(code_39_default);
 function escapeField(str = "") {
   return str.replace(/([\\;,:"])/g, "\\$1");
 }
-function escapeVcard(str = "") {
+function escapeText(str = "") {
   return String(str).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n");
 }
 function phoneProblem(value) {
@@ -1939,6 +1939,17 @@ function getDefaultEventDateTimes(now = /* @__PURE__ */ new Date()) {
   };
 }
 var DEFAULT_EVENT_DATE_TIMES = getDefaultEventDateTimes();
+var ONE_HOUR = 60 * 60 * 1e3;
+function eventTimes(data) {
+  const read = (value) => {
+    const date = new Date(value || NaN);
+    return isNaN(date.getTime()) ? null : date;
+  };
+  const typedStart = read(data.startDate);
+  const typedEnd = read(data.endDate);
+  const start = typedStart || new Date(DEFAULT_EVENT_DATE_TIMES.start);
+  return { start, end: typedEnd || new Date(start.getTime() + ONE_HOUR), noStart: !typedStart, noEnd: !typedEnd };
+}
 var QR_WIZARDS = {
   url: {
     id: "url",
@@ -2030,15 +2041,15 @@ var QR_WIZARDS = {
       const lines = [
         "BEGIN:VCARD",
         "VERSION:3.0",
-        `N:${escapeVcard(data.lastName || "")};${escapeVcard(data.firstName || "")};;;`,
-        `FN:${escapeVcard(fn)}`
+        `N:${escapeText(data.lastName || "")};${escapeText(data.firstName || "")};;;`,
+        `FN:${escapeText(fn)}`
       ];
-      if (data.organization) lines.push(`ORG:${escapeVcard(data.organization)}`);
-      if (data.title) lines.push(`TITLE:${escapeVcard(data.title)}`);
+      if (data.organization) lines.push(`ORG:${escapeText(data.organization)}`);
+      if (data.title) lines.push(`TITLE:${escapeText(data.title)}`);
       if (data.phone) lines.push(`TEL;TYPE=WORK,VOICE:${data.phone}`);
       if (data.email) lines.push(`EMAIL;TYPE=PREF,INTERNET:${data.email}`);
       if (data.website) lines.push(`URL:${data.website}`);
-      if (data.address) lines.push(`ADR;TYPE=WORK:;;${escapeVcard(data.address)};;;;`);
+      if (data.address) lines.push(`ADR;TYPE=WORK:;;${escapeText(data.address)};;;;`);
       lines.push("END:VCARD");
       return lines.join("\n");
     }
@@ -2138,21 +2149,27 @@ var QR_WIZARDS = {
       { id: "endDate", label: "End Date & Time", type: "datetime-local", default: DEFAULT_EVENT_DATE_TIMES.end },
       { id: "description", label: "Notes / Description", type: "textarea", placeholder: "Details about the event...", default: "Keynote sessions and workshops." }
     ],
+    // Advice under the form. Unlike check, it never stops the code or a download (owner rule, 2027-01-02).
+    advise(data) {
+      const { start, end, noStart, noEnd } = eventTimes(data);
+      const notes = [];
+      if (noStart) notes.push("No start is set, so the code uses a week from today at 9 am.");
+      if (noEnd) notes.push("No end is set, so the code uses one hour after the start.");
+      if (end < start) notes.push("The end is before the start. Check your dates.");
+      return notes.join(" ");
+    },
     compile(data) {
-      const formatDT = (dtStr, fallback) => {
-        let d = new Date(dtStr || fallback);
-        if (isNaN(d.getTime())) d = new Date(fallback);
-        return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-      };
+      const formatDT = (date) => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const { start, end } = eventTimes(data);
       return [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "BEGIN:VEVENT",
-        `SUMMARY:${data.title || "Event"}`,
-        data.location ? `LOCATION:${data.location}` : "",
-        `DTSTART:${formatDT(data.startDate, DEFAULT_EVENT_DATE_TIMES.start)}`,
-        `DTEND:${formatDT(data.endDate, DEFAULT_EVENT_DATE_TIMES.end)}`,
-        data.description ? `DESCRIPTION:${data.description}` : "",
+        `SUMMARY:${escapeText(data.title || "Event")}`,
+        data.location ? `LOCATION:${escapeText(data.location)}` : "",
+        `DTSTART:${formatDT(start)}`,
+        `DTEND:${formatDT(end)}`,
+        data.description ? `DESCRIPTION:${escapeText(data.description)}` : "",
         "END:VEVENT",
         "END:VCALENDAR"
       ].filter(Boolean).join("\n");
@@ -5108,6 +5125,7 @@ var V2StudioApp = class {
       qrWizardSection: document.getElementById("qr-wizard-section"),
       qrWizardNav: document.getElementById("qr-wizard-nav"),
       wizardFormContainer: document.getElementById("wizard-form-container"),
+      wizardAdvice: document.getElementById("wizard-advice"),
       wizardInsideText: document.getElementById("wizard-inside-text"),
       wizardInsideNote: document.getElementById("wizard-inside-note"),
       btnCopyInside: document.getElementById("btn-copy-inside"),
@@ -5749,6 +5767,9 @@ var V2StudioApp = class {
     this.dom.wizardFormContainer.querySelectorAll(".wizard-input").forEach((input) => {
       values[input.dataset.field] = input.type === "checkbox" ? input.checked : input.value;
     });
+    const advice = wizard.advise?.(values) || "";
+    if (this.dom.wizardAdvice.textContent !== advice) this.dom.wizardAdvice.textContent = advice;
+    this.dom.wizardAdvice.hidden = !advice;
     const problem2 = wizard.check?.(values);
     if (problem2) throw new Error(problem2);
     return typeof wizard.compile === "function" ? wizard.compile(values) : "https://universalcodemaker.com";

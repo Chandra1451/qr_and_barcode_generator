@@ -5005,6 +5005,17 @@ ${DATA_MATRIX_SIZES.map(([n, digits, letters], i) => `            <tr><td>${n} Ã
       <p>US$19.99 becomes 51999: 5 for US dollars, then the price without the dot. From $100 to $499.99 there is no 5 in front, so $125.00 is 12500. The US book industry has no code for exactly $99.99 or for prices above $499.99.</p>
       <p>Choose the "no price" barcode, 90000, if you don't want a price in it. Other currencies are not in the menu because US shops read their old codes as dollar prices.</p>`
   },
+  'calendar-event-qr-code-generator': {
+    id: 'how-this-tool-works', title: 'How this tool works',
+    html: `
+      <h3>What you type in</h3>
+      <p>Press "Open the Event QR generator". The form starts with an example event, so replace it with your own title, place, start, end and notes. Place and notes can be left empty.</p>
+      <h3>How the code is made</h3>
+      <p>Your browser writes these details as text that calendar apps understand (called iCalendar) and draws that text as a QR code. Your details are not uploaded. They sit inside the code itself, so if the event changes, you make a new code.</p>
+      <p>Type the times as they read on your own device's clock. For example, if you are in India and the event is at 6 pm in London in January, type 11:30 pm. Guests' phones can then show the right local time.</p>
+      <h3>What you get</h3>
+      <p>A QR code to download as PNG for documents and posters, or as SVG for a print shop. When guests scan it, many phones offer to add the event. Check with an iPhone and an Android phone before you print.</p>`
+  },
   'shopify-barcode-generator': {
     id: 'price-tags', title: 'Print price tags for Shopify products',
     html: `

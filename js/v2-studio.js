@@ -3,8 +3,8 @@
  * 100% V1 Parity + Restored Controls + Tactile Enhancements
  */
 
-import { engine, setCanvasCssRadius } from './core/engine.js?v=3.82';
-import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.82';
+import { engine, setCanvasCssRadius } from './core/engine.js?v=3.83';
+import { prefetchEngines, loadBwip, loadQRCodeStyling } from './core/dynamic-loader.js?v=3.83';
 
 // Plain names for the libraries the studio loads on demand (UCM-LOAD-01).
 const ENGINE_NAMES = { 'bwip-js': 'barcode engine', 'qr-code-styling': 'QR code engine', jspdf: 'PDF tool', jszip: 'ZIP tool' };
@@ -23,22 +23,22 @@ import {
   getGenerator,
   getGeneratorsByCategory,
   getCategories
-} from './generators/registry.js?v=3.82';
-import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.82';
-import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.82';
-import { LOGO_PRESETS } from './core/logo-presets.js?v=3.82';
-import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.82';
-import { mountMiniPreview } from './core/mini-preview.js?v=3.82';
-import { mountSizeMarks } from './core/size-marks.js?v=3.82';
-import { GUIDES, QR_GUIDES, showGuide } from './core/guide-links.js?v=3.82';
-import { mountSavedLook } from './core/saved-look.js?v=3.82';
-import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.82';
-import { mountScanCheck } from './reader/scan-check.js?v=3.82';
-import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.82';
-import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.82';
-import { generateSequenceList, generateDigitSequence, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.82';
-import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.82';
-import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.82';
+} from './generators/registry.js?v=3.83';
+import { isDataMatrix, isRectangularDataMatrix } from './generators/2d/data-matrix.js?v=3.83';
+import { getAllWizards, getWizard } from './wizards/qr-wizards.js?v=3.83';
+import { LOGO_PRESETS } from './core/logo-presets.js?v=3.83';
+import { bindControlInputs, showControlValue, sliderRow, syncStepButtons } from './core/control-inputs.js?v=3.83';
+import { mountMiniPreview } from './core/mini-preview.js?v=3.83';
+import { mountSizeMarks } from './core/size-marks.js?v=3.83';
+import { GUIDES, QR_GUIDES, showGuide } from './core/guide-links.js?v=3.83';
+import { mountSavedLook } from './core/saved-look.js?v=3.83';
+import { PRICE_CHOICES, isbnPriceCode, mountIsbnPrice } from './core/isbn-price.js?v=3.83';
+import { mountScanCheck } from './reader/scan-check.js?v=3.83';
+import { exportHighResPng, exportVectorSvg, exportVectorEps, copyImageToClipboard } from './export/image-exporter.js?v=3.83';
+import { generatePdfLabelSheet, generatePdfSheetFromList, AVERY_TEMPLATES } from './export/pdf-exporter.js?v=3.83';
+import { generateSequenceList, generateDigitSequence, parseCsvOrLinesDetailed, findInvalidBatchItems, generateBatchZip, BATCH_LIMIT } from './export/batch-exporter.js?v=3.83';
+import { parseDelimited, looksLikeHeader, columnCount, columnLabels, defaultColumnIndex, describeColumnCounts, checkCsvFile, unclosedQuoteMessage } from './export/csv-reader.js?v=3.83';
+import { computeEan13, computeUpcA, calculateMod10 } from './core/checksums.js?v=3.83';
 import {
   LABEL_PRESETS,
   LABEL_LAYOUTS,
@@ -48,7 +48,7 @@ import {
   exportLabelSheetPdf,
   renderLabelSheetPreview,
   printThermalRoll
-} from './export/label-maker.js?v=3.82';
+} from './export/label-maker.js?v=3.83';
 
 /** Is a slider past the point where its warning shows? */
 const outsideLimit = ({ warnBelow, warnAbove }, value) => (warnBelow ? value < warnBelow.value : value > warnAbove?.value);
@@ -260,6 +260,7 @@ class V2StudioApp {
       qrWizardSection: document.getElementById('qr-wizard-section'),
       qrWizardNav: document.getElementById('qr-wizard-nav'),
       wizardFormContainer: document.getElementById('wizard-form-container'),
+      wizardAdvice: document.getElementById('wizard-advice'),
       wizardInsideText: document.getElementById('wizard-inside-text'),
       wizardInsideNote: document.getElementById('wizard-inside-note'),
       btnCopyInside: document.getElementById('btn-copy-inside'),
@@ -986,6 +987,11 @@ class V2StudioApp {
     this.dom.wizardFormContainer.querySelectorAll('.wizard-input').forEach(input => {
       values[input.dataset.field] = input.type === 'checkbox' ? input.checked : input.value;
     });
+
+    // Advice, such as an event that ends before it starts, is shown under the form and stops nothing.
+    const advice = wizard.advise?.(values) || '';
+    if (this.dom.wizardAdvice.textContent !== advice) this.dom.wizardAdvice.textContent = advice;
+    this.dom.wizardAdvice.hidden = !advice;
 
     // Input that would quietly become something else (a phone extension) stops here: no code, no download.
     const problem = wizard.check?.(values);

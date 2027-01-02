@@ -6,7 +6,7 @@
  * bwip-js checks every part against GS1's own list when it draws. This file checks what the library lets through
  * or explains badly. Messages never repeat what was typed: the studio puts them in HTML.
  */
-import { calculateMod10, validateMod10 } from './checksums.js?v=3.82';
+import { calculateMod10, validateMod10 } from './checksums.js?v=3.83';
 
 const GTIN_LENGTHS = [8, 12, 13, 14];
 const MAX_TEXT = 20; // batch and serial: up to 20 characters

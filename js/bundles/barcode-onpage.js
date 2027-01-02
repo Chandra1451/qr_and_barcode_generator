@@ -1,30 +1,30 @@
 // COMBINED FILE: do not edit. Built by tools/build-bundles.mjs; edit the source files below and build again.
 // entry js/barcode-onpage.js
-// source js/barcode-onpage.js d809b93e1088f6c65b42e820a1c845237decbfe5eb39c3f28cfb899a1d8f93c6
+// source js/barcode-onpage.js dd340bf5bbcb02dde37eb17bac21911261d124e9ba8bf7e48de9252151e30102
 // source js/core/checksums.js fe9ee566de6a75f1e5ec3e9c2f447284de65a4f0404fbb422ec6c4566593a95b
 // source js/core/dynamic-loader.js b42cb67c5413eb2f987dd56449a2c5fc0be8202f6cebc43e5ed315c4fb4d9fad
-// source js/core/engine.js 8544def2b68ef5919ec57c5f9c27a83fffadd2432915c35956fd28c4586aa3a6
-// source js/core/gs1-fields.js d12f6ad4573880e4eff2beb29c7db361361cc9dc86df25d74d65190042eaf5c9
-// source js/core/gs1-text.js b76e482d662f84164aa94c92940faed9e30f613cc26e3bdff497ad2a9112cbf9
+// source js/core/engine.js d6bca63675df00879aba6d3aa94945a99718dbe3b0de087656a98ebbae391b9a
+// source js/core/gs1-fields.js 9b1077eec8ac0e64a60f44e74bff090acc7cea5188b6d2d3d32d2b14a2f6bd7b
+// source js/core/gs1-text.js f4b134edaacd6ce17888a1cf2ec813d5bc12ea0a5d5f720a511732988fc46604
 // source js/core/isbn-price.js 20938bf214257c35291d18816aae658ab05c59afdb50c075c5b7abfce26eac53
 // source js/core/print-size.js 3ff57bfc80a2497652d710e56f58abedb64f3addb2918a4648861fb883c3cd5c
-// source js/core/size-marks.js fd8da58fe552db827a2233fb90ec55f11f88ba99360225e380662396c37d1a27
+// source js/core/size-marks.js ea86b750b2d2186ca62d3831ab09e3a0ab2f9c02fc2bb381c5cb88994b9f0a8c
 // source js/export/eps-exporter.js b5f8e1dd05e8ce8ecce242f229d425bad9d667915168f3b4864f98d2820e57f0
-// source js/export/image-exporter.js 487304495ef457b5887783f4a5dd64e7521b9b10b8b93b7250a6afda822e3328
+// source js/export/image-exporter.js 6a21e42b3257e7fba3df24af44f3e8cad537a8738a04950297603dcdcad91982
 // source js/generators/2d/aztec.js 1d952ced31f7cd77228641625e032c784744ff65db9eb6f3f9645fe84329db12
 // source js/generators/2d/data-matrix.js 0bb9bbf7a739f5ab7278186300b885bdf4b989c6ea7a98a18039cb1a9272b038
-// source js/generators/2d/gs1-data-matrix.js 201d972f2ab6fda125bb711f9401b362bf0bdada22c65de27ad0e43900780918
+// source js/generators/2d/gs1-data-matrix.js c08af0c137afc16d012d1b17b01492e85b3afc88cc0a73e99dc66e71d76314ec
 // source js/generators/2d/pdf417.js 08e2b7163755b7d77eba9af661ed6fc6cb39d59f36e4b56d9ffad8e7ca16acca
 // source js/generators/2d/qr-code.js de013cc5b3db027e889100ee7821b1890fe1b3b9e893c1e40adb39caf1feca7e
 // source js/generators/logistics/code-128.js 033897bf13915ece61962e5c53dff1b071e95a7bac3774db68f9820925a4078f
 // source js/generators/logistics/code-39.js b5cdee7346793eb214d023b65b99e3f16fc65e5d48436290081f9dd7140592f8
-// source js/generators/logistics/itf-14.js 835fec5a4f90f39a5e0891ea79e4d440135834f871cfffeb97f67a0324cd4cf5
-// source js/generators/registry.js 474adace86b96f39b1d5550e3ecf95f94b2016afd0d0c5381961e93021acac08
-// source js/generators/retail/ean-13.js 98ba0293b5e0ce603802095d9f379429b47773894e40276d24c05d9eef03fdad
-// source js/generators/retail/isbn.js a9749f9e8874504483e682f97ddc0b29a9ce478409821e385fce85fdb7b581f0
-// source js/generators/retail/upc-a.js 6e7ae09803fa1e8f8f8ab2d36457d53662d0e390298ae6197a0921b219ccef37
+// source js/generators/logistics/itf-14.js 742afe6429951a08ab3a6488dc3ff62faf2f2c702776ae47c6cca27c53b0e328
+// source js/generators/registry.js 63479c169f8916475eeccf98c4b264e7cfc9dac2226a5dc7f0277d11faceb581
+// source js/generators/retail/ean-13.js a0d65726113a7a0c72f1b5fb4c386acab1c3c6b52186f6c9db84740065f9e56d
+// source js/generators/retail/isbn.js 706a11e5e6490b1dd66188031963088cd34aa192c712edf93dd98145ab533c3a
+// source js/generators/retail/upc-a.js faf2cdbbd89f4e98bb96fc2397a535bffed7247aa71f7949526c3b7ff958331f
 // source js/reader/decoder.js 327673be38b3a9a947ec9fe567be9b0666368df7030d0eca1ce2358d8c534363
-// source js/reader/scan-check.js a19dde4f77d21897dfbde362a9266379acf73313bebe9f23d136b1c13d85c39f
+// source js/reader/scan-check.js 7ed16bd86226427f3426314fc28b20f371aa81289179dd391dc2735ff1841afd
 // code 9234fcfe1fba9291da45d932a07f9e4a6867204e2bc3f48447b869f484a02b18
 // js/generators/2d/qr-code.js
 var qr_code_default = {

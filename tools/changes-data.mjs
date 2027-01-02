@@ -4,6 +4,7 @@
 export const CHANGES = [
   { date: '2027-01-02', items: [
     'QR codes now come with the full white border they need, 4 of their own small squares wide. Before, it was narrower. At the same picture width, the code inside is a little smaller than before, so check the size if you replace an older picture. In the studio, "Space around the code" now counts in squares.',
+    'The <a href="pages/calendar-event-qr-code-generator.html">calendar event code</a>: notes with more than one line now stay whole. Before, a second line could get lost or break the event, so scan any older event code that has one. If the end is before the start, you now get a message. If you leave the end empty, the event lasts one hour.',
   ] },
   { date: '2027-01-01', items: [
     'The <a href="pages/vcard-qr-code-generator.html">vCard page</a> now has its own QR maker for business cards, with PNG and SVG downloads. A name with a comma in it, such as "Lee, Jr.", is now written the way the vCard standard asks.',

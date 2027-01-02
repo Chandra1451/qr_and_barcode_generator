@@ -1,7 +1,7 @@
 // Shared on-page QR tool (UCM-ONPAGE-02 group 2): markup for the Maps, Wi-Fi, WhatsApp, vCard, email, SMS, phone, plain text, Google reviews and crypto QR pages.
 // Fields mirror the QR types in js/wizards/qr-wizards.js (same ids); labels here are the plain on-page wording.
 // The script (js/qr-onpage.js) turns the fields into the code's text with the studio's own compile().
-export const QR_ONPAGE_VERSION = '1.50';
+export const QR_ONPAGE_VERSION = '1.51';
 
 /** Advice by the downloads; the choice itself is in the studio (UCM-QR-MARGIN-01). */
 export const QR_BORDER_NOTE = 'The white border is part of the code. Keep it clear when you print, so phones can find the code.';
